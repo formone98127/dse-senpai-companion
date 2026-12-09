@@ -115,3 +115,37 @@ html, body {
     linear-gradient(180deg, black 82%, transparent 100%);
   mask-composite: intersect;
 }
+
+/* ---- ★7 雙姐亂入彈出 ---- */
+@keyframes intruderPop {
+  0%   { opacity: 0; transform: translate(18px, 12px) scale(0.88); }
+  70%  { opacity: 1; transform: translate(-2px, -2px) scale(1.02); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+.intruder-enter {
+  animation: intruderPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ---- ★3 狂熱快閃最後 5 秒輕微震屏 ---- */
+@keyframes rushJitter {
+  0%, 100% { transform: translate(0, 0); }
+  25%      { transform: translate(-2px, 1px); }
+  50%      { transform: translate(2px, -1px); }
+  75%      { transform: translate(-1px, -1px); }
+}
+.rush-shake {
+  animation: rushJitter 0.22s ease-in-out infinite;
+}
+
+/* ---- ★3 破 PB 新紀錄震屏 ---- */
+@keyframes pbBoom {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  15%      { transform: translate(-5px, -3px) scale(1.02); }
+  30%      { transform: translate(5px, 2px) scale(0.99); }
+  45%      { transform: translate(-4px, 2px) scale(1.01); }
+  60%      { transform: translate(4px, -2px) scale(1); }
+  75%      { transform: translate(-2px, 1px) scale(1); }
+}
+.pb-shake {
+  animation: pbBoom 0.55s ease-out 2;
+}

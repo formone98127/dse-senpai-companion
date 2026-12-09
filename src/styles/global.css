@@ -71,6 +71,32 @@ html, body {
   opacity: 0.7;
 }
 
+/* 神秘突襲官（coming_soon 學姐黑影：以 active 立繪套用 brightness(0) contrast(1.2) 並裁出人物剪影輪廓） */
+.mystery-silhouette-wrap {
+  filter: drop-shadow(0 0 18px rgba(99, 102, 241, 0.35));
+}
+.mystery-silhouette {
+  filter: brightness(0) contrast(1.2);
+  opacity: 0.92;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cpath fill='%23000' d='M120 18 C92 18 75 38 74 70 C73 95 68 117 60 141 C57 148 64 152 74 149 C52 162 35 184 26 240 L214 240 C205 184 188 162 166 149 C176 152 183 148 180 141 C172 117 167 95 166 70 C165 38 148 18 120 18 Z'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center bottom;
+  -webkit-mask-size: auto 92%;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cpath fill='%23000' d='M120 18 C92 18 75 38 74 70 C73 95 68 117 60 141 C57 148 64 152 74 149 C52 162 35 184 26 240 L214 240 C205 184 188 162 166 149 C176 152 183 148 180 141 C172 117 167 95 166 70 C165 38 148 18 120 18 Z'/%3E%3C/svg%3E");
+  mask-repeat: no-repeat;
+  mask-position: center bottom;
+  mask-size: auto 92%;
+}
+
+/* 學姐輪換舞台淡入轉場 */
+@keyframes stageFadeIn {
+  from { opacity: 0; transform: scale(0.985); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.stage-fade {
+  animation: stageFadeIn 0.35s ease-out;
+}
+
 /* 立繪切換淡入 */
 @keyframes spriteFade {
   from { opacity: 0.3; }

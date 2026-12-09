@@ -13,10 +13,16 @@ interface RushModeProps {
   runId: number;
   questions: RushQuestion[];
   senpai: Senpai;
+  rotationKey: string;
+  turnQuestionCount: number;
+  questionsPerTurn: number;
+  silhouetteSrc: string;
+  silhouettePos: string;
   affection: number;
+  totalAffection: number;
   pb: number;
   active: boolean;
-  onCorrect: () => void;
+  onAnswer: (isCorrect: boolean) => void;
   onTimeUp: (correctCount: number) => void;
 }
 
@@ -45,10 +51,16 @@ export default function RushMode({
   runId,
   questions,
   senpai,
+  rotationKey,
+  turnQuestionCount,
+  questionsPerTurn,
+  silhouetteSrc,
+  silhouettePos,
   affection,
+  totalAffection,
   pb,
   active,
-  onCorrect,
+  onAnswer,
   onTimeUp,
 }: RushModeProps) {
   const [timeLeftMs, setTimeLeftMs] = useState(RUSH_DURATION_MS);
@@ -110,11 +122,11 @@ export default function RushMode({
       if (opt.isCorrect) {
         correctRef.current += 1;
         setCorrectCount(correctRef.current);
-        onCorrect();
         const seq = ++floatSeqRef.current;
         setFloatHit(seq);
         window.setTimeout(() => setFloatHit(cur => (cur === seq ? null : cur)), 700);
       }
+      onAnswer(opt.isCorrect);
 
       const currentId = roundItem.q.id;
       nextTimerRef.current = window.setTimeout(() => {
@@ -124,13 +136,17 @@ export default function RushMode({
         setRoundItem(pickRandomQuestion(questions, currentId));
       }, opt.isCorrect ? 150 : 210);
     },
-    [active, flash, roundItem, onCorrect, questions]
+    [active, flash, roundItem, onAnswer, questions]
   );
 
   const pct = Math.max(0, Math.min(100, (timeLeftMs / RUSH_DURATION_MS) * 100));
   const secText = (timeLeftMs / 1000).toFixed(1);
   const isLastFive = active && timeLeftMs > 0 && timeLeftMs <= 5000;
+  const isMystery = senpai.status === 'coming_soon';
   const spriteMood = flash?.isCorrect ? 'AMAZED_COMBO' : 'DEFAULT';
+  const stageBg = isMystery
+    ? 'linear-gradient(180deg, #E0E7FF 0%, #EDE9FE 52%, #fdf8f3 100%)'
+    : `linear-gradient(180deg, ${senpai.badgeBg ?? '#FEF3C7'} 0%, #fdf8f3 100%)`;
 
   return (
     <div
@@ -169,33 +185,67 @@ export default function RushMode({
           </span>
         </div>
 
-        <div className="flex items-center gap-2 text-xs font-bold">
-          <span data-testid="rush-score" className="rounded-full bg-emerald-50 px-2.5 py-1 text-emerald-700">
+        <div className="flex items-center gap-1.5 text-xs font-bold">
+          <span data-testid="rush-score" className="rounded-full bg-emerald-50 px-2 py-1 text-emerald-700">
             ✓ {correctCount}
           </span>
           <span className="rounded-full bg-amber-50 px-2 py-1 text-[11px] text-amber-700">
-            🏆 PB {pb}
+            🏆 {pb}
           </span>
-          <span className="text-[11px] font-bold text-rose-500">{affection} ♥</span>
+          <span className="rounded-full bg-rose-50 px-2 py-1 text-[10px] font-bold text-rose-500">
+            💞 {totalAffection}♥
+          </span>
         </div>
       </header>
 
-      {/* 精簡學姐應援舞台 */}
+      {/* 精簡學姐應援舞台（跟隨每 2 題輪流考） */}
       <section
         className="relative min-h-[110px] flex-[1_1_22dvh] max-h-[24dvh] overflow-hidden rounded-t-3xl"
-        style={{ background: `linear-gradient(180deg, ${senpai.badgeBg ?? '#FEF3C7'} 0%, #fdf8f3 100%)` }}
+        style={{ background: stageBg }}
       >
-        <img
-          src={spritePath(senpai, spriteMood)}
-          alt={senpai.name}
-          className="sprite-img absolute inset-0 h-full w-full"
-          style={{ objectPosition: spriteObjectPosition(senpai.id, spriteMood) }}
-        />
+        <div key={rotationKey} className="stage-fade absolute inset-0">
+          {isMystery ? (
+            <div className="mystery-silhouette-wrap absolute inset-0">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-300/40 blur-2xl"
+              />
+              <img
+                src={silhouetteSrc}
+                alt={`${senpai.name}（神秘突襲官）`}
+                className="sprite-img mystery-silhouette absolute inset-0 h-full w-full"
+                style={{ objectPosition: silhouettePos, filter: 'brightness(0) contrast(1.2)' }}
+              />
+            </div>
+          ) : (
+            <img
+              src={spritePath(senpai, spriteMood)}
+              alt={senpai.name}
+              className="sprite-img absolute inset-0 h-full w-full"
+              style={{ objectPosition: spriteObjectPosition(senpai.id, spriteMood) }}
+            />
+          )}
+        </div>
+        <div className="absolute left-3 top-2 z-10 flex items-center gap-1.5">
+          <span
+            data-testid="rush-senpai-badge"
+            className={`rounded-full px-2 py-0.5 text-[10px] font-black shadow-xs ${
+              isMystery ? 'bg-gray-900/85 text-amber-300' : 'bg-white/90 text-gray-800'
+            }`}
+          >
+            {isMystery ? `? 神秘突襲：${senpai.name}` : `👤 ${senpai.name} 學姐`} ({turnQuestionCount + 1}/{questionsPerTurn})
+          </span>
+          <span className="rounded-full bg-white/85 px-1.5 py-0.5 text-[10px] font-bold text-rose-500 shadow-xs">
+            {affection} ♥
+          </span>
+        </div>
         <div className="absolute inset-x-3 bottom-1.5 z-10 flex items-center justify-between rounded-2xl bg-white/90 px-3 py-1.5 shadow backdrop-blur-xs">
           <p className="text-xs font-bold text-gray-800">
             {isLastFive
               ? `🔥 最後 5 秒衝刺！${senpai.name} 幫你打氣！`
-              : `⚡ 狂熱快閃：答啱即刻 +${RUSH_AFFECTION_PER_HIT}♥，唔扣分！`}
+              : isMystery
+                ? `🕶️ 神秘突襲官 ${senpai.name} 出題！答完 2 題送 🎁 獎券！`
+                : `⚡ 狂熱快閃：答啱即刻 +${RUSH_AFFECTION_PER_HIT}♥，每 2 題換學姐！`}
           </p>
         </div>
         {floatHit !== null && (

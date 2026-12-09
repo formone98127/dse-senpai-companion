@@ -31,7 +31,30 @@ export interface Senpai {
   unlockables?: Unlockable[];
 }
 
-export const roster = (rosterJson as { senpais: Senpai[] }).senpais;
+// 統一處理靜態資源前綴（相容子路徑部署，避免出現 '//' 或重複／漏加 base）
+export function assetPath(path: string): string {
+  if (!path) return '';
+  if (/^(?:[a-z]+:)?\/\//i.test(path) || path.startsWith('data:') || path.startsWith('blob:')) {
+    return path;
+  }
+  const base = (import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '');
+  if (base && (path === base || path.startsWith(`${base}/`))) {
+    return path;
+  }
+  const clean = path.replace(/^\/+/, '');
+  return `${base}/${clean}`;
+}
+
+export const roster: Senpai[] = (rosterJson as { senpais: Senpai[] }).senpais.map(s => ({
+  ...s,
+  sprites: s.sprites
+    ? Object.fromEntries(Object.entries(s.sprites).map(([k, v]) => [k, assetPath(v)]))
+    : undefined,
+  unlockables: s.unlockables?.map(u => ({
+    ...u,
+    gallery: { ...u.gallery, image: assetPath(u.gallery.image) },
+  })),
+}));
 export const activeSenpais = roster.filter(s => s.status === 'active');
 export const upcomingSenpais = roster.filter(s => s.status === 'coming_soon');
 
@@ -53,7 +76,17 @@ export interface CheatSheet {
   formulas: { label: string; latex: string }[];
   trapNotes: string[];
 }
-export const pack = packJson as unknown as Pack;
+const rawPack = packJson as unknown as Pack;
+export const pack: Pack = {
+  ...rawPack,
+  knowledgeNode: {
+    ...rawPack.knowledgeNode,
+    remedialMedia: {
+      ...rawPack.knowledgeNode.remedialMedia,
+      videoUrl: assetPath(rawPack.knowledgeNode.remedialMedia.videoUrl),
+    },
+  },
+};
 export const questionsByNode = pack.questions;
 
 interface DialogueSet {
@@ -66,7 +99,7 @@ export const dialogues = dialoguesJson as unknown as Record<string, DialogueSet>
 // 真實 AI 立繪（.webp 832x1024，lustifyXL_v7 生成）與生活照（.webp 3:4）均已上線
 export function spritePath(senpai: Senpai, mood: SenpaiMood | 'DEFAULT'): string {
   const raw = senpai.sprites?.[mood] ?? senpai.sprites?.['DEFAULT'] ?? '';
-  return raw || raw.replace(/\.webp$/, '.svg');
+  return assetPath(raw);
 }
 
 // 15 張立繪（3 學姐 × 5 基礎表情）於 390×844 手機舞台（~390×249）嘅逐張校準 object-position
@@ -120,7 +153,7 @@ export function isCloseupSprite(senpaiId: string, mood: SenpaiMood | 'DEFAULT'):
 }
 
 export function galleryPath(image: string): string {
-  return image;
+  return assetPath(image);
 }
 
 export function getDialogue(senpaiId: string, result: EngineResult): string {

@@ -2,38 +2,120 @@
   "questions": [
     {
       "id": "D01",
-      "stem": "熱身題：$1 + 1 \\times 2 = \\ ?$",
-      "hint": "先乘後加呀～",
+      "stem": "二次方程 $ax^2+bx+c=0$ 嘅判別式 $\\Delta$ 係？",
+      "hint": "背熟黃金公式：$b$ 平方減 $4ac$！",
       "options": [
-        { "id": "A", "text": "$3$", "isCorrect": true },
-        { "id": "B", "text": "$4$", "isCorrect": false },
-        { "id": "C", "text": "$2$", "isCorrect": false }
+        { "id": "A", "text": "$b^2 - 4ac$", "isCorrect": true },
+        { "id": "B", "text": "$b^2 + 4ac$", "isCorrect": false },
+        { "id": "C", "text": "$a^2 - 4bc$", "isCorrect": false }
       ]
     },
     {
       "id": "D02",
-      "stem": "$(-6)^2$ 等於幾多？",
-      "hint": "負數自乘一定係正數！",
+      "stem": "喺 $2x^2 - 5x + 3 = 0$ 中，係數 $b$ 係幾多？",
+      "hint": "記得連埋前面個負號一齊睇！",
       "options": [
-        { "id": "A", "text": "$+36$", "isCorrect": true },
-        { "id": "B", "text": "$-36$", "isCorrect": false },
-        { "id": "C", "text": "$0$", "isCorrect": false }
+        { "id": "A", "text": "$5$", "isCorrect": false },
+        { "id": "B", "text": "$-5$", "isCorrect": true },
+        { "id": "C", "text": "$2$", "isCorrect": false }
       ]
     },
     {
       "id": "D03",
-      "stem": "邊位學姐最鍾意請你飲珍珠奶茶？",
-      "hint": "佢成日喺木系 cafe 等你溫書～",
+      "stem": "計 $\\Delta = b^2-4ac$ 前，方程一定要整理成點？",
+      "hint": "搬晒去同一邊，令右邊等於零先讀 $a,b,c$！",
       "options": [
-        { "id": "A", "text": "Yumi 學姐", "isCorrect": true },
-        { "id": "B", "text": "Chloe 學姐", "isCorrect": false },
-        { "id": "C", "text": "Kiki 學姐", "isCorrect": false }
+        { "id": "A", "text": "右邊等於 $1$", "isCorrect": false },
+        { "id": "B", "text": "常數放右邊", "isCorrect": false },
+        { "id": "C", "text": "右邊等於 $0$", "isCorrect": true }
       ]
     },
     {
       "id": "D04",
-      "stem": "拋物線同 $x$ 軸完全唔相交（沒有實根），判別式 $\\Delta$ 係？",
-      "hint": "冇根就細過零～",
+      "stem": "判別式 $\\Delta > 0$，二次方程有咩根？",
+      "hint": "大過零＝開根號出正負兩個唔同嘅數！",
+      "options": [
+        { "id": "A", "text": "沒有實根", "isCorrect": false },
+        { "id": "B", "text": "2 個相異實根", "isCorrect": true },
+        { "id": "C", "text": "1 個二重實根", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D05",
+      "stem": "方程有「兩個不同實根」，判別式係？",
+      "hint": "「不同實根」唔包等於零，要嚴格大過零！",
+      "options": [
+        { "id": "A", "text": "$\\Delta > 0$", "isCorrect": true },
+        { "id": "B", "text": "$\\Delta \\ge 0$", "isCorrect": false },
+        { "id": "C", "text": "$\\Delta = 0$", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D06",
+      "funny": true,
+      "stem": "Yumi 冷笑話：「兩條心唔同路」，對應邊個 $\\Delta$？",
+      "hint": "兩個唔同嘅實根，即係判別式大過零～",
+      "options": [
+        { "id": "A", "text": "$\\Delta < 0$", "isCorrect": false },
+        { "id": "B", "text": "$\\Delta = 0$", "isCorrect": false },
+        { "id": "C", "text": "$\\Delta > 0$", "isCorrect": true }
+      ]
+    },
+    {
+      "id": "D07",
+      "stem": "判別式 $\\Delta = 0$，二次方程有幾多個實根？",
+      "hint": "兩個根啱啱重疊變同一個（二重根）～",
+      "options": [
+        { "id": "A", "text": "1 個（重根）", "isCorrect": true },
+        { "id": "B", "text": "2 個不同實根", "isCorrect": false },
+        { "id": "C", "text": "0 個", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D08",
+      "stem": "拋物線啱啱「相切」$x$ 軸於一點，即係？",
+      "hint": "相切＝只掂到一點＝重根＝判別式等於零！",
+      "options": [
+        { "id": "A", "text": "$\\Delta > 0$", "isCorrect": false },
+        { "id": "B", "text": "$\\Delta < 0$", "isCorrect": false },
+        { "id": "C", "text": "$\\Delta = 0$", "isCorrect": true }
+      ]
+    },
+    {
+      "id": "D09",
+      "stem": "題目講「有相等實根」，應該列咩式？",
+      "hint": "「相等實根」即係重根，$\\Delta$ 啱啱係零！",
+      "options": [
+        { "id": "A", "text": "$\\Delta > 0$", "isCorrect": false },
+        { "id": "B", "text": "$\\Delta = 0$", "isCorrect": true },
+        { "id": "C", "text": "$\\Delta < 0$", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D10",
+      "stem": "判別式 $\\Delta < 0$ 表示拋物線同 $x$ 軸點樣？",
+      "hint": "冇實根＝圖像完全掂唔到 $x$ 軸！",
+      "options": [
+        { "id": "A", "text": "相交於兩點", "isCorrect": false },
+        { "id": "B", "text": "相切於一點", "isCorrect": false },
+        { "id": "C", "text": "完全唔相交", "isCorrect": true }
+      ]
+    },
+    {
+      "id": "D11",
+      "stem": "二次方程「沒有實根」，判別式一定係？",
+      "hint": "根號入面係負數就冇實數解，要嚴格細過零！",
+      "options": [
+        { "id": "A", "text": "$\\Delta < 0$", "isCorrect": true },
+        { "id": "B", "text": "$\\Delta = 0$", "isCorrect": false },
+        { "id": "C", "text": "$\\Delta \\le 0$", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D12",
+      "funny": true,
+      "stem": "考場心聲：「我同 $x$ 軸零交集」，即係邊個 $\\Delta$？",
+      "hint": "零交集＝冇交點＝冇實根，細過零！",
       "options": [
         { "id": "A", "text": "$\\Delta < 0$", "isCorrect": true },
         { "id": "B", "text": "$\\Delta = 0$", "isCorrect": false },
@@ -41,63 +123,389 @@
       ]
     },
     {
-      "id": "D05",
-      "stem": "Chloe 學姐日日著邊隊色嘅恤衫？",
-      "hint": "好似自修室 dictator 咁企硬～",
+      "id": "D13",
+      "stem": "題目只講「有實根」（冇講相異），條件係？",
+      "hint": "有實根包括「2 個不同」同「1 個重根」！",
       "options": [
-        { "id": "A", "text": "白色", "isCorrect": true },
-        { "id": "B", "text": "綠色", "isCorrect": false },
-        { "id": "C", "text": "粉色", "isCorrect": false }
+        { "id": "A", "text": "$\\Delta > 0$", "isCorrect": false },
+        { "id": "B", "text": "$\\Delta \\ge 0$", "isCorrect": true },
+        { "id": "C", "text": "$\\Delta = 0$", "isCorrect": false }
       ]
     },
     {
-      "id": "D06",
-      "stem": "$0.5 + 0.25 = \\ ?$",
-      "hint": "當佢係 $\\frac{1}{2} + \\frac{1}{4}$ 就易計～",
+      "id": "D14",
+      "stem": "條件「有實根」包唔包括重根（$\\Delta=0$）？",
+      "hint": "重根都係實根，所以千祈唔好漏等號！",
       "options": [
-        { "id": "A", "text": "$0.75$", "isCorrect": true },
-        { "id": "B", "text": "$0.7$", "isCorrect": false },
-        { "id": "C", "text": "$1$", "isCorrect": false }
+        { "id": "A", "text": "唔包括", "isCorrect": false },
+        { "id": "B", "text": "包括", "isCorrect": true },
+        { "id": "C", "text": "視乎 $a$ 正負", "isCorrect": false }
       ]
     },
     {
-      "id": "D07",
-      "stem": "Kiki 學姐話 MC 撳幾多下計數機就十秒搞掂？",
-      "hint": "佢把口成日掛住呢個數～",
+      "id": "D15",
+      "funny": true,
+      "stem": "Chloe 捉到你「有實根」漏寫等號，佢即刻改返？",
+      "hint": "冇「相異」兩隻字就要大於或等於零！",
       "options": [
-        { "id": "A", "text": "三下", "isCorrect": true },
-        { "id": "B", "text": "十下", "isCorrect": false },
-        { "id": "C", "text": "三十下", "isCorrect": false }
+        { "id": "A", "text": "$\\Delta > 0$", "isCorrect": false },
+        { "id": "B", "text": "$\\Delta \\le 0$", "isCorrect": false },
+        { "id": "C", "text": "$\\Delta \\ge 0$", "isCorrect": true }
       ]
     },
     {
-      "id": "D08",
-      "stem": "$\\Delta = 0$ 嘅二次方程有幾多個實根？",
-      "hint": "兩個根啱啱好黐埋變一個～",
+      "id": "D16",
+      "stem": "實係數二次方程 $\\Delta < 0$ 時，兩個根係？",
+      "hint": "負數開根號會出現 $\\pm ki$，成對出現！",
       "options": [
-        { "id": "A", "text": "1 個（重根）", "isCorrect": true },
-        { "id": "B", "text": "2 個", "isCorrect": false },
-        { "id": "C", "text": "0 個", "isCorrect": false }
+        { "id": "A", "text": "共軛複數根", "isCorrect": true },
+        { "id": "B", "text": "兩個負實根", "isCorrect": false },
+        { "id": "C", "text": "一個重根", "isCorrect": false }
       ]
     },
     {
-      "id": "D09",
-      "stem": "一打（dozen）即係幾多個？",
-      "hint": "蛋成日以打計～",
+      "id": "D17",
+      "stem": "實係數二次方程有一根係 $2+3i$，另一根必為？",
+      "hint": "共軛複數只係虛部變號（$+$ 變 $-$）！",
       "options": [
-        { "id": "A", "text": "12", "isCorrect": true },
-        { "id": "B", "text": "10", "isCorrect": false },
-        { "id": "C", "text": "20", "isCorrect": false }
+        { "id": "A", "text": "$-2+3i$", "isCorrect": false },
+        { "id": "B", "text": "$-2-3i$", "isCorrect": false },
+        { "id": "C", "text": "$2-3i$", "isCorrect": true }
       ]
     },
     {
-      "id": "D10",
-      "stem": "邊位學姐專門幫你捉考評局陰濕伏位？",
-      "hint": "5** 狀元，對粗心大意零容忍～",
+      "id": "D18",
+      "stem": "拋物線與 $x$ 軸有 $2$ 個交點，表示？",
+      "hint": "每個交點對應一個實根，2 個交點即 2 個相異實根！",
       "options": [
-        { "id": "A", "text": "Chloe 學姐", "isCorrect": true },
-        { "id": "B", "text": "Yumi 學姐", "isCorrect": false },
-        { "id": "C", "text": "Kiki 學姐", "isCorrect": false }
+        { "id": "A", "text": "$\\Delta = 0$", "isCorrect": false },
+        { "id": "B", "text": "$\\Delta > 0$", "isCorrect": true },
+        { "id": "C", "text": "$\\Delta < 0$", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D19",
+      "stem": "拋物線 $y=ax^2+bx+c$ 嘅 $x$ 截距，其實係？",
+      "hint": "代 $y=0$ 就變返解二次方程！",
+      "options": [
+        { "id": "A", "text": "方程嘅實根", "isCorrect": true },
+        { "id": "B", "text": "常數項 $c$", "isCorrect": false },
+        { "id": "C", "text": "頂點 $y$ 坐標", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D20",
+      "stem": "拋物線頂點啱啱落喺 $x$ 軸上面，交點數係？",
+      "hint": "頂點掂住 $x$ 軸＝相切＝只有 1 個交點！",
+      "options": [
+        { "id": "A", "text": "$0$ 個", "isCorrect": false },
+        { "id": "B", "text": "$2$ 個", "isCorrect": false },
+        { "id": "C", "text": "$1$ 個", "isCorrect": true }
+      ]
+    },
+    {
+      "id": "D21",
+      "stem": "$ax^2+bx+c=0$ 要係二次方程，必先滿足？",
+      "hint": "如果 $x^2$ 嗰項消失咗，就唔再係二次啦！",
+      "options": [
+        { "id": "A", "text": "$c \\neq 0$", "isCorrect": false },
+        { "id": "B", "text": "$a \\neq 0$", "isCorrect": true },
+        { "id": "C", "text": "$b \\neq 0$", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D22",
+      "stem": "若 $a=0$ 但 $b\\neq 0$，$ax^2+bx+c=0$ 係？",
+      "hint": "冇咗 $x^2$，剩低 $bx+c=0$ 就變咗一次方程！",
+      "options": [
+        { "id": "A", "text": "一次方程", "isCorrect": true },
+        { "id": "B", "text": "二次方程", "isCorrect": false },
+        { "id": "C", "text": "沒有解", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D23",
+      "stem": "$y=ax^2+bx+c$ 中 $a > 0$，拋物線開口向邊？",
+      "hint": "正數 $a>0$ 開心笑臉，開口向上！",
+      "options": [
+        { "id": "A", "text": "向下", "isCorrect": false },
+        { "id": "B", "text": "向右", "isCorrect": false },
+        { "id": "C", "text": "向上", "isCorrect": true }
+      ]
+    },
+    {
+      "id": "D24",
+      "stem": "拋物線開口向下，代表 $a$ 一定係？",
+      "hint": "開口向下似倒轉 U 字，係負數 $a$！",
+      "options": [
+        { "id": "A", "text": "$a < 0$", "isCorrect": true },
+        { "id": "B", "text": "$a > 0$", "isCorrect": false },
+        { "id": "C", "text": "$a = 0$", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D25",
+      "funny": true,
+      "stem": "笑臉向上、喊臉向下，咁 $a < 0$ 係邊塊面？",
+      "hint": "負數 $a<0$ 心情灰，嘴角向下彎～",
+      "options": [
+        { "id": "A", "text": "笑臉（向上）", "isCorrect": false },
+        { "id": "B", "text": "喊臉（向下）", "isCorrect": true },
+        { "id": "C", "text": "平嘴（直線）", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D26",
+      "stem": "拋物線開口向上（$a > 0$），頂點係？",
+      "hint": "U 字形嘅底部係最低點！",
+      "options": [
+        { "id": "A", "text": "最高點（極大）", "isCorrect": false },
+        { "id": "B", "text": "一定係原點", "isCorrect": false },
+        { "id": "C", "text": "最低點（極小）", "isCorrect": true }
+      ]
+    },
+    {
+      "id": "D27",
+      "stem": "二次函數有「極大值」，代表開口向邊？",
+      "hint": "有山頂（最高點），條線一定要倒轉 U 形！",
+      "options": [
+        { "id": "A", "text": "向上（$a>0$）", "isCorrect": false },
+        { "id": "B", "text": "向下（$a<0$）", "isCorrect": true },
+        { "id": "C", "text": "向左", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D28",
+      "stem": "拋物線嘅極大值或極小值，一定出現喺邊？",
+      "hint": "全條拋物線最凸出嗰一點就係頂點！",
+      "options": [
+        { "id": "A", "text": "頂點", "isCorrect": true },
+        { "id": "B", "text": "$y$ 截距", "isCorrect": false },
+        { "id": "C", "text": "$x$ 截距", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D29",
+      "stem": "$y=ax^2+bx+c$ 嘅 $y$ 截距係幾多？",
+      "hint": "代 $x=0$ 入去，前面兩項消失，剩低 $c$！",
+      "options": [
+        { "id": "A", "text": "$a$", "isCorrect": false },
+        { "id": "B", "text": "$c$", "isCorrect": true },
+        { "id": "C", "text": "$b$", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D30",
+      "stem": "拋物線 $y=ax^2+bx+c$ 穿過原點，即係？",
+      "hint": "穿過 $(0,0)$ 即係 $y$ 截距等於 $0$！",
+      "options": [
+        { "id": "A", "text": "$a = 0$", "isCorrect": false },
+        { "id": "B", "text": "$b = 0$", "isCorrect": false },
+        { "id": "C", "text": "$c = 0$", "isCorrect": true }
+      ]
+    },
+    {
+      "id": "D31",
+      "stem": "拋物線同「正 $y$ 軸」相交，代表？",
+      "hint": "交喺 $x$ 軸以上嘅 $y$ 軸，即係 $y$ 截距係正數！",
+      "options": [
+        { "id": "A", "text": "$c > 0$", "isCorrect": true },
+        { "id": "B", "text": "$c < 0$", "isCorrect": false },
+        { "id": "C", "text": "$a > 0$", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D32",
+      "stem": "頂點式 $y = a(x-h)^2 + k$ 嘅頂點坐標係？",
+      "hint": "括號內「減 $h$」就取 $+h$，後面 $+k$ 照抄！",
+      "options": [
+        { "id": "A", "text": "$(h, k)$", "isCorrect": true },
+        { "id": "B", "text": "$(-h, k)$", "isCorrect": false },
+        { "id": "C", "text": "$(h, -k)$", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D33",
+      "stem": "拋物線 $y = 2(x-3)^2 + 5$ 嘅頂點係？",
+      "hint": "令 $(x-3)=0$ 得 $x=3$，此時 $y=5$！",
+      "options": [
+        { "id": "A", "text": "$(-3, 5)$", "isCorrect": false },
+        { "id": "B", "text": "$(3, -5)$", "isCorrect": false },
+        { "id": "C", "text": "$(3, 5)$", "isCorrect": true }
+      ]
+    },
+    {
+      "id": "D34",
+      "funny": true,
+      "stem": "Kiki 話 $y=(x+4)^2-1$ 唔使計數機，頂點係？",
+      "hint": "括號入面要變號，$+4$ 變 $-4$，出面 $-1$ 照抄！",
+      "options": [
+        { "id": "A", "text": "$(-4, -1)$", "isCorrect": true },
+        { "id": "B", "text": "$(4, -1)$", "isCorrect": false },
+        { "id": "C", "text": "$(-4, 1)$", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D35",
+      "stem": "頂點係 $(3, -2)$ 嘅拋物線，對稱軸係？",
+      "hint": "對稱軸係穿過頂點嘅垂直線 $x = h$！",
+      "options": [
+        { "id": "A", "text": "$y = -2$", "isCorrect": false },
+        { "id": "B", "text": "$x = 3$", "isCorrect": true },
+        { "id": "C", "text": "$x = -2$", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D36",
+      "stem": "$y = ax^2+bx+c$ 嘅對稱軸方程係？",
+      "hint": "即係求根公式入面 $\\pm$ 左邊嗰舊！",
+      "options": [
+        { "id": "A", "text": "$x = \\frac{b}{2a}$", "isCorrect": false },
+        { "id": "B", "text": "$x = -\\frac{b}{a}$", "isCorrect": false },
+        { "id": "C", "text": "$x = -\\frac{b}{2a}$", "isCorrect": true }
+      ]
+    },
+    {
+      "id": "D37",
+      "funny": true,
+      "stem": "你同 Yumi 對稱軸係 $x=3$，你企 $x=1$，佢企邊？",
+      "hint": "左右距離對稱軸一樣：左 2 格配右 2 格！",
+      "options": [
+        { "id": "A", "text": "$x = 4$", "isCorrect": false },
+        { "id": "B", "text": "$x = 5$", "isCorrect": true },
+        { "id": "C", "text": "$x = 6$", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D38",
+      "stem": "用求根公式解 $ax^2+bx+c=0$，分母係乜？",
+      "hint": "分子係 $-b \\pm \\sqrt{\\Delta}$，分母係 $2a$！",
+      "options": [
+        { "id": "A", "text": "$2a$", "isCorrect": true },
+        { "id": "B", "text": "$a$", "isCorrect": false },
+        { "id": "C", "text": "$4ac$", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D39",
+      "stem": "配方法將一般式變做頂點式，最主要想搵？",
+      "hint": "一寫成 $a(x-h)^2+k$，頂點同極值即刻現形！",
+      "options": [
+        { "id": "A", "text": "$y$ 截距", "isCorrect": false },
+        { "id": "B", "text": "頂點同極值", "isCorrect": true },
+        { "id": "C", "text": "判別式數值", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D40",
+      "stem": "$ax^2+bx+c=0$ 嘅兩根之和 $\\alpha+\\beta$ 係？",
+      "hint": "記得「和」係負 $b$ 除 $a$！",
+      "options": [
+        { "id": "A", "text": "$\\frac{b}{a}$", "isCorrect": false },
+        { "id": "B", "text": "$\\frac{c}{a}$", "isCorrect": false },
+        { "id": "C", "text": "$-\\frac{b}{a}$", "isCorrect": true }
+      ]
+    },
+    {
+      "id": "D41",
+      "stem": "$ax^2+bx+c=0$ 嘅兩根之積 $\\alpha\\beta$ 係？",
+      "hint": "「積」冇負號，直接係 $c$ 除 $a$！",
+      "options": [
+        { "id": "A", "text": "$\\frac{c}{a}$", "isCorrect": true },
+        { "id": "B", "text": "$-\\frac{c}{a}$", "isCorrect": false },
+        { "id": "C", "text": "$-\\frac{b}{a}$", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D42",
+      "funny": true,
+      "stem": "Chloe 睇住你寫「兩根之和」，最驚你漏乜？",
+      "hint": "$\\alpha+\\beta = -\\frac{b}{a}$，個負號最多人漏！",
+      "options": [
+        { "id": "A", "text": "分子個 $c$", "isCorrect": false },
+        { "id": "B", "text": "分母個 $2$", "isCorrect": false },
+        { "id": "C", "text": "前面個負號", "isCorrect": true }
+      ]
+    },
+    {
+      "id": "D43",
+      "stem": "若 $(x-2)(x+5)=0$，方程嘅根係？",
+      "hint": "令每個括號等於 $0$，記得變正負號！",
+      "options": [
+        { "id": "A", "text": "$-2$ 或 $5$", "isCorrect": false },
+        { "id": "B", "text": "$2$ 或 $-5$", "isCorrect": true },
+        { "id": "C", "text": "$2$ 或 $5$", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D44",
+      "stem": "若 $x(x-4)=0$，方程嘅根係？",
+      "hint": "千祈唔好兩邊約走 $x$，會唔見咗 $x=0$！",
+      "options": [
+        { "id": "A", "text": "$0$ 或 $4$", "isCorrect": true },
+        { "id": "B", "text": "只有 $4$", "isCorrect": false },
+        { "id": "C", "text": "$0$ 或 $-4$", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D45",
+      "funny": true,
+      "stem": "考試見 $x^2=9$ 你只寫 $x=3$，學姐話你漏咗邊個？",
+      "hint": "$(-3)^2$ 一樣係 $9$，開方記得出 $\\pm$！",
+      "options": [
+        { "id": "A", "text": "$x = 0$", "isCorrect": false },
+        { "id": "B", "text": "$x = -3$", "isCorrect": true },
+        { "id": "C", "text": "$x = 9$", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D46",
+      "stem": "拋物線全條浮喺 $x$ 軸上方，要滿足？",
+      "hint": "開口向上（$a>0$）兼且唔掂 $x$ 軸（$\\Delta<0$）！",
+      "options": [
+        { "id": "A", "text": "$a>0$ 且 $\\Delta>0$", "isCorrect": false },
+        { "id": "B", "text": "$a<0$ 且 $\\Delta<0$", "isCorrect": false },
+        { "id": "C", "text": "$a>0$ 且 $\\Delta<0$", "isCorrect": true }
+      ]
+    },
+    {
+      "id": "D47",
+      "stem": "拋物線全條沉喺 $x$ 軸下方，要滿足？",
+      "hint": "開口向下（$a<0$）兼且唔掂 $x$ 軸（$\\Delta<0$）！",
+      "options": [
+        { "id": "A", "text": "$a<0$ 且 $\\Delta<0$", "isCorrect": true },
+        { "id": "B", "text": "$a<0$ 且 $\\Delta>0$", "isCorrect": false },
+        { "id": "C", "text": "$a>0$ 且 $\\Delta<0$", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D48",
+      "stem": "拋物線喺 $x$ 軸上方或相切，條件係？",
+      "hint": "容許掂到 $x$ 軸一點，所以包埋 $\\Delta=0$！",
+      "options": [
+        { "id": "A", "text": "$a>0$ 且 $\\Delta<0$", "isCorrect": false },
+        { "id": "B", "text": "$a>0$ 且 $\\Delta\\le 0$", "isCorrect": true },
+        { "id": "C", "text": "$a>0$ 且 $\\Delta\\ge 0$", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D49",
+      "stem": "$y=ax^2$ 入面 $|a|$ 愈大，拋物線開口愈點？",
+      "hint": "$|a|$ 愈大升得愈急，兩邊夾得愈埋！",
+      "options": [
+        { "id": "A", "text": "愈闊", "isCorrect": false },
+        { "id": "B", "text": "愈窄", "isCorrect": true },
+        { "id": "C", "text": "唔變", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D50",
+      "stem": "將 $y=x^2$ 向上平移 $3$ 單位，新方程係？",
+      "hint": "上下平移直接喺整條式後面加減！",
+      "options": [
+        { "id": "A", "text": "$y=(x+3)^2$", "isCorrect": false },
+        { "id": "B", "text": "$y=(x-3)^2$", "isCorrect": false },
+        { "id": "C", "text": "$y=x^2+3$", "isCorrect": true }
       ]
     }
   ]

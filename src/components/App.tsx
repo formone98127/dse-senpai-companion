@@ -370,17 +370,24 @@ export default function App() {
             {/* ============ 題目卡片區（內容自適應高度：min-h-[96px]、最多 40% 高） ============ */}
             <section className="flex max-h-[40%] min-h-0 shrink-0 flex-col px-3 py-2">
               <div className={`flex min-h-[96px] max-h-full flex-col overflow-hidden rounded-2xl bg-white p-3 shadow ${mode === 'T2_S1' || mode === 'T2_S2' ? 'border-2 border-dashed border-emerald-400' : mode === 'T1' ? 'border-2 border-sky-300' : 'border border-gray-200'}`}>
-                <div className="mb-1.5 flex shrink-0 items-center justify-between">
+                <div className="mb-1.5 flex shrink-0 items-center justify-between gap-2">
                   <span className={`text-[11px] font-bold ${tierTag.cls}`}>{tierTag.text}</span>
-                  {currentQ?.hint && (
-                    <button
-                      type="button"
-                      onClick={e => { e.stopPropagation(); if (!showHint) setUsedHint(true); setShowHint(v => !v); }}
-                      className="rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-bold text-amber-700"
-                    >
-                      💡 提示
-                    </button>
-                  )}
+                  <div className="flex items-center gap-1.5">
+                    {currentQ?.funny && (
+                      <span className="rounded-full bg-pink-100 px-2 py-0.5 text-[10px] font-bold text-pink-600">
+                        😆 搞笑題
+                      </span>
+                    )}
+                    {currentQ?.hint && (
+                      <button
+                        type="button"
+                        onClick={e => { e.stopPropagation(); if (!showHint) setUsedHint(true); setShowHint(v => !v); }}
+                        className="rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-bold text-amber-700"
+                      >
+                        💡 提示
+                      </button>
+                    )}
+                  </div>
                 </div>
                 <div className="min-h-0 flex-1 overflow-x-auto overflow-y-auto text-[15px] leading-relaxed text-gray-900">
                   <MathText text={currentQ?.stem ?? ''} />

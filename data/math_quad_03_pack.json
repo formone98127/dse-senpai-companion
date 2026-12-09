@@ -179,6 +179,1625 @@
           "trapTag": "WRONG_DELTA_SIGN"
         }
       ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_03",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "若二次方程 $x^2 - 8x + (3k + 1) = 0$ 有**兩個相等實根**，求 $k$ 的值。",
+      "hint": "兩個相等實根即 $\\Delta = 0$，代入 $a=1, b=-8, c=3k+1$ 再展開括號。",
+      "subSteps": [
+        "Q_QUAD_03_T2_S3",
+        "Q_QUAD_03_T2_S4"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$k = -5$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "$k = 5$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$k = \\frac{17}{3}$",
+          "isCorrect": false,
+          "trapTag": "BRACKET_SIGN_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "$k = 21$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_MULTIPLY_4"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_04",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "若二次方程 $x^2 + 4x + (k - 2) = 0$ **有實根**，求 $k$ 的取值範圍。",
+      "hint": "見到「有實根」冇寫「相異」，記得係 $\\Delta \\ge 0$ 唔係 $\\Delta > 0$！",
+      "subSteps": [
+        "Q_QUAD_03_T2_S5",
+        "Q_QUAD_03_T2_S6"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$k < 6$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        },
+        {
+          "id": "B",
+          "text": "$k \\ge 6$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_FLIP_SIGN"
+        },
+        {
+          "id": "C",
+          "text": "$k \\le 6$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$k \\le 2$",
+          "isCorrect": false,
+          "trapTag": "BRACKET_SIGN_ERROR"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_05",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "funny": true,
+      "stem": "【Kiki 學姐突發考驗】Kiki 自信滿滿話：「呢條 $x^2 - 6x + (k + 2) = 0$ 冇實根，我用 fx-50FH II 撳三下 Formula 01 就秒殺啦！」結果計數機一粒 $k$ 都入唔到當場死機。幫返學姐手計：若方程**沒有實根**，$k$ 的取值範圍係咩？",
+      "hint": "計數機入唔到未知數 $k$ 㗎！乖乖地列 $\\Delta = (-6)^2 - 4(1)(k+2) < 0$ 解啦！",
+      "subSteps": [
+        "Q_QUAD_03_T2_S1",
+        "Q_QUAD_03_T2_S4"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$k < 7$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_FLIP_SIGN"
+        },
+        {
+          "id": "B",
+          "text": "$k > 11$",
+          "isCorrect": false,
+          "trapTag": "BRACKET_SIGN_ERROR"
+        },
+        {
+          "id": "C",
+          "text": "$k \\ge 7$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        },
+        {
+          "id": "D",
+          "text": "$k > 7$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_06",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "若二次方程 $x^2 - 4x + k = 5$ **沒有實根**，求 $k$ 的取值範圍。",
+      "hint": "右邊唔係 $0$！一定要先移項做 $x^2 - 4x + (k - 5) = 0$ 先好抽 $c$！",
+      "subSteps": [
+        "Q_QUAD_03_T2_S7",
+        "Q_QUAD_03_T2_S1"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$k > 4$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_C_KERNEL"
+        },
+        {
+          "id": "B",
+          "text": "$k > 9$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$k < 9$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_FLIP_SIGN"
+        },
+        {
+          "id": "D",
+          "text": "$k > -1$",
+          "isCorrect": false,
+          "trapTag": "BRACKET_SIGN_ERROR"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_07",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "若二次方程 $2x^2 - 6x + k = 0$ 有**兩個相異實根**，求 $k$ 的**最大整數值**。",
+      "hint": "先列 $\\Delta = (-6)^2 - 4(2)(k) > 0$ 搵到 $k$ 的範圍，再揀最大嘅整數。",
+      "subSteps": [
+        "Q_QUAD_03_T2_S3",
+        "Q_QUAD_03_T2_S8"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$4$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$5$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        },
+        {
+          "id": "C",
+          "text": "$3$",
+          "isCorrect": false,
+          "trapTag": "ARITHMETIC_SLIP"
+        },
+        {
+          "id": "D",
+          "text": "$-4$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_08",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "若二次方程 $3x^2 + 6x + k = 0$ **沒有實根**，求 $k$ 的**最小整數值**。",
+      "hint": "列 $\\Delta = 6^2 - 4(3)(k) < 0$，解到 $k > 3$ 唔包 $3$，所以最小整數係？",
+      "subSteps": [
+        "Q_QUAD_03_T2_S1",
+        "Q_QUAD_03_T2_S8"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$3$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        },
+        {
+          "id": "B",
+          "text": "$2$",
+          "isCorrect": false,
+          "trapTag": "WRONG_DELTA_SIGN"
+        },
+        {
+          "id": "C",
+          "text": "$4$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$10$",
+          "isCorrect": false,
+          "trapTag": "DISCRIMINANT_FORMULA_WRONG"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_09",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "若二次方程 $x^2 + kx + 9 = 0$ 有**重根**（兩個相等實根），求 $k$ 的所有可能值。",
+      "hint": "開平方 $k^2 = 36$ 嗰陣記得有正有負兩個答案！",
+      "subSteps": [
+        "Q_QUAD_03_T2_S3",
+        "Q_QUAD_03_T2_S9"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "只得 $k = 6$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_NEGATIVE_ROOT"
+        },
+        {
+          "id": "B",
+          "text": "只得 $k = -6$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        },
+        {
+          "id": "C",
+          "text": "$k = 3$ 或 $k = -3$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_MULTIPLY_4"
+        },
+        {
+          "id": "D",
+          "text": "$k = 6$ 或 $k = -6$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_10",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "funny": true,
+      "stem": "【Chloe 學姐毒舌時刻】Chloe 望住你份卷嘆氣：「你個『理想對象』同呢條方程 $x^2 + 2x + k = 0$ 一樣——如果 $k$ 太大就連**實根**都冇，淨係存在喺虛數世界㗎！」請問 $k$ 要係咩範圍，條方程先會**沒有實根**（即係得虛數幻想）？",
+      "hint": "唔好俾 Chloe 窒親！直接列 $\\Delta = 2^2 - 4(1)(k) < 0$，記得除負數轉方向。",
+      "subSteps": [
+        "Q_QUAD_03_T2_S1",
+        "Q_QUAD_03_T2_S4"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$k < 1$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_FLIP_SIGN"
+        },
+        {
+          "id": "B",
+          "text": "$k > 1$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$k \\ge 1$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        },
+        {
+          "id": "D",
+          "text": "$k > 4$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_MULTIPLY_4"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_11",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 50,
+      "stem": "若二次方程 $x^2 + kx + 4 = 0$ **沒有實根**，求 $k$ 的取值範圍。",
+      "hint": "列 $k^2 - 16 < 0$，二次不等式「細過零夾中間」！",
+      "subSteps": [
+        "Q_QUAD_03_T2_S1",
+        "Q_QUAD_03_T2_S9"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$-4 < k < 4$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$k < -4$ 或 $k > 4$",
+          "isCorrect": false,
+          "trapTag": "QUADRATIC_INEQ_RANGE_ERROR"
+        },
+        {
+          "id": "C",
+          "text": "$k < 4$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_NEGATIVE_ROOT"
+        },
+        {
+          "id": "D",
+          "text": "$-4 \\le k \\le 4$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_12",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 50,
+      "stem": "若二次方程 $x^2 - kx + 16 = 0$ 有**兩個相異實根**，求 $k$ 的取值範圍。",
+      "hint": "$(-k)^2 - 64 > 0$ 即 $k^2 - 64 > 0$，二次不等式「大過零走兩邊」！",
+      "subSteps": [
+        "Q_QUAD_03_T2_S3",
+        "Q_QUAD_03_T2_S9"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$-8 < k < 8$",
+          "isCorrect": false,
+          "trapTag": "QUADRATIC_INEQ_RANGE_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "$k > 8$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_NEGATIVE_ROOT"
+        },
+        {
+          "id": "C",
+          "text": "$k < -8$ 或 $k > 8$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$k \\le -8$ 或 $k \\ge 8$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_13",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 50,
+      "stem": "若二次方程 $kx^2 + 4x + 2 = 0$ 有**兩個相異實根**，求 $k$ 的取值範圍。",
+      "hint": "除咗 $\\Delta > 0$，題目講明係「二次方程」，所以 $x^2$ 係數 $k$ 一定唔可以等於 $0$！",
+      "subSteps": [
+        "Q_QUAD_03_T2_S10",
+        "Q_QUAD_03_T2_S3"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$k < 2$",
+          "isCorrect": false,
+          "trapTag": "LEADING_COEFF_ZERO_TRAP"
+        },
+        {
+          "id": "B",
+          "text": "$k > 2$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_FLIP_SIGN"
+        },
+        {
+          "id": "C",
+          "text": "$k \\le 2$ 且 $k \\ne 0$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        },
+        {
+          "id": "D",
+          "text": "$k < 2$ 且 $k \\ne 0$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_14",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "若二次方程 $x^2 + k = 6x - 2$ 有**兩個相等實根**，求 $k$ 的值。",
+      "hint": "先全部移去左邊：$x^2 - 6x + (k + 2) = 0$，再列 $\\Delta = 0$。",
+      "subSteps": [
+        "Q_QUAD_03_T2_S7",
+        "Q_QUAD_03_T2_S4"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$k = 11$",
+          "isCorrect": false,
+          "trapTag": "BRACKET_SIGN_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "$k = 7$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$k = 9$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_C_KERNEL"
+        },
+        {
+          "id": "D",
+          "text": "$k = -7$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_15",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "若拋物線 $y = 2x^2 - 12x + (k + 5)$ 與 $x$ 軸**相切**（只交於一點），求 $k$ 的值。",
+      "hint": "與 $x$ 軸相切即 $2x^2 - 12x + (k + 5) = 0$ 有重根，列 $\\Delta = (-12)^2 - 4(2)(k + 5) = 0$。",
+      "subSteps": [
+        "Q_QUAD_03_T2_S5",
+        "Q_QUAD_03_T2_S4"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$k = 23$",
+          "isCorrect": false,
+          "trapTag": "BRACKET_SIGN_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "$k = 18$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_C_KERNEL"
+        },
+        {
+          "id": "C",
+          "text": "$k = 13$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$k = 31$",
+          "isCorrect": false,
+          "trapTag": "DISCRIMINANT_FORMULA_WRONG"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_16",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "funny": true,
+      "stem": "【Yumi 學姐暖心冷笑話】Yumi 遞杯珍珠奶茶俾你：「同學唔好灰心！就算成個世界都針對你，二次方程 $x^2 + kx - 1 = 0$（其中 $k$ 為任意實數）都永遠唔會放棄你——佢**一定**有幾多個相異實根？」",
+      "hint": "計下 $\\Delta = k^2 - 4(1)(-1) = k^2 + 4$，實數嘅平方加 $4$ 一定大過 $0$！",
+      "subSteps": [
+        "Q_QUAD_03_T2_S4",
+        "Q_QUAD_03_T2_S3"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "永遠有 $2$ 個相異實根",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "永遠冇實根",
+          "isCorrect": false,
+          "trapTag": "WRONG_DELTA_SIGN"
+        },
+        {
+          "id": "C",
+          "text": "視乎 $k$ 正負，可能 $0$、$1$ 或 $2$ 個",
+          "isCorrect": false,
+          "trapTag": "BRACKET_SIGN_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "永遠只得 $1$ 個重根",
+          "isCorrect": false,
+          "trapTag": "EQUAL_ROOT_MISREAD"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_17",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "若二次方程 $-x^2 + 4x + (k - 1) = 0$ **沒有實根**，求 $k$ 的取值範圍。",
+      "hint": "睇實 $a = -1$！代入 $\\Delta = 4^2 - 4(-1)(k - 1) = 16 + 4(k - 1) < 0$。",
+      "subSteps": [
+        "Q_QUAD_03_T2_S1",
+        "Q_QUAD_03_T2_S6"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$k > -3$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_FLIP_SIGN"
+        },
+        {
+          "id": "B",
+          "text": "$k > 5$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        },
+        {
+          "id": "C",
+          "text": "$k \\le -3$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        },
+        {
+          "id": "D",
+          "text": "$k < -3$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_18",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "已知拋物線 $y = x^2 - 10x + (3k + 4)$ 完全位於 $x$ 軸上方（即與 $x$ 軸沒有交點），求 $k$ 的取值範圍。",
+      "hint": "拋物線開口向上且與 $x$ 軸無交點，即 $\\Delta = (-10)^2 - 4(1)(3k + 4) < 0$。",
+      "subSteps": [
+        "Q_QUAD_03_T2_S1",
+        "Q_QUAD_03_T2_S4"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$k < 7$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_FLIP_SIGN"
+        },
+        {
+          "id": "B",
+          "text": "$k > 7$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$k > \\frac{29}{3}$",
+          "isCorrect": false,
+          "trapTag": "BRACKET_SIGN_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "$k \\ge 7$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_19",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 50,
+      "stem": "若直線 $y = 2x + k$ 與拋物線 $y = x^2 + 4x + 5$ 相交於**兩個相異點**，求 $k$ 的取值範圍。",
+      "hint": "先聯立方程：$x^2 + 4x + 5 = 2x + k \\implies x^2 + 2x + (5 - k) = 0$，再列 $\\Delta > 0$。",
+      "subSteps": [
+        "Q_QUAD_03_T2_S7",
+        "Q_QUAD_03_T2_S6"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$k < 4$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_FLIP_SIGN"
+        },
+        {
+          "id": "B",
+          "text": "$k < -4$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        },
+        {
+          "id": "C",
+          "text": "$k > 4$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$k \\ge 4$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_20",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 50,
+      "stem": "若直線 $y = x + k$ 是拋物線 $y = x^2 - 3x + 6$ 的**切線**（只相交於一點），求 $k$ 的值。",
+      "hint": "先聯立並移項：$x^2 - 4x + (6 - k) = 0$，切線即 $\\Delta = 0$。",
+      "subSteps": [
+        "Q_QUAD_03_T2_S7",
+        "Q_QUAD_03_T2_S4"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$k = 2$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$k = -2$",
+          "isCorrect": false,
+          "trapTag": "BRACKET_SIGN_ERROR"
+        },
+        {
+          "id": "C",
+          "text": "$k = 5$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "$k = 10$",
+          "isCorrect": false,
+          "trapTag": "DISCRIMINANT_FORMULA_WRONG"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_21",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 55,
+      "stem": "若二次方程 $x^2 + 2kx + (3k + 4) = 0$ 有**兩個相等實根**，求 $k$ 的值。",
+      "hint": "列 $(2k)^2 - 4(1)(3k + 4) = 0$，化簡成 $k^2 - 3k - 4 = 0$ 再因式分解。",
+      "subSteps": [
+        "Q_QUAD_03_T2_S3",
+        "Q_QUAD_03_T2_S9"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$k = -4$ 或 $k = 1$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "只得 $k = 4$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_NEGATIVE_ROOT"
+        },
+        {
+          "id": "C",
+          "text": "$k = 4$ 或 $k = 1$",
+          "isCorrect": false,
+          "trapTag": "BRACKET_SIGN_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "$k = 4$ 或 $k = -1$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_22",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 35,
+      "funny": true,
+      "stem": "【考場幻覺事件】考 DSE 卷二仲剩最後 30 秒，你見到條題目 $x^2 + k = 0$ 竟然連 $x$ 項都失蹤埋！隔離位同學緊張到以為印錯卷想舉手搵監考員。冷靜啲計：若 $x^2 + k = 0$ 有**兩個相異實根**，$k$ 的取值範圍係咩？",
+      "hint": "冇 $x$ 項即係 $b = 0$（唔係 $b = 1$！），所以 $\\Delta = 0^2 - 4(1)(k) = -4k > 0$。",
+      "subSteps": [
+        "Q_QUAD_03_T2_S3",
+        "Q_QUAD_03_T2_S6"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$k > 0$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_FLIP_SIGN"
+        },
+        {
+          "id": "B",
+          "text": "$k \\le 0$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        },
+        {
+          "id": "C",
+          "text": "$k < 0$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$k < \\frac{1}{4}$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_23",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 50,
+      "stem": "若二次方程 $3x^2 - 6x - (2k - 5) = 0$ **有實根**，求 $k$ 的取值範圍。",
+      "hint": "小心雙重負號：$c = -(2k - 5) = -2k + 5$，且「有實根」係 $\\Delta \\ge 0$。",
+      "subSteps": [
+        "Q_QUAD_03_T2_S5",
+        "Q_QUAD_03_T2_S4"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$k > 1$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        },
+        {
+          "id": "B",
+          "text": "$k \\ge 1$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$k \\ge -4$",
+          "isCorrect": false,
+          "trapTag": "BRACKET_SIGN_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "$k \\le 1$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_FLIP_SIGN"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_24",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "若二次方程 $(k - 1)x^2 + 4x + 2 = 0$ 有**兩個相等實根**，求 $k$ 的值。",
+      "hint": "代入 $a = k - 1, b = 4, c = 2$ 到 $\\Delta = 0$，並確認 $k - 1 \\ne 0$。",
+      "subSteps": [
+        "Q_QUAD_03_T2_S10",
+        "Q_QUAD_03_T2_S4"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$k = 3$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$k = 1$",
+          "isCorrect": false,
+          "trapTag": "BRACKET_SIGN_ERROR"
+        },
+        {
+          "id": "C",
+          "text": "$k = 5$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_MULTIPLY_4"
+        },
+        {
+          "id": "D",
+          "text": "$k = -3$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_25",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "若二次方程 $x^2 + 5x + k = 0$ **沒有實根**，求 $k$ 的**最小整數值**。",
+      "hint": "$25 - 4k < 0 \\implies k > 6.25$，大過 $6.25$ 嘅最小整數係幾多？",
+      "subSteps": [
+        "Q_QUAD_03_T2_S1",
+        "Q_QUAD_03_T2_S8"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$6$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        },
+        {
+          "id": "B",
+          "text": "$26$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_MULTIPLY_4"
+        },
+        {
+          "id": "C",
+          "text": "$-6$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "$7$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_26",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 50,
+      "stem": "對於任何實數 $k$，關於二次方程 $x^2 - (k + 1)x + k = 0$ 的根的性質，以下邊句**必定正確**？",
+      "hint": "展開 $\\Delta = (k + 1)^2 - 4k$ 會發現佢係完全平方 $(k - 1)^2 \\ge 0$！留意 $k = 1$ 時 $\\Delta = 0$。",
+      "subSteps": [
+        "Q_QUAD_03_T2_S5",
+        "Q_QUAD_03_T2_S4"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "方程必定有兩個相異實根",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        },
+        {
+          "id": "B",
+          "text": "方程必定有實根",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "方程必定沒有實根",
+          "isCorrect": false,
+          "trapTag": "WRONG_DELTA_SIGN"
+        },
+        {
+          "id": "D",
+          "text": "方程必定只有一個重根",
+          "isCorrect": false,
+          "trapTag": "EQUAL_ROOT_MISREAD"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_27",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 50,
+      "stem": "若二次方程 $x^2 - 2x + k = 4x - 5$ **有實根**，求 $k$ 的**最大整數值**。",
+      "hint": "先移項做 $x^2 - 6x + (k + 5) = 0$，再用 $\\Delta \\ge 0$（留意包等號！）。",
+      "subSteps": [
+        "Q_QUAD_03_T2_S7",
+        "Q_QUAD_03_T2_S8"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$3$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        },
+        {
+          "id": "B",
+          "text": "$14$",
+          "isCorrect": false,
+          "trapTag": "BRACKET_SIGN_ERROR"
+        },
+        {
+          "id": "C",
+          "text": "$4$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$9$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_C_KERNEL"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_28",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "funny": true,
+      "stem": "【學姐內戰現場】Kiki 話：「$kx^2 + 6x + 9 = 0$ 只要 $\\Delta = 36 - 36k > 0$，即係 $k < 1$ 就一定有兩個相異實根！」Chloe 即刻拍枱反駁：「咁 $k = 0$ 嗰陣條式變咗一次方程 $6x + 9 = 0$，點樣有兩個根呀？」請問邊個先係真正嚴謹嘅 $k$ 取值範圍？",
+      "hint": "Chloe 捉到重點啦！要有兩個相異實根必須先係二次方程，即 $k \\ne 0$ 同 $\\Delta > 0$ 同時成立。",
+      "subSteps": [
+        "Q_QUAD_03_T2_S10",
+        "Q_QUAD_03_T2_S3"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$k < 1$ 且 $k \\ne 0$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$k < 1$",
+          "isCorrect": false,
+          "trapTag": "LEADING_COEFF_ZERO_TRAP"
+        },
+        {
+          "id": "C",
+          "text": "$k > 1$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_FLIP_SIGN"
+        },
+        {
+          "id": "D",
+          "text": "$k \\le 1$ 且 $k \\ne 0$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_29",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 50,
+      "stem": "若二次方程 $x^2 + 2kx + 9 = 0$ **有實根**，求 $k$ 的取值範圍。",
+      "hint": "列 $4k^2 - 36 \\ge 0 \\implies k^2 \\ge 9$，記得「大過或等於走兩邊」兼包等號！",
+      "subSteps": [
+        "Q_QUAD_03_T2_S5",
+        "Q_QUAD_03_T2_S9"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$-3 \\le k \\le 3$",
+          "isCorrect": false,
+          "trapTag": "QUADRATIC_INEQ_RANGE_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "$k < -3$ 或 $k > 3$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        },
+        {
+          "id": "C",
+          "text": "$k \\ge 3$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_NEGATIVE_ROOT"
+        },
+        {
+          "id": "D",
+          "text": "$k \\le -3$ 或 $k \\ge 3$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_30",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "若二次方程 $4x^2 - 4x + (k - 3) = 0$ 有**兩個相異實根**，求 $k$ 的取值範圍。",
+      "hint": "唔好漏咗 $a = 4$！$\\Delta = (-4)^2 - 4(4)(k - 3) = 16 - 16(k - 3) > 0$。",
+      "subSteps": [
+        "Q_QUAD_03_T2_S3",
+        "Q_QUAD_03_T2_S6"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$k > 4$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_FLIP_SIGN"
+        },
+        {
+          "id": "B",
+          "text": "$k < 4$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$k < -2$",
+          "isCorrect": false,
+          "trapTag": "BRACKET_SIGN_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "$k < 7$",
+          "isCorrect": false,
+          "trapTag": "DISCRIMINANT_FORMULA_WRONG"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_31",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 35,
+      "stem": "拋物線 $y = -2x^2 + 8x - 8$ 與 $x$ 軸有幾多個交點？",
+      "hint": "計判別式 $\\Delta = 8^2 - 4(-2)(-8)$，留意三個負號相乘仲係負號！",
+      "subSteps": [
+        "Q_QUAD_03_T2_S5",
+        "Q_QUAD_03_T2_S4"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$0$ 個",
+          "isCorrect": false,
+          "trapTag": "WRONG_DELTA_SIGN"
+        },
+        {
+          "id": "B",
+          "text": "$2$ 個",
+          "isCorrect": false,
+          "trapTag": "BRACKET_SIGN_ERROR"
+        },
+        {
+          "id": "C",
+          "text": "$1$ 個",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "無限個",
+          "isCorrect": false,
+          "trapTag": "CONCEPT_TRAP"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_32",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "若方程 $x(x - 4) = k - 7$ **沒有實根**，求 $k$ 的取值範圍。",
+      "hint": "先展開並全部移去左邊：$x^2 - 4x + (7 - k) = 0$，再列 $\\Delta < 0$。",
+      "subSteps": [
+        "Q_QUAD_03_T2_S7",
+        "Q_QUAD_03_T2_S1"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$k < 3$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$k > 3$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_FLIP_SIGN"
+        },
+        {
+          "id": "C",
+          "text": "$k > 11$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "$k \\le 3$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_33",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 55,
+      "stem": "若二次方程 $x^2 - 2kx + (k + 6) = 0$ 有**重根**，求 $k$ 的所有可能值。",
+      "hint": "列 $(-2k)^2 - 4(1)(k + 6) = 0$，化簡做 $k^2 - k - 6 = 0$ 再十字相乘。",
+      "subSteps": [
+        "Q_QUAD_03_T2_S3",
+        "Q_QUAD_03_T2_S9"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$k = -3$ 或 $k = 2$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "只得 $k = 3$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_NEGATIVE_ROOT"
+        },
+        {
+          "id": "C",
+          "text": "$k = 6$ 或 $k = -1$",
+          "isCorrect": false,
+          "trapTag": "ARITHMETIC_SLIP"
+        },
+        {
+          "id": "D",
+          "text": "$k = 3$ 或 $k = -2$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_34",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 35,
+      "funny": true,
+      "stem": "【凌晨三點溫書幻覺】你溫書溫到凌晨三點眼都矇埋，見到條二次方程 $x^2 - 2026x - 2026 = 0$，心諗：「點計 $(-2026)^2$ 呀？部計數機爆位啦！」其實根本唔使計實數值！呢條方程有幾多個相異實根？",
+      "hint": "睇正負號就夠：$(-2026)^2 > 0$，而且 $-4(1)(-2026) = +8104 > 0$，兩個正數相加一定 $\\Delta > 0$！",
+      "subSteps": [
+        "Q_QUAD_03_T2_S4",
+        "Q_QUAD_03_T2_S3"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$0$ 個（因為數字太大計數機計唔到）",
+          "isCorrect": false,
+          "trapTag": "CONCEPT_TRAP"
+        },
+        {
+          "id": "B",
+          "text": "$1$ 個重根",
+          "isCorrect": false,
+          "trapTag": "EQUAL_ROOT_MISREAD"
+        },
+        {
+          "id": "C",
+          "text": "$2$ 個相異實根",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "資料不足，一定要撳計數機先知",
+          "isCorrect": false,
+          "trapTag": "NEGATIVE_SQUARE_ERROR"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_35",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 50,
+      "stem": "若直線 $y = 4x - k$ 與拋物線 $y = x^2 + 2x + 3$ **沒有交點**，求 $k$ 的取值範圍。",
+      "hint": "先聯立移項：$x^2 - 2x + (3 + k) = 0$，沒有交點即 $\\Delta < 0$，小心除負數轉方向。",
+      "subSteps": [
+        "Q_QUAD_03_T2_S7",
+        "Q_QUAD_03_T2_S1"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$k < -2$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_FLIP_SIGN"
+        },
+        {
+          "id": "B",
+          "text": "$k > -2$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$k < 2$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "$k \\ge -2$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T2_S3",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 2,
+      "parentQId": "Q_QUAD_03_T3_03",
+      "expectedTimeSec": 15,
+      "stem": "【起手式拆解】見到題目關鍵字「**兩個相異實根 (two distinct real roots)**」，第一步應該列邊條判別式？",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\Delta < 0$",
+          "isCorrect": false,
+          "trapTag": "WRONG_DELTA_SIGN"
+        },
+        {
+          "id": "B",
+          "text": "$\\Delta \\ge 0$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        },
+        {
+          "id": "C",
+          "text": "$\\Delta > 0$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$\\Delta = 0$",
+          "isCorrect": false,
+          "trapTag": "EQUAL_ROOT_MISREAD"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T2_S4",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 2,
+      "parentQId": "Q_QUAD_03_T3_03",
+      "expectedTimeSec": 25,
+      "stem": "【起手式拆解】將 $a=1, b=-8, c=(3k+1)$ 代入 $\\Delta = b^2 - 4ac$，邊個展開式係正確？",
+      "options": [
+        {
+          "id": "A",
+          "text": "$64 - 12k + 4$",
+          "isCorrect": false,
+          "trapTag": "BRACKET_SIGN_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "$64 - 12k - 4$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$-64 - 12k - 4$",
+          "isCorrect": false,
+          "trapTag": "NEGATIVE_SQUARE_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "$64 - 3k - 1$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_MULTIPLY_4"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T2_S5",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 2,
+      "parentQId": "Q_QUAD_03_T3_04",
+      "expectedTimeSec": 15,
+      "stem": "【起手式拆解】見到最陰濕字眼「**有實根 (has real roots)**」（冇寫「相異」），第一步應該列邊條判別式？",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\Delta > 0$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        },
+        {
+          "id": "B",
+          "text": "$\\Delta = 0$",
+          "isCorrect": false,
+          "trapTag": "EQUAL_ROOT_MISREAD"
+        },
+        {
+          "id": "C",
+          "text": "$\\Delta < 0$",
+          "isCorrect": false,
+          "trapTag": "WRONG_DELTA_SIGN"
+        },
+        {
+          "id": "D",
+          "text": "$\\Delta \\ge 0$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T2_S6",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 2,
+      "parentQId": "Q_QUAD_03_T3_04",
+      "expectedTimeSec": 20,
+      "stem": "【起手式拆解】解不等式 $-4k \\le -24$ 時，兩邊同時除以 $-4$，正確結果係？",
+      "options": [
+        {
+          "id": "A",
+          "text": "$k \\le 6$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_FLIP_SIGN"
+        },
+        {
+          "id": "B",
+          "text": "$k \\ge 6$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$k \\ge -6$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "$k > 6$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T2_S7",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 2,
+      "parentQId": "Q_QUAD_03_T3_06",
+      "expectedTimeSec": 20,
+      "stem": "【起手式拆解】方程 $x^2 - 4x + k = 5$ 右邊唔係 $0$！化做標準式 $ax^2 + bx + c = 0$ 後，常數項 $c$ 應該係咩？",
+      "options": [
+        {
+          "id": "A",
+          "text": "$c = k$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_C_KERNEL"
+        },
+        {
+          "id": "B",
+          "text": "$c = k + 5$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        },
+        {
+          "id": "C",
+          "text": "$c = k - 5$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$c = 5 - k$",
+          "isCorrect": false,
+          "trapTag": "BRACKET_SIGN_ERROR"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T2_S8",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 2,
+      "parentQId": "Q_QUAD_03_T3_07",
+      "expectedTimeSec": 15,
+      "stem": "【起手式拆解】計到 $k < 4.5$，題目問 $k$ 的**最大整數值**，應該揀邊個？",
+      "options": [
+        {
+          "id": "A",
+          "text": "$5$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        },
+        {
+          "id": "B",
+          "text": "$4.5$",
+          "isCorrect": false,
+          "trapTag": "CONCEPT_TRAP"
+        },
+        {
+          "id": "C",
+          "text": "$3$",
+          "isCorrect": false,
+          "trapTag": "ARITHMETIC_SLIP"
+        },
+        {
+          "id": "D",
+          "text": "$4$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T2_S9",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 2,
+      "parentQId": "Q_QUAD_03_T3_11",
+      "expectedTimeSec": 25,
+      "stem": "【起手式拆解】解二次不等式 $k^2 - 16 < 0$（即 $(k - 4)(k + 4) < 0$），$k$ 嘅範圍係？",
+      "options": [
+        {
+          "id": "A",
+          "text": "$k < -4$ 或 $k > 4$",
+          "isCorrect": false,
+          "trapTag": "QUADRATIC_INEQ_RANGE_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "$-4 < k < 4$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$k < 4$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_NEGATIVE_ROOT"
+        },
+        {
+          "id": "D",
+          "text": "$-4 \\le k \\le 4$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T2_S10",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 2,
+      "parentQId": "Q_QUAD_03_T3_13",
+      "expectedTimeSec": 20,
+      "stem": "【起手式拆解】題目講明「**二次方程** $kx^2 + 4x + 2 = 0$」，除咗計判別式 $\\Delta$，仲必須加多邊個隱藏條件？",
+      "options": [
+        {
+          "id": "A",
+          "text": "$k > 0$",
+          "isCorrect": false,
+          "trapTag": "CONCEPT_TRAP"
+        },
+        {
+          "id": "B",
+          "text": "唔需要任何額外條件",
+          "isCorrect": false,
+          "trapTag": "LEADING_COEFF_ZERO_TRAP"
+        },
+        {
+          "id": "C",
+          "text": "$k \\ne 0$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$k = 0$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T1_02",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 1,
+      "expectedTimeSec": 10,
+      "stem": "【概念確認】二次方程判別式 $\\Delta$ 嘅標準公式係邊一條？",
+      "options": [
+        {
+          "id": "A",
+          "text": "$b^2 + 4ac$",
+          "isCorrect": false,
+          "trapTag": "DISCRIMINANT_FORMULA_WRONG"
+        },
+        {
+          "id": "B",
+          "text": "$b^2 - 2ac$",
+          "isCorrect": false,
+          "trapTag": "DISCRIMINANT_FORMULA_WRONG"
+        },
+        {
+          "id": "C",
+          "text": "$b - 4ac$",
+          "isCorrect": false,
+          "trapTag": "DISCRIMINANT_FORMULA_WRONG"
+        },
+        {
+          "id": "D",
+          "text": "$b^2 - 4ac$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T1_03",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 1,
+      "expectedTimeSec": 10,
+      "stem": "【概念確認】如果拋物線啱啱好同 $x$ 軸**相切於一點**（兩個相等實根），佢嘅判別式 $\\Delta$ 一定係？",
+      "options": [
+        {
+          "id": "A",
+          "text": "大過 $0$ ($\\Delta > 0$)",
+          "isCorrect": false,
+          "trapTag": "WRONG_DELTA_SIGN"
+        },
+        {
+          "id": "B",
+          "text": "等於 $0$ ($\\Delta = 0$)",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "細過 $0$ ($\\Delta < 0$)",
+          "isCorrect": false,
+          "trapTag": "WRONG_DELTA_SIGN"
+        },
+        {
+          "id": "D",
+          "text": "大過或等於 $0$ ($\\Delta \\ge 0$)",
+          "isCorrect": false,
+          "trapTag": "EQUAL_ROOT_MISREAD"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T1_04",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 1,
+      "expectedTimeSec": 10,
+      "stem": "【概念確認】如果二次方程有**兩個相異實根**（拋物線同 $x$ 軸交於兩點），佢嘅判別式 $\\Delta$ 一定係？",
+      "options": [
+        {
+          "id": "A",
+          "text": "細過 $0$ ($\\Delta < 0$)",
+          "isCorrect": false,
+          "trapTag": "WRONG_DELTA_SIGN"
+        },
+        {
+          "id": "B",
+          "text": "等於 $0$ ($\\Delta = 0$)",
+          "isCorrect": false,
+          "trapTag": "EQUAL_ROOT_MISREAD"
+        },
+        {
+          "id": "C",
+          "text": "大過 $0$ ($\\Delta > 0$)",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "細過或等於 $0$ ($\\Delta \\le 0$)",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T1_05",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 1,
+      "expectedTimeSec": 10,
+      "stem": "【概念確認】計數機撳負數平方嗰陣，$(-5)^2$ 等於幾多？",
+      "options": [
+        {
+          "id": "A",
+          "text": "$-25$",
+          "isCorrect": false,
+          "trapTag": "NEGATIVE_SQUARE_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "$-10$",
+          "isCorrect": false,
+          "trapTag": "ARITHMETIC_SLIP"
+        },
+        {
+          "id": "C",
+          "text": "$10$",
+          "isCorrect": false,
+          "trapTag": "ARITHMETIC_SLIP"
+        },
+        {
+          "id": "D",
+          "text": "$25$",
+          "isCorrect": true
+        }
+      ]
     }
   ],
   "cheatSheets": [

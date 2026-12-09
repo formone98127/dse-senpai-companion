@@ -30,6 +30,7 @@ export interface Question {
   stem: string;
   hint?: string;
   subSteps?: string[];
+  funny?: boolean;
   options: QuestionOption[];
 }
 

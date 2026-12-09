@@ -413,9 +413,9 @@ export default function DemoApp() {
 
           {/* 主答題區（剩餘 100dvh 空間，絕不超出視口） */}
           <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
-            {/* 學姐舞台 */}
+            {/* 學姐舞台（約 44-46% 視口高，成為視覺主角） */}
             <section
-              className="relative h-[34%] min-h-0 overflow-hidden rounded-t-3xl"
+              className="relative min-h-0 flex-[2_1_45dvh] max-h-[46dvh] overflow-hidden rounded-t-3xl"
               style={{ background: `linear-gradient(180deg, ${senpai.badgeBg ?? '#FEF3C7'} 0%, #fdf8f3 100%)` }}
             >
               {(() => {
@@ -465,10 +465,10 @@ export default function DemoApp() {
               )}
             </section>
 
-            {/* 題目卡（支援 T3 / T2 虛線起手式拆解 / T1 概念確認） */}
-            <section className="h-[34%] min-h-0 px-3 py-2">
-              <div className={`flex h-full flex-col rounded-2xl bg-white p-3 shadow ${cardBorderCls}`}>
-                <div className="mb-1 flex shrink-0 items-center justify-between gap-2">
+            {/* 題目卡（內容自適應高度：min-h-[96px]、最多 40% 高、內部可滾動） */}
+            <section className="flex max-h-[40%] min-h-0 shrink-0 flex-col px-3 py-2">
+              <div className={`flex min-h-[96px] max-h-full flex-col overflow-hidden rounded-2xl bg-white p-3 shadow ${cardBorderCls}`}>
+                <div className="mb-1.5 flex shrink-0 items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
                     {currentTier === 2 ? (
                       <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-600">
@@ -498,7 +498,7 @@ export default function DemoApp() {
                   )}
                 </div>
 
-                <div className="min-h-0 flex-1 overflow-x-auto overflow-y-auto text-[15px] leading-snug text-gray-900">
+                <div className="min-h-0 flex-1 overflow-x-auto overflow-y-auto text-[15px] leading-relaxed text-gray-900">
                   <MathText text={currentQ.stem} />
                 </div>
 
@@ -517,9 +517,9 @@ export default function DemoApp() {
               </div>
             </section>
 
-            {/* 選項區（按鈕最小高度 >= 52px） */}
-            <section className="flex h-[32%] min-h-0 flex-col px-3 pb-2">
-              <div className={`grid min-h-0 flex-1 gap-2 ${longOptions ? 'grid-cols-1' : 'grid-cols-3'}`}>
+            {/* 選項區（固定舒適高度 52-72px，下方留白由 flex 吸收） */}
+            <section className="flex min-h-0 flex-[1_0_auto] flex-col justify-center px-3 pb-2.5 pt-0.5">
+              <div className={`grid ${longOptions ? 'grid-cols-1 gap-2' : 'grid-cols-1 gap-2.5'}`}>
                 {options.map(o => {
                   const isSel = feedback?.selectedId === o.id;
                   const revealCorrect = feedback && (o.isCorrect || isSel);
@@ -529,12 +529,12 @@ export default function DemoApp() {
                       type="button"
                       disabled={!!feedback || spamLock || modalOpen}
                       onClick={e => { e.stopPropagation(); onAnswer(o.id); }}
-                      className={`flex min-h-[52px] items-center justify-center overflow-x-auto rounded-xl border-2 px-2 text-center text-[15px] font-bold transition active:scale-97 ${
+                      className={`flex min-h-[52px] max-h-[72px] items-center justify-center overflow-auto rounded-xl border-2 px-3 py-3.5 text-center text-base font-bold leading-tight transition active:scale-97 ${
                         revealCorrect
                           ? o.isCorrect
                             ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
                             : 'border-rose-400 bg-rose-50 text-rose-600'
-                          : 'border-gray-200 bg-white text-gray-700'
+                          : 'border-gray-200 bg-white text-gray-800 shadow-xs'
                       } ${spamLock ? 'opacity-50' : ''}`}
                     >
                       <MathText text={o.text} />
@@ -543,7 +543,7 @@ export default function DemoApp() {
                 })}
               </div>
               {spamLock && (
-                <p className="mt-1 shrink-0 text-center text-[11px] font-bold text-rose-500">
+                <p className="mt-1.5 shrink-0 text-center text-[11px] font-bold text-rose-500">
                   ⏳ 亂撳鎖定 1.5 秒…學姐睇緊你
                 </p>
               )}

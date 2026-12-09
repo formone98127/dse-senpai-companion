@@ -292,8 +292,8 @@ export default function App() {
 
       {screen === 'study' && (
         <>
-          {/* ============ 頂部狀態列 (~8%) ============ */}
-          <header className="flex h-[8%] min-h-14 items-center gap-1 px-3">
+          {/* ============ 頂部狀態列 ============ */}
+          <header className="flex h-14 shrink-0 items-center gap-1 px-3">
             <button type="button" onClick={() => setScreen('senpais')} className="rounded-full bg-white px-2.5 py-1.5 text-xs font-bold text-gray-700 shadow-sm">
               👩‍🏫 學姐
             </button>
@@ -317,125 +317,128 @@ export default function App() {
             </div>
           </header>
 
-          {/* ============ 學姐舞台與回饋區 (~30%) ============ */}
-          <section className="relative h-[30%] overflow-hidden rounded-t-3xl" style={{ background: `linear-gradient(180deg, ${senpai.badgeBg ?? '#FEF3C7'} 0%, #fdf8f3 100%)` }}>
-            {(() => {
-              const src = spritePath(senpai, currentMood);
-              const pos = spriteObjectPosition(senpai.id, currentMood);
-              const closeup = isCloseupSprite(senpai.id, currentMood);
-              return closeup ? (
-                <>
-                  <img
-                    key={`${senpai.id}-${currentMood}-bg`}
-                    src={src}
-                    alt=""
-                    aria-hidden="true"
-                    className="sprite-closeup-bg"
-                    style={{ objectPosition: pos }}
-                  />
+          {/* 主答題區（剩餘 100dvh 空間，絕不超出視口） */}
+          <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+            {/* ============ 學姐舞台與回饋區（約 44-46% 視口高） ============ */}
+            <section className="relative min-h-0 flex-[2_1_45dvh] max-h-[46dvh] overflow-hidden rounded-t-3xl" style={{ background: `linear-gradient(180deg, ${senpai.badgeBg ?? '#FEF3C7'} 0%, #fdf8f3 100%)` }}>
+              {(() => {
+                const src = spritePath(senpai, currentMood);
+                const pos = spriteObjectPosition(senpai.id, currentMood);
+                const closeup = isCloseupSprite(senpai.id, currentMood);
+                return closeup ? (
+                  <>
+                    <img
+                      key={`${senpai.id}-${currentMood}-bg`}
+                      src={src}
+                      alt=""
+                      aria-hidden="true"
+                      className="sprite-closeup-bg"
+                      style={{ objectPosition: pos }}
+                    />
+                    <img
+                      key={`${senpai.id}-${currentMood}`}
+                      src={src}
+                      alt={senpai.name}
+                      className="sprite-closeup-fg"
+                      style={{ objectPosition: pos }}
+                    />
+                  </>
+                ) : (
                   <img
                     key={`${senpai.id}-${currentMood}`}
                     src={src}
                     alt={senpai.name}
-                    className="sprite-closeup-fg"
+                    className="sprite-img absolute inset-0 h-full w-full"
                     style={{ objectPosition: pos }}
                   />
-                </>
-              ) : (
-                <img
-                  key={`${senpai.id}-${currentMood}`}
-                  src={src}
-                  alt={senpai.name}
-                  className="sprite-img absolute inset-0 h-full w-full"
-                  style={{ objectPosition: pos }}
-                />
-              );
-            })()}
-            {/* 對話氣泡（不遮擋臉部：置底） */}
-            <div className={`absolute inset-x-3 bottom-1.5 z-10 rounded-2xl bg-white/92 px-3 py-1.5 shadow backdrop-blur-xs ${feedback?.result.grade === 'SPAM' ? 'shake' : ''}`}>
-              <p className="text-xs leading-snug text-gray-800">
-                <MathText text={feedback?.line ?? getDialogue(senpai.id, { senpaiMood: 'DEFAULT' } as EngineResult)} />
-              </p>
-            </div>
-            {/* 好感度飄字 */}
-            {floatText && (
-              <span key={floatText.id} className={`affection-float absolute right-5 top-4 text-lg font-black ${floatText.delta > 0 ? 'text-rose-500' : 'text-gray-500'}`}>
-                {floatText.delta > 0 ? `+${floatText.delta} ♥` : `${floatText.delta} ♥`}
-              </span>
-            )}
-          </section>
+                );
+              })()}
+              {/* 對話氣泡（不遮擋臉部：置底） */}
+              <div className={`absolute inset-x-3 bottom-1.5 z-10 rounded-2xl bg-white/92 px-3 py-1.5 shadow backdrop-blur-xs ${feedback?.result.grade === 'SPAM' ? 'shake' : ''}`}>
+                <p className="text-xs leading-snug text-gray-800">
+                  <MathText text={feedback?.line ?? getDialogue(senpai.id, { senpaiMood: 'DEFAULT' } as EngineResult)} />
+                </p>
+              </div>
+              {/* 好感度飄字 */}
+              {floatText && (
+                <span key={floatText.id} className={`affection-float absolute right-5 top-4 text-lg font-black ${floatText.delta > 0 ? 'text-rose-500' : 'text-gray-500'}`}>
+                  {floatText.delta > 0 ? `+${floatText.delta} ♥` : `${floatText.delta} ♥`}
+                </span>
+              )}
+            </section>
 
-          {/* ============ 題目卡片區 (~28%) ============ */}
-          <section className="h-[28%] px-3 py-2">
-            <div className={`flex h-full flex-col rounded-2xl bg-white p-3 shadow ${mode === 'T2_S1' || mode === 'T2_S2' ? 'border-2 border-dashed border-emerald-400' : mode === 'T1' ? 'border-2 border-sky-300' : 'border border-gray-200'}`}>
-              <div className="mb-1 flex items-center justify-between">
-                <span className={`text-[11px] font-bold ${tierTag.cls}`}>{tierTag.text}</span>
-                {currentQ?.hint && (
-                  <button
-                    type="button"
-                    onClick={e => { e.stopPropagation(); if (!showHint) setUsedHint(true); setShowHint(v => !v); }}
-                    className="rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-bold text-amber-700"
-                  >
-                    💡 提示
-                  </button>
+            {/* ============ 題目卡片區（內容自適應高度：min-h-[96px]、最多 40% 高） ============ */}
+            <section className="flex max-h-[40%] min-h-0 shrink-0 flex-col px-3 py-2">
+              <div className={`flex min-h-[96px] max-h-full flex-col overflow-hidden rounded-2xl bg-white p-3 shadow ${mode === 'T2_S1' || mode === 'T2_S2' ? 'border-2 border-dashed border-emerald-400' : mode === 'T1' ? 'border-2 border-sky-300' : 'border border-gray-200'}`}>
+                <div className="mb-1.5 flex shrink-0 items-center justify-between">
+                  <span className={`text-[11px] font-bold ${tierTag.cls}`}>{tierTag.text}</span>
+                  {currentQ?.hint && (
+                    <button
+                      type="button"
+                      onClick={e => { e.stopPropagation(); if (!showHint) setUsedHint(true); setShowHint(v => !v); }}
+                      className="rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-bold text-amber-700"
+                    >
+                      💡 提示
+                    </button>
+                  )}
+                </div>
+                <div className="min-h-0 flex-1 overflow-x-auto overflow-y-auto text-[15px] leading-relaxed text-gray-900">
+                  <MathText text={currentQ?.stem ?? ''} />
+                </div>
+                {showHint && currentQ?.hint && (
+                  <div className="mt-1.5 max-h-16 shrink-0 overflow-y-auto rounded-xl bg-amber-50 px-2.5 py-1.5 text-xs leading-snug text-amber-800">
+                    💡 <MathText text={currentQ.hint} />
+                  </div>
                 )}
               </div>
-              <div className="flex-1 overflow-x-auto overflow-y-auto text-[15px] leading-snug text-gray-900">
-                <MathText text={currentQ?.stem ?? ''} />
-              </div>
-              {showHint && currentQ?.hint && (
-                <div className="mt-1.5 rounded-xl bg-amber-50 px-2.5 py-1.5 text-xs leading-snug text-amber-800">
-                  💡 <MathText text={currentQ.hint} />
-                </div>
-              )}
-            </div>
-          </section>
+            </section>
 
-          {/* ============ 拇指答題區 (~26%) ============ */}
-          <section className="h-[26%] px-3">
-            <div className={`grid h-full gap-2 ${longOptions ? 'grid-cols-1' : 'grid-cols-2'}`}>
-              {options.map(o => {
-                const isSel = feedback?.selectedId === o.id;
-                const revealCorrect = feedback && (o.isCorrect || isSel);
-                return (
-                  <button
-                    key={o.id}
-                    type="button"
-                    disabled={!!feedback || spamLock}
-                    onClick={e => { e.stopPropagation(); onAnswer(o.id); }}
-                    className={`flex min-h-[52px] items-center justify-center overflow-x-auto rounded-xl border-2 px-2 text-center text-[15px] font-bold transition active:scale-97 ${
-                      revealCorrect
-                        ? o.isCorrect
-                          ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
-                          : 'border-rose-400 bg-rose-50 text-rose-600'
-                        : 'border-gray-200 bg-white text-gray-700'
-                    } ${spamLock ? 'opacity-50' : ''}`}
-                  >
-                    <MathText text={o.text} />
-                  </button>
-                );
-              })}
-            </div>
-            {spamLock && (
-              <p className="mt-1 text-center text-[11px] font-bold text-rose-500">⏳ 亂撳鎖定中…學姐監場 1.5 秒</p>
-            )}
-          </section>
+            {/* ============ 拇指答題區（固定舒適高度 52-72px，下方留白由 flex 吸收） ============ */}
+            <section className="flex min-h-0 flex-[1_0_auto] flex-col justify-center px-3 pb-2.5 pt-0.5">
+              <div className={`grid ${longOptions ? 'grid-cols-1 gap-2' : 'grid-cols-2 gap-3'}`}>
+                {options.map(o => {
+                  const isSel = feedback?.selectedId === o.id;
+                  const revealCorrect = feedback && (o.isCorrect || isSel);
+                  return (
+                    <button
+                      key={o.id}
+                      type="button"
+                      disabled={!!feedback || spamLock}
+                      onClick={e => { e.stopPropagation(); onAnswer(o.id); }}
+                      className={`flex min-h-[52px] max-h-[72px] items-center justify-center overflow-auto rounded-xl border-2 px-3 py-4 text-center text-base font-bold leading-tight transition active:scale-97 ${
+                        revealCorrect
+                          ? o.isCorrect
+                            ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
+                            : 'border-rose-400 bg-rose-50 text-rose-600'
+                          : 'border-gray-200 bg-white text-gray-800 shadow-xs'
+                      } ${spamLock ? 'opacity-50' : ''}`}
+                    >
+                      <MathText text={o.text} />
+                    </button>
+                  );
+                })}
+              </div>
+              {spamLock && (
+                <p className="mt-1.5 shrink-0 text-center text-[11px] font-bold text-rose-500">⏳ 亂撳鎖定中…學姐監場 1.5 秒</p>
+              )}
+            </section>
+          </div>
         </>
       )}
 
       {screen === 'senpais' && (
-        <section className="h-[92%]">
+        <section className="min-h-0 flex-1 overflow-hidden">
           <SenpaisTab profile={profile} onSelect={onSelectSenpai} onVote={onVote} />
         </section>
       )}
       {screen === 'collection' && (
-        <section className="h-[92%]">
+        <section className="min-h-0 flex-1 overflow-hidden">
           <CollectionTab profile={profile} onToggleStar={onToggleStar} />
         </section>
       )}
 
-      {/* ============ 底部導覽列 (~8%) ============ */}
-      <nav className="flex h-[8%] min-h-14 items-stretch border-t border-gray-200 bg-white">
+      {/* ============ 底部導覽列 ============ */}
+      <nav className="flex h-14 shrink-0 items-stretch border-t border-gray-200 bg-white">
         {([['study', '📖 溫習'], ['senpais', '👩‍🏫 學姐'], ['collection', '🎁 圖鑑']] as const).map(([key, label]) => (
           <button
             key={key}

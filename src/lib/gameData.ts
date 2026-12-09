@@ -63,10 +63,10 @@ interface DialogueSet {
 }
 export const dialogues = dialoguesJson as unknown as Record<string, DialogueSet>;
 
-// 佔位素材係 .svg；將嚟放真實 AI 立繪 (.webp) 時自動改用 roster 原路徑
+// 真實 AI 立繪已上線（.webp 600x800，lustifyXL_v7 生成）；生活照仍用佔位 .svg
 export function spritePath(senpai: Senpai, mood: SenpaiMood | 'DEFAULT'): string {
   const raw = senpai.sprites?.[mood] ?? senpai.sprites?.['DEFAULT'] ?? '';
-  return raw.replace(/\.webp$/, '.svg');
+  return raw || raw.replace(/\.webp$/, '.svg');
 }
 export function galleryPath(image: string): string {
   return image.replace(/\.webp$/, '.svg');

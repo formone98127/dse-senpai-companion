@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
-  <rect x="60" y="120" width="480" height="680" rx="180" fill="#D1FAE5" stroke="#10B981" stroke-width="8"/>
-  <circle cx="300" cy="270" r="120" fill="#FFFFFF" stroke="#10B981" stroke-width="6"/>
-  <text x="300" y="295" font-size="96" text-anchor="middle">😊</text>
-  <text x="300" y="480" font-size="42" font-family="sans-serif" font-weight="bold" fill="#10B981" text-anchor="middle">Kiki 學姐</text>
-  <text x="300" y="540" font-size="28" font-family="sans-serif" fill="#374151" text-anchor="middle">[預設微笑]</text>
-</svg>

@@ -63,13 +63,13 @@ interface DialogueSet {
 }
 export const dialogues = dialoguesJson as unknown as Record<string, DialogueSet>;
 
-// 真實 AI 立繪已上線（.webp 600x800，lustifyXL_v7 生成）；生活照仍用佔位 .svg
+// 真實 AI 立繪（.webp 600x800，lustifyXL_v7 生成）與生活照（.webp 3:4）均已上線
 export function spritePath(senpai: Senpai, mood: SenpaiMood | 'DEFAULT'): string {
   const raw = senpai.sprites?.[mood] ?? senpai.sprites?.['DEFAULT'] ?? '';
   return raw || raw.replace(/\.webp$/, '.svg');
 }
 export function galleryPath(image: string): string {
-  return image.replace(/\.webp$/, '.svg');
+  return image;
 }
 
 export function getDialogue(senpaiId: string, result: EngineResult): string {

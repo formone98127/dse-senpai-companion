@@ -3,9 +3,11 @@ import MathText from './MathText';
 import RemedialModal from './RemedialModal';
 import IntruderOverlay from './IntruderOverlay';
 import RushMode, { RUSH_AFFECTION_PER_HIT } from './RushMode';
+import RollingNumber from './RollingNumber';
 import {
   roster,
   activeSenpais,
+  upcomingSenpais,
   dialogues,
   spritePath,
   spriteObjectPosition,
@@ -39,7 +41,28 @@ const UNLOCK_AT = [25, 150]; // 單角色生活照解鎖門檻：Lv2 = 25 ♥ / 
 const MYSTERY_TOAST_AT = 50; // 剪影學姐好感度達 50 觸發預告 toast
 const QUESTIONS_PER_TURN = 2; // 每 2 題輪換下一位學姐
 const INTRUDER_CHANCE = 0.35;
-const INTRUDER_DURATION_MS = 2000;
+const INTRUDER_DURATION_MS = 3000;
+
+const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
+
+// 暖塵粒子預設位置（答對觸發 ≤350ms 飄散）
+const DUST_PARTICLES = [
+  { left: '18%', bottom: '36%', size: 4, dx: '-6px', dx2: '-12px', delay: '0ms' },
+  { left: '32%', bottom: '44%', size: 3, dx: '5px', dx2: '10px', delay: '30ms' },
+  { left: '46%', bottom: '32%', size: 5, dx: '-3px', dx2: '-8px', delay: '15ms' },
+  { left: '58%', bottom: '48%', size: 3, dx: '7px', dx2: '14px', delay: '45ms' },
+  { left: '70%', bottom: '38%', size: 4, dx: '-5px', dx2: '-9px', delay: '20ms' },
+  { left: '82%', bottom: '42%', size: 3, dx: '6px', dx2: '11px', delay: '50ms' },
+  { left: '26%', bottom: '56%', size: 3, dx: '4px', dx2: '8px', delay: '35ms' },
+  { left: '64%', bottom: '58%', size: 4, dx: '-4px', dx2: '-7px', delay: '10ms' },
+] as const;
+
+// 三位學姐實底圖（書架／圖書館／灰牆）夜讀色溫融合濾層
+const SENPAI_NIGHT_TINT: Record<string, string> = {
+  senpai_gentle_yumi: 'rgba(64, 40, 18, 0.16)',
+  senpai_strict_chloe: 'rgba(24, 32, 62, 0.22)',
+  senpai_speed_kiki: 'rgba(46, 30, 52, 0.20)',
+};
 
 // 全員輪流考次序：「2 張真圖 + 1 個剪影」輪插，覆蓋全部 8 位學姐，且同一學姐絕不連續兩輪出現（最小間隔 3 輪）
 const ROTATION_IDS: string[] = [
@@ -280,7 +303,7 @@ let toastSeq = 0;
 
 export default function DemoApp() {
   const [profile, setProfile] = useState<DemoProfile>(() => loadProfile());
-  const [screen, setScreen] = useState<'study' | 'gallery' | 'rush'>('study');
+  const [screen, setScreen] = useState<'study' | 'gallery' | 'rush' | 'tickets'>('study');
   const [galleryTab, setGalleryTab] = useState<'photos' | 'notes'>('photos');
   const [starOnly, setStarOnly] = useState(false);
   const [tierByQ, setTierByQ] = useState<Record<string, Tier>>({});
@@ -291,8 +314,14 @@ export default function DemoApp() {
   const [spamLock, setSpamLock] = useState(false);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [floatText, setFloatText] = useState<{ id: number; delta: number } | null>(null);
+  const [dustBurstId, setDustBurstId] = useState<number>(0);
   const [reveal, setReveal] = useState<GalleryUnlock | null>(null);
   const [lightbox, setLightbox] = useState<GalleryUnlock | null>(null);
+
+  // 翻卷舊卡暫留（240ms 左抽動畫）
+  const [exitingQ, setExitingQ] = useState<{ key: string; stem: string } | null>(null);
+  const prevQRef = useRef<DemoQ | null>(null);
+  const exitTimerRef = useRef<number | null>(null);
 
   // ★1 押注刪錯 state
   const [betMode, setBetMode] = useState<BetMode>(null);
@@ -367,6 +396,20 @@ export default function DemoApp() {
       localStorage.setItem(STORE_KEY, JSON.stringify(profile));
     } catch { /* ignore */ }
   }, [profile]);
+
+  // 翻卷微互動：記錄上一題作左抽退場 240ms
+  useEffect(() => {
+    const prev = prevQRef.current;
+    if (prev && prev.id !== currentQ.id) {
+      if (exitTimerRef.current) window.clearTimeout(exitTimerRef.current);
+      setExitingQ({ key: `${prev.id}-${Date.now()}`, stem: prev.stem });
+      exitTimerRef.current = window.setTimeout(() => {
+        setExitingQ(null);
+        exitTimerRef.current = null;
+      }, 240);
+    }
+    prevQRef.current = currentQ;
+  }, [currentQ]);
 
   // 題目或 Tier 切換：重置計時與押注刪錯；Tier 1 自動展開提示
   useEffect(() => {
@@ -539,6 +582,7 @@ export default function DemoApp() {
     if (opt.isCorrect) {
       setT3WrongStreak(0);
       intruderWrongStreakRef.current = 0;
+      setDustBurstId(id => id + 1);
       if (currentTier === 1) {
         mood = 'RELIEVED_SMILE';
         delta = 5;
@@ -651,7 +695,7 @@ export default function DemoApp() {
     if (delta !== 0) {
       const id = ++floatSeq.current;
       setFloatText({ id, delta });
-      window.setTimeout(() => setFloatText(f => (f?.id === id ? null : f)), 1500);
+      window.setTimeout(() => setFloatText(f => (f?.id === id ? null : f)), 1200);
     }
 
     setFeedback({ mood, line, isCorrect: opt.isCorrect, selectedId: optionId, isSpam: spam, pending });
@@ -737,14 +781,15 @@ export default function DemoApp() {
     setScreen('rush');
   }, []);
 
-  const onSwitchScreen = useCallback((next: 'study' | 'gallery' | 'rush') => {
-    if (next === screen) return;
+  const onSwitchScreen = useCallback((next: 'study' | 'gallery' | 'rush' | 'tickets', subTab?: 'photos' | 'notes') => {
+    if (subTab) setGalleryTab(subTab);
+    if (next === screen && !subTab) return;
     if (feedbackTimer.current) {
       window.clearTimeout(feedbackTimer.current);
       feedbackTimer.current = null;
       setFeedback(null);
     }
-    if (screen === 'rush' && rushActiveRef.current) {
+    if (screen === 'rush' && next !== 'rush' && rushActiveRef.current) {
       settleRush(rushScoreRef.current, true);
       setScreen(next);
       return;
@@ -782,9 +827,35 @@ export default function DemoApp() {
     });
   }, []);
 
+  // 獎券抽獎互動（消費 1 張獎券，贈送當前學姐 +15♥ 夜讀應援）
+  const onDrawTicket = useCallback(() => {
+    const cur = profileRef.current;
+    if (cur.raffleTickets <= 0) return;
+    const pick = activeSenpais[Math.floor(Math.random() * activeSenpais.length)];
+    const bonus = 15;
+    const nextAff = (cur.affection[pick.id] ?? 0) + bonus;
+    const already = cur.unlocked[pick.id] ?? [];
+    const newly = checkUnlock(pick.id, nextAff, already);
+    const nextUnlocked = newly ? [...already, newly.id] : already;
+    const nextProfile: DemoProfile = {
+      ...cur,
+      raffleTickets: cur.raffleTickets - 1,
+      affection: { ...cur.affection, [pick.id]: nextAff },
+      unlocked: { ...cur.unlocked, [pick.id]: nextUnlocked },
+    };
+    profileRef.current = nextProfile;
+    setProfile(nextProfile);
+    pushToast(`🎟 抽中 ${pick.name} 深夜打氣卡！+${bonus} ♥`);
+    if (newly) {
+      pushToast(`📸 解鎖「${newly.title}」！`);
+      window.setTimeout(() => setReveal(newly), 900);
+    }
+  }, [checkUnlock, pushToast]);
+
   useEffect(() => () => {
     if (feedbackTimer.current) window.clearTimeout(feedbackTimer.current);
     if (intruderTimerRef.current) window.clearTimeout(intruderTimerRef.current);
+    if (exitTimerRef.current) window.clearTimeout(exitTimerRef.current);
   }, []);
 
   const onReset = () => {
@@ -801,379 +872,442 @@ export default function DemoApp() {
     () => (eliminatedIds.length > 0 ? options.filter(o => !eliminatedIds.includes(o.id)) : options),
     [options, eliminatedIds]
   );
-  const longOptions = visibleOptions.some(o => o.text.replace(/\$/g, '').length > 10);
-  const nextUnlock = isMysterySenpai ? undefined : UNLOCK_AT.find(th => affection < th);
-  const stageBg = isMysterySenpai
-    ? 'linear-gradient(180deg, #E0E7FF 0%, #EDE9FE 52%, #fdf8f3 100%)'
-    : `linear-gradient(180deg, ${senpai.badgeBg ?? '#FEF3C7'} 0%, #fdf8f3 100%)`;
-
-  const cardBorderCls =
-    betMode === 'double'
-      ? 'border-2 border-rose-500 ring-2 ring-rose-200'
-      : currentTier === 2
-        ? 'border-2 border-dashed border-emerald-400'
-        : currentTier === 1
-          ? 'border-2 border-sky-300'
-          : 'border border-gray-200';
-
   const filteredNotes = pack.cheatSheets.filter(n =>
     starOnly ? profile.starredCheatSheets.includes(n.id) : true
   );
+  const nightTint = SENPAI_NIGHT_TINT[senpai.id] ?? 'rgba(20, 18, 26, 0.25)';
 
   return (
     <div
-      className={`relative mx-auto flex h-[100dvh] w-full max-w-md flex-col overflow-hidden bg-[#fdf8f3] ${feedback && !modalOpen ? 'cursor-pointer' : ''}`}
+      className={`night-study-root relative mx-auto flex h-[100dvh] w-full max-w-md flex-col overflow-hidden bg-[#14121A] text-[#F8F4EC] ${
+        feedback && !modalOpen ? 'cursor-pointer' : ''
+      }`}
       onClick={feedback && !modalOpen ? skipFeedback : undefined}
     >
+      {/* 景深書枱底層（暖光斑 bokeh，純 radial-gradient 零 CSS blur） */}
+      <div className="desk-bokeh-layer" aria-hidden="true">
+        <div className="desk-bokeh-orb desk-bokeh-orb--1" />
+        <div className="desk-bokeh-orb desk-bokeh-orb--2" />
+        <div className="desk-bokeh-orb desk-bokeh-orb--3" />
+      </div>
+
       {/* Toasts */}
-      <div className="pointer-events-none absolute inset-x-0 top-16 z-40 flex flex-col items-center gap-1.5 px-4">
+      <div className="pointer-events-none absolute inset-x-0 top-[44px] z-40 flex flex-col items-center gap-1 px-4">
         {toasts.map(t => (
-          <div key={t.id} className="toast-enter rounded-full bg-gray-900/85 px-4 py-2 text-center text-xs font-bold text-white shadow-lg">
+          <div
+            key={t.id}
+            className="toast-enter rounded-full border border-[#FFB85C]/40 bg-[#1A1622]/95 px-3 py-1 text-center text-[11px] font-bold text-[#FAF4E8] shadow-lg"
+          >
             {t.text}
           </div>
         ))}
       </div>
 
       {screen === 'study' ? (
-        <>
-          {/* 頂部狀態列：全員輪流考主考官 + 全體總好感共池 + 獎券 + 單角好感度 */}
-          <header className="flex shrink-0 flex-col justify-center gap-1 px-2.5 py-1.5">
-            <div className="flex items-center justify-between gap-1.5">
-              <div className="flex min-w-0 items-center gap-1.5">
+        <div className="relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden">
+          {/* 2. 學姐舞台（含頂浮 7% 空間；clamp(210px,42dvh,350px)；全幅去圓角） */}
+          <section
+            data-testid="stage-section"
+            data-senpai-id={senpai.id}
+            data-senpai-status={senpai.status}
+            className="relative h-[clamp(210px,42dvh,350px)] w-full shrink-0 overflow-hidden bg-[#14121A]"
+          >
+            {/* 1. 頂浮 7%：absolute 疊頂毛玻璃無框單行（名·進度·♥·券） */}
+            <header className="night-top-hud absolute inset-x-0 top-0 z-20 flex h-11 items-center justify-between gap-1.5 px-3">
+              <div className="flex min-w-0 items-center gap-1.5 text-xs">
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 shrink-0 rounded-full"
+                  style={{ backgroundColor: isMysterySenpai ? '#818CF8' : (senpai.themeColor ?? '#FFB85C') }}
+                />
                 <span
                   data-testid="current-senpai-banner"
                   data-senpai-id={senpai.id}
                   data-senpai-status={senpai.status}
-                  style={
-                    isMysterySenpai
-                      ? undefined
-                      : { backgroundColor: senpai.themeColor ?? '#F59E0B', color: '#ffffff' }
-                  }
-                  className={`truncate rounded-full px-2.5 py-0.5 text-xs font-black shadow-xs ${
-                    isMysterySenpai ? 'bg-gray-900 text-amber-300' : ''
+                  className={`truncate font-bold tracking-tight ${
+                    isMysterySenpai ? 'text-indigo-200' : 'text-[#FAF4E8]'
                   }`}
                 >
-                  👤 依家考你：{senpai.name} 學姐
+                  {senpai.name}
                 </span>
+                <span className="text-[#F8F4EC]/35">·</span>
                 <span
                   data-testid="turn-progress"
-                  className="shrink-0 rounded-full bg-white px-1.5 py-0.5 text-[10px] font-bold text-gray-600 shadow-xs"
+                  className="shrink-0 text-[11px] font-semibold tabular-nums text-[#F8F4EC]/80"
                 >
                   {profile.turnQuestionCount + 1}/{QUESTIONS_PER_TURN}
                 </span>
-              </div>
-
-              <div className="flex shrink-0 items-center gap-1.5">
-                <span className="text-[11px] font-bold text-gray-700">
+                <span className="text-[#F8F4EC]/35">·</span>
+                <span className="shrink-0 text-[11px] font-semibold tabular-nums text-[#F8F4EC]/70">
                   {qIdx + 1}/{QUESTIONS.length}
                 </span>
                 {profile.combo >= 2 && (
-                  <span className="rounded-full bg-orange-100 px-1.5 py-0.5 text-[10px] font-bold text-orange-600">
+                  <span className="shrink-0 text-[10px] font-black text-[#FFB85C]">
                     🔥{profile.combo}
                   </span>
                 )}
+              </div>
+
+              <div className="flex shrink-0 items-center gap-2">
+                <div className="flex items-baseline gap-1">
+                  <span data-testid="affection-value" className="text-xs font-extrabold text-rose-300">
+                    ♥<RollingNumber value={affection} />
+                  </span>
+                  <span
+                    data-testid="total-affection"
+                    className="text-[10px] font-medium text-[#F8F4EC]/55"
+                    title="全體總好感"
+                  >
+                    總<RollingNumber value={totalAffection} />
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  data-testid="raffle-tickets"
+                  onClick={e => { e.stopPropagation(); onSwitchScreen('tickets'); }}
+                  className="ticket-stub inline-flex items-center gap-0.5 px-2.5 py-1 text-[10px] font-black leading-none tabular-nums active:scale-[0.98]"
+                  title="查看獎券"
+                >
+                  <span>券×{profile.raffleTickets}</span>
+                </button>
                 <button
                   type="button"
                   onClick={e => { e.stopPropagation(); onReset(); }}
                   title="重設進度"
-                  className="rounded-full bg-white px-2 py-0.5 text-xs font-bold text-gray-500 shadow-xs"
+                  className="px-0.5 text-xs font-bold text-[#F8F4EC]/50 transition-transform hover:text-[#FFB85C] active:scale-[0.98]"
                 >
                   ↺
                 </button>
               </div>
-            </div>
 
-            <div className="flex items-center justify-between gap-2 text-[10px] leading-tight">
-              <div className="flex min-w-0 items-center gap-1.5">
-                <span
-                  data-testid="total-affection"
-                  className="shrink-0 rounded-full bg-rose-50 px-2 py-0.5 font-bold text-rose-600"
-                >
-                  💞 全體總好感 {totalAffection} ♥
-                </span>
-                <span
-                  data-testid="raffle-tickets"
-                  className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 font-bold text-amber-800"
-                >
-                  🎁 ×{profile.raffleTickets}
-                </span>
+              {/* 頂列底邊極細好感進度線 */}
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-white/10">
+                <div
+                  className={`h-full transition-[width] duration-300 ${
+                    isMysterySenpai ? 'bg-indigo-400' : 'bg-[#FFB85C]'
+                  }`}
+                  style={{ width: `${affPct}%` }}
+                />
               </div>
+            </header>
 
-              <div className="flex shrink-0 items-center gap-1.5">
-                {nextUnlock !== undefined ? (
-                  <span className="hidden text-[10px] font-bold text-amber-600 min-[380px]:inline">
-                    再 {nextUnlock - affection}♥ 解鎖
+            {/* 學姐立繪層（切學姐 scale(1.03→1) 320ms 淡入） */}
+            <div key={`${senpai.id}-${rotationIdx}`} className="stage-fade absolute inset-0">
+              {isMysterySenpai ? (
+                <div className="mystery-silhouette-wrap absolute inset-0 bg-[#141222]">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-1/2 top-1/2 h-60 w-60 -translate-x-1/2 -translate-y-1/2 rounded-full"
+                    style={{
+                      background:
+                        'radial-gradient(circle, rgba(99,102,241,0.34) 0%, rgba(99,102,241,0.10) 50%, transparent 74%)',
+                    }}
+                  />
+                  <img
+                    data-testid="silhouette-img"
+                    src={silhouette.src}
+                    alt={`${senpai.name}（神秘突襲官）`}
+                    className="sprite-img mystery-silhouette absolute inset-0 h-full w-full"
+                    style={{ objectPosition: silhouette.pos, filter: 'brightness(0) contrast(1.2)' }}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 select-none text-5xl font-black text-[#FFB85C]/90 drop-shadow"
+                  >
+                    ?
                   </span>
-                ) : isMysterySenpai ? (
-                  <span className="text-[10px] font-bold text-indigo-600">
-                    神秘突襲
-                  </span>
-                ) : null}
-                <div className="flex w-16 flex-col items-end">
-                  <span data-testid="affection-value" className="font-bold text-rose-500">
-                    {affection} ♥
-                  </span>
-                  <div className="mt-0.5 h-1.5 w-full overflow-hidden rounded-full bg-rose-100">
-                    <div
-                      className={`h-full rounded-full transition-all ${
-                        isMysterySenpai ? 'bg-indigo-500' : 'bg-rose-400'
-                      }`}
-                      style={{ width: `${affPct}%` }}
-                    />
-                  </div>
                 </div>
-              </div>
-            </div>
-          </header>
-
-          {/* 主答題區（剩餘 100dvh 空間，絕不超出視口） */}
-          <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
-            {/* 學姐舞台（視口主角，預留空間給題目卡＋押注掣＋選項，確保 375×812 / 390×844 零捲動） */}
-            <section
-              data-testid="stage-section"
-              data-senpai-id={senpai.id}
-              data-senpai-status={senpai.status}
-              className="relative min-h-[150px] flex-[2_1_38dvh] max-h-[41dvh] overflow-hidden rounded-t-3xl"
-              style={{ background: stageBg }}
-            >
-              <div key={`${senpai.id}-${rotationIdx}`} className="stage-fade absolute inset-0">
-                {isMysterySenpai ? (
-                  <div className="mystery-silhouette-wrap absolute inset-0">
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-300/40 blur-2xl"
-                    />
-                    <img
-                      data-testid="silhouette-img"
-                      src={silhouette.src}
-                      alt={`${senpai.name}（神秘突襲官）`}
-                      className="sprite-img mystery-silhouette absolute inset-0 h-full w-full"
-                      style={{ objectPosition: silhouette.pos, filter: 'brightness(0) contrast(1.2)' }}
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 select-none text-5xl font-black text-amber-300/85 drop-shadow"
-                    >
-                      ?
-                    </span>
-                  </div>
-                ) : (() => {
-                  const src = spritePath(senpai, currentMood);
-                  const pos = spriteObjectPosition(senpai.id, currentMood);
-                  const closeup = isCloseupSprite(senpai.id, currentMood);
-                  return closeup ? (
-                    <>
-                      <img
-                        key={`${senpai.id}-${currentMood}-bg`}
-                        src={src}
-                        alt=""
-                        aria-hidden="true"
-                        className="sprite-closeup-bg"
-                        style={{ objectPosition: pos }}
-                      />
-                      <img
-                        key={`${senpai.id}-${currentMood}`}
-                        src={src}
-                        alt={senpai.name}
-                        className="sprite-closeup-fg"
-                        style={{ objectPosition: pos }}
-                      />
-                    </>
-                  ) : (
+              ) : (() => {
+                const src = spritePath(senpai, currentMood);
+                const pos = spriteObjectPosition(senpai.id, currentMood);
+                const closeup = isCloseupSprite(senpai.id, currentMood);
+                return closeup ? (
+                  <>
+                    <div aria-hidden="true" className="sprite-closeup-night-bg" />
                     <img
                       key={`${senpai.id}-${currentMood}`}
                       src={src}
                       alt={senpai.name}
-                      className="sprite-img absolute inset-0 h-full w-full"
+                      className="sprite-closeup-fg"
                       style={{ objectPosition: pos }}
                     />
-                  );
-                })()}
+                  </>
+                ) : (
+                  <img
+                    key={`${senpai.id}-${currentMood}`}
+                    src={src}
+                    alt={senpai.name}
+                    className="sprite-img absolute inset-0 h-full w-full"
+                    style={{ objectPosition: pos }}
+                  />
+                );
+              })()}
+            </div>
+
+            {/* 學姐背景融合色溫濾層（320ms 緩變） */}
+            {!isMysterySenpai && (
+              <div
+                aria-hidden="true"
+                className="stage-temp-tint pointer-events-none absolute inset-0 z-[1]"
+                style={{ backgroundColor: nightTint }}
+              />
+            )}
+
+            {/* 右上 45° 暖燈斜照（soft-light） + 連擊 ≥3 燈增亮 */}
+            <div aria-hidden="true" className="stage-warm-lamp pointer-events-none absolute inset-0 z-[2]" />
+            <div
+              aria-hidden="true"
+              className={`stage-warm-lamp-boost pointer-events-none absolute inset-0 z-[2] ${
+                profile.combo >= 3 ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+
+            {/* 暗角 inset 0 0 40px #14121AC8 + 上下柔化 */}
+            <div aria-hidden="true" className="stage-vignette pointer-events-none absolute inset-0 z-[3]" />
+
+            {/* 答對暖塵飄粒子 */}
+            {dustBurstId > 0 && (
+              <div key={dustBurstId} aria-hidden="true" className="pointer-events-none absolute inset-0 z-[9]">
+                {DUST_PARTICLES.map((p, i) => (
+                  <span
+                    key={i}
+                    className="warm-dust"
+                    style={{
+                      left: p.left,
+                      bottom: p.bottom,
+                      width: `${p.size}px`,
+                      height: `${p.size}px`,
+                      animationDelay: p.delay,
+                      ['--dx' as string]: p.dx,
+                      ['--dx2' as string]: p.dx2,
+                    }}
+                  />
+                ))}
               </div>
-              {isMysterySenpai && (
-                <div className="pointer-events-none absolute left-3 top-2.5 z-10 flex flex-col items-start gap-1">
-                  <div className="flex items-center gap-1.5">
-                    <span
-                      data-testid="silhouette-question-mark"
-                      className="flex h-6 w-6 items-center justify-center rounded-full border border-amber-300/70 bg-gray-900/90 text-xs font-black text-amber-300 shadow"
-                    >
-                      ?
-                    </span>
-                    <span
-                      data-testid="coming-soon-badge"
-                      className="rounded-full border border-indigo-300/60 bg-gray-900/85 px-2.5 py-0.5 text-[10px] font-black tracking-wide text-white shadow"
-                    >
-                      🕶️ 神秘突襲官 · Coming Soon
-                    </span>
-                  </div>
-                  <span className="rounded-full bg-amber-100/95 px-2 py-0.5 text-[10px] font-bold text-amber-900 shadow-xs">
-                    🎁 答完 2 題送 1 張獎券（{profile.turnQuestionCount}/{QUESTIONS_PER_TURN}）
+            )}
+
+            {/* 神秘突襲官標記（位於頂列下方） */}
+            {isMysterySenpai && (
+              <div className="pointer-events-none absolute left-3 top-12 z-10 flex flex-col items-start gap-1">
+                <div className="flex items-center gap-1.5">
+                  <span
+                    data-testid="silhouette-question-mark"
+                    className="flex h-5 w-5 items-center justify-center rounded-full border border-[#FFB85C]/65 bg-[#14121A]/90 text-[11px] font-black text-[#FFB85C]"
+                  >
+                    ?
+                  </span>
+                  <span
+                    data-testid="coming-soon-badge"
+                    className="rounded-sm border border-indigo-400/45 bg-[#14121A]/85 px-2 py-0.5 text-[10px] font-extrabold tracking-wide text-indigo-100"
+                  >
+                    神秘突襲官 · Coming Soon
                   </span>
                 </div>
-              )}
-              {/* 底部容器：★7 雙姐亂入 overlay 永遠喺主氣泡正上方右對齊，絕不遮擋主氣泡字或主學姐面 */}
-              <div className="pointer-events-none absolute inset-x-3 bottom-1.5 z-10 flex flex-col items-end gap-1.5">
-                {intruder && <IntruderOverlay key={intruder.id} senpai={intruder.senpai} line={intruder.line} />}
-                <div
-                  data-testid="main-dialogue-bubble"
-                  className={`pointer-events-auto w-full rounded-2xl bg-white/92 px-3 py-1.5 shadow backdrop-blur-xs ${feedback?.isSpam ? 'shake' : ''}`}
-                >
-                  <p className="text-xs leading-snug text-gray-800">
-                    <MathText text={feedback?.line ?? defaultLine(senpai.id)} />
-                  </p>
-                </div>
-              </div>
-              {floatText && (
-                <span
-                  key={floatText.id}
-                  data-testid="affection-float"
-                  className={`affection-float absolute right-5 top-4 text-lg font-black ${floatText.delta > 0 ? 'text-rose-500' : 'text-gray-500'}`}
-                >
-                  {floatText.delta > 0 ? `+${floatText.delta} ♥` : `${floatText.delta} ♥`}
+                <span className="rounded-sm border border-[#FFB85C]/35 bg-[#14121A]/80 px-2 py-0.5 text-[10px] font-semibold text-[#FFD79A]">
+                  🎁 答完 2 題送 1 張獎券（{profile.turnQuestionCount}/{QUESTIONS_PER_TURN}）
                 </span>
-              )}
-            </section>
+              </div>
+            )}
 
-            {/* 題目卡（內容自適應高度：min-h-[82px]、最多 34% 高、內部可滾動） */}
-            <section className="flex max-h-[34%] min-h-0 shrink-0 flex-col px-3 pb-1 pt-1.5">
+            {/* 3. IM 私訊風對話氣泡 + 右側彈簧拍立得亂入（bottom-4 避開下方 -mt-3 試卷） */}
+            <div className="pointer-events-none absolute inset-x-3 bottom-4 z-10 flex flex-col items-end gap-1.5">
+              {intruder && <IntruderOverlay key={intruder.id} senpai={intruder.senpai} line={intruder.line} />}
               <div
-                data-testid="question-card"
-                className={`flex min-h-[82px] max-h-full flex-col overflow-hidden rounded-2xl bg-white p-2.5 shadow transition-colors ${cardBorderCls}`}
+                data-testid="main-dialogue-bubble"
+                className={`im-bubble pointer-events-auto flex w-full items-end justify-between gap-2 rounded-2xl rounded-bl-sm px-3 py-1.5 ${
+                  feedback?.isSpam || spamLock ? 'spam-jitter' : ''
+                }`}
               >
-                <div className="mb-1 flex shrink-0 items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
+                <p className="line-clamp-2 min-w-0 flex-1 text-xs leading-snug text-[#F8F4EC]">
+                  <MathText text={feedback?.line ?? defaultLine(senpai.id)} />
+                </p>
+                <span className="shrink-0 text-[9px] leading-none tabular-nums text-[#FFB85C]/85">
+                  23:47 ✓✓
+                </span>
+              </div>
+            </div>
+
+            {/* 好感度飄字 */}
+            {floatText && (
+              <span
+                key={floatText.id}
+                data-testid="affection-float"
+                className={`night-affection-float pointer-events-none absolute right-4 top-12 z-20 text-base font-black drop-shadow ${
+                  floatText.delta > 0 ? 'text-[#FFB85C]' : 'text-rose-400'
+                }`}
+              >
+                {floatText.delta > 0 ? `+${floatText.delta} ♥` : `${floatText.delta} ♥`}
+              </span>
+            )}
+          </section>
+
+          {/* 4. 試卷 24%（-mt-3 壓上舞台）：米紙 #FAF4E8 + feTurbulence + 橫格≤.06 + -0.4deg 微斜 + 深影 */}
+          <section className="relative z-10 -mt-3 flex min-h-0 flex-[1_1_25%] flex-col overflow-hidden px-3 pb-1 pt-0.5">
+            <div className="relative flex min-h-0 flex-1 flex-col">
+              {/* 舊卡左抽（240ms） */}
+              {exitingQ && (
+                <div
+                  key={exitingQ.key}
+                  aria-hidden="true"
+                  className="exam-paper paper-draw-out pointer-events-none absolute inset-0 z-0 flex flex-col overflow-hidden rounded-xl px-3.5 py-2.5"
+                >
+                  <div className="relative z-[1] line-clamp-3 text-[15px] leading-relaxed text-[#18161F]">
+                    <MathText text={exitingQ.stem} />
+                  </div>
+                </div>
+              )}
+
+              {/* 當前試卷（新卡右落 260ms） */}
+              <div
+                key={currentQ.id}
+                data-testid="question-card"
+                className={`exam-paper paper-drop-in relative z-[1] flex min-h-[82px] flex-1 flex-col overflow-hidden rounded-xl px-3.5 py-2 ${
+                  betMode === 'double' ? 'ring-1 ring-[#E11D48]/60' : ''
+                }`}
+              >
+                {/* 試卷頂行：左 Tier 膠帶 / 右 印章風押注＋刪錯＋提示 */}
+                <div className="relative z-[1] mb-1 flex shrink-0 items-center justify-between gap-1.5">
+                  <div className="flex min-w-0 items-center gap-1.5">
                     {currentTier === 2 ? (
-                      <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-600">
-                        【起手式拆解】
-                      </span>
+                      <span className="mint-tape shrink-0">【起手式拆解】</span>
                     ) : currentTier === 1 ? (
-                      <span className="rounded-full bg-sky-50 px-2 py-0.5 text-[11px] font-bold text-sky-600">
-                        【概念確認】
-                      </span>
+                      <span className="sky-tape shrink-0">【概念確認】</span>
                     ) : (
-                      <span className="text-[11px] font-bold text-gray-500">Tier 3 · 標準題</span>
+                      <span className="truncate text-[11px] font-bold tracking-wide text-[#57534E]">
+                        Tier 3 · 標準題
+                      </span>
                     )}
                     {betMode === 'double' && (
                       <span
                         data-testid="bet-active-badge"
-                        className="rounded-full bg-rose-500 px-2 py-0.5 text-[10px] font-black text-white shadow-xs"
+                        className="shrink-0 rounded-xs bg-[#E11D48] px-1.5 py-0.5 text-[9px] font-black leading-none text-[#FAF4E8]"
                       >
-                        已押注 ×2
+                        已押×2
                       </span>
                     )}
                     {currentTier === 3 && t3WrongStreak === 1 && (
-                      <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-700">
-                        再錯 1 次啟動拆解
+                      <span className="shrink-0 rounded-xs bg-amber-200/85 px-1.5 py-0.5 text-[9px] font-bold leading-none text-[#92400E]">
+                        再錯1次拆解
                       </span>
                     )}
                   </div>
-                  {currentTier !== 2 && (
-                    <button
-                      type="button"
-                      onClick={e => { e.stopPropagation(); setShowHint(v => !v); }}
-                      className="rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-bold text-amber-700"
-                    >
-                      💡 提示
-                    </button>
-                  )}
+
+                  {/* 押注印章掣縮右上 + 刪錯印章 + 提示 */}
+                  <div
+                    className="flex shrink-0 items-center gap-1.5"
+                    onClick={e => e.stopPropagation()}
+                  >
+                    {!(betMode !== null && feedback) && (
+                      <div data-testid="bet-row" className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          data-testid="bet-double-btn"
+                          disabled={betMode !== null || !!feedback || spamLock || modalOpen}
+                          onClick={onSelectDoubleBet}
+                          className={`bet-stamp rounded-xs px-1.5 py-0.5 text-[10px] font-black leading-none active:scale-[0.98] ${
+                            betMode === 'double'
+                              ? 'bet-stamp--active'
+                              : betMode === 'eliminate' || !!feedback || spamLock || modalOpen
+                                ? 'opacity-40'
+                                : ''
+                          }`}
+                        >
+                          {betMode === 'double' ? '押×2✓' : '押×2'}
+                        </button>
+                        <button
+                          type="button"
+                          data-testid="bet-eliminate-btn"
+                          disabled={betMode !== null || !!feedback || spamLock || modalOpen}
+                          onClick={onSelectEliminate}
+                          className={`elim-stamp rounded-xs px-1.5 py-0.5 text-[10px] font-black leading-none active:scale-[0.98] ${
+                            betMode === 'eliminate'
+                              ? 'elim-stamp--active'
+                              : betMode === 'double' || !!feedback || spamLock || modalOpen
+                                ? 'opacity-40'
+                                : ''
+                          }`}
+                        >
+                          {betMode === 'eliminate' ? '刪2✓' : '✂刪錯'}
+                        </button>
+                      </div>
+                    )}
+                    {currentTier !== 2 && (
+                      <button
+                        type="button"
+                        onClick={e => { e.stopPropagation(); setShowHint(v => !v); }}
+                        className="rounded-xs border border-[#92400E]/30 bg-[#FEF3C7]/80 px-1.5 py-0.5 text-[10px] font-bold leading-none text-[#78350F] active:scale-[0.98]"
+                      >
+                        💡
+                      </button>
+                    )}
+                  </div>
                 </div>
 
-                <div className="min-h-0 flex-1 overflow-x-auto overflow-y-auto text-[15px] leading-relaxed text-gray-900">
+                {/* 題幹（overflow-x-auto 保護 KaTeX，文字對比 >12:1，對齊 24px 紙格線） */}
+                <div className="relative z-[1] min-h-0 flex-1 overflow-x-auto overflow-y-auto pt-0.5 text-[15.5px] font-medium leading-[24px] text-[#18161F]">
                   <MathText text={currentQ.stem} />
                 </div>
 
                 {currentTier === 2 && (
-                  <div className="mt-1 max-h-14 shrink-0 overflow-y-auto rounded-xl border border-dashed border-emerald-300 bg-emerald-50/80 px-2.5 py-1 text-xs leading-snug text-emerald-800">
+                  <div className="relative z-[1] mt-1 max-h-12 shrink-0 overflow-x-auto overflow-y-auto rounded-md border border-dashed border-emerald-700/35 bg-emerald-100/75 px-2 py-1 text-[11px] leading-snug text-[#064E3B]">
                     🪜 <span className="font-bold">起手提示：</span>
                     <MathText text={currentQ.hint} />
                   </div>
                 )}
 
                 {currentTier !== 2 && showHint && (
-                  <div className="mt-1 max-h-14 shrink-0 overflow-y-auto rounded-xl bg-amber-50 px-2.5 py-1 text-xs leading-snug text-amber-800">
+                  <div className="relative z-[1] mt-1 max-h-12 shrink-0 overflow-x-auto overflow-y-auto rounded-md border border-amber-700/25 bg-amber-100/80 px-2 py-1 text-[11px] leading-snug text-[#451A03]">
                     💡 <MathText text={currentQ.hint} />
                   </div>
                 )}
               </div>
-            </section>
+            </div>
+          </section>
 
-            {/* ★1 押注刪錯（每題限一次，答題前先揀；撳咗答完就消失，下一題重設） */}
-            {!(betMode !== null && feedback) && (
-              <section
-                data-testid="bet-row"
-                className="flex shrink-0 items-center gap-2 px-3 py-1"
-                onClick={e => e.stopPropagation()}
-              >
+          {/* 5. 選項 24%：3 條紙列 + 左圈 A/B/C + 選中掃螢光筆 + 答錯紅劃線 */}
+          <section className="relative z-10 flex min-h-0 flex-[1_1_25%] flex-col justify-center gap-2 overflow-hidden px-3 pb-2 pt-1">
+            {visibleOptions.map((o, idx) => {
+              const isSel = feedback?.selectedId === o.id;
+              const isCorrectReveal = !!feedback && o.isCorrect;
+              const isWrongSelected = !!feedback && isSel && !o.isCorrect;
+              return (
                 <button
+                  key={o.id}
                   type="button"
-                  data-testid="bet-double-btn"
-                  disabled={betMode !== null || !!feedback || spamLock || modalOpen}
-                  onClick={onSelectDoubleBet}
-                  className={`flex-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
-                    betMode === 'double'
-                      ? 'border-rose-500 bg-rose-500 text-white shadow-xs'
-                      : betMode === 'eliminate' || !!feedback || spamLock || modalOpen
-                        ? 'border-gray-200 bg-gray-100 text-gray-400 opacity-60'
-                        : 'border-rose-300 bg-rose-50 text-rose-600 hover:bg-rose-100 active:scale-98'
-                  }`}
+                  data-testid="study-option"
+                  data-correct={o.isCorrect ? 'true' : 'false'}
+                  disabled={!!feedback || spamLock || modalOpen}
+                  onClick={e => { e.stopPropagation(); onAnswer(o.id); }}
+                  className={`paper-option flex min-h-[44px] max-h-[58px] flex-1 items-center gap-2.5 rounded-lg px-3 py-1.5 text-left ${
+                    isCorrectReveal ? 'paper-option--highlight border-[#059669]/60' : ''
+                  } ${isWrongSelected ? 'paper-option--wrong border-[#E11D48]/60' : ''} ${
+                    betMode === 'double' && !feedback ? 'border-[#E11D48]/50' : ''
+                  } ${spamLock ? 'spam-jitter opacity-55' : ''}`}
                 >
-                  {betMode === 'double' ? '❤️ 已押雙倍 (+40/−4)' : '❤️ 押雙倍'}
+                  <span
+                    className={`relative z-[1] flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-[1.5px] text-xs font-extrabold ${
+                      isCorrectReveal
+                        ? 'border-[#059669] bg-[#059669] text-[#FAF4E8]'
+                        : isWrongSelected
+                          ? 'border-[#E11D48] text-[#E11D48]'
+                          : 'border-[#18161F]/55 text-[#18161F]'
+                    }`}
+                  >
+                    {OPTION_LETTERS[idx] ?? idx + 1}
+                  </span>
+                  <div className="relative z-[1] min-w-0 flex-1 overflow-x-auto text-[15px] font-semibold leading-tight text-[#18161F]">
+                    <MathText text={o.text} />
+                  </div>
                 </button>
-                <button
-                  type="button"
-                  data-testid="bet-eliminate-btn"
-                  disabled={betMode !== null || !!feedback || spamLock || modalOpen}
-                  onClick={onSelectEliminate}
-                  className={`flex-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
-                    betMode === 'eliminate'
-                      ? 'border-indigo-500 bg-indigo-500 text-white shadow-xs'
-                      : betMode === 'double' || !!feedback || spamLock || modalOpen
-                        ? 'border-gray-200 bg-gray-100 text-gray-400 opacity-60'
-                        : 'border-indigo-300 bg-indigo-50 text-indigo-600 hover:bg-indigo-100 active:scale-98'
-                  }`}
-                >
-                  {betMode === 'eliminate' ? '✂️ 已刪走 2 個錯項' : '✂️ 刪走 2 個錯項'}
-                </button>
-              </section>
+              );
+            })}
+            {spamLock && (
+              <p className="shrink-0 text-center text-[10px] font-bold text-rose-400">
+                ⏳ 亂撳鎖定 1.5 秒…學姐睇緊你
+              </p>
             )}
-
-            {/* 選項區（固定舒適高度 48-64px，下方留白由 flex 吸收） */}
-            <section className="flex min-h-0 flex-[1_0_auto] flex-col justify-center px-3 pb-2 pt-0.5">
-              <div className={`grid ${longOptions ? 'grid-cols-1 gap-1.5' : 'grid-cols-1 gap-2'}`}>
-                {visibleOptions.map(o => {
-                  const isSel = feedback?.selectedId === o.id;
-                  const revealCorrect = feedback && (o.isCorrect || isSel);
-                  return (
-                    <button
-                      key={o.id}
-                      type="button"
-                      data-testid="study-option"
-                      data-correct={o.isCorrect ? 'true' : 'false'}
-                      disabled={!!feedback || spamLock || modalOpen}
-                      onClick={e => { e.stopPropagation(); onAnswer(o.id); }}
-                      className={`flex min-h-[48px] max-h-[64px] items-center justify-center overflow-auto rounded-xl border-2 px-3 py-2.5 text-center text-base font-bold leading-tight transition active:scale-97 ${
-                        revealCorrect
-                          ? o.isCorrect
-                            ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
-                            : 'border-rose-400 bg-rose-50 text-rose-600'
-                          : betMode === 'double'
-                            ? 'border-rose-300 bg-white text-gray-800 shadow-xs'
-                            : 'border-gray-200 bg-white text-gray-800 shadow-xs'
-                      } ${spamLock ? 'opacity-50' : ''}`}
-                    >
-                      <MathText text={o.text} />
-                    </button>
-                  );
-                })}
-              </div>
-              {spamLock && (
-                <p className="mt-1 shrink-0 text-center text-[11px] font-bold text-rose-500">
-                  ⏳ 亂撳鎖定 1.5 秒…學姐睇緊你
-                </p>
-              )}
-            </section>
-          </div>
-        </>
+          </section>
+        </div>
       ) : screen === 'rush' ? (
         <RushMode
           runId={rushRunId}
@@ -1191,15 +1325,102 @@ export default function DemoApp() {
           onAnswer={onRushAnswer}
           onTimeUp={count => settleRush(count, false)}
         />
+      ) : screen === 'tickets' ? (
+        /* 獎券票根頁：鋸齒票根風 + 抽獎券 + 總好感 + 神秘學姐進度 */
+        <section className="relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden px-4 pb-3 pt-4">
+          <div className="mb-3 flex shrink-0 items-center justify-between">
+            <div>
+              <h2 className="text-base font-black tracking-tight text-[#FAF4E8]">🎟 深夜獎券袋</h2>
+              <p className="text-[11px] text-[#F8F4EC]/60">完成神秘突襲官 2 題即獲 1 張抽獎券</p>
+            </div>
+            <button
+              type="button"
+              onClick={onReset}
+              className="rounded-lg border border-white/15 bg-[#1A1622] px-2.5 py-1 text-[11px] font-bold text-[#F8F4EC]/70 active:scale-[0.98]"
+            >
+              ↺ 重設進度
+            </button>
+          </div>
+
+          <div className="ticket-stub-card mb-4 shrink-0 px-5 py-4">
+            <div className="flex items-center justify-between border-b border-dashed border-[#18161F]/20 pb-3">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-widest text-[#78350F]">
+                  NIGHT STUDY RAFFLE
+                </p>
+                <p className="mt-0.5 text-2xl font-black text-[#18161F]">
+                  🎟 ×<RollingNumber value={profile.raffleTickets} />
+                </p>
+              </div>
+              <div className="text-right">
+                <p className="text-[10px] font-bold text-[#57534E]">全體總好感</p>
+                <p className="text-lg font-black text-[#BE123C]">
+                  ♥ <RollingNumber value={totalAffection} />
+                </p>
+              </div>
+            </div>
+            <div className="mt-3 flex items-center justify-between gap-3">
+              <p className="text-[11px] leading-snug text-[#44403C]">
+                消耗 1 張獎券可抽學姐深夜打氣卡（隨機 active 學姐 +15♥）
+              </p>
+              <button
+                type="button"
+                data-testid="draw-ticket-btn"
+                disabled={profile.raffleTickets <= 0}
+                onClick={onDrawTicket}
+                className={`shrink-0 rounded-lg px-3.5 py-2 text-xs font-black transition active:scale-[0.98] ${
+                  profile.raffleTickets > 0
+                    ? 'bg-[#E11D48] text-[#FAF4E8] shadow'
+                    : 'bg-[#18161F]/15 text-[#18161F]/40'
+                }`}
+              >
+                抽獎券
+              </button>
+            </div>
+          </div>
+
+          <h3 className="mb-2 shrink-0 text-xs font-bold text-[#FFB85C]/90">
+            🕶️ 神秘突襲官預熱進度（達 50♥ 觸發預告）
+          </h3>
+          <div className="min-h-0 flex-1 space-y-2 overflow-y-auto pr-0.5">
+            {upcomingSenpais.map(u => {
+              const uAff = profile.affection[u.id] ?? 0;
+              const pct = Math.min(100, (uAff / MYSTERY_TOAST_AT) * 100);
+              return (
+                <div
+                  key={u.id}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#1A1622]/90 px-3 py-2"
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-bold text-[#FAF4E8]">{u.name}</span>
+                      <span className="tabular-nums text-[11px] font-bold text-indigo-300">
+                        {uAff}/{MYSTERY_TOAST_AT} ♥
+                      </span>
+                    </div>
+                    <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                      <div
+                        className="h-full rounded-full bg-indigo-400 transition-[width] duration-300"
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
       ) : (
-        /* 圖鑑頁：生活照 + 手寫秘笈 sub-tabs */
-        <section className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        /* 圖鑑頁：生活照 + 手寫秘笈 */
+        <section className="relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden">
           <div className="flex shrink-0 items-center gap-2 px-4 pb-2 pt-3">
             <button
               type="button"
               onClick={() => setGalleryTab('photos')}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
-                galleryTab === 'photos' ? 'bg-amber-500 text-white shadow-sm' : 'border border-gray-200 bg-white text-gray-600'
+              className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition active:scale-[0.98] ${
+                galleryTab === 'photos'
+                  ? 'bg-[#FFB85C] text-[#14121A]'
+                  : 'border border-white/15 bg-[#1A1622] text-[#F8F4EC]/75'
               }`}
             >
               📸 生活照
@@ -1207,8 +1428,10 @@ export default function DemoApp() {
             <button
               type="button"
               onClick={() => setGalleryTab('notes')}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
-                galleryTab === 'notes' ? 'bg-amber-500 text-white shadow-sm' : 'border border-gray-200 bg-white text-gray-600'
+              className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition active:scale-[0.98] ${
+                galleryTab === 'notes'
+                  ? 'bg-[#FFB85C] text-[#14121A]'
+                  : 'border border-white/15 bg-[#1A1622] text-[#F8F4EC]/75'
               }`}
             >
               📝 手寫秘笈
@@ -1217,8 +1440,10 @@ export default function DemoApp() {
               <button
                 type="button"
                 onClick={() => setStarOnly(v => !v)}
-                className={`ml-auto rounded-full px-3 py-1.5 text-xs font-bold transition ${
-                  starOnly ? 'bg-rose-500 text-white shadow-sm' : 'border border-rose-300 bg-white text-rose-500'
+                className={`ml-auto rounded-full px-3 py-1.5 text-xs font-bold transition active:scale-[0.98] ${
+                  starOnly
+                    ? 'bg-[#E11D48] text-[#FAF4E8]'
+                    : 'border border-rose-400/40 bg-[#1A1622] text-rose-300'
                 }`}
               >
                 ⭐ 考前必睇 ({profile.starredCheatSheets.length})
@@ -1235,8 +1460,8 @@ export default function DemoApp() {
                   const items = (s.unlockables ?? []).map(u => u.gallery);
                   return (
                     <div key={s.id} className="mb-4">
-                      <h3 className="mb-2 text-sm font-bold text-gray-700">
-                        {s.name} <span className="text-xs font-normal text-gray-400">{aff} ♥</span>
+                      <h3 className="mb-2 text-sm font-bold text-[#FAF4E8]">
+                        {s.name} <span className="text-xs font-normal text-[#FFB85C]">{aff} ♥</span>
                       </h3>
                       <div className="grid grid-cols-2 gap-3">
                         {items.map((g, i) => {
@@ -1247,18 +1472,20 @@ export default function DemoApp() {
                               type="button"
                               disabled={!isOpen}
                               onClick={() => setLightbox(g)}
-                              className="relative overflow-hidden rounded-2xl border border-gray-200 bg-white"
+                              className="relative overflow-hidden rounded-xl border border-white/15 bg-[#1A1622] active:scale-[0.98]"
                               style={{ aspectRatio: '3 / 4' }}
                             >
                               <img
                                 src={galleryPath(g.image)}
                                 alt={g.title}
-                                className={`h-full w-full object-cover ${isOpen ? '' : 'blur-md brightness-50'}`}
+                                className={`h-full w-full object-cover ${
+                                  isOpen ? '' : 'grayscale brightness-[0.22] contrast-75'
+                                }`}
                               />
-                              <div className="absolute inset-x-0 bottom-0 bg-black/45 px-2 py-1.5 text-left">
-                                <p className="truncate text-xs font-bold text-white">{g.title}</p>
+                              <div className="absolute inset-x-0 bottom-0 bg-[#14121A]/80 px-2 py-1.5 text-left">
+                                <p className="truncate text-xs font-bold text-[#FAF4E8]">{g.title}</p>
                                 {!isOpen && (
-                                  <p className="text-[10px] text-amber-300">
+                                  <p className="text-[10px] text-[#FFB85C]">
                                     🔒 Lv{i === 0 ? 2 : 4} · {UNLOCK_AT[i]} ♥ 解鎖
                                   </p>
                                 )}
@@ -1274,7 +1501,7 @@ export default function DemoApp() {
             ) : (
               <div className="space-y-3">
                 {filteredNotes.length === 0 ? (
-                  <div className="rounded-2xl border border-dashed border-amber-300 bg-white/80 p-6 text-center text-xs text-gray-500">
+                  <div className="rounded-xl border border-dashed border-[#FFB85C]/35 bg-[#1A1622]/90 p-6 text-center text-xs text-[#F8F4EC]/70">
                     仲未標記「⭐ 考前必睇」秘笈，取消篩選並撳卡片右上角收藏啦～
                   </div>
                 ) : (
@@ -1283,50 +1510,50 @@ export default function DemoApp() {
                     return (
                       <article
                         key={sheet.id}
-                        className="grid-paper relative rounded-xl border-2 border-amber-300 p-3 shadow"
+                        className="exam-paper relative rounded-xl p-3"
                       >
-                        <div className="mb-2 flex items-start justify-between gap-2">
+                        <div className="relative z-[1] mb-2 flex items-start justify-between gap-2">
                           <div className="min-w-0 flex-1">
-                            <h3 className="text-sm font-bold text-gray-800">
+                            <h3 className="text-sm font-bold text-[#18161F]">
                               <MathText text={sheet.title} />
                             </h3>
-                            <p className="text-[10px] text-gray-500">{sheet.subtitle}</p>
+                            <p className="text-[10px] text-[#57534E]">{sheet.subtitle}</p>
                           </div>
                           <button
                             type="button"
                             onClick={() => onToggleStar(sheet.id)}
                             aria-pressed={starred}
-                            className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold transition ${
+                            className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold transition active:scale-[0.98] ${
                               starred
-                                ? 'bg-amber-400 text-white shadow-xs'
-                                : 'border border-amber-300 bg-white/90 text-amber-700'
+                                ? 'bg-[#D97706] text-[#FAF4E8]'
+                                : 'border border-[#D97706]/40 bg-[#FAF4E8] text-[#92400E]'
                             }`}
                           >
                             {starred ? '⭐ 考前必睇' : '☆ 考前必睇'}
                           </button>
                         </div>
 
-                        <ul className="space-y-1.5">
+                        <ul className="relative z-[1] space-y-1.5">
                           {sheet.formulas.map(f => (
                             <li
                               key={f.label}
                               className="flex items-baseline gap-2 rounded bg-white/70 px-2 py-1"
                             >
-                              <span className="w-[46%] shrink-0 text-[11px] leading-tight text-gray-700">
+                              <span className="w-[46%] shrink-0 text-[11px] leading-tight text-[#292524]">
                                 <MathText text={f.label} />
                               </span>
-                              <span className="overflow-x-auto text-sm">
+                              <span className="overflow-x-auto text-sm text-[#18161F]">
                                 <MathText text={`$${f.latex}$`} className="hl-marker" />
                               </span>
                             </li>
                           ))}
                         </ul>
 
-                        <ul className="mt-2 space-y-1.5">
+                        <ul className="relative z-[1] mt-2 space-y-1.5">
                           {sheet.trapNotes.map((t, i) => (
                             <li
                               key={i}
-                              className="trap-sticky rounded-md px-2 py-1.5 text-[11px] leading-snug text-red-700"
+                              className="trap-sticky rounded-md px-2 py-1.5 text-[11px] leading-snug text-[#991B1B]"
                             >
                               <MathText text={t} />
                             </li>
@@ -1342,29 +1569,73 @@ export default function DemoApp() {
         </section>
       )}
 
-      {/* 底部導覽（第三個 tab：⚡ 快閃） */}
-      <nav className="flex h-14 shrink-0 items-stretch border-t border-gray-200 bg-white">
+      {/* 6. 底列 8%：#1A1622 深筆袋色，頂虛線縫邊，5 tabs 縮細 */}
+      <nav className="pencil-case-nav relative z-20 flex h-[56px] shrink-0 items-stretch px-1">
         {(
           [
-            ['study', '📖 溫習'],
-            ['gallery', `📸 圖鑑 (${totalUnlockedPhotos}/${totalActivePhotos})`],
-            ['rush', '⚡ 快閃'],
+            {
+              key: 'study',
+              testId: 'nav-tab-study',
+              icon: '📖',
+              label: '溫習',
+              active: screen === 'study',
+              onClick: () => onSwitchScreen('study'),
+            },
+            {
+              key: 'rush',
+              testId: 'nav-tab-rush',
+              icon: '⚡',
+              label: '快閃',
+              active: screen === 'rush',
+              onClick: () => onSwitchScreen('rush'),
+            },
+            {
+              key: 'gallery',
+              testId: 'nav-tab-gallery',
+              icon: '📸',
+              label: `相冊 ${totalUnlockedPhotos}/${totalActivePhotos}`,
+              active: screen === 'gallery' && galleryTab === 'photos',
+              onClick: () => onSwitchScreen('gallery', 'photos'),
+            },
+            {
+              key: 'notes',
+              testId: 'nav-tab-notes',
+              icon: '📝',
+              label: '秘笈',
+              active: screen === 'gallery' && galleryTab === 'notes',
+              onClick: () => onSwitchScreen('gallery', 'notes'),
+            },
+            {
+              key: 'tickets',
+              testId: 'nav-tab-tickets',
+              icon: '🎟',
+              label: `獎券×${profile.raffleTickets}`,
+              active: screen === 'tickets',
+              onClick: () => onSwitchScreen('tickets'),
+            },
           ] as const
-        ).map(([key, label]) => (
+        ).map(tab => (
           <button
-            key={key}
+            key={tab.key}
             type="button"
-            data-testid={`nav-tab-${key}`}
-            onClick={e => { e.stopPropagation(); onSwitchScreen(key); }}
-            className={`flex flex-1 flex-col items-center justify-center text-xs font-bold ${
-              screen === key
-                ? key === 'rush'
-                  ? 'text-rose-600'
-                  : 'text-amber-600'
-                : 'text-gray-400'
+            data-testid={tab.testId}
+            onClick={e => { e.stopPropagation(); tab.onClick(); }}
+            className={`relative flex flex-1 flex-col items-center justify-center gap-0.5 transition-transform active:scale-[0.98] ${
+              tab.active
+                ? tab.key === 'rush'
+                  ? 'text-[#FFB85C]'
+                  : 'text-[#FFB85C]'
+                : 'text-[#A097B3]'
             }`}
           >
-            {label}
+            {tab.active && (
+              <span
+                aria-hidden="true"
+                className="absolute top-0 h-[2px] w-7 rounded-full bg-[#FFB85C]"
+              />
+            )}
+            <span className="text-sm leading-none">{tab.icon}</span>
+            <span className="text-[10px] font-bold leading-none tracking-tight">{tab.label}</span>
           </button>
         ))}
       </nav>
@@ -1373,62 +1644,64 @@ export default function DemoApp() {
       {rushSummary && (
         <div
           data-testid="rush-summary"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0910]/85 p-6"
           onClick={e => e.stopPropagation()}
         >
           <div
-            className={`w-full max-w-xs rounded-3xl bg-white p-5 text-center shadow-2xl ${
-              rushSummary.isNewRecord ? 'pb-shake border-2 border-amber-400' : ''
+            className={`exam-paper w-full max-w-xs rounded-2xl p-5 text-center ${
+              rushSummary.isNewRecord ? 'pb-shake ring-2 ring-[#FFB85C]' : ''
             }`}
           >
-            {rushSummary.isNewRecord && (
-              <div
-                data-testid="rush-new-record"
-                className="mb-2 inline-block rounded-full bg-gradient-to-r from-amber-400 to-rose-500 px-3.5 py-1 text-xs font-black text-white shadow"
-              >
-                🏆 新紀錄
+            <div className="relative z-[1]">
+              {rushSummary.isNewRecord && (
+                <div
+                  data-testid="rush-new-record"
+                  className="mb-2 inline-block rounded-xs bg-[#E11D48] px-3 py-0.5 text-xs font-black text-[#FAF4E8]"
+                >
+                  🏆 新紀錄
+                </div>
+              )}
+              <h3 className="text-lg font-black text-[#18161F]">
+                {rushSummary.exitedEarly ? '⚡ 快閃提前結算' : '⚡ 30 秒快閃完結！'}
+              </h3>
+              <div className="mt-4 grid grid-cols-2 gap-2.5">
+                <div className="rounded-xl border border-emerald-700/20 bg-emerald-50/90 p-3">
+                  <p className="text-[11px] font-bold text-[#065F46]">本輪答對</p>
+                  <p data-testid="rush-summary-score" className="mt-0.5 text-2xl font-black text-[#064E3B]">
+                    {rushSummary.correctCount}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-amber-700/20 bg-amber-50/90 p-3">
+                  <p className="text-[11px] font-bold text-[#92400E]">最佳紀錄 PB</p>
+                  <p data-testid="rush-summary-pb" className="mt-0.5 text-2xl font-black text-[#78350F]">
+                    {rushSummary.bestPb}
+                  </p>
+                </div>
               </div>
-            )}
-            <h3 className="text-lg font-black text-gray-900">
-              {rushSummary.exitedEarly ? '⚡ 快閃提前結算' : '⚡ 30 秒快閃完結！'}
-            </h3>
-            <div className="mt-4 grid grid-cols-2 gap-2.5">
-              <div className="rounded-2xl bg-emerald-50 p-3">
-                <p className="text-[11px] font-bold text-emerald-600">本輪答對</p>
-                <p data-testid="rush-summary-score" className="mt-0.5 text-2xl font-black text-emerald-700">
-                  {rushSummary.correctCount}
-                </p>
+              <p className="mt-3 text-xs font-bold text-[#BE123C]">
+                已即時入帳 +{rushSummary.affectionEarned} ♥ 好感度
+              </p>
+              <div className="mt-4 flex gap-2">
+                <button
+                  type="button"
+                  data-testid="rush-retry-btn"
+                  onClick={startRushRound}
+                  className="flex-1 rounded-xl bg-[#1A1622] py-2.5 text-xs font-black text-[#FFB85C] shadow active:scale-[0.98]"
+                >
+                  ⚡ 再嚟一局
+                </button>
+                <button
+                  type="button"
+                  data-testid="rush-close-btn"
+                  onClick={() => {
+                    setRushSummary(null);
+                    if (screen === 'rush') setScreen('study');
+                  }}
+                  className="flex-1 rounded-xl border border-[#18161F]/20 bg-white/80 py-2.5 text-xs font-bold text-[#18161F] active:scale-[0.98]"
+                >
+                  {screen === 'rush' ? '返回溫習' : '確定'}
+                </button>
               </div>
-              <div className="rounded-2xl bg-amber-50 p-3">
-                <p className="text-[11px] font-bold text-amber-600">最佳紀錄 PB</p>
-                <p data-testid="rush-summary-pb" className="mt-0.5 text-2xl font-black text-amber-700">
-                  {rushSummary.bestPb}
-                </p>
-              </div>
-            </div>
-            <p className="mt-3 text-xs font-bold text-rose-500">
-              已即時入帳 +{rushSummary.affectionEarned} ♥ 好感度
-            </p>
-            <div className="mt-4 flex gap-2">
-              <button
-                type="button"
-                data-testid="rush-retry-btn"
-                onClick={startRushRound}
-                className="flex-1 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 py-2.5 text-xs font-black text-white shadow"
-              >
-                ⚡ 再嚟一局
-              </button>
-              <button
-                type="button"
-                data-testid="rush-close-btn"
-                onClick={() => {
-                  setRushSummary(null);
-                  if (screen === 'rush') setScreen('study');
-                }}
-                className="flex-1 rounded-xl border border-gray-200 bg-gray-50 py-2.5 text-xs font-bold text-gray-700"
-              >
-                {screen === 'rush' ? '返回溫習' : '確定'}
-              </button>
             </div>
           </div>
         </div>
@@ -1450,22 +1723,40 @@ export default function DemoApp() {
 
       {/* 解鎖大圖 reveal */}
       {reveal && (
-        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/85 p-6" onClick={() => setReveal(null)}>
-          <p className="mb-3 text-sm font-bold text-amber-300">🎉 解鎖新生活照！</p>
-          <img src={galleryPath(reveal.image)} alt={reveal.title} className="max-h-[55%] w-auto rounded-2xl shadow-2xl" />
-          <h3 className="mt-4 text-base font-bold text-white">{reveal.title}</h3>
-          <p className="mt-2 max-w-xs text-center text-sm leading-relaxed text-amber-100">📖 {reveal.diary}</p>
-          <button type="button" className="mt-5 rounded-full bg-white/20 px-6 py-2 text-sm text-white" onClick={() => setReveal(null)}>收埋</button>
+        <div
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0B0910]/90 p-6"
+          onClick={() => setReveal(null)}
+        >
+          <p className="mb-3 text-sm font-bold text-[#FFB85C]">🎉 解鎖新生活照！</p>
+          <img src={galleryPath(reveal.image)} alt={reveal.title} className="max-h-[55%] w-auto rounded-xl border-4 border-[#FAF4E8] shadow-2xl" />
+          <h3 className="mt-4 text-base font-bold text-[#FAF4E8]">{reveal.title}</h3>
+          <p className="mt-2 max-w-xs text-center text-sm leading-relaxed text-[#F8F4EC]/85">📖 {reveal.diary}</p>
+          <button
+            type="button"
+            className="mt-5 rounded-full border border-[#FFB85C]/40 bg-[#1A1622] px-6 py-2 text-sm text-[#FAF4E8] active:scale-[0.98]"
+            onClick={() => setReveal(null)}
+          >
+            收埋
+          </button>
         </div>
       )}
 
       {/* 燈箱 */}
       {lightbox && (
-        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/85 p-6" onClick={() => setLightbox(null)}>
-          <img src={galleryPath(lightbox.image)} alt={lightbox.title} className="max-h-[55%] w-auto rounded-2xl" />
-          <h3 className="mt-4 text-base font-bold text-white">{lightbox.title}</h3>
-          <p className="mt-2 max-w-xs text-center text-sm leading-relaxed text-amber-100">📖 {lightbox.diary}</p>
-          <button type="button" className="mt-5 rounded-full bg-white/20 px-6 py-2 text-sm text-white" onClick={() => setLightbox(null)}>關閉</button>
+        <div
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0B0910]/90 p-6"
+          onClick={() => setLightbox(null)}
+        >
+          <img src={galleryPath(lightbox.image)} alt={lightbox.title} className="max-h-[55%] w-auto rounded-xl border-4 border-[#FAF4E8]" />
+          <h3 className="mt-4 text-base font-bold text-[#FAF4E8]">{lightbox.title}</h3>
+          <p className="mt-2 max-w-xs text-center text-sm leading-relaxed text-[#F8F4EC]/85">📖 {lightbox.diary}</p>
+          <button
+            type="button"
+            className="mt-5 rounded-full border border-[#FFB85C]/40 bg-[#1A1622] px-6 py-2 text-sm text-[#FAF4E8] active:scale-[0.98]"
+            onClick={() => setLightbox(null)}
+          >
+            關閉
+          </button>
         </div>
       )}
     </div>

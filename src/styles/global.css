@@ -7,7 +7,14 @@ html, body {
   overscroll-behavior: none;
 }
 
-/* ---- 好感度飄字 ---- */
+/* DemoApp 夜溫書房全域底色（不影響正式版 App.tsx） */
+html:has(.night-study-root),
+body:has(.night-study-root) {
+  background: #14121A;
+  color: #F8F4EC;
+}
+
+/* ---- 正式版沿用動畫（勿刪，避免影響 App.tsx / RemedialModal） ---- */
 @keyframes floatUp {
   0%   { opacity: 0; transform: translateY(8px) scale(0.8); }
   20%  { opacity: 1; transform: translateY(0) scale(1.05); }
@@ -15,7 +22,6 @@ html, body {
 }
 .affection-float { animation: floatUp 1.4s ease-out forwards; }
 
-/* ---- 亂撳震動 ---- */
 @keyframes shakeX {
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-6px); }
@@ -23,47 +29,46 @@ html, body {
 }
 .shake { animation: shakeX 0.3s ease-in-out 3; }
 
-/* ---- Bottom Sheet 滑出 ---- */
 @keyframes slideUpSheet {
   from { transform: translateY(100%); }
   to   { transform: translateY(0); }
 }
-.sheet-enter { animation: slideUpSheet 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.sheet-enter { animation: slideUpSheet 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-/* ---- Toast ---- */
 @keyframes toastIn {
-  from { opacity: 0; transform: translateY(-12px); }
+  from { opacity: 0; transform: translateY(-10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.toast-enter { animation: toastIn 0.3s ease-out forwards; }
+.toast-enter { animation: toastIn 0.26s ease-out forwards; }
 
-/* ---- 手寫秘笈：方格紙 ---- */
+/* ---- 手寫秘笈：方格紙（已移除 Comic Sans） ---- */
 .grid-paper {
-  background-color: #fffef7;
+  background-color: #FAF4E8;
   background-image:
-    linear-gradient(to right, rgba(59, 130, 246, 0.10) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(59, 130, 246, 0.10) 1px, transparent 1px);
+    linear-gradient(to right, rgba(24, 22, 31, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 22, 31, 0.05) 1px, transparent 1px);
   background-size: 22px 22px;
-  font-family: "Comic Sans MS", "Yuanti TC", "KaiTi", cursive, sans-serif;
+  font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", system-ui, sans-serif;
 }
 
 /* 螢光筆重點 */
 .hl-marker {
-  background: linear-gradient(104deg, rgba(250, 204, 21, 0.0) 0.9%, rgba(250, 204, 21, 0.65) 2.4%, rgba(250, 204, 21, 0.55) 96%, rgba(250, 204, 21, 0.0) 99%);
-  padding: 0 2px;
+  background: linear-gradient(100deg, transparent 2%, #FDE04788 6%, #FDE04770 94%, transparent 98%);
+  padding: 0 3px;
   border-radius: 2px;
 }
 
 /* 紅筆伏位便利貼 */
 .trap-sticky {
-  background: #fff1f0;
-  border: 1.5px solid #fca5a5;
-  box-shadow: 2px 3px 6px rgba(0,0,0,0.08);
-  transform: rotate(-0.6deg);
+  background: #FFF1F0;
+  border: 1.5px solid #FCA5A5;
+  box-shadow: 2px 3px 6px rgba(20, 18, 26, 0.14);
+  transform: rotate(-0.4deg);
 }
 
 /* KaTeX 溢出保護 */
 .katex-display { margin: 0.2em 0 !important; }
+.katex { font-size: 1.02em; }
 
 /* 剪影鎖定 */
 .silhouette {
@@ -71,9 +76,9 @@ html, body {
   opacity: 0.7;
 }
 
-/* 神秘突襲官（coming_soon 學姐黑影：以 active 立繪套用 brightness(0) contrast(1.2) 並裁出人物剪影輪廓） */
+/* 神秘突襲官：保留原 mask，加入 #6366F1A8 靛光 */
 .mystery-silhouette-wrap {
-  filter: drop-shadow(0 0 18px rgba(99, 102, 241, 0.35));
+  filter: drop-shadow(0 0 22px #6366F1A8);
 }
 .mystery-silhouette {
   filter: brightness(0) contrast(1.2);
@@ -88,29 +93,29 @@ html, body {
   mask-size: auto 92%;
 }
 
-/* 學姐輪換舞台淡入轉場 */
+/* 切學姐：淡入 scale(1.03→1) 320ms */
 @keyframes stageFadeIn {
-  from { opacity: 0; transform: scale(0.985); }
+  from { opacity: 0; transform: scale(1.03); }
   to   { opacity: 1; transform: scale(1); }
 }
 .stage-fade {
-  animation: stageFadeIn 0.35s ease-out;
+  animation: stageFadeIn 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* 立繪切換淡入 */
 @keyframes spriteFade {
-  from { opacity: 0.3; }
+  from { opacity: 0.45; }
   to   { opacity: 1; }
 }
 .sprite-img {
-  animation: spriteFade 0.25s ease-out;
+  animation: spriteFade 240ms ease-out;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: var(--sprite-pos, top center);
 }
 
-/* 超近景大頭立繪（如 yumi_happy）：柔焦全幅底圖 + 柔邊縮放主圖，避免五官／下巴被舞台裁切或遭氣泡遮擋 */
+/* 正式版 App.tsx 用超近景背景 */
 .sprite-closeup-bg {
   position: absolute;
   inset: 0;
@@ -122,56 +127,422 @@ html, body {
   transform: scale(1.18);
 }
 
+/* 夜溫書房超近景（無額外 blur，遵守 blur 只限頂列/氣泡兩處） */
+.sprite-closeup-night-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 184, 92, 0.16) 0%, #1C1726 52%, #14121A 100%);
+}
+
 .sprite-closeup-fg {
-  animation: spriteFade 0.25s ease-out;
+  animation: spriteFade 240ms ease-out;
   position: absolute;
   left: 50%;
-  top: 0;
+  top: 4%;
   transform: translateX(-50%);
-  width: 58%;
-  height: 86%;
+  width: 62%;
+  height: 90%;
   object-fit: cover;
   object-position: var(--sprite-pos, 50% 60%);
   -webkit-mask-image:
-    linear-gradient(90deg, transparent 0%, black 22%, black 78%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, black 18%, black 82%, transparent 100%),
     linear-gradient(180deg, black 82%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(90deg, transparent 0%, black 22%, black 78%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, black 18%, black 82%, transparent 100%),
     linear-gradient(180deg, black 82%, transparent 100%);
   mask-composite: intersect;
 }
 
-/* ---- ★7 雙姐亂入彈出 ---- */
+/* =========================================================
+   夜溫書房（Neon Visual Spec）核心樣式
+   ========================================================= */
+
+/* 景深書枱底層：純 radial-gradient 暖光斑（零 CSS blur） */
+.desk-bokeh-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.desk-bokeh-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+.desk-bokeh-orb--1 {
+  top: -40px;
+  right: -30px;
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(255, 184, 92, 0.16) 0%, rgba(255, 184, 92, 0.04) 48%, transparent 72%);
+}
+.desk-bokeh-orb--2 {
+  bottom: 110px;
+  left: -48px;
+  width: 190px;
+  height: 190px;
+  background: radial-gradient(circle, rgba(255, 196, 120, 0.11) 0%, rgba(255, 184, 92, 0.03) 50%, transparent 72%);
+}
+.desk-bokeh-orb--3 {
+  bottom: 36px;
+  right: -24px;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.09) 0%, rgba(99, 102, 241, 0.02) 52%, transparent 72%);
+}
+
+/* 1. 頂浮毛玻璃無框單行（blur 處 #1） */
+.night-top-hud {
+  background: linear-gradient(180deg, rgba(20, 18, 26, 0.72) 0%, rgba(20, 18, 26, 0.44) 100%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* 2. 舞台：45° 暖燈斜照 + 暗角 + 色溫緩變 + 連擊增亮 */
+.stage-warm-lamp {
+  background: radial-gradient(at 88% 8%, #FFB85C45, transparent 58%);
+  mix-blend-mode: soft-light;
+}
+.stage-warm-lamp-boost {
+  background: radial-gradient(at 88% 8%, #FFB85C80, transparent 62%);
+  mix-blend-mode: soft-light;
+  transition: opacity 320ms ease-out;
+}
+.stage-vignette {
+  box-shadow: inset 0 0 40px #14121AC8;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 18, 26, 0.36) 0%,
+    rgba(20, 18, 26, 0.02) 24%,
+    rgba(20, 18, 26, 0.04) 64%,
+    rgba(20, 18, 26, 0.88) 100%
+  );
+}
+.stage-temp-tint {
+  transition: opacity 320ms ease-out;
+  mix-blend-mode: multiply;
+}
+
+/* 3. IM 私訊風氣泡（blur 處 #2） */
+.im-bubble {
+  background: rgba(20, 18, 26, 0.72);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 184, 92, 0.44);
+  box-shadow: 0 6px 20px rgba(10, 8, 16, 0.45);
+}
+
+/* 4. 試卷米紙卡片：#FAF4E8 + feTurbulence 紙紋 (≤5%) + 橫格 (opacity ≤ 0.06) + -0.4deg 微斜 + 深影 */
+.exam-paper {
+  position: relative;
+  background-color: #FAF4E8;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 23px,
+    rgba(24, 22, 31, 0.055) 23px,
+    rgba(24, 22, 31, 0.055) 24px
+  );
+  color: #18161F;
+  transform: rotate(-0.4deg);
+  box-shadow:
+    0 12px 26px rgba(8, 6, 14, 0.56),
+    0 3px 8px rgba(8, 6, 14, 0.34);
+  border: 1px solid rgba(186, 168, 140, 0.42);
+}
+.exam-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.04;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+
+/* 【起手式拆解】斜切薄荷膠帶 -2deg */
+.mint-tape {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(110, 231, 183, 0.85);
+  color: #064E3B;
+  padding: 2px 10px 2px 8px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  clip-path: polygon(4% 0%, 96% 2%, 100% 94%, 1% 100%, 0% 52%);
+  transform: rotate(-2deg);
+  box-shadow: 0 1px 3px rgba(6, 78, 59, 0.16);
+}
+.sky-tape {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(125, 211, 252, 0.82);
+  color: #0C4A6E;
+  padding: 2px 10px 2px 8px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  clip-path: polygon(3% 2%, 98% 0%, 99% 96%, 0% 98%, 2% 46%);
+  transform: rotate(-1.5deg);
+  box-shadow: 0 1px 3px rgba(12, 74, 110, 0.14);
+}
+
+/* 押注印章風（2px double #E11D48） */
+.bet-stamp {
+  border: 2px double #E11D48;
+  color: #BE123C;
+  background: rgba(225, 29, 72, 0.06);
+  transform: rotate(-2.5deg);
+  transition: transform 120ms ease-out, opacity 160ms ease-out;
+}
+.bet-stamp--active {
+  background: rgba(225, 29, 72, 0.15);
+  color: #9F1239;
+  animation: betStampSlam 260ms cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+}
+.elim-stamp {
+  border: 2px double #4338CA;
+  color: #3730A3;
+  background: rgba(67, 56, 202, 0.06);
+  transform: rotate(1.5deg);
+  transition: transform 120ms ease-out, opacity 160ms ease-out;
+}
+.elim-stamp--active {
+  background: rgba(67, 56, 202, 0.15);
+  color: #312E81;
+  animation: betStampSlam 260ms cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+}
+
+@keyframes betStampSlam {
+  0%   { opacity: 0.45; transform: scale(1.7) rotate(-10deg); }
+  72%  { opacity: 1; transform: scale(0.95) rotate(-2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-2.5deg); }
+}
+
+/* 翻卷：舊卡左抽 + 新卡右落 260ms */
+@keyframes paperDrawOut {
+  from { opacity: 1; transform: translateX(0) rotate(-0.4deg); }
+  to   { opacity: 0; transform: translateX(-14px) rotate(-1.5deg); }
+}
+.paper-draw-out {
+  animation: paperDrawOut 240ms ease-in forwards;
+}
+@keyframes paperDropIn {
+  from { opacity: 0; transform: translateX(14px) rotate(0.4deg); }
+  to   { opacity: 1; transform: translateX(0) rotate(-0.4deg); }
+}
+.paper-drop-in {
+  animation: paperDropIn 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 5. 選項紙列 + 螢光筆掃過 + 答錯紅劃線 */
+.paper-option {
+  position: relative;
+  overflow: hidden;
+  background-color: #FAF4E8;
+  color: #18161F;
+  border: 1px solid rgba(186, 168, 140, 0.48);
+  box-shadow: 0 3px 10px rgba(8, 6, 14, 0.36);
+  transition: transform 100ms ease-out, opacity 160ms ease-out;
+}
+.paper-option:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* 螢光筆塗抹層（transform scaleX 0→1，200ms，僅動 transform） */
+.paper-option::before {
+  content: "";
+  position: absolute;
+  inset: 4px 6px;
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(100deg, transparent 2%, #FDE04788 6%, #FDE04770 94%, transparent 98%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.paper-option--highlight::before {
+  transform: scaleX(1);
+}
+
+/* 答錯紅劃線（transform scaleX 0→1，200ms；半透紅墨不遮字） */
+.paper-option::after {
+  content: "";
+  position: absolute;
+  left: 44px;
+  right: 16px;
+  top: 52%;
+  height: 2px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(90deg, rgba(225, 29, 72, 0.78), rgba(225, 29, 72, 0.52));
+  transform-origin: left center;
+  transform: translateY(-50%) rotate(-1.1deg) scaleX(0);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.paper-option--wrong::after {
+  transform: translateY(-50%) rotate(-1.1deg) scaleX(1);
+}
+
+/* 6. 底列深筆袋 + 頂虛線縫邊 */
+.pencil-case-nav {
+  background-color: #1A1622;
+  border-top: 1.5px dashed rgba(255, 184, 92, 0.28);
+  box-shadow: 0 -6px 18px rgba(8, 6, 14, 0.45);
+}
+
+/* 獎券側鋸齒票根風（radial-gradient） */
+.ticket-stub {
+  position: relative;
+  background:
+    radial-gradient(circle at 0 50%, #14121A 3.5px, transparent 4px) left center / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, #14121A 3.5px, transparent 4px) right center / 51% 100% no-repeat,
+    linear-gradient(135deg, #F59E0B 0%, #FFB85C 100%);
+  color: #1A1410;
+  border-radius: 4px;
+}
+.ticket-stub-card {
+  position: relative;
+  background:
+    radial-gradient(circle at 0 50%, #14121A 7px, transparent 7.5px) left center / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, #14121A 7px, transparent 7.5px) right center / 51% 100% no-repeat,
+    linear-gradient(135deg, #FAF4E8 0%, #F3E6CE 100%);
+  color: #18161F;
+  border-radius: 10px;
+  box-shadow: 0 8px 22px rgba(8, 6, 14, 0.5);
+}
+
+/* 快閃計時暖金軌 + 尾 5 秒紅呼吸 */
+.rush-gold-track {
+  background: linear-gradient(90deg, #F59E0B 0%, #FFB85C 65%, #FDE68A 100%);
+  box-shadow: 0 0 8px #FFB85C;
+}
+.rush-gold-track--danger {
+  background: linear-gradient(90deg, #E11D48 0%, #FB7185 65%, #FDA4AF 100%);
+  box-shadow: 0 0 10px #E11D48;
+}
+@keyframes rushLast5Breathe {
+  from { opacity: 0.12; }
+  to   { opacity: 0.46; }
+}
+.rush-last5-vignette {
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, transparent 48%, rgba(225, 29, 72, 0.65) 100%);
+  animation: rushLast5Breathe 350ms ease-in-out infinite alternate;
+}
+
+/* 暖塵飄粒子（答對微互動 ≤350ms，只動 transform/opacity） */
+@keyframes dustFloat {
+  0%   { opacity: 0; transform: translate(0, 6px) scale(0.5); }
+  35%  { opacity: 0.95; transform: translate(var(--dx, 4px), -8px) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx2, 8px), -26px) scale(0.35); }
+}
+.warm-dust {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(circle, #FFF3D1 0%, #FFB85C 70%, transparent 100%);
+  animation: dustFloat 350ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 好感度數字滾動（≤260ms，只動 transform/opacity） */
+@keyframes numRollIn {
+  from { opacity: 0; transform: translateY(70%); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.num-roll-in {
+  display: inline-block;
+  animation: numRollIn 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 夜溫書房好感度飄字（350ms 快速浮現） */
+@keyframes nightFloatPop {
+  0%   { opacity: 0; transform: translateY(8px) scale(0.85); }
+  45%  { opacity: 1; transform: translateY(-4px) scale(1.06); }
+  100% { opacity: 0.95; transform: translateY(-10px) scale(1); }
+}
+.night-affection-float {
+  animation: nightFloatPop 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* SPAM 鎖定微抖（280ms，只動 transform） */
+@keyframes spamJitter {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-4px); }
+  45%      { transform: translateX(4px); }
+  70%      { transform: translateX(-2px); }
+  85%      { transform: translateX(2px); }
+}
+.spam-jitter {
+  animation: spamJitter 280ms ease-in-out;
+}
+
+/* ★7 雙姐亂入拍立得：右側彈簧滑入 cubic-bezier(.34,1.56,.64,1) */
 @keyframes intruderPop {
-  0%   { opacity: 0; transform: translate(18px, 12px) scale(0.88); }
-  70%  { opacity: 1; transform: translate(-2px, -2px) scale(1.02); }
-  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+  0%   { opacity: 0; transform: translateX(42px) rotate(6deg) scale(0.9); }
+  100% { opacity: 1; transform: translateX(0) rotate(1.2deg) scale(1); }
 }
 .intruder-enter {
-  animation: intruderPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: intruderPop 320ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
-/* ---- ★3 狂熱快閃最後 5 秒輕微震屏 ---- */
+/* ★3 狂熱快閃最後 5 秒輕微震屏 */
 @keyframes rushJitter {
   0%, 100% { transform: translate(0, 0); }
-  25%      { transform: translate(-2px, 1px); }
-  50%      { transform: translate(2px, -1px); }
-  75%      { transform: translate(-1px, -1px); }
+  25%      { transform: translate(-1.5px, 1px); }
+  50%      { transform: translate(1.5px, -1px); }
+  75%      { transform: translate(-1px, -0.5px); }
 }
 .rush-shake {
-  animation: rushJitter 0.22s ease-in-out infinite;
+  animation: rushJitter 240ms ease-in-out infinite;
 }
 
-/* ---- ★3 破 PB 新紀錄震屏 ---- */
+/* ★3 破 PB 新紀錄震屏（≤350ms） */
 @keyframes pbBoom {
   0%, 100% { transform: translate(0, 0) scale(1); }
-  15%      { transform: translate(-5px, -3px) scale(1.02); }
-  30%      { transform: translate(5px, 2px) scale(0.99); }
-  45%      { transform: translate(-4px, 2px) scale(1.01); }
-  60%      { transform: translate(4px, -2px) scale(1); }
-  75%      { transform: translate(-2px, 1px) scale(1); }
+  25%      { transform: translate(-3px, -2px) scale(1.02); }
+  50%      { transform: translate(3px, 1px) scale(0.99); }
+  75%      { transform: translate(-2px, 1px) scale(1.01); }
 }
 .pb-shake {
-  animation: pbBoom 0.55s ease-out 2;
+  animation: pbBoom 340ms ease-out;
+}
+
+/* 尊重系統減少動態偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .stage-fade,
+  .sprite-img,
+  .sprite-closeup-fg,
+  .intruder-enter,
+  .bet-stamp--active,
+  .elim-stamp--active,
+  .paper-draw-out,
+  .paper-drop-in,
+  .warm-dust,
+  .num-roll-in,
+  .night-affection-float,
+  .spam-jitter,
+  .rush-shake,
+  .rush-last5-vignette,
+  .pb-shake,
+  .toast-enter,
+  .sheet-enter {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .paper-option::before,
+  .paper-option::after,
+  .stage-warm-lamp-boost,
+  .stage-temp-tint,
+  .bet-stamp,
+  .elim-stamp,
+  .paper-option {
+    transition-duration: 0.01ms !important;
+  }
 }

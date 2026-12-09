@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import MathText from './MathText';
+import RollingNumber from './RollingNumber';
 import { spritePath, spriteObjectPosition, type Senpai } from '../lib/gameData';
 
 export interface RushQuestion {
@@ -29,6 +30,8 @@ interface RushModeProps {
 export const RUSH_DURATION_MS = 30_000;
 export const RUSH_AFFECTION_PER_HIT = 2;
 
+const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
+
 function pickRandomQuestion(
   questions: RushQuestion[],
   prevId?: string
@@ -46,7 +49,7 @@ function pickRandomQuestion(
   return { q, opts };
 }
 
-/** ★3 狂熱快閃：30 秒連續出題、+2 好感即時入帳、頂部紅→黃計時條、最後 5 秒震屏 */
+/** ★3 狂熱快閃：30 秒連續出題、+2 好感即時入帳、暖金計時軌、最後 5 秒紅呼吸震屏 */
 export default function RushMode({
   runId,
   questions,
@@ -144,71 +147,76 @@ export default function RushMode({
   const isLastFive = active && timeLeftMs > 0 && timeLeftMs <= 5000;
   const isMystery = senpai.status === 'coming_soon';
   const spriteMood = flash?.isCorrect ? 'AMAZED_COMBO' : 'DEFAULT';
-  const stageBg = isMystery
-    ? 'linear-gradient(180deg, #E0E7FF 0%, #EDE9FE 52%, #fdf8f3 100%)'
-    : `linear-gradient(180deg, ${senpai.badgeBg ?? '#FEF3C7'} 0%, #fdf8f3 100%)`;
 
   return (
     <div
       data-testid="rush-mode"
-      className={`flex min-h-0 flex-1 flex-col overflow-hidden ${isLastFive ? 'rush-shake' : ''}`}
+      className={`relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden ${isLastFive ? 'rush-shake' : ''}`}
     >
-      {/* 頂部計時條：紅→黃漸變 */}
-      <div className="h-2.5 w-full shrink-0 overflow-hidden bg-gray-200">
+      {/* 最後 5 秒紅呼吸外框光暈 */}
+      {isLastFive && <div aria-hidden="true" className="rush-last5-vignette absolute inset-0 z-30" />}
+
+      {/* 頂部暖金計時軌（0 0 8px #FFB85C） */}
+      <div className="relative z-20 h-2 w-full shrink-0 overflow-hidden bg-[#241E30]">
         <div
           data-testid="rush-timer-bar"
-          className="h-full bg-gradient-to-r from-rose-600 via-orange-500 to-amber-300 transition-[width] duration-75 ease-linear"
+          className={`h-full transition-[width] duration-75 ease-linear ${
+            isLastFive ? 'rush-gold-track--danger' : 'rush-gold-track'
+          }`}
           style={{ width: `${pct}%` }}
         />
       </div>
 
-      {/* 快閃狀態列 */}
-      <header className="flex h-12 shrink-0 items-center justify-between gap-2 px-3">
-        <div className="flex items-center gap-1.5">
-          <span
-            data-testid="rush-timer-text"
-            className={`rounded-full px-2.5 py-1 text-xs font-black tabular-nums shadow-xs ${
-              isLastFive
-                ? 'animate-pulse bg-rose-600 text-white'
-                : 'bg-white text-rose-600'
-            }`}
-          >
-            ⏱ {secText}s
-          </span>
-          <span
-            data-testid="rush-double-badge"
-            className={`rounded-full bg-gradient-to-r from-amber-500 to-rose-500 px-2 py-0.5 text-[11px] font-black text-white shadow-xs ${
-              isLastFive ? 'scale-105 animate-pulse' : ''
-            }`}
-          >
-            ⚡×2
-          </span>
-        </div>
+      {/* 舞台（含疊頂快閃毛玻璃單行狀態列） */}
+      <section className="relative h-[clamp(220px,36dvh,300px)] w-full shrink-0 overflow-hidden bg-[#14121A]">
+        {/* 疊頂毛玻璃單行狀態列 */}
+        <header className="night-top-hud absolute inset-x-0 top-0 z-20 flex h-10 items-center justify-between gap-2 px-3">
+          <div className="flex items-center gap-1.5">
+            <span
+              data-testid="rush-timer-text"
+              className={`text-xs font-black tabular-nums ${
+                isLastFive ? 'text-rose-400' : 'text-[#FFB85C]'
+              }`}
+            >
+              ⏱ {secText}s
+            </span>
+            <span
+              data-testid="rush-double-badge"
+              className={`rounded-sm border px-1.5 py-0.5 text-[10px] font-black leading-none ${
+                isLastFive
+                  ? 'border-rose-400/70 bg-rose-500/25 text-rose-200'
+                  : 'border-[#FFB85C]/50 bg-[#FFB85C]/15 text-[#FFD79A]'
+              }`}
+            >
+              ⚡×2
+            </span>
+            <span
+              data-testid="rush-senpai-badge"
+              className="truncate text-[11px] font-semibold text-[#F8F4EC]/85"
+            >
+              {isMystery ? `? ${senpai.name}` : senpai.name}·{turnQuestionCount + 1}/{questionsPerTurn}
+            </span>
+          </div>
 
-        <div className="flex items-center gap-1.5 text-xs font-bold">
-          <span data-testid="rush-score" className="rounded-full bg-emerald-50 px-2 py-1 text-emerald-700">
-            ✓ {correctCount}
-          </span>
-          <span className="rounded-full bg-amber-50 px-2 py-1 text-[11px] text-amber-700">
-            🏆 {pb}
-          </span>
-          <span className="rounded-full bg-rose-50 px-2 py-1 text-[10px] font-bold text-rose-500">
-            💞 {totalAffection}♥
-          </span>
-        </div>
-      </header>
+          <div className="flex shrink-0 items-center gap-2 text-[11px] font-bold">
+            <span data-testid="rush-score" className="text-emerald-300 tabular-nums">
+              ✓<RollingNumber value={correctCount} />
+            </span>
+            <span className="text-[#FFB85C] tabular-nums">🏆{pb}</span>
+            <span className="text-rose-300 tabular-nums">♥{totalAffection}</span>
+          </div>
+        </header>
 
-      {/* 精簡學姐應援舞台（跟隨每 2 題輪流考） */}
-      <section
-        className="relative min-h-[110px] flex-[1_1_22dvh] max-h-[24dvh] overflow-hidden rounded-t-3xl"
-        style={{ background: stageBg }}
-      >
         <div key={rotationKey} className="stage-fade absolute inset-0">
           {isMystery ? (
             <div className="mystery-silhouette-wrap absolute inset-0">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-300/40 blur-2xl"
+                className="pointer-events-none absolute left-1/2 top-1/2 h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full"
+                style={{
+                  background:
+                    'radial-gradient(circle, rgba(99,102,241,0.34) 0%, rgba(99,102,241,0.08) 52%, transparent 74%)',
+                }}
               />
               <img
                 src={silhouetteSrc}
@@ -226,78 +234,85 @@ export default function RushMode({
             />
           )}
         </div>
-        <div className="absolute left-3 top-2 z-10 flex items-center gap-1.5">
-          <span
-            data-testid="rush-senpai-badge"
-            className={`rounded-full px-2 py-0.5 text-[10px] font-black shadow-xs ${
-              isMystery ? 'bg-gray-900/85 text-amber-300' : 'bg-white/90 text-gray-800'
-            }`}
-          >
-            {isMystery ? `? 神秘突襲：${senpai.name}` : `👤 ${senpai.name} 學姐`} ({turnQuestionCount + 1}/{questionsPerTurn})
-          </span>
-          <span className="rounded-full bg-white/85 px-1.5 py-0.5 text-[10px] font-bold text-rose-500 shadow-xs">
-            {affection} ♥
-          </span>
+
+        {/* 暖光斜照 + 暗角 */}
+        <div aria-hidden="true" className="stage-warm-lamp pointer-events-none absolute inset-0 z-[2]" />
+        <div aria-hidden="true" className="stage-vignette pointer-events-none absolute inset-0 z-[3]" />
+
+        {/* IM 私訊風快閃應援氣泡 */}
+        <div className="pointer-events-none absolute inset-x-3 bottom-4 z-10">
+          <div className="im-bubble flex items-end justify-between gap-2 rounded-2xl rounded-bl-sm px-3 py-1.5">
+            <p className="line-clamp-2 text-[11px] font-medium leading-snug text-[#F8F4EC]">
+              {isLastFive
+                ? `🔥 最後 5 秒衝刺！${senpai.name} 幫你打氣！`
+                : isMystery
+                  ? `🕶️ 神秘突襲官 ${senpai.name} 出題！答完 2 題送 🎁 獎券！`
+                  : `⚡ 狂熱快閃：答啱即刻 +${RUSH_AFFECTION_PER_HIT}♥，目前 ${affection}♥`}
+            </p>
+            <span className="shrink-0 text-[9px] tabular-nums text-[#FFB85C]/80">23:47 ✓✓</span>
+          </div>
         </div>
-        <div className="absolute inset-x-3 bottom-1.5 z-10 flex items-center justify-between rounded-2xl bg-white/90 px-3 py-1.5 shadow backdrop-blur-xs">
-          <p className="text-xs font-bold text-gray-800">
-            {isLastFive
-              ? `🔥 最後 5 秒衝刺！${senpai.name} 幫你打氣！`
-              : isMystery
-                ? `🕶️ 神秘突襲官 ${senpai.name} 出題！答完 2 題送 🎁 獎券！`
-                : `⚡ 狂熱快閃：答啱即刻 +${RUSH_AFFECTION_PER_HIT}♥，每 2 題換學姐！`}
-          </p>
-        </div>
+
         {floatHit !== null && (
           <span
             key={floatHit}
-            className="affection-float absolute right-4 top-3 text-base font-black text-rose-500"
+            className="night-affection-float absolute right-4 top-12 z-20 text-sm font-black text-[#FFB85C] drop-shadow"
           >
             +{RUSH_AFFECTION_PER_HIT} ♥ ⚡×2
           </span>
         )}
       </section>
 
-      {/* 題目卡 */}
-      <section className="flex max-h-[30%] min-h-0 shrink-0 flex-col px-3 py-2">
-        <div className="flex min-h-[82px] max-h-full flex-col overflow-hidden rounded-2xl border-2 border-amber-300 bg-white p-3 shadow">
-          <div className="mb-1 flex shrink-0 items-center justify-between">
-            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-black text-amber-700">
+      {/* 題目試卷（-mt-3 壓上舞台） */}
+      <section className="relative z-10 -mt-3 flex min-h-0 flex-[1_1_28%] flex-col overflow-hidden px-3 pb-1 pt-0.5">
+        <div className="exam-paper flex min-h-[80px] flex-1 flex-col overflow-hidden rounded-xl px-3.5 py-2.5">
+          <div className="relative z-[1] mb-1 flex shrink-0 items-center justify-between">
+            <span className="text-[10px] font-extrabold tracking-wide text-[#92400E]">
               ⚡ 快閃速答 · {roundItem.q.id}
             </span>
-            <span className="text-[10px] font-bold text-gray-400">無 SPAM 限制</span>
+            <span className="text-[10px] font-semibold text-[#57534E]">無 SPAM 限制</span>
           </div>
-          <div className="min-h-0 flex-1 overflow-x-auto overflow-y-auto text-[15px] leading-relaxed text-gray-900">
+          <div className="relative z-[1] min-h-0 flex-1 overflow-x-auto overflow-y-auto text-[15px] leading-relaxed text-[#18161F]">
             <MathText text={roundItem.q.stem} />
           </div>
         </div>
       </section>
 
-      {/* 選項區 */}
-      <section className="flex min-h-0 flex-[1_0_auto] flex-col justify-center px-3 pb-2 pt-0.5">
-        <div className="grid grid-cols-1 gap-2">
-          {roundItem.opts.map(o => {
-            const isPicked = flash?.optId === o.id;
-            const cls = isPicked
-              ? o.isCorrect
-                ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
-                : 'border-rose-400 bg-rose-50 text-rose-600'
-              : 'border-gray-200 bg-white text-gray-800 shadow-xs';
-            return (
-              <button
-                key={o.id}
-                type="button"
-                data-testid="rush-option"
-                data-correct={o.isCorrect ? 'true' : 'false'}
-                disabled={!active || !!flash}
-                onClick={() => handleAnswer(o.id)}
-                className={`flex min-h-[48px] max-h-[64px] items-center justify-center overflow-auto rounded-xl border-2 px-3 py-2.5 text-center text-base font-bold leading-tight transition active:scale-97 ${cls}`}
+      {/* 3 條紙列選項 */}
+      <section className="relative z-10 flex min-h-0 flex-[1_1_28%] flex-col justify-center gap-2 overflow-hidden px-3 pb-2 pt-1">
+        {roundItem.opts.map((o, idx) => {
+          const isPicked = flash?.optId === o.id;
+          const isRight = isPicked && o.isCorrect;
+          const isWrong = isPicked && !o.isCorrect;
+          return (
+            <button
+              key={o.id}
+              type="button"
+              data-testid="rush-option"
+              data-correct={o.isCorrect ? 'true' : 'false'}
+              disabled={!active || !!flash}
+              onClick={() => handleAnswer(o.id)}
+              className={`paper-option flex min-h-[44px] max-h-[58px] flex-1 items-center gap-2.5 rounded-lg px-3 py-1.5 text-left ${
+                isRight ? 'paper-option--highlight border-[#059669]/60' : ''
+              } ${isWrong ? 'paper-option--wrong border-[#E11D48]/60' : ''}`}
+            >
+              <span
+                className={`relative z-[1] flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-[1.5px] text-xs font-extrabold ${
+                  isRight
+                    ? 'border-[#059669] bg-[#059669] text-[#FAF4E8]'
+                    : isWrong
+                      ? 'border-[#E11D48] text-[#E11D48]'
+                      : 'border-[#18161F]/55 text-[#18161F]'
+                }`}
               >
+                {OPTION_LETTERS[idx] ?? idx + 1}
+              </span>
+              <div className="relative z-[1] min-w-0 flex-1 overflow-x-auto text-[15px] font-semibold leading-tight text-[#18161F]">
                 <MathText text={o.text} />
-              </button>
-            );
-          })}
-        </div>
+              </div>
+            </button>
+          );
+        })}
       </section>
     </div>
   );

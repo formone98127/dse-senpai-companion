@@ -1,0 +1,235 @@
+{
+  "knowledgeNode": {
+    "nodeId": "MATH_QUAD_03",
+    "topic": "Quadratic Equations",
+    "name": "判別式 (Discriminant) 求未知數範圍",
+    "prerequisites": [
+      "MATH_INEQ_01"
+    ],
+    "remedialMedia": {
+      "videoId": "vid_quad_delta_45s",
+      "videoTitle": "45秒視覺拆解：點解冇實根就係 Δ < 0？",
+      "videoUrl": "/assets/videos/quad_delta_45s.mp4",
+      "cheatSheetId": "note_quad_delta_01"
+    }
+  },
+  "questions": [
+    {
+      "qId": "Q_QUAD_03_T3_01",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "若二次方程 $x^2 - 6x + (2k - 1) = 0$ **沒有實根**，求 $k$ 的取值範圍。",
+      "hint": "先寫出 $a=1, b=-6, c=2k-1$，再列 $\\Delta < 0$，留意乘除負數要轉方向！",
+      "subSteps": [
+        "Q_QUAD_03_T2_S1",
+        "Q_QUAD_03_T2_S2"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$k > 5$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$k < 5$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_FLIP_SIGN"
+        },
+        {
+          "id": "C",
+          "text": "$k > 4$",
+          "isCorrect": false,
+          "trapTag": "BRACKET_SIGN_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "$k \\ge 5$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T3_02",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "若二次方程 $2x^2 + 4x - (k - 3) = 0$ 有**兩個相異實根**，求 $k$ 的取值範圍。",
+      "hint": "兩個相異實根即 $\\Delta > 0$，注意 $c = -(k - 3) = -k + 3$ 嘅正負號！",
+      "subSteps": [
+        "Q_QUAD_03_T2_S1",
+        "Q_QUAD_03_T2_S2"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "text": "$k > 1$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$k < 1$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_FLIP_SIGN"
+        },
+        {
+          "id": "C",
+          "text": "$k > 5$",
+          "isCorrect": false,
+          "trapTag": "BRACKET_SIGN_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "$k \\ge 1$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T2_S1",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 2,
+      "parentQId": "Q_QUAD_03_T3_01",
+      "expectedTimeSec": 15,
+      "stem": "【起手式拆解 1/2】見到題目關鍵字「**沒有實根 (no real roots)**」，第一步應該列邊條判別式？",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\Delta < 0$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$\\Delta \\le 0$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        },
+        {
+          "id": "C",
+          "text": "$\\Delta > 0$",
+          "isCorrect": false,
+          "trapTag": "WRONG_DELTA_SIGN"
+        },
+        {
+          "id": "D",
+          "text": "$\\Delta = 0$",
+          "isCorrect": false,
+          "trapTag": "WRONG_DELTA_SIGN"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T2_S2",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 2,
+      "parentQId": "Q_QUAD_03_T3_01",
+      "expectedTimeSec": 25,
+      "stem": "【起手式拆解 2/2】將 $a=1, b=-6, c=(2k-1)$ 代入 $\\Delta = b^2 - 4ac$，邊個展開式係正確？",
+      "options": [
+        {
+          "id": "A",
+          "text": "$36 - 8k + 4$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$36 - 8k - 4$",
+          "isCorrect": false,
+          "trapTag": "BRACKET_SIGN_ERROR"
+        },
+        {
+          "id": "C",
+          "text": "$-36 - 8k + 4$",
+          "isCorrect": false,
+          "trapTag": "NEGATIVE_SQUARE_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "$36 - 4k + 1$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_MULTIPLY_4"
+        }
+      ]
+    },
+    {
+      "qId": "Q_QUAD_03_T1_01",
+      "nodeId": "MATH_QUAD_03",
+      "tier": 1,
+      "expectedTimeSec": 10,
+      "stem": "【概念確認】啱啱段動畫講過：如果拋物線同 $x$ 軸完全唔相交（沒有實根），佢嘅判別式 $\\Delta$ 一定係？",
+      "options": [
+        {
+          "id": "A",
+          "text": "細過 0 ($\\Delta < 0$)",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "等於 0 ($\\Delta = 0$)",
+          "isCorrect": false,
+          "trapTag": "WRONG_DELTA_SIGN"
+        },
+        {
+          "id": "C",
+          "text": "大過 0 ($\\Delta > 0$)",
+          "isCorrect": false,
+          "trapTag": "WRONG_DELTA_SIGN"
+        }
+      ]
+    }
+  ],
+  "cheatSheets": [
+    {
+      "id": "note_quad_delta_01",
+      "nodeId": "MATH_QUAD_03",
+      "title": "二次方程判別式 Δ 30秒必背公式卡",
+      "subtitle": "Quadratic Discriminant & Nature of Roots",
+      "formulas": [
+        {
+          "label": "判別式定義",
+          "latex": "\\Delta = b^2 - 4ac"
+        },
+        {
+          "label": "兩個相異實根 (2 distinct real roots)",
+          "latex": "\\Delta > 0"
+        },
+        {
+          "label": "一個重複實根 / 兩相等實根 (1 double real root)",
+          "latex": "\\Delta = 0"
+        },
+        {
+          "label": "沒有實根 (No real roots)",
+          "latex": "\\Delta < 0"
+        },
+        {
+          "label": "有實根 (Real roots — 最陰濕字眼！)",
+          "latex": "\\Delta \\ge 0"
+        }
+      ],
+      "trapNotes": [
+        "🚨 除以負數（如 $-8k < -40$）兩邊必須轉不等號方向（變 $k > 5$）！",
+        "🚨 $c$ 係多項式（如 $2k-1$）代入 $-4ac$ 時，一定要加括號：$-4(1)(2k-1) = -8k + 4$！"
+      ]
+    },
+    {
+      "id": "note_quad_delta_02",
+      "nodeId": "MATH_QUAD_03",
+      "title": "考評局 5 大高頻判別式陰濕伏位便利貼",
+      "subtitle": "HKEAA Top Traps Checklist",
+      "formulas": [
+        {
+          "label": "先化簡成標準式 ax² + bx + c = 0",
+          "latex": "x^2 - 6x + 2k = 1 \\implies c = 2k - 1"
+        }
+      ],
+      "trapNotes": [
+        "1. 右邊唔係 0 唔好直接抽 a, b, c！一定要移項變 = 0 先！",
+        "2. 見到「有實根 (has real roots)」冇寫「相異」，記得係 Δ ≥ 0 唔係 Δ > 0！",
+        "3. 負數平方 (-6)² = +36，撳機唔打括號會變 -36！"
+      ]
+    }
+  ]
+}

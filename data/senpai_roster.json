@@ -1,0 +1,182 @@
+{
+  "senpais": [
+    {
+      "id": "senpai_gentle_yumi",
+      "number": "01",
+      "name": "Yumi",
+      "title": "溫柔補底型學姐",
+      "status": "active",
+      "themeColor": "#F59E0B",
+      "badgeBg": "#FEF3C7",
+      "personality": "親切鄰家大姐姐，米白色針織衫、暖啡色長直髮，常駐自修室或木系 Cafe。",
+      "specialty": "概念拆解、基礎重溫。適合底子較弱、對數學有恐懼感的考生。",
+      "catchphrase": "唔緊要，我哋拆細一步一步嚟，你一定做到。",
+      "sprites": {
+        "DEFAULT": "/assets/sprites/yumi_default.webp",
+        "HAPPY_SMILE": "/assets/sprites/yumi_happy.webp",
+        "AMAZED_COMBO": "/assets/sprites/yumi_amazed.webp",
+        "TEASING_TRAP": "/assets/sprites/yumi_teasing.webp",
+        "WORRIED_BREAK": "/assets/sprites/yumi_worried.webp",
+        "ANNOYED_SPAM": "/assets/sprites/yumi_teasing.webp",
+        "ENCOURAGING_VID": "/assets/sprites/yumi_worried.webp",
+        "RELIEVED_SMILE": "/assets/sprites/yumi_happy.webp"
+      },
+      "unlockables": [
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 50,
+          "gallery": {
+            "id": "gal_yumi_01",
+            "title": "放學後的手搖珍珠奶茶",
+            "image": "/assets/gallery/yumi_01.webp",
+            "diary": "今日見你做判別式越做越順手，特登買多杯少甜珍奶獎勵你！繼續加油呀～"
+          },
+          "cheatSheetId": "note_quad_delta_01"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 300,
+          "gallery": {
+            "id": "gal_yumi_02",
+            "title": "木系 Cafe 的午後自習",
+            "image": "/assets/gallery/yumi_02.webp",
+            "diary": "搵到間好靜嘅樓上 Cafe，陽光晒落張數學筆記度好舒服，下次一齊嚟溫書？"
+          },
+          "cheatSheetId": "note_quad_delta_02"
+        }
+      ]
+    },
+    {
+      "id": "senpai_strict_chloe",
+      "number": "02",
+      "name": "Chloe",
+      "title": "毒舌學霸型學姐",
+      "status": "active",
+      "themeColor": "#6366F1",
+      "badgeBg": "#E0E7FF",
+      "personality": "高冷傲嬌 5** 狀元，白恤衫配金絲眼鏡，眼神銳利，對粗心大意零容忍。",
+      "specialty": "Section B 難題、捉考評局伏位。適合目標 5* / 5**、需要鞭策的學生。",
+      "catchphrase": "又中考評局個伏？呢分你都送俾佢，真係激死我。",
+      "sprites": {
+        "DEFAULT": "/assets/sprites/chloe_default.webp",
+        "HAPPY_SMILE": "/assets/sprites/chloe_happy.webp",
+        "AMAZED_COMBO": "/assets/sprites/chloe_amazed.webp",
+        "TEASING_TRAP": "/assets/sprites/chloe_teasing.webp",
+        "WORRIED_BREAK": "/assets/sprites/chloe_worried.webp",
+        "ANNOYED_SPAM": "/assets/sprites/chloe_teasing.webp",
+        "ENCOURAGING_VID": "/assets/sprites/chloe_worried.webp",
+        "RELIEVED_SMILE": "/assets/sprites/chloe_happy.webp"
+      },
+      "unlockables": [
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 50,
+          "gallery": {
+            "id": "gal_chloe_01",
+            "title": "自修室深夜備戰",
+            "image": "/assets/gallery/chloe_01.webp",
+            "diary": "唔好以為答啱幾題就夠，我幫你圈晒近十年 Past Paper 最陰濕嘅伏位，睇熟佢。"
+          },
+          "cheatSheetId": "note_quad_delta_01"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 300,
+          "gallery": {
+            "id": "gal_chloe_02",
+            "title": "維港海旁的除眼鏡時刻",
+            "image": "/assets/gallery/chloe_02.webp",
+            "diary": "難得今日你冇犯低級錯誤，準你陪我喺海旁吹陣風休息十分鐘啦。"
+          },
+          "cheatSheetId": "note_quad_delta_02"
+        }
+      ]
+    },
+    {
+      "id": "senpai_speed_kiki",
+      "number": "03",
+      "name": "Kiki",
+      "title": "實戰秒殺型學姐",
+      "status": "active",
+      "themeColor": "#10B981",
+      "badgeBg": "#D1FAE5",
+      "personality": "爽朗效率派，衛衣配頭戴式耳機，手持計數機，最憎死計爛計。",
+      "specialty": "MC 秒殺技巧、計數機 Program、時間分配。適合臨急抱佛腳或做卷唔夠時間的學生。",
+      "catchphrase": "呢條仲列式？撳三下計數機十秒搞掂啦！",
+      "sprites": {
+        "DEFAULT": "/assets/sprites/kiki_default.webp",
+        "HAPPY_SMILE": "/assets/sprites/kiki_happy.webp",
+        "AMAZED_COMBO": "/assets/sprites/kiki_amazed.webp",
+        "TEASING_TRAP": "/assets/sprites/kiki_teasing.webp",
+        "WORRIED_BREAK": "/assets/sprites/kiki_worried.webp",
+        "ANNOYED_SPAM": "/assets/sprites/kiki_teasing.webp",
+        "ENCOURAGING_VID": "/assets/sprites/kiki_worried.webp",
+        "RELIEVED_SMILE": "/assets/sprites/kiki_happy.webp"
+      },
+      "unlockables": [
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 50,
+          "gallery": {
+            "id": "gal_kiki_01",
+            "title": "便利店深夜凍飲補給",
+            "image": "/assets/gallery/kiki_01.webp",
+            "diary": "做 MC 講求節奏同爆發力！飲啖凍汽水醒一醒神，下局目標全部 15 秒內秒殺！"
+          },
+          "cheatSheetId": "note_quad_delta_01"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 300,
+          "gallery": {
+            "id": "gal_kiki_02",
+            "title": "天台黃昏的耳機分享",
+            "image": "/assets/gallery/kiki_02.webp",
+            "diary": "你最近做題速度真係快咗好多，呢首我平時操卷聽開嘅 BGM 分一邊耳機俾你聽！"
+          },
+          "cheatSheetId": "note_quad_delta_02"
+        }
+      ]
+    },
+    {
+      "id": "senpai_night_mina",
+      "number": "04",
+      "name": "Mina",
+      "title": "深夜伴讀型學姐",
+      "status": "coming_soon",
+      "specialty": "番茄鐘靜音伴讀、考前減壓治癒"
+    },
+    {
+      "id": "senpai_visual_sora",
+      "number": "05",
+      "name": "Sora",
+      "title": "視覺圖解型學姐",
+      "status": "coming_soon",
+      "specialty": "幾何坐標、拋物線圖像視覺拆解"
+    },
+    {
+      "id": "senpai_system_rachel",
+      "number": "06",
+      "name": "Rachel",
+      "title": "系統整理型學姐",
+      "status": "coming_soon",
+      "specialty": "Anki 遺忘曲線精準排程、跨課題筆記整合"
+    },
+    {
+      "id": "senpai_hype_tasha",
+      "number": "07",
+      "name": "Tasha",
+      "title": "熱血打氣型學姐",
+      "status": "coming_soon",
+      "specialty": "連擊衝刺激勵、克服棄坑期"
+    },
+    {
+      "id": "senpai_mind_vivi",
+      "number": "08",
+      "name": "Vivi",
+      "title": "讀心術神秘型學姐",
+      "status": "coming_soon",
+      "specialty": "拆穿考評局字眼陷阱、Marker's Report 分析"
+    }
+  ]
+}

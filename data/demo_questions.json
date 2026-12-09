@@ -1,0 +1,104 @@
+{
+  "questions": [
+    {
+      "id": "D01",
+      "stem": "熱身題：$1 + 1 \\times 2 = \\ ?$",
+      "hint": "先乘後加呀～",
+      "options": [
+        { "id": "A", "text": "$3$", "isCorrect": true },
+        { "id": "B", "text": "$4$", "isCorrect": false },
+        { "id": "C", "text": "$2$", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D02",
+      "stem": "$(-6)^2$ 等於幾多？",
+      "hint": "負數自乘一定係正數！",
+      "options": [
+        { "id": "A", "text": "$+36$", "isCorrect": true },
+        { "id": "B", "text": "$-36$", "isCorrect": false },
+        { "id": "C", "text": "$0$", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D03",
+      "stem": "邊位學姐最鍾意請你飲珍珠奶茶？",
+      "hint": "佢成日喺木系 cafe 等你溫書～",
+      "options": [
+        { "id": "A", "text": "Yumi 學姐", "isCorrect": true },
+        { "id": "B", "text": "Chloe 學姐", "isCorrect": false },
+        { "id": "C", "text": "Kiki 學姐", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D04",
+      "stem": "拋物線同 $x$ 軸完全唔相交（沒有實根），判別式 $\\Delta$ 係？",
+      "hint": "冇根就細過零～",
+      "options": [
+        { "id": "A", "text": "$\\Delta < 0$", "isCorrect": true },
+        { "id": "B", "text": "$\\Delta = 0$", "isCorrect": false },
+        { "id": "C", "text": "$\\Delta > 0$", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D05",
+      "stem": "Chloe 學姐日日著邊隊色嘅恤衫？",
+      "hint": "好似自修室 dictator 咁企硬～",
+      "options": [
+        { "id": "A", "text": "白色", "isCorrect": true },
+        { "id": "B", "text": "綠色", "isCorrect": false },
+        { "id": "C", "text": "粉色", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D06",
+      "stem": "$0.5 + 0.25 = \\ ?$",
+      "hint": "當佢係 $\\frac{1}{2} + \\frac{1}{4}$ 就易計～",
+      "options": [
+        { "id": "A", "text": "$0.75$", "isCorrect": true },
+        { "id": "B", "text": "$0.7$", "isCorrect": false },
+        { "id": "C", "text": "$1$", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D07",
+      "stem": "Kiki 學姐話 MC 撳幾多下計數機就十秒搞掂？",
+      "hint": "佢把口成日掛住呢個數～",
+      "options": [
+        { "id": "A", "text": "三下", "isCorrect": true },
+        { "id": "B", "text": "十下", "isCorrect": false },
+        { "id": "C", "text": "三十下", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D08",
+      "stem": "$\\Delta = 0$ 嘅二次方程有幾多個實根？",
+      "hint": "兩個根啱啱好黐埋變一個～",
+      "options": [
+        { "id": "A", "text": "1 個（重根）", "isCorrect": true },
+        { "id": "B", "text": "2 個", "isCorrect": false },
+        { "id": "C", "text": "0 個", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D09",
+      "stem": "一打（dozen）即係幾多個？",
+      "hint": "蛋成日以打計～",
+      "options": [
+        { "id": "A", "text": "12", "isCorrect": true },
+        { "id": "B", "text": "10", "isCorrect": false },
+        { "id": "C", "text": "20", "isCorrect": false }
+      ]
+    },
+    {
+      "id": "D10",
+      "stem": "邊位學姐專門幫你捉考評局陰濕伏位？",
+      "hint": "5** 狀元，對粗心大意零容忍～",
+      "options": [
+        { "id": "A", "text": "Chloe 學姐", "isCorrect": true },
+        { "id": "B", "text": "Yumi 學姐", "isCorrect": false },
+        { "id": "C", "text": "Kiki 學姐", "isCorrect": false }
+      ]
+    }
+  ]
+}

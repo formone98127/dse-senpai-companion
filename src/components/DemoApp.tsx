@@ -1,7 +1,8 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import MathText from './MathText';
 import RemedialModal from './RemedialModal';
 import { activeSenpais, spritePath, galleryPath, getDialogue, pack, type GalleryUnlock } from '../lib/gameData';
+import { deterministicShuffle } from '../lib/shuffle';
 import type { SenpaiMood, EngineResult, Tier } from '../lib/engine';
 import demoJson from '../../data/demo_questions.json';
 
@@ -309,7 +310,10 @@ export default function DemoApp() {
   };
 
   const affPct = Math.min(100, (affection / UNLOCK_AT[1]) * 100);
-  const options = currentQ.options;
+  const options = useMemo(
+    () => deterministicShuffle(currentQ.options, currentQ.id),
+    [currentQ]
+  );
   const longOptions = options.some(o => o.text.replace(/\$/g, '').length > 10);
   const nextUnlock = UNLOCK_AT.find(th => affection < th);
 

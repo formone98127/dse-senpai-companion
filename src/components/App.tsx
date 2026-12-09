@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import MathText from './MathText';
 import RemedialModal from './RemedialModal';
 import SenpaisTab from './SenpaisTab';
@@ -16,6 +16,7 @@ import {
   type SenpaiMood,
 } from '../lib/engine';
 import { activeSenpais, getDialogue, pack, questionsByNode, spritePath } from '../lib/gameData';
+import { deterministicShuffle } from '../lib/shuffle';
 
 type Screen = 'study' | 'senpais' | 'collection';
 type Mode = 'T3' | 'T2_S1' | 'T2_S2' | 'T1';
@@ -260,7 +261,10 @@ export default function App() {
     : mode === 'T1'
       ? { text: '【概念確認】', cls: 'text-sky-600' }
       : { text: 'DSE 標準題', cls: 'text-gray-500' };
-  const options = currentQ?.options ?? [];
+  const options = useMemo(
+    () => (currentQ ? deterministicShuffle(currentQ.options, currentQ.qId) : []),
+    [currentQ]
+  );
   const longOptions = options.some(o => o.text.replace(/\$/g, '').length > 14);
   const affectionPct = nextTh ? Math.min(100, (progress.affection / nextTh.minAffection) * 100) : 100;
 

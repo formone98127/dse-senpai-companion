@@ -100,7 +100,7 @@
       "status": "active",
       "themeColor": "#10B981",
       "badgeBg": "#D1FAE5",
-      "personality": "爽朗效率派，衛衣配頭戴式耳機，手持計數機，最憎死計爛計。",
+      "personality": "爽朗效率派，綠色連帽衛衣，最憎死計爛計。",
       "specialty": "MC 秒殺技巧、計數機 Program、時間分配。適合臨急抱佛腳或做卷唔夠時間的學生。",
       "catchphrase": "呢條仲列式？撳三下計數機十秒搞掂啦！",
       "sprites": {
@@ -130,9 +130,9 @@
           "requiredAffection": 300,
           "gallery": {
             "id": "gal_kiki_02",
-            "title": "天台黃昏的耳機分享",
+            "title": "天台黃昏的城市散步",
             "image": "/assets/gallery/kiki_02.webp",
-            "diary": "你最近做題速度真係快咗好多，呢首我平時操卷聽開嘅 BGM 分一邊耳機俾你聽！"
+            "diary": "你最近做題速度快咗好多，上嚟天台吹下風、睇下個城市，當係獎勵自己啦。"
           },
           "cheatSheetId": "note_quad_delta_02"
         }

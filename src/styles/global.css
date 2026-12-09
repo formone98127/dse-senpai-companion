@@ -76,4 +76,42 @@ html, body {
   from { opacity: 0.3; }
   to   { opacity: 1; }
 }
-.sprite-img { animation: spriteFade 0.25s ease-out; object-fit: contain; }
+.sprite-img {
+  animation: spriteFade 0.25s ease-out;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--sprite-pos, top center);
+}
+
+/* 超近景大頭立繪（如 yumi_happy）：柔焦全幅底圖 + 柔邊縮放主圖，避免五官／下巴被舞台裁切或遭氣泡遮擋 */
+.sprite-closeup-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--sprite-pos, 50% 60%);
+  filter: blur(22px) brightness(0.96) saturate(1.05);
+  transform: scale(1.18);
+}
+
+.sprite-closeup-fg {
+  animation: spriteFade 0.25s ease-out;
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 58%;
+  height: 86%;
+  object-fit: cover;
+  object-position: var(--sprite-pos, 50% 60%);
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, black 22%, black 78%, transparent 100%),
+    linear-gradient(180deg, black 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, black 22%, black 78%, transparent 100%),
+    linear-gradient(180deg, black 82%, transparent 100%);
+  mask-composite: intersect;
+}

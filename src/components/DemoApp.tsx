@@ -1,7 +1,16 @@
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import MathText from './MathText';
 import RemedialModal from './RemedialModal';
-import { activeSenpais, spritePath, galleryPath, getDialogue, pack, type GalleryUnlock } from '../lib/gameData';
+import {
+  activeSenpais,
+  spritePath,
+  spriteObjectPosition,
+  isCloseupSprite,
+  galleryPath,
+  getDialogue,
+  pack,
+  type GalleryUnlock,
+} from '../lib/gameData';
 import { deterministicShuffle } from '../lib/shuffle';
 import type { SenpaiMood, EngineResult, Tier } from '../lib/engine';
 import demoJson from '../../data/demo_questions.json';
@@ -409,14 +418,40 @@ export default function DemoApp() {
               className="relative h-[34%] min-h-0 overflow-hidden rounded-t-3xl"
               style={{ background: `linear-gradient(180deg, ${senpai.badgeBg ?? '#FEF3C7'} 0%, #fdf8f3 100%)` }}
             >
-              <img
-                key={`${senpai.id}-${currentMood}`}
-                src={spritePath(senpai, currentMood)}
-                alt={senpai.name}
-                className="sprite-img absolute inset-0 mx-auto h-full py-1"
-              />
-              <div className={`absolute inset-x-3 bottom-2 rounded-2xl bg-white/92 px-3.5 py-2 shadow ${feedback?.isSpam ? 'shake' : ''}`}>
-                <p className="text-[13px] leading-snug text-gray-800">
+              {(() => {
+                const src = spritePath(senpai, currentMood);
+                const pos = spriteObjectPosition(senpai.id, currentMood);
+                const closeup = isCloseupSprite(senpai.id, currentMood);
+                return closeup ? (
+                  <>
+                    <img
+                      key={`${senpai.id}-${currentMood}-bg`}
+                      src={src}
+                      alt=""
+                      aria-hidden="true"
+                      className="sprite-closeup-bg"
+                      style={{ objectPosition: pos }}
+                    />
+                    <img
+                      key={`${senpai.id}-${currentMood}`}
+                      src={src}
+                      alt={senpai.name}
+                      className="sprite-closeup-fg"
+                      style={{ objectPosition: pos }}
+                    />
+                  </>
+                ) : (
+                  <img
+                    key={`${senpai.id}-${currentMood}`}
+                    src={src}
+                    alt={senpai.name}
+                    className="sprite-img absolute inset-0 h-full w-full"
+                    style={{ objectPosition: pos }}
+                  />
+                );
+              })()}
+              <div className={`absolute inset-x-3 bottom-1.5 z-10 rounded-2xl bg-white/92 px-3 py-1.5 shadow backdrop-blur-xs ${feedback?.isSpam ? 'shake' : ''}`}>
+                <p className="text-xs leading-snug text-gray-800">
                   <MathText text={feedback?.line ?? defaultLine(senpai.id)} />
                 </p>
               </div>

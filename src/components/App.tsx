@@ -15,7 +15,15 @@ import {
   type EngineResult,
   type SenpaiMood,
 } from '../lib/engine';
-import { activeSenpais, getDialogue, pack, questionsByNode, spritePath } from '../lib/gameData';
+import {
+  activeSenpais,
+  getDialogue,
+  isCloseupSprite,
+  pack,
+  questionsByNode,
+  spriteObjectPosition,
+  spritePath,
+} from '../lib/gameData';
 import { deterministicShuffle } from '../lib/shuffle';
 
 type Screen = 'study' | 'senpais' | 'collection';
@@ -311,10 +319,41 @@ export default function App() {
 
           {/* ============ 學姐舞台與回饋區 (~30%) ============ */}
           <section className="relative h-[30%] overflow-hidden rounded-t-3xl" style={{ background: `linear-gradient(180deg, ${senpai.badgeBg ?? '#FEF3C7'} 0%, #fdf8f3 100%)` }}>
-            <img key={currentMood} src={spritePath(senpai, currentMood)} alt={senpai.name} className="sprite-img absolute inset-0 mx-auto h-full py-1" />
+            {(() => {
+              const src = spritePath(senpai, currentMood);
+              const pos = spriteObjectPosition(senpai.id, currentMood);
+              const closeup = isCloseupSprite(senpai.id, currentMood);
+              return closeup ? (
+                <>
+                  <img
+                    key={`${senpai.id}-${currentMood}-bg`}
+                    src={src}
+                    alt=""
+                    aria-hidden="true"
+                    className="sprite-closeup-bg"
+                    style={{ objectPosition: pos }}
+                  />
+                  <img
+                    key={`${senpai.id}-${currentMood}`}
+                    src={src}
+                    alt={senpai.name}
+                    className="sprite-closeup-fg"
+                    style={{ objectPosition: pos }}
+                  />
+                </>
+              ) : (
+                <img
+                  key={`${senpai.id}-${currentMood}`}
+                  src={src}
+                  alt={senpai.name}
+                  className="sprite-img absolute inset-0 h-full w-full"
+                  style={{ objectPosition: pos }}
+                />
+              );
+            })()}
             {/* 對話氣泡（不遮擋臉部：置底） */}
-            <div className={`absolute inset-x-3 bottom-2 rounded-2xl bg-white/92 px-3.5 py-2 shadow ${feedback?.result.grade === 'SPAM' ? 'shake' : ''}`}>
-              <p className="text-[13px] leading-snug text-gray-800">
+            <div className={`absolute inset-x-3 bottom-1.5 z-10 rounded-2xl bg-white/92 px-3 py-1.5 shadow backdrop-blur-xs ${feedback?.result.grade === 'SPAM' ? 'shake' : ''}`}>
+              <p className="text-xs leading-snug text-gray-800">
                 <MathText text={feedback?.line ?? getDialogue(senpai.id, { senpaiMood: 'DEFAULT' } as EngineResult)} />
               </p>
             </div>

@@ -37,7 +37,7 @@ const ANSWER_AFFECTION = 20;
 const DOUBLE_BET_WRONG_PENALTY = 4;
 const SPAM_PENALTY = 2;
 const SPAM_THRESHOLD_SEC = 2.5;
-const UNLOCK_AT = [25, 150]; // 單角色生活照解鎖門檻：Lv2 = 25 ♥ / Lv4 = 150 ♥
+const DEFAULT_AFFECTION_GOAL = 600; // 單角色相冊最高解鎖門檻（各張門檻見 senpai_roster.json）
 const MYSTERY_TOAST_AT = 50; // 剪影學姐好感度達 50 觸發預告 toast
 const QUESTIONS_PER_TURN = 2; // 每 2 題輪換下一位學姐
 const INTRUDER_CHANCE = 0.35;
@@ -381,8 +381,16 @@ export default function DemoApp() {
     [profile.affection]
   );
   const totalUnlockedPhotos = useMemo(
-    () => activeSenpais.reduce((sum, s) => sum + (profile.unlocked[s.id]?.length ?? 0), 0),
-    [profile.unlocked]
+    () =>
+      activeSenpais.reduce((sum, s) => {
+        const aff = profile.affection[s.id] ?? 0;
+        const unlocked = profile.unlocked[s.id] ?? [];
+        const count = (s.unlockables ?? []).filter(
+          u => aff >= u.requiredAffection || unlocked.includes(u.gallery.id)
+        ).length;
+        return sum + count;
+      }, 0),
+    [profile.affection, profile.unlocked]
   );
   const totalActivePhotos = useMemo(
     () => activeSenpais.reduce((sum, s) => sum + (s.unlockables?.length ?? 0), 0),
@@ -452,16 +460,16 @@ export default function DemoApp() {
     window.setTimeout(() => setToasts(ts => ts.filter(t => t.id !== id)), 4000);
   }, []);
 
-  const checkUnlock = useCallback((senpaiId: string, aff: number, already: string[]): GalleryUnlock | null => {
+  const checkUnlocks = useCallback((senpaiId: string, aff: number, already: string[]): GalleryUnlock[] => {
     const s = activeSenpais.find(x => x.id === senpaiId);
-    if (!s?.unlockables) return null;
-    for (let i = 0; i < UNLOCK_AT.length; i++) {
-      const u = s.unlockables[i];
-      if (aff >= UNLOCK_AT[i] && u && !already.includes(u.gallery.id)) {
-        return u.gallery;
+    if (!s?.unlockables) return [];
+    const newly: GalleryUnlock[] = [];
+    for (const u of s.unlockables) {
+      if (aff >= u.requiredAffection && !already.includes(u.gallery.id)) {
+        newly.push(u.gallery);
       }
     }
-    return null;
+    return newly;
   }, []);
 
   const applyPendingAction = useCallback((pending: PendingAction) => {
@@ -605,8 +613,8 @@ export default function DemoApp() {
 
       const aff = Math.max(0, (profile.affection[senpai.id] ?? 0) + delta);
       const already = profile.unlocked[senpai.id] ?? [];
-      const newly = senpai.status === 'active' ? checkUnlock(senpai.id, aff, already) : null;
-      const nextUnlocked = newly ? [...already, newly.id] : already;
+      const newlyList = senpai.status === 'active' ? checkUnlocks(senpai.id, aff, already) : [];
+      const nextUnlocked = newlyList.length > 0 ? [...already, ...newlyList.map(g => g.id)] : already;
 
       let nextMysteryToasted = profile.mysteryMilestoneToasted;
       if (
@@ -625,9 +633,14 @@ export default function DemoApp() {
         mysteryMilestoneToasted: nextMysteryToasted,
         combo: profile.combo + 1,
       };
-      if (newly) {
-        pushToast(`📸 解鎖「${newly.title}」！`);
-        window.setTimeout(() => setReveal(newly), 1200);
+      if (newlyList.length > 0) {
+        const firstNew = newlyList[0];
+        pushToast(
+          newlyList.length > 1
+            ? `📸 解鎖「${firstNew.title}」等 ${newlyList.length} 張！`
+            : `📸 解鎖「${firstNew.title}」！`
+        );
+        window.setTimeout(() => setReveal(firstNew), 1200);
       }
       profileRef.current = newProfile;
       setProfile(newProfile);
@@ -701,7 +714,7 @@ export default function DemoApp() {
     setFeedback({ mood, line, isCorrect: opt.isCorrect, selectedId: optionId, isSpam: spam, pending });
     const delay = spam ? 1800 : 1400;
     feedbackTimer.current = window.setTimeout(() => applyPendingAction(pending), delay);
-  }, [feedback, spamLock, modalOpen, currentQ, currentTier, t3WrongStreak, profile, senpai, betMode, applyPendingAction, pushToast, checkUnlock, triggerIntruder]);
+  }, [feedback, spamLock, modalOpen, currentQ, currentTier, t3WrongStreak, profile, senpai, betMode, applyPendingAction, pushToast, checkUnlocks, triggerIntruder]);
 
   // ★3 狂熱快閃：答對即時 +2 好感，且照用每 2 題輪換次序
   const onRushAnswer = useCallback((isCorrect: boolean) => {
@@ -718,10 +731,14 @@ export default function DemoApp() {
       rushScoreRef.current += 1;
       nextAff = Math.max(0, nextAff + RUSH_AFFECTION_PER_HIT);
       if (curSenpai.status === 'active') {
-        const newly = checkUnlock(sid, nextAff, nextUnlocked);
-        if (newly) {
-          nextUnlocked = [...nextUnlocked, newly.id];
-          pushToast(`📸 解鎖「${newly.title}」！`);
+        const newlyList = checkUnlocks(sid, nextAff, nextUnlocked);
+        if (newlyList.length > 0) {
+          nextUnlocked = [...nextUnlocked, ...newlyList.map(g => g.id)];
+          pushToast(
+            newlyList.length > 1
+              ? `📸 解鎖「${newlyList[0].title}」等 ${newlyList.length} 張！`
+              : `📸 解鎖「${newlyList[0].title}」！`
+          );
         }
       } else if (nextAff >= MYSTERY_TOAST_AT && !nextMysteryToasted.includes(sid)) {
         nextMysteryToasted = [...nextMysteryToasted, sid];
@@ -750,7 +767,7 @@ export default function DemoApp() {
     if (earnedTicket > 0) {
       pushToast(`🎁 完成 ${curSenpai.name} 突襲考驗！獲得 1 張獎券（共 ${nextTickets} 張）`);
     }
-  }, [checkUnlock, pushToast]);
+  }, [checkUnlocks, pushToast]);
 
   const settleRush = useCallback((correctCount: number, exitedEarly: boolean) => {
     if (!rushActiveRef.current) return;
@@ -835,8 +852,8 @@ export default function DemoApp() {
     const bonus = 15;
     const nextAff = (cur.affection[pick.id] ?? 0) + bonus;
     const already = cur.unlocked[pick.id] ?? [];
-    const newly = checkUnlock(pick.id, nextAff, already);
-    const nextUnlocked = newly ? [...already, newly.id] : already;
+    const newlyList = checkUnlocks(pick.id, nextAff, already);
+    const nextUnlocked = newlyList.length > 0 ? [...already, ...newlyList.map(g => g.id)] : already;
     const nextProfile: DemoProfile = {
       ...cur,
       raffleTickets: cur.raffleTickets - 1,
@@ -846,11 +863,16 @@ export default function DemoApp() {
     profileRef.current = nextProfile;
     setProfile(nextProfile);
     pushToast(`🎟 抽中 ${pick.name} 深夜打氣卡！+${bonus} ♥`);
-    if (newly) {
-      pushToast(`📸 解鎖「${newly.title}」！`);
-      window.setTimeout(() => setReveal(newly), 900);
+    if (newlyList.length > 0) {
+      const firstNew = newlyList[0];
+      pushToast(
+        newlyList.length > 1
+          ? `📸 解鎖「${firstNew.title}」等 ${newlyList.length} 張！`
+          : `📸 解鎖「${firstNew.title}」！`
+      );
+      window.setTimeout(() => setReveal(firstNew), 900);
     }
-  }, [checkUnlock, pushToast]);
+  }, [checkUnlocks, pushToast]);
 
   useEffect(() => () => {
     if (feedbackTimer.current) window.clearTimeout(feedbackTimer.current);
@@ -865,9 +887,15 @@ export default function DemoApp() {
     }
   };
 
+  const activeGoal = useMemo(() => {
+    const thresholds = (senpai.unlockables ?? [])
+      .map(u => u.requiredAffection)
+      .sort((a, b) => a - b);
+    return thresholds.find(t => t > affection) ?? thresholds[thresholds.length - 1] ?? DEFAULT_AFFECTION_GOAL;
+  }, [senpai, affection]);
   const affPct = isMysterySenpai
     ? Math.min(100, (affection / MYSTERY_TOAST_AT) * 100)
-    : Math.min(100, (affection / UNLOCK_AT[1]) * 100);
+    : Math.min(100, (affection / activeGoal) * 100);
   const visibleOptions = useMemo(
     () => (eliminatedIds.length > 0 ? options.filter(o => !eliminatedIds.includes(o.id)) : options),
     [options, eliminatedIds]
@@ -1451,25 +1479,36 @@ export default function DemoApp() {
             )}
           </div>
 
-          <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4 pt-1">
+          <div data-testid="gallery-scroll-area" className="min-h-0 flex-1 overflow-y-auto px-3 pb-4 pt-1">
             {galleryTab === 'photos' ? (
               <>
                 {activeSenpais.map(s => {
                   const aff = profile.affection[s.id] ?? 0;
                   const unlocked = profile.unlocked[s.id] ?? [];
-                  const items = (s.unlockables ?? []).map(u => u.gallery);
+                  const unlockables = s.unlockables ?? [];
+                  const openCount = unlockables.filter(
+                    u => aff >= u.requiredAffection || unlocked.includes(u.gallery.id)
+                  ).length;
                   return (
-                    <div key={s.id} className="mb-4">
-                      <h3 className="mb-2 text-sm font-bold text-[#FAF4E8]">
-                        {s.name} <span className="text-xs font-normal text-[#FFB85C]">{aff} ♥</span>
-                      </h3>
-                      <div className="grid grid-cols-2 gap-3">
-                        {items.map((g, i) => {
-                          const isOpen = unlocked.includes(g.id);
+                    <div key={s.id} className="mb-5">
+                      <div className="mb-2 flex items-baseline justify-between">
+                        <h3 className="text-sm font-bold text-[#FAF4E8]">
+                          {s.name} <span className="text-xs font-normal text-[#FFB85C]">{aff} ♥</span>
+                        </h3>
+                        <span className="text-[11px] font-semibold tabular-nums text-[#F8F4EC]/60">
+                          {openCount}/{unlockables.length}
+                        </span>
+                      </div>
+                      <div data-testid={`gallery-grid-${s.id}`} className="grid grid-cols-3 gap-2">
+                        {unlockables.map(u => {
+                          const g = u.gallery;
+                          const isOpen = aff >= u.requiredAffection || unlocked.includes(g.id);
                           return (
                             <button
                               key={g.id}
                               type="button"
+                              data-testid="gallery-card"
+                              data-unlocked={isOpen ? 'true' : 'false'}
                               disabled={!isOpen}
                               onClick={() => setLightbox(g)}
                               className="relative overflow-hidden rounded-xl border border-white/15 bg-[#1A1622] active:scale-[0.98]"
@@ -1478,17 +1517,22 @@ export default function DemoApp() {
                               <img
                                 src={galleryPath(g.image)}
                                 alt={g.title}
+                                loading="lazy"
+                                decoding="async"
                                 className={`h-full w-full object-cover ${
-                                  isOpen ? '' : 'grayscale brightness-[0.22] contrast-75'
+                                  isOpen ? '' : 'scale-110 blur-md brightness-[0.35]'
                                 }`}
                               />
-                              <div className="absolute inset-x-0 bottom-0 bg-[#14121A]/80 px-2 py-1.5 text-left">
-                                <p className="truncate text-xs font-bold text-[#FAF4E8]">{g.title}</p>
-                                {!isOpen && (
-                                  <p className="text-[10px] text-[#FFB85C]">
-                                    🔒 Lv{i === 0 ? 2 : 4} · {UNLOCK_AT[i]} ♥ 解鎖
-                                  </p>
-                                )}
+                              {!isOpen && (
+                                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-0.5 bg-[#14121A]/30 px-1 text-center">
+                                  <span className="text-base leading-none">🔒</span>
+                                  <span className="rounded-full bg-[#14121A]/80 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-[#FFB85C]">
+                                    {u.requiredAffection} ♥
+                                  </span>
+                                </div>
+                              )}
+                              <div className="absolute inset-x-0 bottom-0 bg-[#14121A]/80 px-1.5 py-1 text-left">
+                                <p className="truncate text-[10px] font-bold text-[#FAF4E8]">{g.title}</p>
                               </div>
                             </button>
                           );

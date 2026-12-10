@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import MathText from './MathText';
 import { activeSenpais, galleryPath, pack, type GalleryUnlock } from '../lib/gameData';
-import { calculateSenpaiLevel, type UserProfile } from '../lib/engine';
+import type { UserProfile } from '../lib/engine';
 
 interface Props {
   profile: UserProfile;
@@ -51,36 +51,60 @@ export default function CollectionTab({ profile, onToggleStar }: Props) {
         )}
       </div>
 
-      <div className="flex-1 overflow-y-auto px-4 pb-4 pt-3">
+      <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-4 pt-3">
         {subTab === 'gallery' && (
-          <div className="grid grid-cols-2 gap-3">
-            {activeSenpais.flatMap(s =>
-              (s.unlockables ?? []).map(u => {
-                const unlocked = isGalleryUnlocked(s.id, u.requiredAffection, u.gallery.id);
-                return (
-                  <button
-                    key={u.gallery.id}
-                    type="button"
-                    disabled={!unlocked}
-                    onClick={() => setLightbox(u.gallery)}
-                    className="relative overflow-hidden rounded-2xl border border-gray-200 bg-white"
-                    style={{ aspectRatio: '3 / 4' }}
-                  >
-                    <img
-                      src={galleryPath(u.gallery.image)}
-                      alt={u.gallery.title}
-                      className={`h-full w-full object-cover ${unlocked ? '' : 'blur-md brightness-50'}`}
-                    />
-                    <div className="absolute inset-x-0 bottom-0 bg-black/45 px-2 py-1.5 text-left">
-                      <p className="truncate text-xs font-bold text-white">{u.gallery.title}</p>
-                      {!unlocked && (
-                        <p className="text-[10px] text-amber-300">🔒 {s.name} Lv.{calculateSenpaiLevel(0) + u.unlockLevel - 1} 解鎖</p>
-                      )}
-                    </div>
-                  </button>
-                );
-              })
-            )}
+          <div className="space-y-4">
+            {activeSenpais.map(s => {
+              const aff = profile.senpaiProgress[s.id]?.affection ?? 0;
+              const items = s.unlockables ?? [];
+              const openCount = items.filter(u => isGalleryUnlocked(s.id, u.requiredAffection, u.gallery.id)).length;
+              return (
+                <div key={s.id}>
+                  <div className="mb-2 flex items-baseline justify-between">
+                    <h3 className="text-sm font-bold text-gray-800">
+                      {s.name} <span className="text-xs font-normal text-rose-500">{aff} ♥</span>
+                    </h3>
+                    <span className="text-[11px] font-semibold tabular-nums text-gray-500">
+                      {openCount}/{items.length}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {items.map(u => {
+                      const unlocked = isGalleryUnlocked(s.id, u.requiredAffection, u.gallery.id);
+                      return (
+                        <button
+                          key={u.gallery.id}
+                          type="button"
+                          disabled={!unlocked}
+                          onClick={() => setLightbox(u.gallery)}
+                          className="relative overflow-hidden rounded-xl border border-gray-200 bg-white"
+                          style={{ aspectRatio: '3 / 4' }}
+                        >
+                          <img
+                            src={galleryPath(u.gallery.image)}
+                            alt={u.gallery.title}
+                            loading="lazy"
+                            decoding="async"
+                            className={`h-full w-full object-cover ${unlocked ? '' : 'scale-110 blur-md brightness-50'}`}
+                          />
+                          {!unlocked && (
+                            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-0.5 bg-black/25 px-1 text-center">
+                              <span className="text-base leading-none">🔒</span>
+                              <span className="rounded-full bg-black/65 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-amber-300">
+                                {u.requiredAffection} ♥
+                              </span>
+                            </div>
+                          )}
+                          <div className="absolute inset-x-0 bottom-0 bg-black/55 px-1.5 py-1 text-left">
+                            <p className="truncate text-[10px] font-bold text-white">{u.gallery.title}</p>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         )}
 

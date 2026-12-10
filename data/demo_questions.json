@@ -2,8 +2,8 @@
   "questions": [
     {
       "id": "D01",
-      "stem": "買一打雞蛋返屋企，即係總共有幾多隻？",
-      "hint": "一打就係十二，常識嚟㗎～",
+      "stem": "Yumi 笑住問你熱身題：買一打雞蛋返屋企，總共有幾多隻呀？",
+      "hint": "一打就係十二，輕鬆攞分先～",
       "options": [
         { "id": "A", "text": "10 隻", "isCorrect": false },
         { "id": "B", "text": "12 隻", "isCorrect": true },
@@ -22,8 +22,8 @@
     },
     {
       "id": "D03",
-      "stem": "圓周率 π 取兩位小數約等於幾多？",
-      "hint": "3月14號就係 π Day！",
+      "stem": "Chloe 撥一撥瀏海冷笑問你：圓周率 π 取兩位小數約等於幾多？呢分都送就激死我。",
+      "hint": "3 月 14 號就係 π Day，送分題嚟！",
       "options": [
         { "id": "A", "text": "3.12", "isCorrect": false },
         { "id": "B", "text": "3.41", "isCorrect": false },
@@ -42,19 +42,19 @@
     },
     {
       "id": "D05",
-      "stem": "標準氣壓下，清水嘅沸點係幾多度？",
-      "hint": "煲水滾起嗰下啱啱一百度！",
+      "stem": "Kiki 話佢操卷速度係你兩倍！你 1 分鐘做 2 題，Kiki 1 分鐘做到幾多題？",
+      "hint": "兩倍即係乘二，2 × 2 秒答！",
       "options": [
-        { "id": "A", "text": "100°C", "isCorrect": true },
-        { "id": "B", "text": "0°C", "isCorrect": false },
-        { "id": "C", "text": "50°C", "isCorrect": false }
+        { "id": "A", "text": "4 題", "isCorrect": true },
+        { "id": "B", "text": "2 題", "isCorrect": false },
+        { "id": "C", "text": "6 題", "isCorrect": false }
       ]
     },
     {
       "id": "D06",
       "funny": true,
       "stem": "Yumi 考你腦筋急轉彎：一年入面，有幾多個月份有「28 號」？",
-      "hint": "唔係問得28日，係有冇28號！",
+      "hint": "唔係問得 28 日，係有冇 28 號！",
       "options": [
         { "id": "A", "text": "1 個", "isCorrect": false },
         { "id": "B", "text": "6 個", "isCorrect": false },
@@ -73,12 +73,12 @@
     },
     {
       "id": "D08",
-      "stem": "數學符號「≥」點解？",
-      "hint": "大過個嘴下面多咗一條等號線～",
+      "stem": "Chloe 喺自修室幫你圈 Past Paper 伏位，連圈 10 頁每頁 2 個伏，總共圈咗幾多個？",
+      "hint": "10 乘 2 啫，唔好連呢條都中伏呀！",
       "options": [
-        { "id": "A", "text": "只係大過", "isCorrect": false },
-        { "id": "B", "text": "大於或等於", "isCorrect": true },
-        { "id": "C", "text": "小於或等於", "isCorrect": false }
+        { "id": "A", "text": "12 個", "isCorrect": false },
+        { "id": "B", "text": "20 個", "isCorrect": true },
+        { "id": "C", "text": "5 個", "isCorrect": false }
       ]
     },
     {
@@ -93,12 +93,12 @@
     },
     {
       "id": "D10",
-      "stem": "任何一個三角形，三隻內角加埋一定係幾多度？",
-      "hint": "唔理咩形狀，加埋都係平角～",
+      "stem": "你同 Yumi 企喺對稱軸 x = 3 兩邊對稱位，你企 x = 1，咁 Yumi 企喺邊呀？",
+      "hint": "你離 x = 3 左邊 2 格，Yumi 就喺右邊 2 格～",
       "options": [
-        { "id": "A", "text": "180°", "isCorrect": true },
-        { "id": "B", "text": "90°", "isCorrect": false },
-        { "id": "C", "text": "360°", "isCorrect": false }
+        { "id": "A", "text": "x = 5", "isCorrect": true },
+        { "id": "B", "text": "x = 4", "isCorrect": false },
+        { "id": "C", "text": "x = 6", "isCorrect": false }
       ]
     },
     {
@@ -114,8 +114,8 @@
     {
       "id": "D12",
       "funny": true,
-      "stem": "考場腦袋放空，見到 9999 × 0 仲想撳計數機，其實答案係？",
-      "hint": "任何數乘零都即刻歸零啦！",
+      "stem": "Kiki 見你對住 9999 × 0 仲想撳計數機，即刻笑住撳停你：其實答案係？",
+      "hint": "任何數乘零都即刻歸零，唔使撳機啦！",
       "options": [
         { "id": "A", "text": "0", "isCorrect": true },
         { "id": "B", "text": "9999", "isCorrect": false },
@@ -124,7 +124,7 @@
     },
     {
       "id": "D13",
-      "stem": "1 小時等於幾多分鐘？",
+      "stem": "傳聞深夜伴讀嘅神秘學姐 Mina 每次開枱燈溫足 1 小時，即係等於幾多分鐘？",
       "hint": "睇下隻錶行一圈幾多格～",
       "options": [
         { "id": "A", "text": "100 分鐘", "isCorrect": false },
@@ -134,7 +134,7 @@
     },
     {
       "id": "D14",
-      "stem": "買杯 35 蚊嘅珍珠奶茶，俾一張 100 蚊紙，應該找返幾多？",
+      "stem": "放學後 Yumi 買杯 35 蚊少甜珍珠奶茶獎勵你，俾一張 100 蚊紙，應該找返幾多？",
       "hint": "100 減 35，一眼睇穿！",
       "options": [
         { "id": "A", "text": "55 蚊", "isCorrect": false },
@@ -154,7 +154,7 @@
     },
     {
       "id": "D16",
-      "stem": "符號「%」代表咩意思？",
+      "stem": "Chloe 皺眉問你：基本符號「%」代表咩意思？連呢個都答錯就罰抄十次。",
       "hint": "每 100 份入面佔幾多份～",
       "options": [
         { "id": "A", "text": "十分之幾", "isCorrect": false },
@@ -164,8 +164,8 @@
     },
     {
       "id": "D17",
-      "stem": "巴士以時速 60 公里行駛，行足 2 小時行咗幾多公里？",
-      "hint": "一粒鐘 60，兩粒鐘就乘二！",
+      "stem": "Kiki 拍枱計時問你：巴士時速 60 公里，行足 2 小時行咗幾多公里？三秒秒答！",
+      "hint": "一粒鐘 60，兩粒鐘乘二搞掂！",
       "options": [
         { "id": "A", "text": "30 公里", "isCorrect": false },
         { "id": "B", "text": "120 公里", "isCorrect": true },
@@ -205,7 +205,7 @@
     },
     {
       "id": "D21",
-      "stem": "以下邊一個數係「最細嘅質數」？",
+      "stem": "Chloe 嘅 5** 筆記第一頁寫住「最細嘅質數」，你唔係連呢個都唔記得掛？",
       "hint": "唯一嘅偶數質數就係佢！",
       "options": [
         { "id": "A", "text": "2", "isCorrect": true },
@@ -216,7 +216,7 @@
     {
       "id": "D22",
       "stem": "圍住一個圓行足一圈，轉咗幾多度？",
-      "hint": "成日講360度無死角呀嘛！",
+      "hint": "成日講 360 度無死角呀嘛！",
       "options": [
         { "id": "A", "text": "180°", "isCorrect": false },
         { "id": "B", "text": "360°", "isCorrect": true },
@@ -225,7 +225,7 @@
     },
     {
       "id": "D23",
-      "stem": "便利店飲品做「買一送一」，即係每支平均係幾多折？",
+      "stem": "Kiki 衝落便利店買深夜凍汽水，撞正「買一送一」，即係每支平均幾多折？",
       "hint": "俾一支錢拎兩支，即係半價！",
       "options": [
         { "id": "A", "text": "一折", "isCorrect": false },
@@ -246,7 +246,7 @@
     },
     {
       "id": "D25",
-      "stem": "數學符號「∞」（打橫嘅 8 字）代表咩？",
+      "stem": "Yumi 溫柔指住筆記問你：數學符號「∞」（打橫嘅 8 字）代表咩意思呀？",
       "hint": "數極都數唔完，一路延伸落去～",
       "options": [
         { "id": "A", "text": "等於零", "isCorrect": false },
@@ -266,7 +266,7 @@
     },
     {
       "id": "D27",
-      "stem": "正方形有幾條邊，而且佢哋長度係點？",
+      "stem": "神秘學姐 Sora 嘅視覺筆記畫咗個正方形，佢有幾條邊，長度又係點？",
       "hint": "四四方方，每條邊一樣長！",
       "options": [
         { "id": "A", "text": "4 條一樣長", "isCorrect": true },
@@ -276,8 +276,8 @@
     },
     {
       "id": "D28",
-      "stem": "食完 120 蚊早餐，同朋友兩個人 AA 制，每人要俾幾多蚊？",
-      "hint": "一人一半，120除2就搞掂！",
+      "stem": "你同 Yumi 去木系 Cafe 食咗 120 蚊下午茶，兩個人 AA 制，每人要俾幾多蚊？",
+      "hint": "一人一半，120 除 2 就搞掂～",
       "options": [
         { "id": "A", "text": "40 蚊", "isCorrect": false },
         { "id": "B", "text": "60 蚊", "isCorrect": true },
@@ -297,7 +297,7 @@
     {
       "id": "D30",
       "funny": true,
-      "stem": "學姐冷笑話：「13 個月有幾多日？」醒目嘅你即刻反問：一年明明只有幾多個月？",
+      "stem": "Chloe 難得講冷笑話：「13 個月有幾多日？」醒目嘅你即刻反問：一年明明只有幾多個月？",
       "hint": "唔好俾佢呃到，一年得十二個月！",
       "options": [
         { "id": "A", "text": "10 個月", "isCorrect": false },
@@ -317,7 +317,7 @@
     },
     {
       "id": "D32",
-      "stem": "跑步比賽跑「1 公里（km）」，即係等於幾多米？",
+      "stem": "Kiki 放學拉你去跑步散心，話輕鬆跑「1 公里（km）」就收工，即係等於幾多米？",
       "hint": "一公里就係一千米，好易記！",
       "options": [
         { "id": "A", "text": "100 米", "isCorrect": false },
@@ -337,7 +337,7 @@
     },
     {
       "id": "D34",
-      "stem": "10 嘅平方（10²）係幾多？",
+      "stem": "Kiki 拋條快問快答俾你：10 嘅平方（10²）係幾多？唔准拎筆，直接秒殺！",
       "hint": "即係 10 乘以自己一次！",
       "options": [
         { "id": "A", "text": "20", "isCorrect": false },
@@ -359,7 +359,7 @@
       "id": "D36",
       "funny": true,
       "stem": "Yumi 冷笑話：點解 6 最驚 7？因為 7 8 9（ate nine）！咁 7 + 8 + 9 等於幾多？",
-      "hint": "7+8=15，再加9就搞掂！",
+      "hint": "7 + 8 = 15，再加 9 就搞掂！",
       "options": [
         { "id": "A", "text": "21", "isCorrect": false },
         { "id": "B", "text": "24", "isCorrect": true },
@@ -368,8 +368,8 @@
     },
     {
       "id": "D37",
-      "stem": "原價 100 蚊嘅筆記本「減價 20%」，即係而家賣幾多蚊？",
-      "hint": "100蚊減走20蚊就係啦！",
+      "stem": "Chloe 塞本原價 100 蚊嘅精讀筆記俾你，話「減價 20%」幫你買嘅，即係賣幾多蚊？",
+      "hint": "100 蚊減走 20 蚊就係啦！",
       "options": [
         { "id": "A", "text": "80 蚊", "isCorrect": true },
         { "id": "B", "text": "20 蚊", "isCorrect": false },
@@ -408,8 +408,8 @@
     },
     {
       "id": "D41",
-      "stem": "一條直線拉平形成嘅「平角」，係幾多度？",
-      "hint": "兩個直角拼埋一齊就變直線！",
+      "stem": "Yumi 攤開雙手笑住問你：一條直線拉平形成嘅「平角」，係幾多度呀？",
+      "hint": "兩個直角拼埋一齊就變直線～",
       "options": [
         { "id": "A", "text": "90°", "isCorrect": false },
         { "id": "B", "text": "360°", "isCorrect": false },
@@ -420,7 +420,7 @@
       "id": "D42",
       "funny": true,
       "stem": "Chloe 見你計 50 ÷ 0.5 答 25 即刻搖頭！除以 0.5 其實等於乘 2，正解係？",
-      "hint": "50蚊換晒5毫子有幾多個？",
+      "hint": "50 蚊換晒 5 毫子有幾多個？",
       "options": [
         { "id": "A", "text": "100", "isCorrect": true },
         { "id": "B", "text": "25", "isCorrect": false },
@@ -429,8 +429,8 @@
     },
     {
       "id": "D43",
-      "stem": "「半打」蛋撻總共有幾多件？",
-      "hint": "一打係 12，半打即係一半！",
+      "stem": "Yumi 買咗「半打」蛋撻返自修室同你一齊溫書食，總共有幾多件？",
+      "hint": "一打係 12，半打即係一半～",
       "options": [
         { "id": "A", "text": "12 件", "isCorrect": false },
         { "id": "B", "text": "6 件", "isCorrect": true },
@@ -439,8 +439,8 @@
     },
     {
       "id": "D44",
-      "stem": "行路速度係每分鐘 100 米，行 5 分鐘會行到幾遠？",
-      "hint": "100乘5，好似數銀紙咁易！",
+      "stem": "Chloe 難得肯陪你喺維港海旁散步，每分鐘行 100 米，行 5 分鐘行咗幾遠？",
+      "hint": "100 乘 5，陪學姐行街都要醒目呀！",
       "options": [
         { "id": "A", "text": "500 米", "isCorrect": true },
         { "id": "B", "text": "20 米", "isCorrect": false },
@@ -459,18 +459,18 @@
     },
     {
       "id": "D46",
-      "stem": "一個正五邊形總共有幾條邊？",
-      "hint": "個名已經劇透咗答案啦！",
+      "stem": "神秘學姐 Vivi 冥想完輕聲問你：每次吸氣 5 秒、呼氣 5 秒，一個呼吸循環總共幾多秒？",
+      "hint": "深呼吸放輕鬆，5 加 5 一眼即答～",
       "options": [
-        { "id": "A", "text": "4 條", "isCorrect": false },
-        { "id": "B", "text": "5 條", "isCorrect": true },
-        { "id": "C", "text": "6 條", "isCorrect": false }
+        { "id": "A", "text": "5 秒", "isCorrect": false },
+        { "id": "B", "text": "10 秒", "isCorrect": true },
+        { "id": "C", "text": "25 秒", "isCorrect": false }
       ]
     },
     {
       "id": "D47",
       "stem": "買支 12 蚊嘅筆，俾一張 20 蚊紙，收銀員要找幾多？",
-      "hint": "20減12，唔使拎手機計啦～",
+      "hint": "20 減 12，唔使拎手機計啦～",
       "options": [
         { "id": "A", "text": "8 蚊", "isCorrect": true },
         { "id": "B", "text": "12 蚊", "isCorrect": false },
@@ -481,7 +481,7 @@
       "id": "D48",
       "funny": true,
       "stem": "Kiki 急口令：1 公斤鐵定 1 公斤棉花重啲？唔好答錯俾學姐笑呀！",
-      "hint": "一樣係1公斤，唔好中伏呀！",
+      "hint": "一樣係 1 公斤，唔好中伏呀！",
       "options": [
         { "id": "A", "text": "鐵重啲", "isCorrect": false },
         { "id": "B", "text": "棉花重啲", "isCorrect": false },
@@ -500,8 +500,8 @@
     },
     {
       "id": "D50",
-      "stem": "普通六面骰仔，最大嗰面係幾多點？",
-      "hint": "由 1 點數到最大嗰面～",
+      "stem": "Kiki 話用一粒普通六面骰仔決定做幾多題熱身，佢最多只會擲到幾多點？",
+      "hint": "由 1 點數到最大嗰面，鬆一口氣啦～",
       "options": [
         { "id": "A", "text": "8 點", "isCorrect": false },
         { "id": "B", "text": "10 點", "isCorrect": false },

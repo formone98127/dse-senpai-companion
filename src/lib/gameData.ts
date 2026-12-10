@@ -14,7 +14,7 @@ export interface Unlockable {
   unlockLevel: number;
   requiredAffection: number;
   gallery: GalleryUnlock;
-  cheatSheetId: string;
+  cheatSheetId?: string;
 }
 export interface Senpai {
   id: string;

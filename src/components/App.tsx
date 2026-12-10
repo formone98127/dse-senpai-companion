@@ -127,13 +127,27 @@ export default function App() {
       const s = activeSenpais.find(x => x.id === senpaiId);
       const unlockedGalleryIds = [...p.unlockedGalleryIds];
       const unlockedCheatSheetIds = [...p.unlockedCheatSheetIds];
-      if (newLevel > p.level && s) {
+      if (s) {
+        const newlyUnlocked: { title: string; hasNote: boolean }[] = [];
         for (const u of s.unlockables ?? []) {
-          if (affection >= u.requiredAffection) {
-            if (!unlockedGalleryIds.includes(u.gallery.id)) unlockedGalleryIds.push(u.gallery.id);
-            if (!unlockedCheatSheetIds.includes(u.cheatSheetId)) unlockedCheatSheetIds.push(u.cheatSheetId);
-            pushToast(`🎉 ${s.name} 升 Lv.${newLevel}！解鎖 📸「${u.gallery.title}」+ 📝 手寫秘笈`);
+          if (affection >= u.requiredAffection && !unlockedGalleryIds.includes(u.gallery.id)) {
+            unlockedGalleryIds.push(u.gallery.id);
+            const hasNote = Boolean(u.cheatSheetId);
+            if (u.cheatSheetId && !unlockedCheatSheetIds.includes(u.cheatSheetId)) {
+              unlockedCheatSheetIds.push(u.cheatSheetId);
+            }
+            newlyUnlocked.push({ title: u.gallery.title, hasNote });
           }
+        }
+        if (newlyUnlocked.length > 0) {
+          const first = newlyUnlocked[0];
+          const extra = newlyUnlocked.length > 1 ? ` 等 ${newlyUnlocked.length} 張` : '';
+          const noteSuffix = newlyUnlocked.some(x => x.hasNote) ? ' + 📝 手寫秘笈' : '';
+          pushToast(
+            newLevel > p.level
+              ? `🎉 ${s.name} 升 Lv.${newLevel}！解鎖 📸「${first.title}」${extra}${noteSuffix}`
+              : `📸 解鎖 ${s.name}「${first.title}」${extra}${noteSuffix}`
+          );
         }
       }
       return {

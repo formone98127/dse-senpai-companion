@@ -9,7 +9,7 @@
    "themeColor": "#F59E0B",
    "badgeBg": "#FEF3C7",
    "personality": "親切鄰家大姐姐，米白色針織衫、暖啡色長直髮，常駐自修室或木系 Cafe。",
-   "specialty": "概念拆解、基礎重溫。適合底子較弱、對數學有恐懼感的考生。",
+   "specialty": "概念拆解、基礎重溫。適合底子較弱、對文言有恐懼感的考生。",
    "catchphrase": "唔緊要，我哋拆細一步一步嚟，你一定做到。",
    "sprites": {
     "DEFAULT": "/assets/sprites/yumi_default.webp",
@@ -29,7 +29,7 @@
       "id": "gal_yumi_v3_01",
       "title": "書房溫習嘅午後",
       "image": "/assets/gallery2/yumi_L1_01.webp",
-      "diary": "陽光晒落本練習簿度暖笠笠，同你一齊慢慢拆公式其實好治癒呀。"
+      "diary": "陽光晒落本文言筆記度暖笠笠，同你一齊慢慢拆字詞其實好治癒呀。"
      },
      "cheatSheetId": "note_quad_delta_01"
     },
@@ -51,7 +51,7 @@
       "id": "gal_yumi_v3_03",
       "title": "窗邊紅筆圈重點",
       "image": "/assets/gallery2/yumi_L1_02.webp",
-      "diary": "幫你用螢光筆標好晒易錯步驟，下次見到二次方程就唔使驚啦～"
+      "diary": "幫你用螢光筆標好晒易錯字詞，下次見到文言篇章就唔使驚啦～"
      },
      "cheatSheetId": "note_quad_delta_01"
     },
@@ -73,7 +73,7 @@
       "id": "gal_yumi_v3_05",
       "title": "圖書館嘅安靜角落",
       "image": "/assets/gallery2/yumi_L1_03.webp",
-      "diary": "呢個位好靜又夠光，我哋今日就專心搞掂判別式嗰幾條好唔好？"
+      "diary": "呢個位好靜又夠光，我哋今日就專心搞掂《師說》嗰幾題好唔好？"
      },
      "cheatSheetId": "note_quad_delta_01"
     },
@@ -95,7 +95,7 @@
       "id": "gal_yumi_01",
       "title": "放學後的手搖珍珠奶茶",
       "image": "/assets/gallery/yumi_01.webp",
-      "diary": "今日見你做判別式越做越順手，特登買多杯少甜珍奶獎勵你！繼續加油呀～"
+      "diary": "今日見你做語譯越做越順手，特登買多杯少甜珍奶獎勵你！繼續加油呀～"
      },
      "cheatSheetId": "note_quad_delta_01"
     },
@@ -116,7 +116,7 @@
       "id": "gal_yumi_v3_08",
       "title": "手搖茶微糖去冰研究",
       "image": "/assets/gallery2/yumi_F_04.webp",
-      "diary": "落單落到好似做數學題咁精準：三成甜、少冰、加波霸，啱晒你口味？"
+      "diary": "落單落到好似答語譯題咁精準：三成甜、少冰、加波霸，啱晒你口味？"
      }
     },
     {
@@ -156,7 +156,7 @@
       "id": "gal_yumi_v3_12",
       "title": "奶茶珍珠塞飲管事故",
       "image": "/assets/gallery2/yumi_F_06.webp",
-      "diary": "點解最後三粒珍珠永遠吸唔上嚟㗎？比計判別式仲難搞呀哈哈！"
+      "diary": "點解最後三粒珍珠永遠吸唔上嚟㗎？比拆賓語前置仲難搞呀哈哈！"
      }
     },
     {
@@ -236,7 +236,7 @@
       "id": "gal_yumi_v3_20",
       "title": "雨天共撐一把傘",
       "image": "/assets/gallery2/yumi_L2_02.webp",
-      "diary": "落大雨記得企入啲呀，書包同份數學筆記都唔可以淋濕㗎。"
+      "diary": "落大雨記得企入啲呀，書包同份文言筆記都唔可以淋濕㗎。"
      }
     },
     {
@@ -296,7 +296,7 @@
       "id": "gal_yumi_02",
       "title": "木系 Cafe 的午後自習",
       "image": "/assets/gallery/yumi_02.webp",
-      "diary": "搵到間好靜嘅樓上 Cafe，陽光晒落張數學筆記度好舒服，下次一齊嚟溫書？"
+      "diary": "搵到間好靜嘅樓上 Cafe，陽光晒落張文言筆記度好舒服，下次一齊嚟溫書？"
      },
      "cheatSheetId": "note_quad_delta_02"
     },
@@ -317,7 +317,7 @@
       "id": "gal_yumi_v3_27",
       "title": "雞蛋仔邊行邊溫書",
       "image": "/assets/gallery2/yumi_F_14.webp",
-      "diary": "一粒雞蛋仔換一條公式，睇下係你背得快定我食得快～"
+      "diary": "一粒雞蛋仔換一組古今異義，睇下係你背得快定我食得快～"
      }
     },
     {
@@ -417,7 +417,7 @@
       "id": "gal_yumi_v3_37",
       "title": "偷拍你認真溫書嘅角度",
       "image": "/assets/gallery2/yumi_L3_05.webp",
-      "diary": "平時都係你望我，今次到我影返你專心計數個樣，其實幾型仔喎～"
+      "diary": "平時都係你望我，今次到我影返你專心讀篇章個樣，其實幾型仔喎～"
      }
     },
     {
@@ -437,7 +437,7 @@
       "id": "gal_yumi_v3_39",
       "title": "深夜窗台嘅心事時間",
       "image": "/assets/gallery2/yumi_L3_07.webp",
-      "diary": "有你陪住一齊熬夜溫書，原來連最枯燥嘅數學題都可以變得好甜。"
+      "diary": "有你陪住一齊熬夜溫書，原來連最枯燥嘅文言字詞都可以變得好甜。"
      }
     },
     {
@@ -771,7 +771,7 @@
       "id": "gal_chloe_v3_01",
       "title": "金絲眼鏡下嘅銳利審卷",
       "image": "/assets/gallery2/chloe_L1_01.webp",
-      "diary": "呢條 Section B 已經算送分題，再計錯我就罰你重抄公式十次。"
+      "diary": "呢篇範文已經算送分題，再譯錯我就罰你重抄《師說》十次。"
      },
      "cheatSheetId": "note_quad_delta_01"
     },
@@ -815,7 +815,7 @@
       "id": "gal_chloe_v3_05",
       "title": "自修室最嚴格嘅監場",
       "image": "/assets/gallery2/chloe_L1_03.webp",
-      "diary": "腰骨挺直、計數機放右手邊，由依家開始計時十五分鐘，唔準偷懶。"
+      "diary": "腰骨挺直、筆記放右手邊，由依家開始計時十五分鐘，唔準偷懶。"
      },
      "cheatSheetId": "note_quad_delta_01"
     },
@@ -898,7 +898,7 @@
       "id": "gal_chloe_v3_12",
       "title": "夾公仔竟然唔輸蝕",
       "image": "/assets/gallery2/chloe_F_06.webp",
-      "diary": "計算好拋物線同重心位置，夾隻公仔對我嚟講只係基礎力學應用。"
+      "diary": "分析好篇章結構同主旨位置，夾隻公仔對我嚟講只係基礎閱讀應用。"
      }
     },
     {
@@ -918,7 +918,7 @@
       "id": "gal_chloe_v3_14",
       "title": "便利店飯糰嘅優雅食相",
       "image": "/assets/gallery2/chloe_F_07.webp",
-      "diary": "拆紫菜包裝紙都要講求順序，好似做數學題咁，撕爛咗就唔專業啦。"
+      "diary": "拆紫菜包裝紙都要講求順序，好似做語譯題咁，撕爛咗就唔專業啦。"
      }
     },
     {
@@ -958,7 +958,7 @@
       "id": "gal_chloe_v3_18",
       "title": "除低眼鏡嘅短暫放鬆",
       "image": "/assets/gallery2/chloe_L2_01.webp",
-      "diary": "幫你睇咗成晚數，對眼都攰啦。趁呢十分鐘唔講數學，陪我靜一陣。"
+      "diary": "幫你睇咗成晚篇章，對眼都攰啦。趁呢十分鐘唔講文言，陪我靜一陣。"
      }
     },
     {
@@ -1109,7 +1109,7 @@
       "id": "gal_chloe_v3_32",
       "title": "月光下嘅罕見微笑",
       "image": "/assets/gallery2/chloe_L2_08.webp",
-      "diary": "睇見你由最初驚數學變到依家夠膽挑戰難題，老實講…我有少少開心。"
+      "diary": "睇見你由最初驚文言變到依家夠膽挑戰語譯，老實講…我有少少開心。"
      }
     },
     {
@@ -1493,8 +1493,8 @@
    "themeColor": "#10B981",
    "badgeBg": "#D1FAE5",
    "personality": "爽朗效率派，綠色連帽衛衣，最憎死計爛計。",
-   "specialty": "MC 秒殺技巧、計數機 Program、時間分配。適合臨急抱佛腳或做卷唔夠時間的學生。",
-   "catchphrase": "呢條仲列式？撳三下計數機十秒搞掂啦！",
+   "specialty": "字詞秒殺技巧、篇章速讀、時間分配。適合臨急抱佛腳或做卷唔夠時間的學生。",
+   "catchphrase": "呢題仲逐句查字典？圈關鍵字十秒捉到主旨啦！",
    "sprites": {
     "DEFAULT": "/assets/sprites/kiki_default.webp",
     "HAPPY_SMILE": "/assets/sprites/kiki_happy.webp",
@@ -1513,7 +1513,7 @@
       "id": "gal_kiki_v3_01",
       "title": "計數機 Program 極速調校",
       "image": "/assets/gallery2/kiki_L1_01.webp",
-      "diary": "入好呢條二次方程 Program，以後見到根嘅問題撳三個掣十秒搞掂！"
+      "diary": "入好呢版古今異義表，以後見到字詞題掃一眼十秒搞掂！"
      },
      "cheatSheetId": "note_quad_delta_01"
     },
@@ -1600,7 +1600,7 @@
       "id": "gal_kiki_v3_08",
       "title": "手搖水果茶搖到起泡",
       "image": "/assets/gallery2/kiki_F_04.webp",
-      "diary": "飲之前要大力搖十下先夠均勻，順便當活動下手腕防計數機抽筋～"
+      "diary": "飲之前要大力搖十下先夠均勻，順便當活動下手腕防寫字抽筋～"
      }
     },
     {
@@ -1630,7 +1630,7 @@
       "id": "gal_kiki_v3_11",
       "title": "草稿紙極簡運算術",
       "image": "/assets/gallery2/kiki_L1_06.webp",
-      "diary": "草稿紙唔係畫畫用，寫最關鍵兩行公式就夠，省返啲時間檢查仲實際。"
+      "diary": "草稿紙唔係畫畫用，圈最關鍵兩句原文就夠，省返啲時間檢查仲實際。"
      }
     },
     {

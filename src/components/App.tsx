@@ -400,7 +400,7 @@ export default function App() {
     (point: KnowledgePoint) => {
       const qs = getQuestionsForPoint(point.id);
       if (qs.length === 0) {
-        pushToast(`🔒「${point.name}」屬非基礎（NF）題目，稍後推出，先試住 70 個基礎點啦！`);
+        pushToast(`🔒「${point.name}」呢個知識點題目稍後推出，先試住其他篇章啦！`);
         return;
       }
       if (feedbackTimer.current) window.clearTimeout(feedbackTimer.current);
@@ -1611,7 +1611,7 @@ export default function App() {
                           ? sessionSummary.passedNewPoint
                             ? '✅ 今日清咗概念點'
                             : '📌 今日練習概念點'
-                          : '🔄 全基礎點混抽重溫'}
+                          : '🔄 全知識點混抽重溫'}
                       </span>
                       <span data-testid="summary-accuracy" className="text-amber-800">
                         答對 {sessionSummary.correctCount}/{sessionSummary.totalCount}（{sessionSummary.accuracyPct}%）

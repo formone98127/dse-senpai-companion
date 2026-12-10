@@ -7,7 +7,18 @@ import {
 } from '../lib/packsData';
 import type { UserKnowledgeState } from '../lib/engine';
 
-type FilterMode = 'all' | 'F' | 'NF' | 'enrichment' | 'ks3' | 'done';
+type FilterMode = 'all' | 'P1A' | 'P1B' | 'P2A' | 'P2B' | 'done';
+
+// 單位 → 卷別（P1A/P1B/P2A/P2B）
+const uScopeById: Record<string, string> = Object.fromEntries(
+  knowledgeUnits.map(u => [u.id, u.paperScope ?? 'P1A'])
+);
+const SCOPE_LABEL: Record<string, string> = {
+  P1A: '卷一甲·範文',
+  P1B: '卷一乙·閱讀能力',
+  P2A: '卷二甲·實用寫作',
+  P2B: '卷二乙·語文運用',
+};
 
 interface Props {
   completedPoints: string[];
@@ -29,29 +40,24 @@ export default function KnowledgeMapTab({
   const completedSet = useMemo(() => new Set(completedPoints), [completedPoints]);
 
   const counts = useMemo(() => {
-    let fTotal = 0;
-    let nfTotal = 0;
-    let enrTotal = 0;
-    let ks3Total = 0;
-    let fDone = 0;
+    const scope: Record<string, number> = { P1A: 0, P1B: 0, P2A: 0, P2B: 0 };
+    let playable = 0;
+    let done = 0;
     for (const p of allPoints) {
-      if (p.nf) nfTotal++;
-      else {
-        fTotal++;
-        if (completedSet.has(p.id)) fDone++;
-      }
-      if (p.enrichment) enrTotal++;
-      if (p.ks3_foundation) ks3Total++;
+      scope[(uScopeById[p.unitId] ?? 'P1A')] = (scope[(uScopeById[p.unitId] ?? 'P1A')] ?? 0) + 1;
+      playable++;
+      if (completedSet.has(p.id)) done++;
     }
     return {
       all: allPoints.length,
-      F: fTotal,
-      NF: nfTotal,
-      enrichment: enrTotal,
-      ks3: ks3Total,
-      done: completedSet.size,
-      fDone,
+      P1A: scope.P1A,
+      P1B: scope.P1B,
+      P2A: scope.P2A,
+      P2B: scope.P2B,
+      done,
+      playable,
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [completedSet]);
 
   const normalizedQuery = query.trim().toLowerCase();
@@ -60,10 +66,9 @@ export default function KnowledgeMapTab({
     return knowledgeUnits
       .map(u => {
         const pts = u.points.filter(p => {
-          if (filter === 'F' && p.nf) return false;
-          if (filter === 'NF' && !p.nf) return false;
-          if (filter === 'enrichment' && !p.enrichment) return false;
-          if (filter === 'ks3' && !p.ks3_foundation) return false;
+          const scope = uScopeById[u.id];
+          if ((filter === 'P1A' || filter === 'P1B' || filter === 'P2A' || filter === 'P2B') && scope !== filter)
+            return false;
           if (filter === 'done' && !completedSet.has(p.id)) return false;
           if (normalizedQuery) {
             const hay = `${p.name} ${p.cacg} ${p.id} ${u.name}`.toLowerCase();
@@ -80,7 +85,7 @@ export default function KnowledgeMapTab({
     setCollapsedUnits(prev => ({ ...prev, [unitId]: !prev[unitId] }));
   };
 
-  const progressPct = counts.F > 0 ? Math.round((counts.fDone / counts.F) * 100) : 0;
+  const progressPct = counts.playable > 0 ? Math.round((counts.done / counts.playable) * 100) : 0;
 
   return (
     <div className="flex h-full flex-col overflow-hidden bg-[#FDF8F3]">
@@ -88,16 +93,16 @@ export default function KnowledgeMapTab({
       <div className="shrink-0 border-b border-amber-200/70 bg-white/95 px-3.5 pb-2.5 pt-3 shadow-xs">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h1 className="text-base font-extrabold text-gray-900">🗺️ DSE 數學必修知識地圖</h1>
+            <h1 className="text-base font-extrabold text-gray-900">🗺️ DSE 中文科知識地圖</h1>
             <p className="text-[11px] text-gray-500">
-              167 個知識點 · 20 單位 · Phase 1 基礎 70 點（210 題）
+              {counts.all} 個知識點 · 18 單位 · 指定文言篇章＋閱讀＋寫作
             </p>
           </div>
           <div className="rounded-xl bg-emerald-50 px-2.5 py-1 text-right">
             <div className="text-xs font-extrabold text-emerald-700">
-              ✅ {counts.fDone} / {counts.F}
+              ✅ {counts.done} / {counts.playable}
             </div>
-            <div className="text-[10px] font-semibold text-emerald-600">{progressPct}% 基礎完成</div>
+            <div className="text-[10px] font-semibold text-emerald-600">{progressPct}% 完成</div>
           </div>
         </div>
 
@@ -115,7 +120,7 @@ export default function KnowledgeMapTab({
             type="text"
             value={query}
             onChange={e => setQuery(e.target.value)}
-            placeholder="搜尋知識點名稱或 CACG 編號（如 1.5、判別式、軌跡）…"
+            placeholder="搜尋知識點（如 小學、語譯、師說、修辭）…"
             className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs text-gray-800 outline-none focus:border-amber-400 focus:bg-white"
           />
         </div>
@@ -125,10 +130,10 @@ export default function KnowledgeMapTab({
           {(
             [
               ['all', `全部 ${counts.all}`],
-              ['F', `F 基礎 ${counts.F}`],
-              ['NF', `NF 非基礎 ${counts.NF}`],
-              ['enrichment', `增潤 ${counts.enrichment}`],
-              ['ks3', `KS3 銜接 ${counts.ks3}`],
+              ['P1A', `卷一甲 ${counts.P1A}`],
+              ['P1B', `卷一乙 ${counts.P1B}`],
+              ['P2A', `卷二甲 ${counts.P2A}`],
+              ['P2B', `卷二乙 ${counts.P2B}`],
               ['done', `已完成 ${counts.done}`],
             ] as const
           ).map(([key, label]) => (
@@ -176,11 +181,9 @@ export default function KnowledgeMapTab({
                         U{String(u.unitNumber).padStart(2, '0')}
                       </span>
                       <span className="truncate text-xs font-extrabold text-gray-800">{u.name}</span>
-                      {u.enrichment && (
-                        <span className="shrink-0 rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-700">
-                          增潤
-                        </span>
-                      )}
+                      <span className="shrink-0 rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-700">
+                        {SCOPE_LABEL[uScopeById[u.id] ?? 'P1A']}
+                      </span>
                     </div>
                     <div className="flex shrink-0 items-center gap-1.5 text-[10px] font-bold text-gray-500">
                       {unitPlayable > 0 ? (
@@ -189,7 +192,7 @@ export default function KnowledgeMapTab({
                         </span>
                       ) : (
                         <span className="rounded-full bg-slate-100 px-2 py-0.5 text-slate-500">
-                          NF 單位
+                          即將推出
                         </span>
                       )}
                       <span>{isCollapsed ? '▸' : '▾'}</span>
@@ -252,27 +255,17 @@ export default function KnowledgeMapTab({
                                 </span>
                               </div>
 
-                              {/* 徽章列：F / NF / enrichment / ks3_foundation */}
+                              {/* 徽章列：levelTier（core／star）＋作答狀態 */}
                               <div className="mt-1 flex flex-wrap items-center gap-1">
-                                {p.nf ? (
-                                  <span className="rounded-md bg-violet-100 px-1.5 py-0.5 text-[9px] font-extrabold text-violet-700">
-                                    NF 非基礎
-                                  </span>
-                                ) : (
-                                  <span className="rounded-md bg-emerald-100 px-1.5 py-0.5 text-[9px] font-extrabold text-emerald-700">
-                                    F 基礎
-                                  </span>
-                                )}
-                                {p.enrichment && (
-                                  <span className="rounded-md bg-amber-100 px-1.5 py-0.5 text-[9px] font-extrabold text-amber-700">
-                                    增潤 enrichment
-                                  </span>
-                                )}
-                                {p.ks3_foundation && (
-                                  <span className="rounded-md bg-teal-100 px-1.5 py-0.5 text-[9px] font-extrabold text-teal-700">
-                                    KS3 基礎銜接
-                                  </span>
-                                )}
+                                <span
+                                  className={`rounded-md px-1.5 py-0.5 text-[9px] font-extrabold ${
+                                    p.levelTier === 'star'
+                                      ? 'bg-violet-100 text-violet-700'
+                                      : 'bg-emerald-100 text-emerald-700'
+                                  }`}
+                                >
+                                  {p.levelTier === 'star' ? '⭐ 奪星' : '✦ 核心'}
+                                </span>
                                 {typeof mastery === 'number' && hasQuestions && (
                                   <span className="ml-auto text-[9px] font-semibold text-gray-400">
                                     熟練 {Math.round(mastery * 100)}%

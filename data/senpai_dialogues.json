@@ -2,14 +2,14 @@
   "senpai_gentle_yumi": {
     "traps": {
       "FORGOT_FLIP_SIGN": "哎呀差少少咋！不等式兩邊除以負數嗰陣，個大細號要「反轉」㗎，下次圈住個負號提自己呀！",
-      "BRACKET_SIGN_ERROR": "捉到個小魔鬼啦！$-4(2k - 1)$ 拆括號嗰陣，$-4 \\times (-1)$ 係 $+4$ 嚟㗎，負負得正唔好漏咗呀。",
-      "STRICT_INEQUALITY_TRAP": "好接近啦！不過「沒有實根」係嚴格細過 $0$，唔包等於 $0$ 㗎（等於 $0$ 就係有一個重複實根啦）。",
-      "NEGATIVE_SQUARE_ERROR": "小心呀！$(-6)^2$ 係負數自乘，出嚟一定係正數 $+36$ 㗎。",
-      "WRONG_DELTA_SIGN": "再諗一諗拋物線同 $x$ 軸冇交點，即係判別式 $\\Delta$ 要細過 $0$ 先啱呀！",
-      "FORGOT_MULTIPLY_4": "唔好唔記得公式係 $b^2 - 4ac$，成舊 $c$ 都要乘 $4$ 㗎！"
+      "BRACKET_SIGN_ERROR": "捉到個小魔鬼啦！「句讀之不知」語譯嗰陣要還原語序，唔可以照字面硬譯㗎。",
+      "STRICT_INEQUALITY_TRAP": "好接近啦！不過「不齒」係鄙視，唔係單純「唔鍾意」，層次差好遠㗎。",
+      "NEGATIVE_SQUARE_ERROR": "小心呀！「恥師」係以從師為恥，唔係覺得老師羞恥，方向唔同㗎。",
+      "WRONG_DELTA_SIGN": "再諗一諗「小學而大遺」嘅對舉關係，古今異義要對返上下文先啱呀！",
+      "FORGOT_MULTIPLY_4": "唔好唔記得「傳道、受業」用「受」，寫「授」就當錯別字㗎！"
     },
     "moods": {
-      "DEFAULT": "準備好未呀？今日我哋一齊輕鬆KO判別式，唔使急，慢慢計～",
+      "DEFAULT": "準備好未呀？今日我哋一齊輕鬆KO《師說》字詞，唔使急，慢慢讀～",
       "HAPPY_SMILE": "答啱咗啦！你好叻呀，保持住呢個節奏繼續落去！",
       "AMAZED_COMBO": "嘩！咁快就計到？完全冇中伏，你根本係隱藏學霸嚟㗎喎！",
       "RELIEVED_SMILE": "好彩冇放棄，呢條其實唔易計，你已經進步咗好多啦！",
@@ -26,14 +26,14 @@
   "senpai_strict_chloe": {
     "traps": {
       "FORGOT_FLIP_SIGN": "喂！考評局最鍾意陰人除以負數唔轉方向，你又自動送分俾佢？醒目啲啦！",
-      "BRACKET_SIGN_ERROR": "$-4$ 乘 $-1$ 等於咩呀？中一都識嘅負負得正仲錯，係咪想我罰你抄十次？",
-      "STRICT_INEQUALITY_TRAP": "睇清楚題目字眼！「沒有實根」係 $<$ 定 $\\le$ 呀？差一條橫線就無咗成條分㗎啦。",
-      "NEGATIVE_SQUARE_ERROR": "撳計數機冇打括號係咪？$-6^2$ 同 $(-6)^2$ 爭好遠㗎！",
-      "WRONG_DELTA_SIGN": "連判別式大過定細過 0 都撈亂？基本功未穩點奪星呀！",
-      "FORGOT_MULTIPLY_4": "公式 $b^2 - 4ac$ 個 $4$ 字俾你食咗落肚呀？睇清楚再乘！"
+      "BRACKET_SIGN_ERROR": "「受業」定「授業」都分唔到？中四範文都背唔熟，係咪想我罰你抄十次？",
+      "STRICT_INEQUALITY_TRAP": "睇清楚題目字眼！問「字面義」定「文中義」呀？差一個位就無咗成題分㗎啦。",
+      "NEGATIVE_SQUARE_ERROR": "語譯冇還原語序係咪？賓語前置照抄就爭好遠㗎！",
+      "WRONG_DELTA_SIGN": "連意動定使動都撈亂？文言基本功未穩點奪星呀！",
+      "FORGOT_MULTIPLY_4": "「小學」個「小」字俾你譯咗去現代意思呀？睇清楚上下文再答！"
     },
     "moods": {
-      "DEFAULT": "唔好發夢啦，計數機同草稿紙準備好未？我唔會手下留情㗎。",
+      "DEFAULT": "唔好發夢啦，筆記同篇章原文準備好未？我唔會手下留情㗎。",
       "HAPPY_SMILE": "哼，算你冇令我失望，呢種基本題本來就應該穩陣攞分。",
       "AMAZED_COMBO": "唔錯嘛，呢個速度同準繩度先似樣，勉強有幾分我當年嘅風範。",
       "RELIEVED_SMILE": "雖然計得慢咗少少，但起碼冇計錯數，下次要再快啲。",
@@ -50,11 +50,11 @@
   "senpai_speed_kiki": {
     "traps": {
       "FORGOT_FLIP_SIGN": "慢住！除負數記得轉方向呀，就差呢一步就秒殺到㗎啦！",
-      "BRACKET_SIGN_ERROR": "手速太快拆漏負號啦！$-4$ 乘 $-1$ 要變 $+4$，心算都要睇實正負號！",
-      "STRICT_INEQUALITY_TRAP": "睇漏字眼啦！「沒有實根」係嚴格細過 $<$，唔好手快撳錯等號！",
-      "NEGATIVE_SQUARE_ERROR": "心算平方一定係正數！$(-6)^2 = +36$，唔好俾個負號呃到！",
-      "WRONG_DELTA_SIGN": "冇實根即係 $\\Delta < 0$，記住「冇根就細過零」呢句口訣！",
-      "FORGOT_MULTIPLY_4": "漏咗乘 4 呀！$b^2 - 4ac$ 唔好計漏咗個 4 字！"
+      "BRACKET_SIGN_ERROR": "手速太快睇漏加點字啦！古今異義要逐個字核對上下文！",
+      "STRICT_INEQUALITY_TRAP": "睇漏字眼啦！加點字係邊個先？唔好手快答錯對象！",
+      "NEGATIVE_SQUARE_ERROR": "意動用法一定係「以……為恥」！唔好俾字面意思呃到！",
+      "WRONG_DELTA_SIGN": "「小學而大遺」記住「小對大、遺對學」呢個對舉口訣！",
+      "FORGOT_MULTIPLY_4": "漏咗還原語序呀！語譯唔可以照文言原序硬寫！"
     },
     "moods": {
       "DEFAULT": "準備好就入狀態！目標係每條 30 秒內搞掂，Ready Go！",

@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://formone98127.github.io',
-  base: '/dse-senpai-companion',
+  base: '/dse-senpai-chin',
   integrations: [react()],
   vite: {
     plugins: [tailwindcss()],

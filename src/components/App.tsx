@@ -1052,8 +1052,11 @@ export default function App() {
   }, [feedback?.line, currentItem, stageSenpai.id]);
 
   const options = currentQ?.options ?? [];
-  const optionsGridCls =
-    options.length === 2
+  // 長選項（語譯／篇章理解 >12 字）自動轉 1x4 單欄，避免撐爆 2x2
+  const hasLongOption = options.some(o => (o.text?.length ?? 0) > 12);
+  const optionsGridCls = hasLongOption
+    ? 'grid-cols-1 gap-1.5'
+    : options.length === 2
       ? 'grid-cols-2 gap-2'
       : options.length === 3
         ? 'grid-cols-1 gap-1.5'
@@ -1416,6 +1419,21 @@ export default function App() {
 
                 {/* 題幹內容（反轉捉錯展示步驟 / 爭拗展示雙反應 / 一般題固形式三段） */}
                 <div className="relative z-10 min-h-0 flex-1 overflow-x-auto overflow-y-auto text-[13px] leading-snug text-[#18161F]">
+                  {currentQ?.excerpt && (
+                    <div
+                      data-testid="excerpt-box"
+                      className="chi-excerpt mb-1.5 rounded-xl border border-amber-700/25 bg-[#FBF6EC] px-2.5 py-1.5"
+                    >
+                      <div className="text-[12.5px] leading-relaxed text-[#3A3428]">
+                        <MathText text={currentQ.excerpt.text} />
+                      </div>
+                      {currentQ.excerpt.source && (
+                        <div className="mt-0.5 text-right text-[10px] font-semibold text-amber-800/80">
+                          —— {currentQ.excerpt.source}
+                        </div>
+                      )}
+                    </div>
+                  )}
                   {currentItem?.variant === 'spot_error' && currentItem.spotError ? (
                     <div className="space-y-1">
                       <p className="text-[12.5px] font-extrabold text-[#18161F]">
@@ -1531,7 +1549,7 @@ export default function App() {
                             e.stopPropagation();
                             onAnswer(o.id);
                           }}
-                          className={`paper-option flex min-h-[42px] max-h-[54px] items-center justify-start gap-2 rounded-xl px-2.5 py-1.5 text-left text-[13px] font-bold leading-tight ${
+                          className={`paper-option flex min-h-[42px] max-h-[72px] items-center justify-start gap-2 rounded-xl px-2.5 py-1.5 text-left text-[13px] font-bold leading-tight ${
                             revealCorrect
                               ? o.isCorrect
                                 ? 'paper-option--highlight border-emerald-500 ring-1 ring-emerald-400'
@@ -1542,7 +1560,7 @@ export default function App() {
                           <span className="relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#18161F]/10 text-[10.5px] font-black text-[#18161F]">
                             {o.id}
                           </span>
-                          <span className="relative z-10 min-w-0 flex-1 truncate">
+                          <span className="relative z-10 min-w-0 flex-1 line-clamp-2">
                             <MathText text={o.text} />
                           </span>
                         </button>

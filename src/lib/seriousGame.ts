@@ -13,17 +13,17 @@ import {
   type PointQuestion,
   type PointQuestionOption,
 } from './packsData';
-import specialModesJson from '../../data/special_modes.json';
+import specialModesJson from '../../data/chin_special_modes.json';
 
 // ============================================================================
 // 1. 認真版專屬遊戲進度存檔（獨立 key，與 /demo 互不干擾）
 // ============================================================================
 
-export const PROFILE_STORAGE_KEY = 'dse_senpai_companion_profile_v1';
-export const SERIOUS_META_STORAGE_KEY = 'dse_senpai_serious_meta_v1';
-export const FORCE_VARIANTS_STORAGE_KEY = 'dse_senpai_force_variants_v1';
-export const FORCE_Q3_SPARK_STORAGE_KEY = 'dse_senpai_force_q3_spark_v1';
-export const FORCE_MYSTERY_STORAGE_KEY = 'dse_senpai_force_mystery_v1';
+export const PROFILE_STORAGE_KEY = 'dse_senpai_chin_profile_v1';
+export const SERIOUS_META_STORAGE_KEY = 'dse_senpai_chin_serious_meta_v1';
+export const FORCE_VARIANTS_STORAGE_KEY = 'dse_senpai_chin_force_variants_v1';
+export const FORCE_Q3_SPARK_STORAGE_KEY = 'dse_senpai_chin_force_q3_spark_v1';
+export const FORCE_MYSTERY_STORAGE_KEY = 'dse_senpai_chin_force_mystery_v1';
 
 export const DAILY_SESSION_SIZE = 7;
 export const WARMUP_TARGET_SEC = 10;
@@ -615,19 +615,19 @@ export function buildDailyQuizSession(
     });
   }
 
-  // 預選不重複嘅 debate 與 spot_error 題目
+  // 預選不重複嘅 debate 與 spot_error 題目（只准同知識點，唔准隨機借數學題）
   const pickDebate = (pt: KnowledgePoint): DebateChallenge | undefined => {
     if (DEBATE_BANK.length === 0) return undefined;
     const samePoint = DEBATE_BANK.filter(d => d.pointId === pt.id);
     if (samePoint.length > 0) return samePoint[Math.floor(rng() * samePoint.length)];
-    return DEBATE_BANK[Math.floor(rng() * DEBATE_BANK.length)];
+    return undefined;
   };
 
   const pickSpotError = (pt: KnowledgePoint): SpotErrorChallenge | undefined => {
     if (SPOT_ERROR_BANK.length === 0) return undefined;
     const samePoint = SPOT_ERROR_BANK.filter(s => s.pointId === pt.id);
     if (samePoint.length > 0) return samePoint[Math.floor(rng() * samePoint.length)];
-    return SPOT_ERROR_BANK[Math.floor(rng() * SPOT_ERROR_BANK.length)];
+    return undefined;
   };
 
   const defaultSenpaiId = profile.selectedSenpaiId || activeSenpais[0].id;

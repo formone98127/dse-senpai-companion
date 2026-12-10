@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "2.0.0",
+  "subject": "CHIN_CORE",
+  "debates": [
+    {
+      "id": "DEB_U07_01",
+      "pointId": "CHIN_U07_VOCAB_CONTENT",
+      "topic": "「小學」點解？",
+      "senpaiA": {
+        "senpaiId": "senpai_strict_chloe",
+        "claim": "「小學而大遺」嘅「小學」係『在細微方面學習』，同「大遺」對舉！",
+        "supportCorrectLine": "識貨！「小」對「大」，講學嘅嘢細細嗰啲。",
+        "supportWrongLine": "唓，望文生義都信？"
+      },
+      "senpaiB": {
+        "senpaiId": "senpai_speed_kiki",
+        "claim": "「小學」即係讀小學啦，韓愈話細個唔讀書咋！",
+        "supportCorrectLine": "Haha 俾你捉到我偷懶！古今異義要對返上文～",
+        "supportWrongLine": "喂我講笑咋，唐朝邊有小學校㗎！"
+      },
+      "winner": "A",
+      "wrongRoast": "望文生義中伏！「小」同「大」對舉，係細微學問。",
+      "conceptNote": "「小學」＝句讀等細微學問；「大」＝傳道解惑。古今異義唔可以照現代詞義硬撞。"
+    },
+    {
+      "id": "DEB_U07_02",
+      "pointId": "CHIN_U07_SYNTAX",
+      "topic": "「句讀之不知」點譯？",
+      "senpaiA": {
+        "senpaiId": "senpai_strict_chloe",
+        "claim": "要還原語序：「不懂得斷句」，「之」係賓語前置標誌。",
+        "supportCorrectLine": "正確！還原「不知句讀」先譯得通。",
+        "supportWrongLine": "照字面硬譯係大忌呀。"
+      },
+      "senpaiB": {
+        "senpaiId": "senpai_speed_kiki",
+        "claim": "照住字面譯：「句讀不知道它」，慳時間！",
+        "supportCorrectLine": "俾你捉到，硬譯唔成人話添～",
+        "supportWrongLine": "唔好偷懶，語序要還原㗎！"
+      },
+      "winner": "A",
+      "wrongRoast": "照字面硬譯唔成人話，要還原賓語前置！",
+      "conceptNote": "「句讀之不知」用「之」標誌賓語前置，語譯時還原做「不懂得斷句」。"
+    }
+  ],
+  "spotErrors": [
+    {
+      "id": "SPOT_U07_01",
+      "pointId": "CHIN_U07_VOCAB_FUNC",
+      "senpaiId": "senpai_bright_yumi",
+      "prompt": "Yumi 示範語譯「師者，所以傳道、受業、解惑也」，邊步錯？",
+      "steps": [
+        {
+          "id": "A",
+          "label": "第 1 步",
+          "expr": "「所以」譯做『因此』",
+          "isWrongStep": true,
+          "trapTag": "SPOT_SUOYI_TRAP",
+          "roast": "文言「所以」係『用來……的』，唔係『因此』！"
+        },
+        {
+          "id": "B",
+          "label": "第 2 步",
+          "expr": "「傳道、受業」照抄不譯",
+          "isWrongStep": false,
+          "trapTag": "SPOT_MISSED_STEP1",
+          "roast": "呢兩個動詞短語可以照用，冇問題。"
+        },
+        {
+          "id": "C",
+          "label": "第 3 步",
+          "expr": "全句譯：老師，（係）用來傳道、受業、解惑嘅人",
+          "isWrongStep": false,
+          "trapTag": "SPOT_MISSED_STEP1",
+          "roast": "結構啱，但「所以」第 1 步譯錯咗！"
+        }
+      ],
+      "correctReaction": "哎呀俾你捉到，「所以」譯錯咗！文言功夫唔賴～",
+      "conceptNote": "文言「所以」＝「用來……的」；現代「所以」表結果。呢句係判斷句：「老師，係用來傳道受業解惑嘅人」。"
+    },
+    {
+      "id": "SPOT_U07_02",
+      "pointId": "CHIN_U07_VOCAB_FUNC",
+      "senpaiId": "senpai_strict_chloe",
+      "prompt": "Chloe 分析「巫、醫、樂師、百工之人，不恥相師」，邊步錯？",
+      "steps": [
+        {
+          "id": "A",
+          "label": "第 1 步",
+          "expr": "「恥」解做『羞恥嘅感覺』",
+          "isWrongStep": true,
+          "trapTag": "SPOT_CHI_TRAP",
+          "roast": "「恥」係意動用法：以相師為恥！"
+        },
+        {
+          "id": "B",
+          "label": "第 2 步",
+          "expr": "「相師」解『互相拜師學習』",
+          "isWrongStep": false,
+          "trapTag": "SPOT_MISSED_STEP1",
+          "roast": "「相師」冇譯錯。"
+        },
+        {
+          "id": "C",
+          "label": "第 3 步",
+          "expr": "全句譯：巫醫樂師百工這些人，不以互相學習為恥",
+          "isWrongStep": false,
+          "trapTag": "SPOT_MISSED_STEP1",
+          "roast": "整句通順，錯嘅源頭係第 1 步「恥」字！"
+        }
+      ],
+      "correctReaction": "俾你捉到「恥」字冇活用！意動用法好敏銳～",
+      "conceptNote": "「恥」意動用法＝「以……為恥」。同「士大夫之族恥學於師」嘅「恥」同一用法。"
+    }
+  ]
+}

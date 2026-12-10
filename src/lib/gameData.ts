@@ -2,7 +2,7 @@
 import type { EngineResult, SenpaiMood } from './engine';
 import rosterJson from '../../data/senpai_roster.json';
 import dialoguesJson from '../../data/senpai_dialogues.json';
-import packJson from '../../data/math_quad_03_pack.json';
+import packJson from '../../data/chin_packs/unit_07.json';
 
 export interface GalleryUnlock {
   id: string;
@@ -73,7 +73,7 @@ export interface CheatSheet {
   nodeId: string;
   title: string;
   subtitle: string;
-  formulas: { label: string; latex: string }[];
+  formulas: { label: string; content: string; latex?: string }[];
   trapNotes: string[];
 }
 const rawPack = packJson as unknown as Pack;

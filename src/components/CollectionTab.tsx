@@ -126,7 +126,7 @@ export default function CollectionTab({ profile, onToggleStar }: Props) {
                               <div key={f.label} className="flex items-baseline gap-2 rounded bg-white/60 px-2 py-1">
                                 <span className="w-[46%] shrink-0 text-[11px] leading-tight text-gray-600">{f.label}</span>
                                 <span className="overflow-x-auto text-sm">
-                                  <MathText text={`$${f.latex}$`} className="hl-marker" />
+                                  <MathText text={f.content ?? f.latex ?? ''} className="hl-marker" />
                                 </span>
                               </div>
                             ))}

@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import katex from 'katex';
 
 function escapeHtml(s: string): string {
   return s
@@ -9,20 +8,20 @@ function escapeHtml(s: string): string {
     .replace(/"/g, '&quot;');
 }
 
-/** 渲染混合文字：$$...$$ 區塊公式、$...$ 行內公式、**粗體**，其餘原样輸出 */
+/** 渲染中文語文專用輕量標記：**粗體**、==加點字==（還原 DSE 卷一「句中加點字」）、~~刪除線~~（語病修改用） */
 export function renderMixed(input: string): string {
   const parts: string[] = [];
-  const regex = /\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$|\*\*([^*]+)\*\*/g;
+  const regex = /\*\*([^*]+)\*\*|==([^=]+)==|~~([^~]+)~~/g;
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = regex.exec(input)) !== null) {
     parts.push(escapeHtml(input.slice(last, m.index)));
     if (m[1] !== undefined) {
-      parts.push(katex.renderToString(m[1], { displayMode: true, throwOnError: false }));
+      parts.push(`<strong>${escapeHtml(m[1])}</strong>`);
     } else if (m[2] !== undefined) {
-      parts.push(katex.renderToString(m[2], { throwOnError: false }));
+      parts.push(`<mark class="chi-dot-emphasis">${escapeHtml(m[2])}</mark>`);
     } else if (m[3] !== undefined) {
-      parts.push(`<strong>${escapeHtml(m[3])}</strong>`);
+      parts.push(`<del class="chi-strike">${escapeHtml(m[3])}</del>`);
     }
     last = regex.lastIndex;
   }

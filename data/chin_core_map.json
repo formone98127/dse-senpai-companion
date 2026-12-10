@@ -1,0 +1,1161 @@
+{
+  "subject": "CHIN_CORE",
+  "title": "DSE 中國語文知識點地圖",
+  "source": {
+    "curriculumGuide": {
+      "title": "中國語文課程及評估指引（中四至中六）2021 年更新版",
+      "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/CHI_LANG_CAGuide_2021.pdf"
+    },
+    "assessmentFramework": {
+      "title": "香港中學文憑考試中國語文科評核大綱",
+      "url": "https://www.hkeaa.edu.hk/DocLibrary/HKDSE/Subject_Information/chi_lang/2027hkdse-c-clang.pdf"
+    },
+    "setTexts": {
+      "title": "高中中國語文指定文言經典學習材料原文（十二篇）",
+      "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/nss-lang/Set_text_12.pdf"
+    }
+  },
+  "units": [
+    {
+      "id": "CHIN_P1A_LUNYU",
+      "unitNumber": 1,
+      "officialRef": "SET_01",
+      "name": "論仁、論孝、論君子（《論語》）",
+      "paperScope": "P1A",
+      "category": "指定文言篇章（先秦至漢）",
+      "passageMeta": {
+        "passageId": "PASSAGE_01",
+        "title": "論仁、論孝、論君子",
+        "excerptRange": "語錄十六則",
+        "edbUrl": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/nss-lang/Set_text_12.pdf"
+      },
+      "points": [
+        {
+          "id": "CHIN_U01_VOCAB_CONTENT",
+          "refCode": "P1A-01.1",
+          "name": "關鍵實詞與古今異義",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U01_VOCAB_FUNC",
+          "refCode": "P1A-01.2",
+          "name": "核心虛詞與詞類活用",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U01_SYNTAX",
+          "refCode": "P1A-01.3",
+          "name": "特殊句式與重點語譯",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U01_STRUCT",
+          "refCode": "P1A-01.4",
+          "name": "篇章結構與論證",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U01_RHETORIC",
+          "refCode": "P1A-01.5",
+          "name": "修辭與說理／描寫技巧",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U01_THEME",
+          "refCode": "P1A-01.6",
+          "name": "主旨、背景與跨篇比較",
+          "levelTier": "core",
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "id": "CHIN_P1A_MENGZI",
+      "unitNumber": 2,
+      "officialRef": "SET_02",
+      "name": "魚我所欲也（孟子）",
+      "paperScope": "P1A",
+      "category": "指定文言篇章（先秦至漢）",
+      "passageMeta": {
+        "passageId": "PASSAGE_02",
+        "title": "魚我所欲也",
+        "excerptRange": "「孟子曰：魚，我所欲也」至「此之謂失其本心。」",
+        "edbUrl": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/nss-lang/Set_text_12.pdf"
+      },
+      "points": [
+        {
+          "id": "CHIN_U02_VOCAB_CONTENT",
+          "refCode": "P1A-02.1",
+          "name": "關鍵實詞與古今異義",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U02_VOCAB_FUNC",
+          "refCode": "P1A-02.2",
+          "name": "核心虛詞與詞類活用",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U02_SYNTAX",
+          "refCode": "P1A-02.3",
+          "name": "特殊句式與重點語譯",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U02_STRUCT",
+          "refCode": "P1A-02.4",
+          "name": "篇章結構與論證",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U02_RHETORIC",
+          "refCode": "P1A-02.5",
+          "name": "修辭與說理／描寫技巧",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U02_THEME",
+          "refCode": "P1A-02.6",
+          "name": "主旨、背景與跨篇比較",
+          "levelTier": "core",
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "id": "CHIN_P1A_ZHUANGZI",
+      "unitNumber": 3,
+      "officialRef": "SET_03",
+      "name": "逍遙遊（節錄，莊子）",
+      "paperScope": "P1A",
+      "category": "指定文言篇章（先秦至漢）",
+      "passageMeta": {
+        "passageId": "PASSAGE_03",
+        "title": "逍遙遊",
+        "excerptRange": "「惠子謂莊子曰」至「安所困苦哉」",
+        "edbUrl": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/nss-lang/Set_text_12.pdf"
+      },
+      "points": [
+        {
+          "id": "CHIN_U03_VOCAB_CONTENT",
+          "refCode": "P1A-03.1",
+          "name": "關鍵實詞與古今異義",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U03_VOCAB_FUNC",
+          "refCode": "P1A-03.2",
+          "name": "核心虛詞與詞類活用",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U03_SYNTAX",
+          "refCode": "P1A-03.3",
+          "name": "特殊句式與重點語譯",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U03_STRUCT",
+          "refCode": "P1A-03.4",
+          "name": "篇章結構與論證",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U03_RHETORIC",
+          "refCode": "P1A-03.5",
+          "name": "修辭與說理／描寫技巧",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U03_THEME",
+          "refCode": "P1A-03.6",
+          "name": "主旨、背景與跨篇比較",
+          "levelTier": "core",
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "id": "CHIN_P1A_XUNZI",
+      "unitNumber": 4,
+      "officialRef": "SET_04",
+      "name": "勸學（節錄，荀子）",
+      "paperScope": "P1A",
+      "category": "指定文言篇章（先秦至漢）",
+      "passageMeta": {
+        "passageId": "PASSAGE_04",
+        "title": "勸學",
+        "excerptRange": "三段：君子曰至行無過矣／吾嘗終日至善假於物也／積土成山至用心躁也",
+        "edbUrl": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/nss-lang/Set_text_12.pdf"
+      },
+      "points": [
+        {
+          "id": "CHIN_U04_VOCAB_CONTENT",
+          "refCode": "P1A-04.1",
+          "name": "關鍵實詞與古今異義",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U04_VOCAB_FUNC",
+          "refCode": "P1A-04.2",
+          "name": "核心虛詞與詞類活用",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U04_SYNTAX",
+          "refCode": "P1A-04.3",
+          "name": "特殊句式與重點語譯",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U04_STRUCT",
+          "refCode": "P1A-04.4",
+          "name": "篇章結構與論證",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U04_RHETORIC",
+          "refCode": "P1A-04.5",
+          "name": "修辭與說理／描寫技巧",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U04_THEME",
+          "refCode": "P1A-04.6",
+          "name": "主旨、背景與跨篇比較",
+          "levelTier": "core",
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "id": "CHIN_P1A_LIANPO",
+      "unitNumber": 5,
+      "officialRef": "SET_05",
+      "name": "廉頗藺相如列傳（節錄，司馬遷）",
+      "paperScope": "P1A",
+      "category": "指定文言篇章（先秦至漢）",
+      "passageMeta": {
+        "passageId": "PASSAGE_05",
+        "title": "廉頗藺相如列傳",
+        "excerptRange": "「廉頗者，趙之良將也」至「為刎頸之交」",
+        "edbUrl": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/nss-lang/Set_text_12.pdf"
+      },
+      "points": [
+        {
+          "id": "CHIN_U05_VOCAB_CONTENT",
+          "refCode": "P1A-05.1",
+          "name": "關鍵實詞與古今異義",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U05_VOCAB_FUNC",
+          "refCode": "P1A-05.2",
+          "name": "核心虛詞與詞類活用",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U05_SYNTAX",
+          "refCode": "P1A-05.3",
+          "name": "特殊句式與重點語譯",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U05_STRUCT",
+          "refCode": "P1A-05.4",
+          "name": "篇章結構與論證",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U05_RHETORIC",
+          "refCode": "P1A-05.5",
+          "name": "修辭與說理／描寫技巧",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U05_THEME",
+          "refCode": "P1A-05.6",
+          "name": "主旨、背景與跨篇比較",
+          "levelTier": "core",
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "id": "CHIN_P1A_CHUSHIBIAO",
+      "unitNumber": 6,
+      "officialRef": "SET_06",
+      "name": "出師表（諸葛亮）",
+      "paperScope": "P1A",
+      "category": "指定文言篇章（三國至宋）",
+      "passageMeta": {
+        "passageId": "PASSAGE_06",
+        "title": "出師表",
+        "excerptRange": "全文",
+        "edbUrl": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/nss-lang/Set_text_12.pdf"
+      },
+      "points": [
+        {
+          "id": "CHIN_U06_VOCAB_CONTENT",
+          "refCode": "P1A-06.1",
+          "name": "關鍵實詞與古今異義",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U06_VOCAB_FUNC",
+          "refCode": "P1A-06.2",
+          "name": "核心虛詞與詞類活用",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U06_SYNTAX",
+          "refCode": "P1A-06.3",
+          "name": "特殊句式與重點語譯",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U06_STRUCT",
+          "refCode": "P1A-06.4",
+          "name": "篇章結構與論證",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U06_RHETORIC",
+          "refCode": "P1A-06.5",
+          "name": "修辭與說理／描寫技巧",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U06_THEME",
+          "refCode": "P1A-06.6",
+          "name": "主旨、背景與跨篇比較",
+          "levelTier": "core",
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "id": "CHIN_P1A_SHISHUO",
+      "unitNumber": 7,
+      "officialRef": "SET_07",
+      "name": "師說（韓愈）",
+      "paperScope": "P1A",
+      "category": "指定文言篇章（三國至宋）",
+      "passageMeta": {
+        "passageId": "PASSAGE_07",
+        "title": "師說",
+        "excerptRange": "全文",
+        "edbUrl": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/nss-lang/Set_text_12.pdf"
+      },
+      "points": [
+        {
+          "id": "CHIN_U07_VOCAB_CONTENT",
+          "refCode": "P1A-07.1",
+          "name": "關鍵實詞與古今異義",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U07_VOCAB_FUNC",
+          "refCode": "P1A-07.2",
+          "name": "核心虛詞與詞類活用",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U07_SYNTAX",
+          "refCode": "P1A-07.3",
+          "name": "特殊句式與重點語譯",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U07_STRUCT",
+          "refCode": "P1A-07.4",
+          "name": "篇章結構與論證",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U07_RHETORIC",
+          "refCode": "P1A-07.5",
+          "name": "修辭與說理／描寫技巧",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U07_THEME",
+          "refCode": "P1A-07.6",
+          "name": "主旨、背景與跨篇比較",
+          "levelTier": "core",
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "id": "CHIN_P1A_XISHAN",
+      "unitNumber": 8,
+      "officialRef": "SET_08",
+      "name": "始得西山宴遊記（柳宗元）",
+      "paperScope": "P1A",
+      "category": "指定文言篇章（三國至宋）",
+      "passageMeta": {
+        "passageId": "PASSAGE_08",
+        "title": "始得西山宴遊記",
+        "excerptRange": "全文",
+        "edbUrl": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/nss-lang/Set_text_12.pdf"
+      },
+      "points": [
+        {
+          "id": "CHIN_U08_VOCAB_CONTENT",
+          "refCode": "P1A-08.1",
+          "name": "關鍵實詞與古今異義",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U08_VOCAB_FUNC",
+          "refCode": "P1A-08.2",
+          "name": "核心虛詞與詞類活用",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U08_SYNTAX",
+          "refCode": "P1A-08.3",
+          "name": "特殊句式與重點語譯",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U08_STRUCT",
+          "refCode": "P1A-08.4",
+          "name": "篇章結構與論證",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U08_RHETORIC",
+          "refCode": "P1A-08.5",
+          "name": "修辭與說理／描寫技巧",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U08_THEME",
+          "refCode": "P1A-08.6",
+          "name": "主旨、背景與跨篇比較",
+          "levelTier": "core",
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "id": "CHIN_P1A_YUEYANG",
+      "unitNumber": 9,
+      "officialRef": "SET_09",
+      "name": "岳陽樓記（范仲淹）",
+      "paperScope": "P1A",
+      "category": "指定文言篇章（三國至宋）",
+      "passageMeta": {
+        "passageId": "PASSAGE_09",
+        "title": "岳陽樓記",
+        "excerptRange": "全文",
+        "edbUrl": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/nss-lang/Set_text_12.pdf"
+      },
+      "points": [
+        {
+          "id": "CHIN_U09_VOCAB_CONTENT",
+          "refCode": "P1A-09.1",
+          "name": "關鍵實詞與古今異義",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U09_VOCAB_FUNC",
+          "refCode": "P1A-09.2",
+          "name": "核心虛詞與詞類活用",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U09_SYNTAX",
+          "refCode": "P1A-09.3",
+          "name": "特殊句式與重點語譯",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U09_STRUCT",
+          "refCode": "P1A-09.4",
+          "name": "篇章結構與論證",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U09_RHETORIC",
+          "refCode": "P1A-09.5",
+          "name": "修辭與說理／描寫技巧",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U09_THEME",
+          "refCode": "P1A-09.6",
+          "name": "主旨、背景與跨篇比較",
+          "levelTier": "core",
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "id": "CHIN_P1A_LIUGUO",
+      "unitNumber": 10,
+      "officialRef": "SET_10",
+      "name": "六國論（蘇洵）",
+      "paperScope": "P1A",
+      "category": "指定文言篇章（三國至宋）",
+      "passageMeta": {
+        "passageId": "PASSAGE_10",
+        "title": "六國論",
+        "excerptRange": "全文",
+        "edbUrl": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/nss-lang/Set_text_12.pdf"
+      },
+      "points": [
+        {
+          "id": "CHIN_U10_VOCAB_CONTENT",
+          "refCode": "P1A-10.1",
+          "name": "關鍵實詞與古今異義",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U10_VOCAB_FUNC",
+          "refCode": "P1A-10.2",
+          "name": "核心虛詞與詞類活用",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U10_SYNTAX",
+          "refCode": "P1A-10.3",
+          "name": "特殊句式與重點語譯",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U10_STRUCT",
+          "refCode": "P1A-10.4",
+          "name": "篇章結構與論證",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U10_RHETORIC",
+          "refCode": "P1A-10.5",
+          "name": "修辭與說理／描寫技巧",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U10_THEME",
+          "refCode": "P1A-10.6",
+          "name": "主旨、背景與跨篇比較",
+          "levelTier": "core",
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "id": "CHIN_P1A_TANGPOEMS",
+      "unitNumber": 11,
+      "officialRef": "SET_11",
+      "name": "唐詩三首（王維／李白／杜甫）",
+      "paperScope": "P1A",
+      "category": "指定文言篇章（韻文詩詞）",
+      "passageMeta": {
+        "passageId": "PASSAGE_11",
+        "title": "唐詩三首（王維／李白／杜甫）",
+        "excerptRange": "全篇",
+        "edbUrl": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/nss-lang/Set_text_12.pdf"
+      },
+      "points": [
+        {
+          "id": "CHIN_U11_P1_VOCAB",
+          "refCode": "P1A-11.1",
+          "name": "山居秋暝：關鍵字詞",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U11_P1_IMAGERY_TECH",
+          "refCode": "P1A-11.2",
+          "name": "山居秋暝：意象與手法",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U11_P1_THEME",
+          "refCode": "P1A-11.3",
+          "name": "山居秋暝：主旨情感",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U11_P2_VOCAB",
+          "refCode": "P1A-11.4",
+          "name": "月下獨酌（其一）：關鍵字詞",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U11_P2_IMAGERY_TECH",
+          "refCode": "P1A-11.5",
+          "name": "月下獨酌（其一）：意象與手法",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U11_P2_THEME",
+          "refCode": "P1A-11.6",
+          "name": "月下獨酌（其一）：主旨情感",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U11_P3_VOCAB",
+          "refCode": "P1A-11.7",
+          "name": "登樓：關鍵字詞",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U11_P3_IMAGERY_TECH",
+          "refCode": "P1A-11.8",
+          "name": "登樓：意象與手法",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U11_P3_THEME",
+          "refCode": "P1A-11.9",
+          "name": "登樓：主旨情感",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U11_CROSS",
+          "refCode": "P1A-11.10",
+          "name": "三首跨篇比較",
+          "levelTier": "star",
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "id": "CHIN_P1A_SONGCI",
+      "unitNumber": 12,
+      "officialRef": "SET_12",
+      "name": "詞三首（蘇軾／李清照／辛棄疾）",
+      "paperScope": "P1A",
+      "category": "指定文言篇章（韻文詩詞）",
+      "passageMeta": {
+        "passageId": "PASSAGE_12",
+        "title": "詞三首（蘇軾／李清照／辛棄疾）",
+        "excerptRange": "全篇",
+        "edbUrl": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/nss-lang/Set_text_12.pdf"
+      },
+      "points": [
+        {
+          "id": "CHIN_U12_P1_VOCAB",
+          "refCode": "P1A-12.1",
+          "name": "念奴嬌‧赤壁懷古：關鍵字詞",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U12_P1_IMAGERY_TECH",
+          "refCode": "P1A-12.2",
+          "name": "念奴嬌‧赤壁懷古：意象與手法",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U12_P1_THEME",
+          "refCode": "P1A-12.3",
+          "name": "念奴嬌‧赤壁懷古：主旨情感",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U12_P2_VOCAB",
+          "refCode": "P1A-12.4",
+          "name": "聲聲慢‧秋情：關鍵字詞",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U12_P2_IMAGERY_TECH",
+          "refCode": "P1A-12.5",
+          "name": "聲聲慢‧秋情：意象與手法",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U12_P2_THEME",
+          "refCode": "P1A-12.6",
+          "name": "聲聲慢‧秋情：主旨情感",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U12_P3_VOCAB",
+          "refCode": "P1A-12.7",
+          "name": "青玉案‧元夕：關鍵字詞",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U12_P3_IMAGERY_TECH",
+          "refCode": "P1A-12.8",
+          "name": "青玉案‧元夕：意象與手法",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U12_P3_THEME",
+          "refCode": "P1A-12.9",
+          "name": "青玉案‧元夕：主旨情感",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U12_CROSS",
+          "refCode": "P1A-12.10",
+          "name": "三首跨篇比較",
+          "levelTier": "star",
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "id": "CHIN_P1B_CLASSICAL_VOCAB",
+      "unitNumber": 13,
+      "officialRef": "SKILL_13",
+      "name": "文言實詞、虛詞與詞類活用",
+      "paperScope": "P1B",
+      "category": "文言基礎與閱讀能力",
+      "points": [
+        {
+          "id": "CHIN_U13_P01",
+          "refCode": "P1B-13.1",
+          "name": "實詞：一詞多義與通假字",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U13_P02",
+          "refCode": "P1B-13.2",
+          "name": "虛詞：之／其／以／而／於／乃",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U13_P03",
+          "refCode": "P1B-13.3",
+          "name": "虛詞：乎／者／也／焉／矣",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U13_P04",
+          "refCode": "P1B-13.4",
+          "name": "詞類活用：使動",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U13_P05",
+          "refCode": "P1B-13.5",
+          "name": "詞類活用：意動",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U13_P06",
+          "refCode": "P1B-13.6",
+          "name": "詞類活用：名詞作動詞／狀語",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U13_P07",
+          "refCode": "P1B-13.7",
+          "name": "古今異義高頻表",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U13_P08",
+          "refCode": "P1B-13.8",
+          "name": "字音識讀",
+          "levelTier": "star",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U13_P09",
+          "refCode": "P1B-13.9",
+          "name": "跨篇虛詞比較",
+          "levelTier": "star",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U13_P10",
+          "refCode": "P1B-13.10",
+          "name": "錯別字陷阱",
+          "levelTier": "star",
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "id": "CHIN_P1B_CLASSICAL_SYNTAX",
+      "unitNumber": 14,
+      "officialRef": "SKILL_14",
+      "name": "文言特殊句式與語譯技巧",
+      "paperScope": "P1B",
+      "category": "文言基礎與閱讀能力",
+      "points": [
+        {
+          "id": "CHIN_U14_P01",
+          "refCode": "P1B-14.1",
+          "name": "判斷句",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U14_P02",
+          "refCode": "P1B-14.2",
+          "name": "被動句",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U14_P03",
+          "refCode": "P1B-14.3",
+          "name": "賓語前置",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U14_P04",
+          "refCode": "P1B-14.4",
+          "name": "定語後置／狀語後置",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U14_P05",
+          "refCode": "P1B-14.5",
+          "name": "省略句",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U14_P06",
+          "refCode": "P1B-14.6",
+          "name": "固定句式（無乃…乎／何…之有）",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U14_P07",
+          "refCode": "P1B-14.7",
+          "name": "語譯技巧：直譯與意譯",
+          "levelTier": "core",
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "id": "CHIN_P1B_RHETORIC",
+      "unitNumber": 15,
+      "officialRef": "SKILL_15",
+      "name": "修辭手法與描寫抒情技巧",
+      "paperScope": "P1B",
+      "category": "文言基礎與閱讀能力",
+      "points": [
+        {
+          "id": "CHIN_U15_P01",
+          "refCode": "P1B-15.1",
+          "name": "比喻：明喻／暗喻／借喻",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U15_P02",
+          "refCode": "P1B-15.2",
+          "name": "借代與誇張",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U15_P03",
+          "refCode": "P1B-15.3",
+          "name": "對比與襯托（正襯／反襯）",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U15_P04",
+          "refCode": "P1B-15.4",
+          "name": "排比／對偶／反問／頂真",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U15_P05",
+          "refCode": "P1B-15.5",
+          "name": "描寫：動靜／視聽／遠近結合",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U15_P06",
+          "refCode": "P1B-15.6",
+          "name": "直接與間接抒情",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U15_P07",
+          "refCode": "P1B-15.7",
+          "name": "人物描寫：外貌／語言／動作／心理",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U15_P08",
+          "refCode": "P1B-15.8",
+          "name": "手法作用答題公式",
+          "levelTier": "star",
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "id": "CHIN_P1B_READING_LOGIC",
+      "unitNumber": 16,
+      "officialRef": "SKILL_16",
+      "name": "篇章結構、論證方法與閱讀策略",
+      "paperScope": "P1B",
+      "category": "文言基礎與閱讀能力",
+      "points": [
+        {
+          "id": "CHIN_U16_P01",
+          "refCode": "P1B-16.1",
+          "name": "敘事順序：順敘／倒敘／插敘",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U16_P02",
+          "refCode": "P1B-16.2",
+          "name": "伏筆與照應",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U16_P03",
+          "refCode": "P1B-16.3",
+          "name": "承上啟下與過渡",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U16_P04",
+          "refCode": "P1B-16.4",
+          "name": "論證：舉例／比喻／對比／類比",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U16_P05",
+          "refCode": "P1B-16.5",
+          "name": "論證：歸納／演繹",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U16_P06",
+          "refCode": "P1B-16.6",
+          "name": "議論結構：立論／駁論",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U16_P07",
+          "refCode": "P1B-16.7",
+          "name": "閱讀策略：圈畫重點與摘句",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U16_P08",
+          "refCode": "P1B-16.8",
+          "name": "主旨句與關鍵句定位",
+          "levelTier": "core",
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "id": "CHIN_P2A_PRACTICAL",
+      "unitNumber": 17,
+      "officialRef": "SKILL_17",
+      "name": "實用寫作：格式、語境意識與整合",
+      "paperScope": "P2A",
+      "category": "寫作與語文運用",
+      "points": [
+        {
+          "id": "CHIN_U17_P01",
+          "refCode": "P2A-17.1",
+          "name": "書信格式與稱謂",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U17_P02",
+          "refCode": "P2A-17.2",
+          "name": "演講辭結構與呼語",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U17_P03",
+          "refCode": "P2A-17.3",
+          "name": "建議書／通告／新聞稿格式",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U17_P04",
+          "refCode": "P2A-17.4",
+          "name": "祝頌語與下款",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U17_P05",
+          "refCode": "P2A-17.5",
+          "name": "語境意識：對象與語氣",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U17_P06",
+          "refCode": "P2A-17.6",
+          "name": "閱讀材料整合",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U17_P07",
+          "refCode": "P2A-17.7",
+          "name": "整合拓展與扣題",
+          "levelTier": "star",
+          "prereq": []
+        }
+      ]
+    },
+    {
+      "id": "CHIN_P2B_LANGUAGE_USE",
+      "unitNumber": 18,
+      "officialRef": "SKILL_18",
+      "name": "語文運用：語病修改、成語與立意結構",
+      "paperScope": "P2B",
+      "category": "寫作與語文運用",
+      "points": [
+        {
+          "id": "CHIN_U18_P01",
+          "refCode": "P2B-18.1",
+          "name": "語病：成分殘缺",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U18_P02",
+          "refCode": "P2B-18.2",
+          "name": "語病：搭配不當",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U18_P03",
+          "refCode": "P2B-18.3",
+          "name": "語病：語序不當",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U18_P04",
+          "refCode": "P2B-18.4",
+          "name": "語病：句式雜糅",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U18_P05",
+          "refCode": "P2B-18.5",
+          "name": "語病：表意不明／不合邏輯",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U18_P06",
+          "refCode": "P2B-18.6",
+          "name": "高頻易錯成語",
+          "levelTier": "core",
+          "prereq": []
+        },
+        {
+          "id": "CHIN_U18_P07",
+          "refCode": "P2B-18.7",
+          "name": "審題立意與選材",
+          "levelTier": "core",
+          "prereq": []
+        }
+      ]
+    }
+  ]
+}

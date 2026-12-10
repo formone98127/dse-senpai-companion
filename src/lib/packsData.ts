@@ -1,7 +1,7 @@
 // 知識地圖與 20 單位題庫載入層（獨立於 gameData.ts 與 engine.ts）
 import type { EngineResult, Question, QuestionOption, Tier } from './engine';
 import { getDialogue, roster, type Senpai } from './gameData';
-import coreMapJson from '../../data/math_core_map.json';
+import coreMapJson from '../../data/chin_core_map.json';
 import packsIndexJson from '../../data/packs/index.json';
 
 export interface KnowledgePoint {
@@ -10,6 +10,7 @@ export interface KnowledgePoint {
   name: string;
   nf: boolean;
   enrichment: boolean;
+  levelTier?: 'core' | 'star';
   ks3_foundation?: boolean;
   notes?: string[];
   examples?: string[];
@@ -22,9 +23,10 @@ export interface KnowledgePoint {
 export interface KnowledgeUnit {
   id: string;
   unitNumber: number;
-  cacgUnit: number | string;
+  cacgUnit?: number | string;
   name: string;
   category: string;
+  paperScope?: string;
   hours?: number;
   enrichment: boolean;
   points: KnowledgePoint[];
@@ -40,12 +42,22 @@ export interface PointQuestionOption extends QuestionOption {
   roast?: string;
 }
 
+export interface QuestionExcerpt {
+  text: string;
+  source?: string;
+  highlightTarget?: string;
+  isOriginalText?: boolean;
+}
+
 export interface PointQuestion extends Omit<Question, 'options'> {
   pointIds: string[];
   unit: string;
   senpaiId?: string | null;
   conceptNote?: string;
   stemParts?: StemParts;
+  questionType?: string;
+  passageId?: string | null;
+  excerpt?: QuestionExcerpt;
   options: PointQuestionOption[];
 }
 
@@ -62,15 +74,18 @@ interface RawPackFile {
 
 interface RawMapUnit {
   id: string;
-  cacgUnit: number | string;
+  cacgUnit?: number | string;
   name: string;
   category: string;
+  paperScope?: string;
   hours?: number;
   enrichment?: boolean;
   points: {
     id: string;
-    cacg: string;
+    cacg?: string;
+    refCode?: string;
     name: string;
+    levelTier?: 'core' | 'star';
     nf?: boolean;
     enrichment?: boolean;
     ks3_foundation?: boolean;
@@ -80,8 +95,8 @@ interface RawMapUnit {
   }[];
 }
 
-// 載入所有 20 個單位題庫 JSON
-const packModules = import.meta.glob('../../data/packs/unit_*.json', { eager: true }) as Record<
+// 載入所有中文科單位題庫 JSON
+const packModules = import.meta.glob('../../data/chin_packs/unit_*.json', { eager: true }) as Record<
   string,
   { default: RawPackFile } | RawPackFile
 >;
@@ -100,12 +115,14 @@ export const knowledgeUnits: KnowledgeUnit[] = (coreMapJson.units as RawMapUnit[
     cacgUnit: u.cacgUnit,
     name: u.name,
     category: u.category,
+    paperScope: u.paperScope,
     hours: u.hours,
     enrichment: Boolean(u.enrichment),
     points: u.points.map(p => ({
       id: p.id,
-      cacg: p.cacg,
+      cacg: p.refCode ?? p.cacg ?? '',
       name: p.name,
+      levelTier: p.levelTier,
       nf: Boolean(p.nf),
       enrichment: Boolean(p.enrichment),
       ks3_foundation: Boolean(p.ks3_foundation),
@@ -166,13 +183,14 @@ export const playablePoints: KnowledgePoint[] = allPoints.filter(
   p => getQuestionsForPoint(p.id).length > 0
 );
 
-export const DEFAULT_POINT_ID = playablePoints[0]?.id ?? 'MATH_QUAD_SOLVE_FACTOR';
+export const DEFAULT_POINT_ID = playablePoints[0]?.id ?? 'CHIN_U07_VOCAB_CONTENT';
 
 // ============================================================================
 // 完成知識點打勾紀錄 (localStorage)
 // ============================================================================
 
-export const COMPLETED_POINTS_STORAGE_KEY = 'dse_senpai_completed_points_v1';
+// 中文版獨立存檔 key（避免污染同網域其他版本）
+export const COMPLETED_POINTS_STORAGE_KEY = 'dse_senpai_chin_completed_points_v1';
 
 export function loadCompletedPoints(): string[] {
   if (typeof window === 'undefined') return [];

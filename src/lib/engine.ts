@@ -401,9 +401,9 @@ export function buildSessionQueue(
 // 6. LocalStorage 存檔讀寫工具 (Zero-Backend Persistence)
 // ============================================================================
 
-const STORAGE_KEY = 'dse_senpai_companion_profile_v1';
+const STORAGE_KEY = 'dse_senpai_chin_profile_v1';
 
-export function createDefaultProfile(defaultNodeIds: string[] = ['MATH_QUAD_03']): UserProfile {
+export function createDefaultProfile(defaultNodeIds: string[] = ['CHIN_U07_VOCAB_CONTENT']): UserProfile {
   const now = Date.now();
   const knowledgeStates: Record<string, UserKnowledgeState> = {};
   for (const id of defaultNodeIds) {

@@ -66,9 +66,21 @@ body:has(.night-study-root) {
   transform: rotate(-0.4deg);
 }
 
-/* KaTeX 溢出保護 */
-.katex-display { margin: 0.2em 0 !important; }
-.katex { font-size: 1.02em; }
+/* 中文語文：宣紙引文框 */
+.chi-excerpt {
+  box-shadow: inset 0 0 14px rgba(196, 164, 106, 0.12);
+}
+/* 中文語文：句中加點字（DSE 卷一視覺） */
+.chi-dot-emphasis {
+  text-emphasis: filled circle currentColor;
+  -webkit-text-emphasis: filled circle currentColor;
+  text-emphasis-position: under right;
+  -webkit-text-emphasis-position: under right;
+  background-color: rgba(245, 196, 86, 0.28);
+  border-radius: 0.2em;
+  padding: 0 0.1em;
+}
+.chi-strike { text-decoration-thickness: 2px; }
 
 /* 剪影鎖定 */
 .silhouette {

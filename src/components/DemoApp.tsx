@@ -8,6 +8,7 @@ import {
   SenpaiCanteenSheet,
   CanteenEmojiPop,
   ExamEveLetterModal,
+  EXAM_EVE_LETTER_THRESHOLD,
   getCanteenDialogue,
   getUnlockedTitle,
   type CanteenItem,
@@ -337,7 +338,7 @@ interface DemoProfile {
   rotationIndex: number; // 全員輪流考目前位置（0 .. ROTATION_SENPAIS.length - 1）
   turnQuestionCount: number; // 當前學姐本輪已答題數（0 或 1，滿 2 題換人）
   raffleTickets: number; // 🎫 獎券累計（小賣部純搞笑互動用，零數值影響）
-  canteenSpent: number; // 📒 溫書印仔簿：小賣部累積消費獎券數（5/15/30 解鎖稱號與打氣信）
+  canteenSpent: number; // 📒 溫書印仔簿：小賣部累積消費獎券數（10/25/45 解鎖稱號與打氣信）
   revealed: Record<string, boolean>; // 已現身神秘學姐 { mina: true, sora: true, ... }
   affection: Record<string, number>;
   unlocked: Record<string, string[]>;
@@ -1083,11 +1084,11 @@ export default function DemoApp() {
     });
   }, []);
 
-  // 🏪 學姐小賣部購買（純搞笑：扣 1 張券＋計入溫書印仔簿，好感度／解鎖／題目完全不變）
+  // 🏪 學姐小賣部購買（純搞笑：扣對應 1/2/3 張券＋計入溫書印仔簿，好感度／解鎖／題目完全不變）
   const onBuyCanteenItem = useCallback((item: CanteenItem) => {
     const cur = profileRef.current;
     if (cur.raffleTickets < item.cost) {
-      pushToast('券唔夠喎～去搵神秘學姐啦');
+      pushToast(`券唔夠喎（需要 ${item.cost} 張）～去搵神秘學姐啦`);
       return;
     }
 
@@ -1143,13 +1144,13 @@ export default function DemoApp() {
       canteenLineTimerRef.current = null;
     }, 8000);
 
-    // 📒 溫書印仔簿里程碑（5 / 15 / 30）
+    // 📒 溫書印仔簿里程碑（10 / 25 / 45）
     const prevTitle = getUnlockedTitle(prevSpent);
     const nextTitle = getUnlockedTitle(nextSpent);
     if (nextTitle && nextTitle.threshold !== prevTitle?.threshold) {
       pushToast(`🏅 解鎖稱號「${nextTitle.title}」！`);
     }
-    if (prevSpent < 30 && nextSpent >= 30) {
+    if (prevSpent < EXAM_EVE_LETTER_THRESHOLD && nextSpent >= EXAM_EVE_LETTER_THRESHOLD) {
       if (examLetterTimerRef.current) window.clearTimeout(examLetterTimerRef.current);
       examLetterTimerRef.current = window.setTimeout(() => {
         setExamEveLetterOpen(true);
@@ -1564,19 +1565,34 @@ export default function DemoApp() {
               <div
                 data-testid="main-dialogue-bubble"
                 data-canteen-dialogue={!feedback && activeCanteenReaction ? 'true' : 'false'}
+                data-canteen-item={!feedback && activeCanteenReaction ? activeCanteenReaction.itemName : ''}
                 className={`im-bubble pointer-events-auto flex w-full items-end justify-between gap-2 rounded-2xl rounded-bl-sm px-3 py-1.5 ${
                   feedback?.isSpam || spamLock ? 'spam-jitter' : ''
                 }`}
               >
-                <p className="line-clamp-2 min-w-0 flex-1 text-xs leading-snug text-[#F8F4EC]">
-                  <MathText
-                    text={
-                      feedback?.line ??
-                      activeCanteenReaction?.line ??
-                      defaultLine(senpai.id, isRevealed)
-                    }
-                  />
-                </p>
+                <div className="min-w-0 flex-1">
+                  {!feedback && activeCanteenReaction && (
+                    <div className="mb-0.5 flex items-center gap-1.5 text-[10px] font-black text-[#FFD79A]">
+                      <span>{isUnrevealedMystery ? '❓ 神秘學姐' : senpai.name}</span>
+                      <span className="rounded-full bg-[#FFB85C]/20 px-1.5 py-0.2 text-[9px] font-bold text-[#FFD79A]">
+                        {activeCanteenReaction.emoji} {activeCanteenReaction.itemName}
+                      </span>
+                    </div>
+                  )}
+                  <p
+                    className={`${
+                      !feedback && activeCanteenReaction ? 'line-clamp-3' : 'line-clamp-2'
+                    } text-xs leading-snug text-[#F8F4EC]`}
+                  >
+                    <MathText
+                      text={
+                        feedback?.line ??
+                        activeCanteenReaction?.line ??
+                        defaultLine(senpai.id, isRevealed)
+                      }
+                    />
+                  </p>
+                </div>
                 <span className="shrink-0 text-[9px] leading-none tabular-nums text-[#FFB85C]/85">
                   23:47 ✓✓
                 </span>
@@ -1840,7 +1856,7 @@ export default function DemoApp() {
             </div>
             <div className="mt-3 flex items-center justify-between gap-3">
               <p className="text-[11px] leading-snug text-[#44403C]">
-                憑券去學姐小賣部買凍檸茶、杯麵或御守，聽學姐搞笑吐槽（零數值影響）
+                憑券去學姐小賣部買 12 款港味小食同限定貨品（平 1／中 2／貴 3 券），聽學姐搞笑對白（零數值影響）
               </p>
               <button
                 type="button"
@@ -2312,7 +2328,7 @@ export default function DemoApp() {
         onClose={() => setCanteenOpen(false)}
       />
 
-      {/* 💌 累積消費 30 張解鎖：「考前一夜」全屏溫馨打氣信 */}
+      {/* 💌 累積消費 45 張解鎖：「考前一夜」全屏溫馨打氣信 */}
       <ExamEveLetterModal
         open={examEveLetterOpen}
         onClose={() => setExamEveLetterOpen(false)}

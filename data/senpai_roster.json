@@ -1782,7 +1782,17 @@
    "name": "Mina",
    "title": "深夜伴讀型學姐",
    "status": "coming_soon",
-   "specialty": "番茄鐘靜音伴讀、考前減壓治癒"
+   "specialty": "番茄鐘靜音伴讀、考前減壓治癒",
+   "sprites": {
+    "DEFAULT": "/assets/sprites/mina_default.webp",
+    "HAPPY_SMILE": "/assets/sprites/mina_happy.webp",
+    "AMAZED_COMBO": "/assets/sprites/mina_amazed.webp",
+    "TEASING_TRAP": "/assets/sprites/mina_teasing.webp",
+    "WORRIED_BREAK": "/assets/sprites/mina_worried.webp",
+    "ANNOYED_SPAM": "/assets/sprites/mina_teasing.webp",
+    "ENCOURAGING_VID": "/assets/sprites/mina_worried.webp",
+    "RELIEVED_SMILE": "/assets/sprites/mina_happy.webp"
+   }
   },
   {
    "id": "senpai_visual_sora",
@@ -1790,7 +1800,17 @@
    "name": "Sora",
    "title": "視覺圖解型學姐",
    "status": "coming_soon",
-   "specialty": "幾何坐標、拋物線圖像視覺拆解"
+   "specialty": "幾何坐標、拋物線圖像視覺拆解",
+   "sprites": {
+    "DEFAULT": "/assets/sprites/sora_default.webp",
+    "HAPPY_SMILE": "/assets/sprites/sora_happy.webp",
+    "AMAZED_COMBO": "/assets/sprites/sora_amazed.webp",
+    "TEASING_TRAP": "/assets/sprites/sora_teasing.webp",
+    "WORRIED_BREAK": "/assets/sprites/sora_worried.webp",
+    "ANNOYED_SPAM": "/assets/sprites/sora_teasing.webp",
+    "ENCOURAGING_VID": "/assets/sprites/sora_worried.webp",
+    "RELIEVED_SMILE": "/assets/sprites/sora_happy.webp"
+   }
   },
   {
    "id": "senpai_system_rachel",
@@ -1798,7 +1818,17 @@
    "name": "Rachel",
    "title": "系統整理型學姐",
    "status": "coming_soon",
-   "specialty": "Anki 遺忘曲線精準排程、跨課題筆記整合"
+   "specialty": "Anki 遺忘曲線精準排程、跨課題筆記整合",
+   "sprites": {
+    "DEFAULT": "/assets/sprites/rachel_default.webp",
+    "HAPPY_SMILE": "/assets/sprites/rachel_happy.webp",
+    "AMAZED_COMBO": "/assets/sprites/rachel_amazed.webp",
+    "TEASING_TRAP": "/assets/sprites/rachel_teasing.webp",
+    "WORRIED_BREAK": "/assets/sprites/rachel_worried.webp",
+    "ANNOYED_SPAM": "/assets/sprites/rachel_teasing.webp",
+    "ENCOURAGING_VID": "/assets/sprites/rachel_worried.webp",
+    "RELIEVED_SMILE": "/assets/sprites/rachel_happy.webp"
+   }
   },
   {
    "id": "senpai_hype_tasha",
@@ -1806,7 +1836,17 @@
    "name": "Tasha",
    "title": "熱血打氣型學姐",
    "status": "coming_soon",
-   "specialty": "連擊衝刺激勵、克服棄坑期"
+   "specialty": "連擊衝刺激勵、克服棄坑期",
+   "sprites": {
+    "DEFAULT": "/assets/sprites/tasha_default.webp",
+    "HAPPY_SMILE": "/assets/sprites/tasha_happy.webp",
+    "AMAZED_COMBO": "/assets/sprites/tasha_amazed.webp",
+    "TEASING_TRAP": "/assets/sprites/tasha_teasing.webp",
+    "WORRIED_BREAK": "/assets/sprites/tasha_worried.webp",
+    "ANNOYED_SPAM": "/assets/sprites/tasha_teasing.webp",
+    "ENCOURAGING_VID": "/assets/sprites/tasha_worried.webp",
+    "RELIEVED_SMILE": "/assets/sprites/tasha_happy.webp"
+   }
   },
   {
    "id": "senpai_mind_vivi",
@@ -1814,7 +1854,17 @@
    "name": "Vivi",
    "title": "讀心術神秘型學姐",
    "status": "coming_soon",
-   "specialty": "拆穿考評局字眼陷阱、Marker's Report 分析"
+   "specialty": "拆穿考評局字眼陷阱、Marker's Report 分析",
+   "sprites": {
+    "DEFAULT": "/assets/sprites/vivi_default.webp",
+    "HAPPY_SMILE": "/assets/sprites/vivi_happy.webp",
+    "AMAZED_COMBO": "/assets/sprites/vivi_amazed.webp",
+    "TEASING_TRAP": "/assets/sprites/vivi_teasing.webp",
+    "WORRIED_BREAK": "/assets/sprites/vivi_worried.webp",
+    "ANNOYED_SPAM": "/assets/sprites/vivi_teasing.webp",
+    "ENCOURAGING_VID": "/assets/sprites/vivi_worried.webp",
+    "RELIEVED_SMILE": "/assets/sprites/vivi_happy.webp"
+   }
   }
  ]
 }

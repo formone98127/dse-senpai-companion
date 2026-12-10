@@ -1,0 +1,3593 @@
+{
+ "subject": "MATH_CORE",
+ "title": "DSE 數學必修部分知識點地圖",
+ "source": {
+  "title": "數學 課程及評估指引（中四至中六）",
+  "edition": "2007（2026-11 更新）",
+  "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/ma/curr/CA_2017_tc_202611.pdf"
+ },
+ "units": [
+  {
+   "id": "MATH_ALG_QUADEQ",
+   "cacgUnit": "1",
+   "name": "一元二次方程",
+   "category": "數與代數",
+   "hours": 19,
+   "enrichment": false,
+   "points": [
+    {
+     "id": "MATH_QUAD_SOLVE_FACTOR",
+     "cacg": "1.1",
+     "name": "以因式法解二次方程",
+     "nf": false,
+     "pages": [
+      21
+     ],
+     "notes": [
+      "二次方程的係數只限於實數。"
+     ],
+     "prereq": [],
+     "nfConfidence": "high",
+     "examples": [
+      "俾一條可因式分解嘅二次方程（如 2x² − 5x − 3 = 0），用十字相乘法求根",
+      "解形如 (x − 3)² = 2(x − 3) 嘅二次方程（不可兩邊直接約去 x − 3 以免漏根）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_QUAD_BUILD_FROM_ROOTS",
+     "cacg": "1.2",
+     "name": "由已知實根建立二次方程",
+     "nf": false,
+     "pages": [
+      21
+     ],
+     "notes": [
+      "已知根只限於實數。",
+      "二次方程的係數只限於實數。"
+     ],
+     "prereq": [
+      "MATH_QUAD_SOLVE_FACTOR"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知兩實根為 −2/3 及 4，建立整數係數二次方程",
+      "已知重根為 5，寫出二次方程一般式"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_QUAD_SOLVE_GRAPH",
+     "cacg": "1.3",
+     "name": "由拋物線圖像的 x 截距解二次方程",
+     "nf": false,
+     "pages": [
+      21
+     ],
+     "notes": [
+      "二次方程的係數只限於實數。"
+     ],
+     "prereq": [
+      "MATH_QUAD_SOLVE_FACTOR"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "繪畫或觀察 y = ax² + bx + c 的圖像，讀取 x 截距以求 ax² + bx + c = 0 的近似實根",
+      "由拋物線與 x 軸相切或無交點，判斷對應二次方程的實根數目"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_QUAD_SOLVE_FORMULA",
+     "cacg": "1.4",
+     "name": "以二次公式求二次方程的實根",
+     "nf": false,
+     "pages": [
+      21
+     ],
+     "notes": [
+      "只修讀基礎課題的學生：不須以 a ± bi 的形式來表示非實根。",
+      "只修讀基礎課題的學生：不須簡化諸如 2 ± √48 的根式。",
+      "二次方程的係數只限於實數。"
+     ],
+     "prereq": [
+      "MATH_QUAD_SOLVE_FACTOR"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "以二次公式解不可因式分解的實根二次方程（如 3x² − 4x − 2 = 0），答案以根式或三位有效數字表示"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_QUAD_SOLVE_FORMULA_NF",
+     "cacg": "1.4",
+     "name": "以二次公式求非實根（a ± bi）及化簡根式解",
+     "nf": true,
+     "pages": [
+      21
+     ],
+     "notes": [
+      "對應 1.4 注釋對非基礎學生的要求：以 a ± bi 形式表示非實根及簡化如 2 ± √48 的根式。",
+      "二次方程的係數只限於實數。"
+     ],
+     "prereq": [
+      "MATH_QUAD_SOLVE_FORMULA",
+      "MATH_QUAD_COMPLEX_ADDMUL"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "用二次公式解 x² − 2x + 5 = 0，將非實根寫成 1 ± 2i 形式",
+      "用二次公式求根並將結果 2 ± √48 化簡為 2 ± 4√3"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_QUAD_DISCRIMINANT_NATURE",
+     "cacg": "1.5",
+     "name": "由判別式 Δ 判斷二次方程根的性質",
+     "nf": false,
+     "pages": [
+      22
+     ],
+     "notes": [
+      "由於學生在學習重點 1.8 中認識了複數的存在性，因此當 Δ < 0 時，學生必須指出「方程沒有實根」或「方程有兩個非實根」。",
+      "二次方程的係數只限於實數。"
+     ],
+     "prereq": [
+      "MATH_QUAD_SOLVE_FORMULA"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "計算 Δ = b² − 4ac，判斷方程有兩個相異實根、一個二重實根，抑或沒有實根（兩個非實根）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_QUAD_DISCRIMINANT_PARAM",
+     "cacg": "1.5",
+     "name": "運用判別式求未知係數的值或取值範圍",
+     "nf": false,
+     "pages": [
+      22
+     ],
+     "notes": [
+      "注意「有實根」對應 Δ ≥ 0，且二次項係數 a ≠ 0。",
+      "二次方程的係數只限於實數。"
+     ],
+     "prereq": [
+      "MATH_QUAD_DISCRIMINANT_NATURE"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知 kx² + 4x + 1 = 0 有實根，求 k 的取值範圍（須留意 k ≠ 0）",
+      "已知方程有等根，利用 Δ = 0 求未知常數的值"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_QUAD_WORD_PROB",
+     "cacg": "1.6",
+     "name": "解涉及二次方程的現實應用題",
+     "nf": false,
+     "pages": [
+      22
+     ],
+     "notes": [
+      "教師應選擇與學生經驗有關的應用題。",
+      "解涉及諸如 6/x + 6/(x − 1) = 5 等較複雜方程的應用題屬非基礎課題，並在學習重點 5.4 中處理。"
+     ],
+     "prereq": [
+      "MATH_QUAD_SOLVE_FACTOR",
+      "MATH_QUAD_SOLVE_FORMULA"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知長方形面積與邊長關係，列二次方程求邊長並捨去負數或不合理根",
+      "已知連續整數積或簡單利潤關係，設未知數列二次方程求解"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_QUAD_VIETA_SYM",
+     "cacg": "1.7",
+     "name": "運用根與係數的關係求對稱式的值",
+     "nf": true,
+     "pages": [
+      22
+     ],
+     "notes": [
+      "根與係數的關係包括：α + β = −b/a 和 αβ = c/a，其中 α 和 β 為方程 ax² + bx + c = 0 的根且 a ≠ 0。",
+      "二次方程的係數只限於實數。"
+     ],
+     "prereq": [
+      "MATH_QUAD_SOLVE_FORMULA"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知 α、β 為 2x² − 7x + 4 = 0 的根，不解方程求 α² + β²、1/α + 1/β 或 (α − β)² 的值",
+      "已知方程兩根符合 α² + 3β 等混合式，結合 α 滿足原方程代換求值"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_QUAD_VIETA_BUILD",
+     "cacg": "1.7",
+     "name": "運用根與係數的關係建立新二次方程",
+     "nf": true,
+     "pages": [
+      22
+     ],
+     "notes": [
+      "利用 x² − (兩根之和)x + (兩根之積) = 0 建立方程。",
+      "二次方程的係數只限於實數。"
+     ],
+     "prereq": [
+      "MATH_QUAD_VIETA_SYM",
+      "MATH_QUAD_BUILD_FROM_ROOTS"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知 α、β 為原二次方程的根，建立以 2α + 1 及 2β + 1 為根的二次方程"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_QUAD_NUM_SYSTEM",
+     "cacg": "1.8",
+     "name": "認識數系（包括複數系）的分層及循環小數化分數",
+     "nf": false,
+     "pages": [
+      22
+     ],
+     "notes": [
+      "可討論諸如數系的分層、循環小數與分數互化等課題。"
+     ],
+     "prereq": [],
+     "nfConfidence": "high",
+     "examples": [
+      "判別給定數字屬於自然數、整數、有理數、無理數、實數抑或非實複數",
+      "將循環小數（如 0.23̇4̇）化為最簡分數"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_QUAD_COMPLEX_ADDMUL",
+     "cacg": "1.9",
+     "name": "進行複數的加、減、乘運算及比較實部與虛部",
+     "nf": true,
+     "pages": [
+      22
+     ],
+     "notes": [
+      "只限於 a ± bi 形式的複數。"
+     ],
+     "prereq": [
+      "MATH_QUAD_NUM_SYSTEM"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "計算 (3 − 2i)(1 + 4i) 並化為 a + bi 形式，寫出其實部與虛部",
+      "已知 (a + 2i)(3 − i) 為實數或純虛數，求實數 a 的值"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_QUAD_COMPLEX_DIV",
+     "cacg": "1.9",
+     "name": "進行複數的除法運算及化簡 i 的整數次冪",
+     "nf": true,
+     "pages": [
+      22
+     ],
+     "notes": [
+      "只限於 a ± bi 形式的複數。"
+     ],
+     "prereq": [
+      "MATH_QUAD_COMPLEX_ADDMUL"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "以分母乘共軛複數的方法化簡 (5 + i)/(2 − i) 為 a + bi 形式",
+      "計算形如 i²⁰²⁶ + i²⁰²⁷ + k/(1 + i) 的實部與虛部"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_NUMSYS_BIN_DEC",
+     "cacg": "KS3-NS.1",
+     "name": "二進制與十進制的展開及互化",
+     "nf": true,
+     "pages": [],
+     "notes": [
+      "源自第三學習階段（中三）非基礎課題，中四至中六 CACG 未單獨設點，但 HKDSE 數學必修部分卷二乙部歷年常考（如 2014 Q34、2015 Q33、2019 Q33、2023 Q31）。",
+      "涵蓋二進制位值展開式、十進制與二進制互化，以及含 2 的冪次加減進位／借位的化簡轉換。"
+     ],
+     "prereq": [],
+     "nfConfidence": "high",
+     "examples": [
+      "將二進制數 100110000010110₂ 展開並寫成 a × 2^k + b 的十進制表達式",
+      "將 7 × 2¹⁰ + 2⁸ + 5 × 2³ − 2³ 或 11 + 2⁶ + 2¹⁰ + 2¹¹ 處理進位後化為二進制數"
+     ],
+     "enrichment": false,
+     "ks3_foundation": true
+    },
+    {
+     "id": "MATH_NUMSYS_HEX_DEC",
+     "cacg": "KS3-NS.2",
+     "name": "十六進制與十進制的展開及互化",
+     "nf": true,
+     "pages": [],
+     "notes": [
+      "源自第三學習階段（中三）非基礎課題，中四至中六 CACG 未單獨設點，但 HKDSE 數學必修部分卷二乙部幾乎每年必考（如 2012 Q33、2013 Q33、2016 Q33、2021 Q32、2024 Q32）。",
+      "涵蓋十六進制數碼（0–9、A=10 至 F=15）的位值展開式，以及將含 16 的冪次與超過 15 係數之算式進位化為十六進制數。"
+     ],
+     "prereq": [
+      "MATH_NUMSYS_BIN_DEC"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "將長十六進制數（如 AD0000002012₁₆ 或 AF000000000BC₁₆）展開為十進制與 16 的冪次之和",
+      "將 14 × 16¹⁵ + 17 × 16¹⁴ + 16² + 17 處理進位後化為十六進制表示"
+     ],
+     "enrichment": false,
+     "ks3_foundation": true
+    },
+    {
+     "id": "MATH_NUMSYS_BIN_HEX_CONV",
+     "cacg": "KS3-NS.3",
+     "name": "二進制、十六進制與 2 的冪進制互化",
+     "nf": true,
+     "pages": [],
+     "notes": [
+      "源自第三學習階段（中三）非基礎課題，結合指數定律於 HKDSE 卷二乙部考核跨進制快速轉換（如 2017 Q32、2020 Q31、2022 Q34、2025 Q31）。",
+      "利用 16 = 2⁴、8 = 2³、4 = 2² 進行四位一組分組互化，或將十六進制數改寫為 2^k／4^k 的線性組合。"
+     ],
+     "prereq": [
+      "MATH_NUMSYS_BIN_DEC",
+      "MATH_NUMSYS_HEX_DEC"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "將 8³ + 8¹⁹ 轉化為十六進制數，或將 3E000000000000₁₆ 展開為 2 的冪次之和",
+      "將十六進制數（如 B000000000000030₁₆ 或 12B00CD000000E₁₆）轉寫為 2^k 或 4^k 的十進制表達式"
+     ],
+     "enrichment": false,
+     "ks3_foundation": true
+    }
+   ]
+  },
+  {
+   "id": "MATH_ALG_FUNC",
+   "cacgUnit": "2",
+   "name": "函數及其圖像",
+   "category": "數與代數",
+   "hours": 10,
+   "enrichment": false,
+   "points": [
+    {
+     "id": "MATH_FUNC_CONCEPT",
+     "cacg": "2.1",
+     "name": "認識函數、定義域、上域、自變量與應變量的概念",
+     "nf": false,
+     "pages": [
+      23
+     ],
+     "notes": [],
+     "prereq": [],
+     "nfConfidence": "high",
+     "examples": [
+      "由對應關係或垂直線測試判別某圖像或配對是否表示 y 為 x 的函數",
+      "說出簡單代數函數（如含分母或偶次根式）的定義域限制"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_FUNC_NOTATION_EVAL",
+     "cacg": "2.2",
+     "name": "認識函數記法 f(x) 及表列、代數、圖像與箭矢圖表達",
+     "nf": false,
+     "pages": [
+      23
+     ],
+     "notes": [
+      "箭矢圖（對應圖）表達方式亦可接受。"
+     ],
+     "prereq": [
+      "MATH_FUNC_CONCEPT"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知 f(x) = 2x² − 3x + 1，求 f(−2)、f(2a − 1) 及 f(k + 1) − f(k)",
+      "由數值表、圖像或箭矢圖讀出對應函數值"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_FUNC_QUAD_OPEN_INTERCEPT",
+     "cacg": "2.3",
+     "name": "理解二次函數圖像的開口方向及與兩軸的截距關係",
+     "nf": false,
+     "pages": [
+      23
+     ],
+     "notes": [
+      "二次函數圖像的特徵包括：頂點、對稱軸、開口方向、與兩軸的關係。"
+     ],
+     "prereq": [
+      "MATH_FUNC_NOTATION_EVAL",
+      "MATH_QUAD_DISCRIMINANT_NATURE",
+      "MATH_QUAD_SOLVE_GRAPH"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "由 y = ax² + bx + c 的圖像判別 a、c 及 Δ = b² − 4ac 的正負號",
+      "由拋物線 y 截距與 x 截距反推函數常數"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_FUNC_QUAD_VERTEX_AXIS",
+     "cacg": "2.3",
+     "name": "理解二次函數圖像的頂點坐標與對稱軸",
+     "nf": false,
+     "pages": [
+      23
+     ],
+     "notes": [
+      "二次函數圖像的特徵包括：頂點、對稱軸、開口方向、與兩軸的關係。"
+     ],
+     "prereq": [
+      "MATH_FUNC_QUAD_OPEN_INTERCEPT"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "由頂點式 y = a(x − h)² + k 直接寫出頂點 (h, k) 與對稱軸 x = h（防 h 正負號出錯）",
+      "利用拋物線對稱性由兩相同 y 值點的 x 坐標求對稱軸及 b 的符號"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_FUNC_QUAD_GRAPH_EXTREMUM",
+     "cacg": "2.3",
+     "name": "以圖解法求二次函數的極大值與極小值",
+     "nf": false,
+     "pages": [
+      23
+     ],
+     "notes": [
+      "學生須以圖解法求二次函數的極大值和極小值。"
+     ],
+     "prereq": [
+      "MATH_FUNC_QUAD_VERTEX_AXIS"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "由已知二次函數圖像讀出其極大值或極小值及對應的 x 值"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_FUNC_QUAD_COMPLETE_SQ",
+     "cacg": "2.4",
+     "name": "以配方法求二次函數的頂點及極大值／極小值",
+     "nf": true,
+     "pages": [
+      23
+     ],
+     "notes": [
+      "須包括配方法。"
+     ],
+     "prereq": [
+      "MATH_FUNC_QUAD_VERTEX_AXIS"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "將 y = −2x² + 12x − 7 配成 −2(x − 3)² + 11，求其極大值及頂點坐標",
+      "求形如 y = 1/(x² − 4x + 9) 或帶負係數二次式的極值"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_FUNC_QUAD_EXTREMUM_APP",
+     "cacg": "2.4",
+     "name": "解涉及二次函數極大值與極小值的應用題",
+     "nf": true,
+     "pages": [
+      23
+     ],
+     "notes": [
+      "學生須解與二次函數的極大值和極小值有關的應用題。"
+     ],
+     "prereq": [
+      "MATH_FUNC_QUAD_COMPLETE_SQ"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知固定周界圍出長方形或售價與銷量關係，建立二次函數並以配方法求最大面積或最大利潤"
+     ],
+     "enrichment": false
+    }
+   ]
+  },
+  {
+   "id": "MATH_ALG_EXPLOG",
+   "cacgUnit": "3",
+   "name": "指數函數與對數函數",
+   "category": "數與代數",
+   "hours": 16,
+   "enrichment": false,
+   "points": [
+    {
+     "id": "MATH_EXPLOG_RATIONAL_DEF",
+     "cacg": "3.1",
+     "name": "理解有理數指數 a^(1/n) 與 a^(m/n) 的定義",
+     "nf": true,
+     "pages": [
+      24
+     ],
+     "notes": [
+      "定義包括 a^(1/n) 和 a^(m/n)。"
+     ],
+     "prereq": [],
+     "nfConfidence": "high",
+     "examples": [
+      "將根式如 ∛(x²) 與有理數指數 x^(2/3) 互化，並計算 27^(−2/3) 的值"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_EXPLOG_INDEX_LAWS",
+     "cacg": "3.2",
+     "name": "運用有理指數定律化簡代數式及求值",
+     "nf": true,
+     "pages": [
+      24
+     ],
+     "notes": [
+      "有理指數定律包括：a^p·a^q = a^(p+q)、a^p/a^q = a^(p−q)、(a^p)^q = a^(pq)、a^p·b^p = (ab)^p、a^p/b^p = (a/b)^p。"
+     ],
+     "prereq": [
+      "MATH_EXPLOG_RATIONAL_DEF"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "化簡 (8a³b^(−6))^(1/3) ÷ (a^(1/2)b^(−1))² 並以正指數表示"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_EXPLOG_LOG_DEF",
+     "cacg": "3.3",
+     "name": "理解對數的定義及指數式與對數式互化",
+     "nf": true,
+     "pages": [
+      24
+     ],
+     "notes": [
+      "對數性質包括：log_a 1 = 0、log_a a = 1。",
+      "底數須滿足 a > 0 且 a ≠ 1，真數須大於 0。"
+     ],
+     "prereq": [
+      "MATH_EXPLOG_INDEX_LAWS"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "將 2^(−3) = 1/8 改寫為對數式，並求 log_4(1/2) 或 log(0.001) 的值"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_EXPLOG_LOG_LAWS",
+     "cacg": "3.3",
+     "name": "運用對數運算性質化簡及展開對數式",
+     "nf": true,
+     "pages": [
+      24
+     ],
+     "notes": [
+      "對數性質包括：log_a(MN) = log_a M + log_a N、log_a(M/N) = log_a M − log_a N、log_a(M^k) = k log_a M。"
+     ],
+     "prereq": [
+      "MATH_EXPLOG_LOG_DEF"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知 log 2 = a 及 log 3 = b，以 a 和 b 表示 log 15 或 log(√12)",
+      "不依賴計算機化簡 (log 8 + log 27) / log 6（防誤用 log(M+N) = log M + log N）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_EXPLOG_CHANGE_BASE",
+     "cacg": "3.3",
+     "name": "運用換底公式計算及化簡不同底數的對數",
+     "nf": true,
+     "pages": [
+      24
+     ],
+     "notes": [
+      "換底公式：log_b N = (log_a N) / (log_a b)。"
+     ],
+     "prereq": [
+      "MATH_EXPLOG_LOG_LAWS"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "用換底公式化簡 log_2 9 × log_3 8 或以 log_a b 表示 log_b(a²b)"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_EXPLOG_EXP_GRAPH",
+     "cacg": "3.4",
+     "name": "理解指數函數 y = a^x 的性質與圖像特徵",
+     "nf": true,
+     "pages": [
+      25
+     ],
+     "notes": [
+      "性質和特徵包括：函數的定義域；當 a > 1（0 < a < 1）及 x 遞增時，f(x) = a^x 遞增（遞減）；兩軸的截距；（從直觀得）函數遞增率／遞減率。"
+     ],
+     "prereq": [
+      "MATH_EXPLOG_INDEX_LAWS",
+      "MATH_FUNC_NOTATION_EVAL"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "比較同一坐標系內 y = a^x 與 y = b^x 的圖像，判斷 a、b 與 1 的大小關係",
+      "指出 y = a^x 必過 (0, 1)、無 x 截距及以 x 軸為漸近線"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_EXPLOG_LOG_GRAPH",
+     "cacg": "3.4",
+     "name": "理解對數函數 y = log_a x 的性質、圖像特徵及與 y = a^x 的對稱性",
+     "nf": true,
+     "pages": [
+      25
+     ],
+     "notes": [
+      "性質和特徵包括：函數的定義域（x > 0）；當 a > 1（0 < a < 1）及 x 遞增時，f(x) = log_a x 遞增（遞減）；y = a^x 與 y = log_a x 對稱於 y = x；兩軸的截距；（從直觀得）遞增率／遞減率。"
+     ],
+     "prereq": [
+      "MATH_EXPLOG_EXP_GRAPH",
+      "MATH_EXPLOG_LOG_DEF"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "由 y = log_a x 與 y = log_b x 的圖像比較底數 a 與 b 的大小",
+      "寫出與 y = 3^x 沿直線 y = x 反射所得的圖像方程"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_EXPLOG_SOLVE_EXP",
+     "cacg": "3.5",
+     "name": "解基本指數方程",
+     "nf": true,
+     "pages": [
+      25
+     ],
+     "notes": [
+      "諸如 4^x − 3·2^x − 4 = 0 等可變換為二次方程的方程，在學習重點 5.3 中處理。"
+     ],
+     "prereq": [
+      "MATH_EXPLOG_LOG_LAWS"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "將 9^(x−1) = 27^x 化為同底數求解",
+      "藉兩邊取對數解 3^(x+1) = 5^x"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_EXPLOG_SOLVE_LOG",
+     "cacg": "3.5",
+     "name": "解基本對數方程並檢驗真數正值條件",
+     "nf": true,
+     "pages": [
+      25
+     ],
+     "notes": [
+      "諸如 log(x − 22) + log(x + 26) = 2 等可變換為二次方程的方程，在學習重點 5.3 中處理。"
+     ],
+     "prereq": [
+      "MATH_EXPLOG_LOG_LAWS",
+      "MATH_EXPLOG_CHANGE_BASE"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "解 log_2(3x − 1) = 4 或 log(x + 3) − log(x − 1) = log 2，並核對真數大於 0"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_EXPLOG_LOG_SCALE_APP",
+     "cacg": "3.6",
+     "name": "運用對數解現實生活對數標度應用題",
+     "nf": true,
+     "pages": [
+      25
+     ],
+     "notes": [
+      "可討論諸如以黎克特制表示地震強度、以分貝表示聲音強級等應用。"
+     ],
+     "prereq": [
+      "MATH_EXPLOG_SOLVE_LOG"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知兩次地震的黎克特制震級分別為 6.2 及 7.8，求兩者釋放能量的倍數",
+      "利用分貝公式 β = 10 log(I / I₀) 計算多個相同聲源同時發聲後的聲強級變化"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_EXPLOG_LOG_HISTORY",
+     "cacg": "3.7",
+     "name": "欣賞對數概念的歷史發展與計算工具原理",
+     "nf": true,
+     "pages": [
+      25
+     ],
+     "notes": [
+      "可討論諸如對數概念發展的歷史及如何以對數概念設計昔日的某些計算工具（例如：對數尺和對數表）等課題。"
+     ],
+     "prereq": [
+      "MATH_EXPLOG_LOG_LAWS"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "解釋對數尺如何將乘除運算轉化為長度加減，及如何以對數估算大數（如 2^1000）的位數"
+     ],
+     "enrichment": false
+    }
+   ]
+  },
+  {
+   "id": "MATH_ALG_POLY",
+   "cacgUnit": "4",
+   "name": "續多項式",
+   "category": "數與代數",
+   "hours": 14,
+   "enrichment": false,
+   "points": [
+    {
+     "id": "MATH_POLY_DIV",
+     "cacg": "4.1",
+     "name": "進行多項式除法及運用除法算式",
+     "nf": false,
+     "pages": [
+      25
+     ],
+     "notes": [
+      "亦可接受長除法以外的方法（如綜合除法、比較係數法）。"
+     ],
+     "prereq": [],
+     "nfConfidence": "high",
+     "examples": [
+      "以長除法求 (2x³ − 5x + 1) ÷ (x − 2) 的商式及餘數（注意缺項補 0）",
+      "利用被除式 = 除式 × 商式 + 餘式，反求未知多項式或係數"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_POLY_REM_THM",
+     "cacg": "4.2",
+     "name": "運用餘式定理求除以一次式的餘數及未知係數",
+     "nf": false,
+     "pages": [
+      25
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_POLY_DIV",
+      "MATH_FUNC_NOTATION_EVAL"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "求 f(x) = 3x³ − kx² + 2x − 5 除以 2x − 1 時的餘數（代入 x = 1/2）",
+      "已知 f(x) 除以 x − 1 與 x + 2 所得餘數相同，求未知常數 k"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_POLY_REM_QUAD_DIV",
+     "cacg": "4.2",
+     "name": "運用除法算式求多項式除以二次式的餘式",
+     "nf": false,
+     "pages": [
+      25
+     ],
+     "notes": [
+      "餘式次數必低於除式次數，故除以二次式時設餘式為 ax + b。"
+     ],
+     "prereq": [
+      "MATH_POLY_REM_THM"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知 f(x) 除以 x − 1 及 x + 2 的餘數分別為 3 及 −6，求 f(x) 除以 (x − 1)(x + 2) 的餘式"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_POLY_FACTOR_THM",
+     "cacg": "4.3",
+     "name": "運用因式定理判別因式及求未知係數",
+     "nf": false,
+     "pages": [
+      26
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_POLY_REM_THM"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知 2x + 1 為 p(x) 的因式，利用 p(−1/2) = 0 求未知常數",
+      "檢驗 x − 2 是否為給定三次多項式的因式"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_POLY_FACTOR_CUBIC",
+     "cacg": "4.3",
+     "name": "運用因式定理及立方和差公式因式分解三次多項式",
+     "nf": false,
+     "pages": [
+      26
+     ],
+     "notes": [
+      "學生須運用因式定理因式分解諸如 x³ ± a³ 的多項式。"
+     ],
+     "prereq": [
+      "MATH_POLY_FACTOR_THM",
+      "MATH_POLY_DIV",
+      "MATH_QUAD_SOLVE_FACTOR"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "先試根找出一次因式，再用長除法分解 2x³ + 3x² − 8x + 3，並判斷是否可徹底分解及求實根數目",
+      "運用立方和差公式分解 8x³ − 27 或 x³ + 64y³"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_POLY_HCF_LCM",
+     "cacg": "4.4",
+     "name": "求多項式的最大公因式（H.C.F.）與最小公倍式（L.C.M.）",
+     "nf": true,
+     "pages": [
+      26
+     ],
+     "notes": [
+      "“H.C.F.”、“gcd” 等簡稱皆可使用。"
+     ],
+     "prereq": [
+      "MATH_POLY_FACTOR_CUBIC"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "先將多項式因式分解，求 6x²(x − 1)³ 與 9x(x² − 1) 的 H.C.F. 及 L.C.M."
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_POLY_RAT_MULDIV",
+     "cacg": "4.5",
+     "name": "進行有理函數的約簡、乘法與除法運算",
+     "nf": true,
+     "pages": [
+      26
+     ],
+     "notes": [
+      "不包括多於兩個變數的有理函數之運算。",
+      "有理函數在第三學習階段稱為「代數分式」。"
+     ],
+     "prereq": [
+      "MATH_POLY_FACTOR_CUBIC"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "化簡 (x² − 4)/(x³ − 8) ÷ (x + 2)/(x² + 2x + 4)"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_POLY_RAT_ADDSUB",
+     "cacg": "4.5",
+     "name": "運用 L.C.M. 通分進行有理函數的加法與減法運算",
+     "nf": true,
+     "pages": [
+      26
+     ],
+     "notes": [
+      "不包括多於兩個變數的有理函數之運算。",
+      "有理函數在第三學習階段稱為「代數分式」。"
+     ],
+     "prereq": [
+      "MATH_POLY_HCF_LCM",
+      "MATH_POLY_RAT_MULDIV"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "化簡 2/(x² − 1) − 1/(x² − x) 並以最簡分式表示（留意減號括號變號）"
+     ],
+     "enrichment": false
+    }
+   ]
+  },
+  {
+   "id": "MATH_ALG_MOREQ",
+   "cacgUnit": "5",
+   "name": "續方程",
+   "category": "數與代數",
+   "hours": 10,
+   "enrichment": false,
+   "points": [
+    {
+     "id": "MATH_MOREQ_SIMUL_GRAPH",
+     "cacg": "5.1",
+     "name": "以圖解法解二元一次與拋物線二元二次聯立方程",
+     "nf": true,
+     "pages": [
+      26
+     ],
+     "notes": [
+      "二元二次方程只限於 y = ax² + bx + c 的形式。"
+     ],
+     "prereq": [
+      "MATH_QUAD_SOLVE_GRAPH",
+      "MATH_LINE_EQUATION_FIND"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "在已知 y = x² − 2x − 3 的圖像上加畫適當直線，求聯立方程或改寫後二次方程的近似解"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_MOREQ_SIMUL_ALG",
+     "cacg": "5.2",
+     "name": "以代數方法解二元一次與二元二次聯立方程",
+     "nf": true,
+     "pages": [
+      26
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_QUAD_DISCRIMINANT_PARAM",
+      "MATH_QUAD_SOLVE_FORMULA"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "用代入消元法解 y = x + 1 與 x² + 2xy − y² = 7 的聯立方程",
+      "利用消元後的二次方程判別式，求直線與拋物線有兩個交點或相切的條件"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_MOREQ_RED_FRAC",
+     "cacg": "5.3",
+     "name": "解可變換為二次方程的分式方程並驗根",
+     "nf": true,
+     "pages": [
+      26
+     ],
+     "notes": [
+      "須檢驗所得解不會令原方程分母為零（剔除增根）。"
+     ],
+     "prereq": [
+      "MATH_QUAD_SOLVE_FORMULA",
+      "MATH_POLY_RAT_ADDSUB"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "解 6/x + 6/(x − 1) = 5 或 1/(x − 2) + 2/(x² − 4) = 1 並檢驗分母不為零"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_MOREQ_RED_RADICAL_HIGH",
+     "cacg": "5.3",
+     "name": "解可藉換元變換為二次方程的高次方程與根式方程",
+     "nf": true,
+     "pages": [
+      26
+     ],
+     "notes": [
+      "解根式方程平方後必須代入原方程驗根以剔除增根。"
+     ],
+     "prereq": [
+      "MATH_QUAD_SOLVE_FORMULA"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "設 u = x² 或 u = √x 解 x⁴ − 5x² + 4 = 0 或 x − 3√x − 4 = 0",
+      "解 √(2x + 3) = x 並驗證捨去增根"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_MOREQ_RED_EXP",
+     "cacg": "5.3",
+     "name": "解可變換為二次方程的指數方程",
+     "nf": true,
+     "pages": [
+      26
+     ],
+     "notes": [
+      "對應 3.5 注釋：諸如 4^x − 3·2^x − 4 = 0 的方程在此處理，須捨去 a^x ≤ 0 的無效解。"
+     ],
+     "prereq": [
+      "MATH_EXPLOG_SOLVE_EXP",
+      "MATH_QUAD_SOLVE_FORMULA"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "設 u = 2^x 解 4^x − 3·2^x − 4 = 0（捨去 2^x = −1）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_MOREQ_RED_LOG",
+     "cacg": "5.3",
+     "name": "解可變換為二次方程的對數方程",
+     "nf": true,
+     "pages": [
+      26
+     ],
+     "notes": [
+      "對應 3.5 注釋：諸如 log(x − 22) + log(x + 26) = 2 的方程在此處理，須驗證所有真數大於零。"
+     ],
+     "prereq": [
+      "MATH_EXPLOG_SOLVE_LOG",
+      "MATH_QUAD_SOLVE_FORMULA"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "解 log(x − 22) + log(x + 26) = 2 或 (log_2 x)² − 3 log_2 x + 2 = 0，並捨去令真數非正的根"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_MOREQ_RED_TRIG",
+     "cacg": "5.3",
+     "name": "解可變換為二次方程的三角方程",
+     "nf": true,
+     "pages": [
+      26
+     ],
+     "notes": [
+      "三角方程的解只限於 0° 至 360° 的區間。"
+     ],
+     "prereq": [
+      "MATH_TRIG_EQ_BASIC",
+      "MATH_QUAD_SOLVE_FORMULA"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "運用 sin²θ + cos²θ = 1 化簡並解 2 sin²θ + 3 cos θ − 3 = 0（0° ≤ θ ≤ 360°）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_MOREQ_APP",
+     "cacg": "5.4",
+     "name": "解涉及可變換為二次方程之應用題",
+     "nf": true,
+     "pages": [
+      26
+     ],
+     "notes": [
+      "教師應選擇與學生經驗有關的應用題。",
+      "承接 1.6 注釋：較複雜分式方程應用題屬非基礎課題，於本重點處理。"
+     ],
+     "prereq": [
+      "MATH_MOREQ_RED_FRAC",
+      "MATH_QUAD_WORD_PROB"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "船隻順流逆流航行或兩組人合作完成工程，列出如 6/x + 6/(x − 1) = 5 的分式方程求解並驗根"
+     ],
+     "enrichment": false
+    }
+   ]
+  },
+  {
+   "id": "MATH_ALG_VAR",
+   "cacgUnit": "6",
+   "name": "變分",
+   "category": "數與代數",
+   "hours": 7,
+   "enrichment": false,
+   "points": [
+    {
+     "id": "MATH_VAR_DIRECT",
+     "cacg": "6.1",
+     "name": "理解正變及其在現實生活問題中的應用",
+     "nf": false,
+     "pages": [
+      26
+     ],
+     "notes": [],
+     "prereq": [],
+     "nfConfidence": "high",
+     "examples": [
+      "已知 y 隨 x² 正變，由一組已知值求變分常數 k 及另一組對應值",
+      "已知 y 正變於 x³，當 x 增加 10% 時，求 y 的百分數變化"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_VAR_INVERSE",
+     "cacg": "6.1",
+     "name": "理解反變及其在現實生活問題中的應用",
+     "nf": false,
+     "pages": [
+      26
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_VAR_DIRECT"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知 y 隨 √x 反變，建立公式並計算 x 減少 36% 時 y 的百分數變化"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_VAR_GRAPH",
+     "cacg": "6.2",
+     "name": "理解及闡釋正變和反變的圖像",
+     "nf": false,
+     "pages": [
+      27
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_VAR_DIRECT",
+      "MATH_VAR_INVERSE"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "辨別通過原點的直線代表正變（非正變直線有非零截距），以及雙曲線／y 對 1/x 直線代表反變"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_VAR_JOINT",
+     "cacg": "6.3",
+     "name": "理解聯變及其在現實生活問題中的應用",
+     "nf": false,
+     "pages": [
+      27
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_VAR_DIRECT",
+      "MATH_VAR_INVERSE"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知 z 隨 x 正變且隨 y² 反變，當 x 增加 25% 而 y 減少 50% 時，求 z 的百分數變化"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_VAR_PARTIAL",
+     "cacg": "6.3",
+     "name": "理解部分變及其在現實生活問題中的應用",
+     "nf": false,
+     "pages": [
+      27
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_VAR_DIRECT",
+      "MATH_VAR_INVERSE"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知製作成本 C 一部分為常數，另一部分隨產量 n 的平方正變，由兩組數據解聯立方程求公式及最優條件"
+     ],
+     "enrichment": false
+    }
+   ]
+  },
+  {
+   "id": "MATH_ALG_SEQ",
+   "cacgUnit": "7",
+   "name": "等差數列與等比數列及其求和法",
+   "category": "數與代數",
+   "hours": 17,
+   "enrichment": false,
+   "points": [
+    {
+     "id": "MATH_SEQ_AS_PROP",
+     "cacg": "7.1",
+     "name": "理解等差數列的概念、等差中項及線性變換性質",
+     "nf": true,
+     "pages": [
+      27
+     ],
+     "notes": [
+      "等差數列的性質包括：T_n = ½(T_{n−1} + T_{n+1})。",
+      "若 T_1, T_2, T_3, … 為等差數列，則 kT_1 + a, kT_2 + a, kT_3 + a, … 亦為等差數列。"
+     ],
+     "prereq": [],
+     "nfConfidence": "high",
+     "examples": [
+      "已知 2x − 1、x + 5、3x + 2 成等差數列，用等差中項求 x",
+      "判斷對已知等差數列作線性變換（如 3T_n − 2 或取指數）後是否仍為等差數列"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_SEQ_AS_TERM",
+     "cacg": "7.2",
+     "name": "運用等差數列的通項公式 T(n) = a + (n − 1)d",
+     "nf": true,
+     "pages": [
+      27
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_SEQ_AS_PROP"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知等差數列的第 4 項與第 10 項，求首項、公差及首個為負數的項數",
+      "在兩數之間插入 k 個等差中項，求公差及指定項"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_SEQ_GS_PROP",
+     "cacg": "7.3",
+     "name": "理解等比數列的概念、等比中項及倍數變換性質",
+     "nf": true,
+     "pages": [
+      27
+     ],
+     "notes": [
+      "等比數列的性質包括：T_n² = T_{n−1} × T_{n+1}。",
+      "若 T_1, T_2, T_3, … 為等比數列，則 kT_1, kT_2, kT_3, … 亦為等比數列。"
+     ],
+     "prereq": [
+      "MATH_SEQ_AS_PROP"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知正數數列中三連續項，利用 T_n² = T_{n−1}T_{n+1} 求未知項（注意正負公比情況）",
+      "判斷對正等比數列取對數或乘以常數後所得數列的類型"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_SEQ_GS_TERM",
+     "cacg": "7.4",
+     "name": "運用等比數列的通項公式 T(n) = ar^(n−1)",
+     "nf": true,
+     "pages": [
+      27
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_SEQ_GS_PROP",
+      "MATH_EXPLOG_SOLVE_EXP"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知等比數列第 2 項與第 5 項，求首項與公比，並以對數求滿足 T(n) > 10000 的最小整數 n"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_SEQ_AS_SUM",
+     "cacg": "7.5",
+     "name": "運用等差數列有限項求和公式及由 S(n) 求通項",
+     "nf": true,
+     "pages": [
+      27
+     ],
+     "notes": [
+      "例如：涉及等差數列求和的幾何題。"
+     ],
+     "prereq": [
+      "MATH_SEQ_AS_TERM"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "求等差數列前 n 項和或第 11 至第 30 項的和，並解使 S(n) 達最大值的項數",
+      "已知 S(n) = 3n² + 2n，用 T(n) = S(n) − S(n − 1) 求通項並驗證是否等差數列"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_SEQ_GS_SUM",
+     "cacg": "7.5",
+     "name": "運用等比數列有限項求和公式解代數及幾何應用題",
+     "nf": true,
+     "pages": [
+      27
+     ],
+     "notes": [
+      "例如：涉及等比數列求和的幾何題。"
+     ],
+     "prereq": [
+      "MATH_SEQ_GS_TERM"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "求等比數列前 n 項和（留意 r ≠ 1），並計算相似多邊形前 n 個圖形的總周界或總面積"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_SEQ_GS_SUM_INF",
+     "cacg": "7.6",
+     "name": "運用等比數列無限項求和公式 S(∞) = a/(1 − r)",
+     "nf": true,
+     "pages": [
+      27
+     ],
+     "notes": [
+      "收斂條件為 −1 < r < 1（即 |r| < 1）。",
+      "例如：涉及等比數列的無限項求和的幾何題。"
+     ],
+     "prereq": [
+      "MATH_SEQ_GS_SUM"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知首項與無限項之和求公比（並驗證 |r| < 1），或求無限嵌套相似三角形的總面積"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_SEQ_FINANCE_APP",
+     "cacg": "7.7",
+     "name": "解涉及利息、定期供款、增長或折舊的數列應用題",
+     "nf": true,
+     "pages": [
+      28
+     ],
+     "notes": [
+      "例如：涉及利息、增長或折舊的應用題。"
+     ],
+     "prereq": [
+      "MATH_SEQ_AS_SUM",
+      "MATH_SEQ_GS_SUM",
+      "MATH_EXPLOG_SOLVE_EXP"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "每月月初存入固定金額並按月複利計息，用等比數列求和求 n 個月後的本利和",
+      "貸款分期定額還款，建立逐期結欠式並求還清貸款所需期數"
+     ],
+     "enrichment": false
+    }
+   ]
+  },
+  {
+   "id": "MATH_ALG_INEQLP",
+   "cacgUnit": "8",
+   "name": "不等式與線性規畫",
+   "category": "數與代數",
+   "hours": 16,
+   "enrichment": false,
+   "points": [
+    {
+     "id": "MATH_INEQLP_COMP_AND",
+     "cacg": "8.1",
+     "name": "解含邏輯連詞「和」的複合一元一次不等式",
+     "nf": false,
+     "pages": [
+      28
+     ],
+     "notes": [
+      "須包括涉及邏輯連詞「和」或「或」的複合不等式。"
+     ],
+     "prereq": [],
+     "nfConfidence": "high",
+     "examples": [
+      "解 (2x − 3)/5 < 1 和 4 − x ≤ 2x + 7，並寫出滿足該複合不等式的最大／最小整數或整數解數目"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_INEQLP_COMP_OR",
+     "cacg": "8.1",
+     "name": "解含邏輯連詞「或」的複合一元一次不等式",
+     "nf": false,
+     "pages": [
+      28
+     ],
+     "notes": [
+      "須包括涉及邏輯連詞「和」或「或」的複合不等式。"
+     ],
+     "prereq": [
+      "MATH_INEQLP_COMP_AND"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "解 3x + 1 > 7 或 5 − 2x ≥ 9，並在數線上以實心／空心圓點表示解集（辨別與「和」的分別）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_INEQLP_TRIANGLE",
+     "cacg": "8.1",
+     "name": "運用三角不等式解三角形邊長範圍問題",
+     "nf": false,
+     "pages": [
+      28
+     ],
+     "notes": [
+      "須解三角不等式的問題。"
+     ],
+     "prereq": [
+      "MATH_INEQLP_COMP_AND"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知三角形三邊長為 5、8 及 x（或含 x 的代數式），用兩邊之和大於第三邊求 x 的取值範圍"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_INEQLP_QUAD_GRAPH",
+     "cacg": "8.2",
+     "name": "以圖解法解一元二次不等式",
+     "nf": false,
+     "pages": [
+      28
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_FUNC_QUAD_OPEN_INTERCEPT"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "觀察拋物線 y = ax² + bx + c 在 x 軸上方或下方的區間，寫出對應二次不等式的解集"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_INEQLP_QUAD_ALG",
+     "cacg": "8.3",
+     "name": "以代數方法解一元二次不等式",
+     "nf": true,
+     "pages": [
+      28
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_INEQLP_QUAD_GRAPH",
+      "MATH_QUAD_SOLVE_FACTOR"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "解 2x² − 5x − 3 ≤ 0 及 −x² + 4x − 3 > 0（留意負首項係數變號）",
+      "解結合一次不等式的複合二次不等式並求整數解"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_INEQLP_QUAD_ALWAYS",
+     "cacg": "8.3",
+     "name": "判定二次式恆正或恆負的條件",
+     "nf": true,
+     "pages": [
+      28
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_INEQLP_QUAD_ALG",
+      "MATH_QUAD_DISCRIMINANT_PARAM"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知對所有實數 x 均有 kx² + 4x + k > 0，結合 k > 0 及 Δ < 0 求 k 的取值範圍"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_INEQLP_LINEAR_2VAR",
+     "cacg": "8.4",
+     "name": "在直角坐標平面上表示二元一次不等式的圖像",
+     "nf": true,
+     "pages": [
+      28
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_LINE_FEATURES"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "繪畫 2x − 3y ≥ 6 或 x + y < 4 的解區域（正確區分實線／虛線及用試點法判別半平面）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_INEQLP_FEASIBLE_REGION",
+     "cacg": "8.5",
+     "name": "解聯立二元一次不等式並求可行區域與頂點",
+     "nf": true,
+     "pages": [
+      28
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_INEQLP_LINEAR_2VAR",
+      "MATH_LINE_INTERSECT"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "由圖像中的陰影三角形／四邊形區域反寫約束不等式組，或由不等式組畫出可行區域並求各頂點坐標"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_INEQLP_LP_SOLVE",
+     "cacg": "8.6",
+     "name": "運用可行區域求線性目標函數的極大值與極小值",
+     "nf": true,
+     "pages": [
+      28
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_INEQLP_FEASIBLE_REGION"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "在已知可行區域內以頂點檢驗法或平移直線法求 P = 3x − 2y + 10 的極值（留意 x, y 須為整數時檢驗整點）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_INEQLP_LP_WORD",
+     "cacg": "8.6",
+     "name": "解線性規畫現實應用題",
+     "nf": true,
+     "pages": [
+      28
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_INEQLP_LP_SOLVE"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知兩種產品的原料、工時限制及利潤，建立約束不等式與目標函數並求最大利潤方案"
+     ],
+     "enrichment": false
+    }
+   ]
+  },
+  {
+   "id": "MATH_ALG_GRAPH",
+   "cacgUnit": "9",
+   "name": "續函數圖像",
+   "category": "數與代數",
+   "hours": 11,
+   "enrichment": false,
+   "points": [
+    {
+     "id": "MATH_GRAPH_COMPARE_F",
+     "cacg": "9.1",
+     "name": "描繪及比較常值、線性、二次及三角函數的圖像特徵",
+     "nf": false,
+     "pages": [
+      28
+     ],
+     "notes": [
+      "包括定義域、極大值或極小值的存在性、對稱性、週期性的比較。"
+     ],
+     "prereq": [
+      "MATH_FUNC_QUAD_VERTEX_AXIS",
+      "MATH_TRIG_FUNC_GRAPH"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "比較線性、二次與三角函數的對稱軸、極值存在性及週期性"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_GRAPH_COMPARE_NF",
+     "cacg": "9.1",
+     "name": "描繪及比較指數函數與對數函數的圖像特徵",
+     "nf": true,
+     "pages": [
+      28
+     ],
+     "notes": [
+      "9.1 中「指數函數和對數函數」畫有底線屬非基礎課題。",
+      "包括定義域、極大值或極小值的存在性、對稱性、週期性的比較。"
+     ],
+     "prereq": [
+      "MATH_GRAPH_COMPARE_F",
+      "MATH_EXPLOG_LOG_GRAPH"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "比較 y = 2^x、y = log_2 x 與多項式函數在定義域、單調性、漸近線及極值存在性上的異同"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_GRAPH_SOLVE_EQ",
+     "cacg": "9.2",
+     "name": "運用 y = f(x) 的圖像解方程 f(x) = k",
+     "nf": false,
+     "pages": [
+      28
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_GRAPH_COMPARE_F"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "在給定三次或三角函數 y = f(x) 的圖像上加畫水平線 y = k，讀出方程 f(x) = k 的實根數目或近似值"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_GRAPH_SOLVE_INEQ",
+     "cacg": "9.3",
+     "name": "運用 y = f(x) 的圖像解不等式 f(x) > k、f(x) < k、f(x) ≥ k 和 f(x) ≤ k",
+     "nf": false,
+     "pages": [
+      28
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_GRAPH_SOLVE_EQ"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "由 y = f(x) 圖像與水平線 y = k 的交點，寫出滿足 f(x) ≥ k 的 x 取值範圍"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_GRAPH_TRANS_SHIFT",
+     "cacg": "9.4",
+     "name": "從表列、符號與圖像理解函數的平移變換 f(x) + k 與 f(x + k)",
+     "nf": true,
+     "pages": [
+      29
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_GRAPH_COMPARE_F"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "寫出將 y = f(x) 向左平移 3 單位再向下平移 2 單位後的方程 y = f(x + 3) − 2（防左右方向寫反）",
+      "由頂點移動反推二次函數經平移後的新方程"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_GRAPH_TRANS_REFLECT",
+     "cacg": "9.4",
+     "name": "從表列、符號與圖像理解函數的反射變換 −f(x) 與 f(−x)",
+     "nf": true,
+     "pages": [
+      29
+     ],
+     "notes": [
+      "反射變換對應 9.4 中 k f(x) 與 f(kx) 取 k = −1 的特例。"
+     ],
+     "prereq": [
+      "MATH_GRAPH_TRANS_SHIFT"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "辨別 y = −f(x)（沿 x 軸反射）與 y = f(−x)（沿 y 軸反射）對圖像及頂點坐標的影響"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_GRAPH_TRANS_SCALE",
+     "cacg": "9.4",
+     "name": "從表列、符號與圖像理解函數的伸縮變換 k f(x) 與 f(kx) 及複合變換",
+     "nf": true,
+     "pages": [
+      29
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_GRAPH_TRANS_REFLECT"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "說明由 y = f(x) 變換至 y = 2f(3x) 或 y = f(2x − 4) 的幾何變換次序（防先伸縮後平移與先平移後伸縮混淆）",
+      "由函數值表讀出 g(x) = f(kx) + c 的係數"
+     ],
+     "enrichment": false
+    }
+   ]
+  },
+  {
+   "id": "MATH_GEO_LINE",
+   "cacgUnit": "10",
+   "name": "直線方程",
+   "category": "度量、圖形與空間",
+   "hours": 7,
+   "enrichment": false,
+   "points": [
+    {
+     "id": "MATH_LINE_EQUATION_FIND",
+     "cacg": "10.1",
+     "name": "由兩點、點斜或斜截條件求直線方程",
+     "nf": false,
+     "pages": [
+      29
+     ],
+     "notes": [
+      "學生須在給定條件下（直線上任意兩點坐標、斜率及一點坐標、斜率及 y 截距）求直線方程。",
+      "不包括法線式。"
+     ],
+     "prereq": [],
+     "nfConfidence": "high",
+     "examples": [
+      "已知直線過 A(−2, 3) 及 B(4, −1)，求直線方程並化為一般式 Ax + By + C = 0",
+      "已知斜率及 x 截距或 y 截距，求直線方程"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_LINE_FEATURES",
+     "cacg": "10.1",
+     "name": "由直線方程描述斜率、兩軸截距及檢驗點在直線上",
+     "nf": false,
+     "pages": [
+      29
+     ],
+     "notes": [
+      "學生須由直線方程描述斜率、與兩軸的截距、某點是否在該直線上。",
+      "不包括法線式。"
+     ],
+     "prereq": [
+      "MATH_LINE_EQUATION_FIND"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "由直線 ax + by + c = 0 的圖像位置判別 a、b、c 正負號及比較兩直線斜率與截距大小",
+      "判斷給定點是否位於直線上，並求該直線與兩軸圍成的三角形面積"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_LINE_PAR_PERP",
+     "cacg": "10.1",
+     "name": "運用平行線與垂直線斜率條件求直線方程",
+     "nf": false,
+     "pages": [
+      29
+     ],
+     "notes": [
+      "結合第三學習階段的平行（m₁ = m₂）與垂直（m₁m₂ = −1）條件求直線方程。"
+     ],
+     "prereq": [
+      "MATH_LINE_FEATURES"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "求通過定點且垂直於 3x − 2y + 5 = 0 的直線方程",
+      "求線段 AB 的垂直平分線方程"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_LINE_INCLINATION",
+     "cacg": "10.1",
+     "name": "理解直線斜率與傾角的關係",
+     "nf": false,
+     "pages": [
+      29
+     ],
+     "notes": [
+      "學生須認識斜率與傾角的關係（m = tan θ）。"
+     ],
+     "prereq": [
+      "MATH_LINE_FEATURES"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知直線傾角為 60° 及過點 (1, 2)，用 m = tan 60° 求直線方程",
+      "由直線方程求其傾角（留意負斜率對應鈍角）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_LINE_INTERSECT",
+     "cacg": "10.2",
+     "name": "判斷兩直線相交的各種可能情況及求交點坐標",
+     "nf": false,
+     "pages": [
+      30
+     ],
+     "notes": [
+      "學生須從直線方程判斷兩直線相交時交點的數目。",
+      "在第三學習階段，學生須解聯立二元一次方程。",
+      "注：建議教師於中四首學期安排教授此學習單位。"
+     ],
+     "prereq": [
+      "MATH_LINE_PAR_PERP"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知兩直線 kx + 3y = 6 與 2x + (k − 1)y = 4 無交點或有無限多交點，求 k 的值",
+      "聯立兩直線方程求交點坐標（如求三角形垂心或外心）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_TRICEN_CENTROID",
+     "cacg": "KS3-TC.1",
+     "name": "三角形的形心（重心）與中線性質",
+     "nf": true,
+     "pages": [],
+     "notes": [
+      "源自第三學習階段（中三）非基礎課題「三角形的特殊線與心」，中四至中六 CACG 未單獨設點，但 HKDSE 卷二乙部常與直線方程及坐標幾何綜合考核。",
+      "形心（重心）為三角形三條中線的交點，恆位於三角形內部，並將每條中線由頂點起分成 2 : 1；坐標為三頂點坐標的算術平均 ((x₁+x₂+x₃)/3, (y₁+y₂+y₃)/3)。"
+     ],
+     "prereq": [],
+     "nfConfidence": "high",
+     "examples": [
+      "由三角形三頂點坐標求形心（重心）坐標，或由形心與其中兩頂點反求第三頂點坐標",
+      "運用形心將中線分為 2 : 1 及等面積分割性質解幾何與坐標問題"
+     ],
+     "enrichment": false,
+     "ks3_foundation": true
+    },
+    {
+     "id": "MATH_TRICEN_ORTHOCENTRE",
+     "cacg": "KS3-TC.2",
+     "name": "三角形的垂心與高線性質及坐標求法",
+     "nf": true,
+     "pages": [],
+     "notes": [
+      "源自第三學習階段（中三）非基礎課題，HKDSE 卷二乙部高頻與直線方程垂直條件綜合考核（如 2015 Q42、2018 Q40、2021 Q41）。",
+      "垂心為三角形三條高線的交點：銳角三角形在內部、直角三角形在直角頂點、鈍角三角形在外部；坐標題常以兩條高線的垂直斜率條件（m₁m₂ = −1）聯立求交點。"
+     ],
+     "prereq": [
+      "MATH_LINE_PAR_PERP",
+      "MATH_LINE_INTERSECT"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知 △OPQ 頂點坐標，利用高線與對邊垂直的斜率關係求垂心坐標",
+      "已知垂心坐標（或其 x 坐標）及部分邊直線方程，反求未知頂點坐標或常數"
+     ],
+     "enrichment": false,
+     "ks3_foundation": true
+    },
+    {
+     "id": "MATH_TRICEN_INCENTRE",
+     "cacg": "KS3-TC.3",
+     "name": "三角形的內心與內切圓性質及坐標求法",
+     "nf": true,
+     "pages": [],
+     "notes": [
+      "源自第三學習階段（中三）非基礎課題，HKDSE 卷二乙部高頻結合坐標幾何、直線方程與圓切線性質考核（如 2017 Q41、2020 Q40、2023 Q41、2025 Q41）。",
+      "內心為三條內角平分線的交點（內切圓圓心），到三邊等距且恆在三角形內；直角三角形內切圓半徑 r = (a + b − c)/2，一般三角形可用切線長相等或面積關係 A = ½r(a+b+c) 求內心坐標。"
+     ],
+     "prereq": [
+      "MATH_LINE_INTERSECT",
+      "MATH_CIRCPROP_TANGENT_EXT"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知兩直角邊在坐標軸上的直角三角形及內心條件，利用 r = (a + b − c)/2 或圓外切線相等求內心坐標或三角形面積",
+      "已知三邊直線方程及內心位於指定直線上，利用到三邊等距或對稱性求未知常數"
+     ],
+     "enrichment": false,
+     "ks3_foundation": true
+    },
+    {
+     "id": "MATH_TRICEN_CIRCUMCENTRE",
+     "cacg": "KS3-TC.4",
+     "name": "三角形的外心與外接圓性質及坐標求法",
+     "nf": true,
+     "pages": [],
+     "notes": [
+      "源自第三學習階段（中三）非基礎課題，HKDSE 卷二乙部常結合垂直平分線與圓的性質考核（如 2013 Q43、2022 Q41）。",
+      "外心為三邊垂直平分線的交點（外接圓圓心），到三頂點等距：銳角三角形在內部、直角三角形在斜邊中點、鈍角三角形在外部。"
+     ],
+     "prereq": [
+      "MATH_LINE_PAR_PERP",
+      "MATH_LINE_INTERSECT",
+      "MATH_CIRCPROP_CHORD_BISECT"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "利用兩邊垂直平分線的交點或到三頂點距離相等的條件求三角形外心坐標",
+      "運用直角三角形外心位於斜邊中點的性質，結合直線方程求頂點參數關係"
+     ],
+     "enrichment": false,
+     "ks3_foundation": true
+    },
+    {
+     "id": "MATH_TRICEN_POS_COMPARE",
+     "cacg": "KS3-TC.5",
+     "name": "三角形四心的位置比較與對稱共線性質",
+     "nf": true,
+     "pages": [],
+     "notes": [
+      "源自第三學習階段（中三）非基礎課題，HKDSE 卷二乙部常以多項選擇是非題考核四心相對位置及共線判斷（如 2019 Q41、2024 Q41）。",
+      "形心與內心恆在三角形內；垂心與外心隨銳角／直角／鈍角分別位於三角形內／邊或頂點／外；等腰三角形四心均位於對稱軸（底邊高線／中線）上共線，等邊三角形四心合一。"
+     ],
+     "prereq": [
+      "MATH_TRICEN_CENTROID",
+      "MATH_TRICEN_ORTHOCENTRE",
+      "MATH_TRICEN_INCENTRE",
+      "MATH_TRICEN_CIRCUMCENTRE"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "判斷給定直角或鈍角三角形的形心、垂心、內心與外心分別位於三角形以內、邊上抑或以外",
+      "利用等腰三角形對稱軸判斷四心共線性及位置先後關係"
+     ],
+     "enrichment": false,
+     "ks3_foundation": true
+    }
+   ]
+  },
+  {
+   "id": "MATH_GEO_CIRCPROP",
+   "cacgUnit": "11",
+   "name": "圓的基本性質",
+   "category": "度量、圖形與空間",
+   "hours": 23,
+   "enrichment": false,
+   "points": [
+    {
+     "id": "MATH_CIRCPROP_CHORD_BISECT",
+     "cacg": "11.1",
+     "name": "運用圓心與弦的垂直平分性質及三不共線點定一圓",
+     "nf": false,
+     "pages": [
+      30
+     ],
+     "notes": [
+      "包括：由圓心至弦的垂直線平分該弦；由圓心至弦（直徑除外）的中點的連線垂直該弦；弦的垂直平分線經過圓心。",
+      "學生須理解給出三個不共線的點，有而且只有一個圓經過這三點。"
+     ],
+     "prereq": [],
+     "nfConfidence": "high",
+     "examples": [
+      "已知圓半徑及弦長，作圓心至弦垂線並用畢氏定理求弦心距或弓形高",
+      "利用兩弦的垂直平分線交點找出圓心位置"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_CIRCPROP_CHORD_DIST",
+     "cacg": "11.1",
+     "name": "運用等弦與圓心等距及其逆定理",
+     "nf": false,
+     "pages": [
+      30
+     ],
+     "notes": [
+      "包括：等弦至圓心等距；與圓心等距的弦相等。"
+     ],
+     "prereq": [
+      "MATH_CIRCPROP_CHORD_BISECT"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知兩弦與圓心等距，證明兩弦等長並求未知線段或角度"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_CIRCPROP_ARC_CHORD",
+     "cacg": "11.1",
+     "name": "運用等弧對等弦及等弦截等弧的性質",
+     "nf": false,
+     "pages": [
+      30
+     ],
+     "notes": [
+      "包括：等弧所對的弦相等；等弦截取等弧。",
+      "弧與所對的圓心角成正比例的性質應在第三學習階段闡述弧長計算公式時討論。"
+     ],
+     "prereq": [
+      "MATH_CIRCPROP_CHORD_BISECT"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知兩弧相等，推導兩弦相等及等腰三角形求角（留意弦長與弧長不成正比例）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_CIRCPROP_ANG_CENTER",
+     "cacg": "11.2",
+     "name": "運用圓心角兩倍於圓周角的性質",
+     "nf": false,
+     "pages": [
+      31
+     ],
+     "notes": [
+      "一弧所對的圓心角為該弧所對的圓周角的兩倍。"
+     ],
+     "prereq": [
+      "MATH_CIRCPROP_ARC_CHORD"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "求優弧或劣弧所對的圓心角與圓周角（注意優弧對應反角圓心角大於 180°）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_CIRCPROP_ANG_SAME_SEG",
+     "cacg": "11.2",
+     "name": "運用同弓形圓周角相等及弧與圓周角成正比例",
+     "nf": false,
+     "pages": [
+      31
+     ],
+     "notes": [
+      "包括：同弓形內的圓周角皆相等；弧與所對的圓周角成正比例。"
+     ],
+     "prereq": [
+      "MATH_CIRCPROP_ANG_CENTER"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知三段弧長之比為 2:3:4，利用弧與圓周角成正比例求內接三角形各內角",
+      "利用同弓形圓周角相等轉換角度並找出相似三角形"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_CIRCPROP_ANG_SEMICIRC",
+     "cacg": "11.2",
+     "name": "運用半圓上的圓周角為直角及其逆定理",
+     "nf": false,
+     "pages": [
+      31
+     ],
+     "notes": [
+      "包括：半圓內的圓周角為直角；若圓周角是一直角，則其所對的弦是一直徑。"
+     ],
+     "prereq": [
+      "MATH_CIRCPROP_ANG_CENTER"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知 AB 為直徑，由 ∠ACB = 90° 結合三角比或畢氏定理求角度與邊長",
+      "由圓周上直角判別某弦為直徑從而定出圓心"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_CIRCPROP_CYCLIC_PROP",
+     "cacg": "11.3",
+     "name": "運用圓內接四邊形對角互補及外角等於內對角",
+     "nf": false,
+     "pages": [
+      31
+     ],
+     "notes": [
+      "包括：圓內接四邊形對角互補；圓內接四邊形的外角等於其內對角。"
+     ],
+     "prereq": [
+      "MATH_CIRCPROP_ANG_CENTER"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知圓內接四邊形一內角或外角，求對角及結合平行線／等腰三角形求未知角（防誤當圓心為頂點）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_CIRCPROP_CONCYCLIC_TEST",
+     "cacg": "11.4",
+     "name": "運用四點共圓與圓內接四邊形的判別法",
+     "nf": true,
+     "pages": [
+      31
+     ],
+     "notes": [
+      "判別法包括：(1) A、D 在直線 BC 同側且 ∠BAC = ∠BDC，則 A,B,C,D 共圓；(2) 對角互補；(3) 外角等於內對角。"
+     ],
+     "prereq": [
+      "MATH_CIRCPROP_CYCLIC_PROP",
+      "MATH_CIRCPROP_ANG_SAME_SEG"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "由兩高線形成兩直角或同側等角，證明四點共圓並反用圓內接四邊形性質導出另一角相等"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_CIRCPROP_TANGENT_RAD",
+     "cacg": "11.5",
+     "name": "運用切線垂直半徑及其逆定理",
+     "nf": true,
+     "pages": [
+      32
+     ],
+     "notes": [
+      "包括：圓的切線垂直於經過切點的半徑；經過半徑的外端且垂直於這半徑的直線是圓的切線；經過切點且垂直於切線的直線經過圓心。"
+     ],
+     "prereq": [
+      "MATH_CIRCPROP_CHORD_BISECT"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知直線切圓於 T，連半徑 OT 得直角三角形求半徑、切線長或角度",
+      "計算角度證得 ∠OTP = 90° 從而證明直線為切線"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_CIRCPROP_TANGENT_EXT",
+     "cacg": "11.5",
+     "name": "運用圓外一點作兩切線的性質",
+     "nf": true,
+     "pages": [
+      32
+     ],
+     "notes": [
+      "由圓外一點至圓作兩切線，則：由外點至切點的長度相等；兩切線所對的圓心角相等；圓心與切線交點的連線平分兩切線間的夾角。"
+     ],
+     "prereq": [
+      "MATH_CIRCPROP_TANGENT_RAD"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "利用圓外一點兩切線等長求圓外切三角形或四邊形的邊長與內切圓半徑",
+      "由兩切線夾角求圓心角及圓周角"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_CIRCPROP_ALT_SEG",
+     "cacg": "11.5",
+     "name": "運用交錯弓形的圓周角（弦切角定理）及其逆定理",
+     "nf": true,
+     "pages": [
+      32
+     ],
+     "notes": [
+      "包括：若直線與圓相切，則弦切角等於其內錯弓形上的圓周角；若直線經過弦上一端點且與弦所成的角等於其內錯弓形上的圓周角，則此直線與圓相切。"
+     ],
+     "prereq": [
+      "MATH_CIRCPROP_TANGENT_RAD",
+      "MATH_CIRCPROP_ANG_SAME_SEG"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "以交錯弓形的圓周角求角，並證明切線與割線構成的一對三角形相似（從而推得切線長平方等於割線積）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_CIRCPROP_PROOF",
+     "cacg": "11.6",
+     "name": "綜合圓的基本性質與初中幾何作幾何證明",
+     "nf": true,
+     "pages": [
+      32
+     ],
+     "notes": [
+      "證明中可以涉及第三學習階段的幾何知識（如全等三角形、相似三角形、平行線性質）。"
+     ],
+     "prereq": [
+      "MATH_CIRCPROP_CONCYCLIC_TEST",
+      "MATH_CIRCPROP_TANGENT_EXT",
+      "MATH_CIRCPROP_ALT_SEG"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "證明兩圓相切或相交圖形中兩直線平行、四點共圓或兩三角形相似"
+     ],
+     "enrichment": false
+    }
+   ]
+  },
+  {
+   "id": "MATH_GEO_LOCUS",
+   "cacgUnit": "12",
+   "name": "軌跡",
+   "category": "度量、圖形與空間",
+   "hours": 6,
+   "enrichment": false,
+   "points": [
+    {
+     "id": "MATH_LOCUS_CONCEPT",
+     "cacg": "12.1",
+     "name": "理解軌跡的幾何概念",
+     "nf": false,
+     "pages": [
+      32
+     ],
+     "notes": [],
+     "prereq": [],
+     "nfConfidence": "high",
+     "examples": [
+      "解釋動點在平面上按單一幾何限制移動所形成的點集就是該動點的軌跡"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_LOCUS_DESC_POINT",
+     "cacg": "12.2",
+     "name": "描述及描繪與定點有關的軌跡（圓與垂直平分線）",
+     "nf": false,
+     "pages": [
+      33
+     ],
+     "notes": [
+      "條件包括：與一點保持固定距離；與兩點保持相等距離。"
+     ],
+     "prereq": [
+      "MATH_LOCUS_CONCEPT"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "描述與定點 A 保持距離 5 的軌跡（以 A 為圓心、半徑 5 的圓）",
+      "描述與兩定點 A、B 等距的軌跡（線段 AB 的垂直平分線）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_LOCUS_DESC_LINE",
+     "cacg": "12.2",
+     "name": "描述及描繪與直線有關的軌跡（平行線與角平分線）",
+     "nf": false,
+     "pages": [
+      33
+     ],
+     "notes": [
+      "條件包括：與一直線保持固定距離；與兩平行線保持相等距離；與兩相交直線保持相等距離。"
+     ],
+     "prereq": [
+      "MATH_LOCUS_CONCEPT"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "描述與定直線 L 距離為 d 的軌跡（位於 L 兩側的兩條平行線，防漏畫一條）",
+      "描述與兩相交直線等距的軌跡（一對互相垂直的角平分線）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_LOCUS_EQ_LINE",
+     "cacg": "12.3",
+     "name": "以代數方法求軌跡為直線的方程",
+     "nf": false,
+     "pages": [
+      33
+     ],
+     "notes": [
+      "學生須求簡單軌跡的方程，其中包括直線、圓和形式如 y = ax² + bx + c 的拋物線之方程。"
+     ],
+     "prereq": [
+      "MATH_LOCUS_DESC_POINT",
+      "MATH_LOCUS_DESC_LINE",
+      "MATH_LINE_PAR_PERP"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "設動點 P(x, y)，由 PA = PB 或 △PAB 面積固定條件建立直線軌跡方程"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_LOCUS_EQ_CIRC_PARAB",
+     "cacg": "12.3",
+     "name": "以代數方法求軌跡為圓或拋物線的方程",
+     "nf": false,
+     "pages": [
+      33
+     ],
+     "notes": [
+      "學生須求簡單軌跡的方程，其中包括直線、圓和形式如 y = ax² + bx + c 的拋物線之方程。"
+     ],
+     "prereq": [
+      "MATH_LOCUS_EQ_LINE"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "由動點 P 滿足 AP ⊥ BP 或 PA : PB = 2 : 1 求圓的軌跡方程",
+      "由動點 P 與定點 (0, 2) 及水平線 y = −2 等距，求拋物線 y = ax² + bx + c 軌跡方程"
+     ],
+     "enrichment": false
+    }
+   ]
+  },
+  {
+   "id": "MATH_GEO_CIRCEQ",
+   "cacgUnit": "13",
+   "name": "圓方程",
+   "category": "度量、圖形與空間",
+   "hours": 7,
+   "enrichment": false,
+   "points": [
+    {
+     "id": "MATH_CIRCEQ_STD_GEN",
+     "cacg": "13.1",
+     "name": "由圓心半徑或直徑端點求圓的標準式與一般式方程",
+     "nf": false,
+     "pages": [
+      33
+     ],
+     "notes": [
+      "學生須在給定條件下（如圓心的坐標及半徑的長度）求圓的方程。"
+     ],
+     "prereq": [
+      "MATH_LOCUS_EQ_CIRC_PARAB"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知圓心 (3, −2) 及半徑 5，或已知直徑兩端點坐標，寫出圓的標準式及一般式"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_CIRCEQ_THREE_PTS",
+     "cacg": "13.1",
+     "name": "由圓上三點坐標或其他幾何條件求圓方程",
+     "nf": false,
+     "pages": [
+      33
+     ],
+     "notes": [
+      "學生須在給定條件下（如圓上任意三點的坐標）求圓的方程。"
+     ],
+     "prereq": [
+      "MATH_CIRCEQ_STD_GEN",
+      "MATH_CIRCPROP_CHORD_BISECT"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "將圓上三點代入一般式 x² + y² + Dx + Ey + F = 0（或用兩弦垂平線求圓心）求圓方程",
+      "已知圓心在給定直線上且與坐標軸相切，求圓方程"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_CIRCEQ_FEATURES",
+     "cacg": "13.1",
+     "name": "由圓方程求圓心、半徑、實圓條件及判斷點與圓的位置關係",
+     "nf": false,
+     "pages": [
+      33
+     ],
+     "notes": [
+      "學生須由圓方程描述有關圓的特徵，包括：圓心、半徑、某點在圓內、圓外或圓上。"
+     ],
+     "prereq": [
+      "MATH_CIRCEQ_STD_GEN"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "由 2x² + 2y² − 8x + 12y + k = 0 先除 2 再寫出圓心、半徑及實圓條件 (D/2)² + (E/2)² − F > 0",
+      "將給定點坐標代入圓方程比較與 0 的大小，判斷該點在圓內、圓上抑或圓外"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_CIRCEQ_LINE_INTERSECT",
+     "cacg": "13.2",
+     "name": "判斷直線與圓的相交情況並求交點坐標及弦中點",
+     "nf": true,
+     "pages": [
+      34
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_CIRCEQ_FEATURES",
+      "MATH_MOREQ_SIMUL_ALG"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "將直線代入圓方程並以判別式 Δ 判斷相交兩點、相切抑或相離，進而求參數範圍",
+      "利用兩根之和求直線截圓所得弦的中點坐標（無須先解出兩交點）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_CIRCEQ_TANGENT_EQ",
+     "cacg": "13.2",
+     "name": "求圓的切線方程",
+     "nf": true,
+     "pages": [
+      34
+     ],
+     "notes": [
+      "學生須求圓的切線方程。"
+     ],
+     "prereq": [
+      "MATH_CIRCEQ_LINE_INTERSECT",
+      "MATH_CIRCPROP_TANGENT_RAD",
+      "MATH_LINE_PAR_PERP"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知圓上一點 P，利用切線垂直半徑求過 P 的切線方程",
+      "已知斜率 m 或圓外一點，設直線方程並用 Δ = 0（或圓心至切線距等於半徑）求兩條切線方程（留意鉛垂切線）"
+     ],
+     "enrichment": false
+    }
+   ]
+  },
+  {
+   "id": "MATH_GEO_TRIG",
+   "cacgUnit": "14",
+   "name": "續三角學",
+   "category": "度量、圖形與空間",
+   "hours": 25,
+   "enrichment": false,
+   "points": [
+    {
+     "id": "MATH_TRIG_ANY_ANGLE",
+     "cacg": "14.1",
+     "name": "理解任意角三角比定義及四象限符號（CAST）",
+     "nf": false,
+     "pages": [
+      34
+     ],
+     "notes": [],
+     "prereq": [],
+     "nfConfidence": "high",
+     "examples": [
+      "已知角 θ 終邊過點 (−3, −4) 或已知 sin θ = −5/13 且 θ 在第三象限，不求 θ 計算 cos θ 與 tan θ"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_TRIG_REDUCE_ID",
+     "cacg": "14.1",
+     "name": "化簡含 −θ、90° ± θ、180° ± θ、270° ± θ、360° ± θ 的三角數式",
+     "nf": false,
+     "pages": [
+      34
+     ],
+     "notes": [
+      "須包括含 −θ、90° ± θ、180° ± θ …… 等的正弦、餘弦和正切的數式之化簡。"
+     ],
+     "prereq": [
+      "MATH_TRIG_ANY_ANGLE"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "化簡 sin(180° + θ) cos(90° − θ) / tan(360° − θ)（掌握奇變偶不變、符號看象限）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_TRIG_FUNC_GRAPH",
+     "cacg": "14.1",
+     "name": "理解正弦、餘弦和正切函數的圖像、極值與週期性",
+     "nf": false,
+     "pages": [
+      34
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_TRIG_ANY_ANGLE",
+      "MATH_FUNC_NOTATION_EVAL"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "寫出 y = 3 − 2 cos(2x) 的極大值、極小值與週期，或由函數式求 1/(4 − sin²θ) 的極值"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_TRIG_EQ_BASIC",
+     "cacg": "14.2",
+     "name": "解基本三角方程 a sin θ = b、a cos θ = b、a tan θ = b（0° 至 360°）",
+     "nf": false,
+     "pages": [
+      34
+     ],
+     "notes": [
+      "其解限於 0° 至 360° 區間。",
+      "解可變換為二次方程的方程屬非基礎課題，並在學習重點 5.3 中處理。"
+     ],
+     "prereq": [
+      "MATH_TRIG_ANY_ANGLE"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "解 2 sin θ = −√3 或 3 cos θ + 1 = 0（0° ≤ θ ≤ 360°），找出所有象限解及邊界角解"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_TRIG_EQ_OTHER",
+     "cacg": "14.2",
+     "name": "解其他三角方程（0° 至 360°）",
+     "nf": true,
+     "pages": [
+      34
+     ],
+     "notes": [
+      "14.2 中「和其他的三角方程（其解限於 0° 至 360° 區間）」畫有底線屬非基礎課題。",
+      "解可變換為二次方程的方程屬非基礎課題，並在學習重點 5.3 中處理。"
+     ],
+     "prereq": [
+      "MATH_TRIG_EQ_BASIC",
+      "MATH_TRIG_REDUCE_ID"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "解 3 sin θ = 2 cos θ（化為 tan θ = 2/3）或 sin(2θ − 30°) = 0.5（0° ≤ θ ≤ 360°，留意調整 2θ − 30° 範圍）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_TRIG_AREA_SIN",
+     "cacg": "14.3",
+     "name": "運用三角形面積公式 ½ ab sin C",
+     "nf": true,
+     "pages": [
+      34
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_TRIG_ANY_ANGLE"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知三角形兩邊及夾角求面積，或已知面積與兩邊求夾角（留意鈍角及銳角兩解）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_TRIG_SINE_LAW",
+     "cacg": "14.4",
+     "name": "運用正弦公式解斜三角形（含兩解情況）",
+     "nf": true,
+     "pages": [
+      34
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_TRIG_EQ_BASIC"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知兩角一邊（AAS/ASA）求未知邊，或已知兩邊及其中一邊對角（SSA）判斷並求出銳角與鈍角兩解"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_TRIG_COSINE_LAW",
+     "cacg": "14.4",
+     "name": "運用餘弦公式解斜三角形",
+     "nf": true,
+     "pages": [
+      34
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_TRIG_ANY_ANGLE"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知兩邊及夾角（SAS）求第三邊，或已知三邊（SSS）求最大角並判斷是否鈍角三角形"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_TRIG_HERON",
+     "cacg": "14.5",
+     "name": "運用希羅公式由三邊長求三角形面積",
+     "nf": true,
+     "pages": [
+      34
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_TRIG_AREA_SIN"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知三角形三邊長為 7、8、9，先算半周界 s 再用希羅公式求面積及最長邊上的高"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_TRIG_PROJECTION",
+     "cacg": "14.6",
+     "name": "理解點與線段在平面上的正交投影",
+     "nf": true,
+     "pages": [
+      34
+     ],
+     "notes": [],
+     "prereq": [],
+     "nfConfidence": "high",
+     "examples": [
+      "在長方體、角錐或斜稜柱中找出指定線段在底面或側面上的投影（關鍵在於找垂足）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_TRIG_LINE_PLANE_ANG",
+     "cacg": "14.7",
+     "name": "理解及計算直線與平面的相交角與傾角",
+     "nf": true,
+     "pages": [
+      34
+     ],
+     "notes": [
+      "須包括傾角的概念。"
+     ],
+     "prereq": [
+      "MATH_TRIG_PROJECTION"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "找出直線與其在平面上投影的夾角作為線面交角，並求斜坡上某路徑的傾角"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_TRIG_TWO_PLANES_ANG",
+     "cacg": "14.7",
+     "name": "理解及計算兩平面的相交角",
+     "nf": true,
+     "pages": [
+      34
+     ],
+     "notes": [
+      "須包括傾角的概念。"
+     ],
+     "prereq": [
+      "MATH_TRIG_LINE_PLANE_ANG"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "在兩平面交線的同一點分別於兩面內作交線的垂線，識別並計算該二面角（防誤取非垂直線夾角）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_TRIG_THREE_PERP",
+     "cacg": "14.8",
+     "name": "理解及運用三垂線定理",
+     "nf": true,
+     "pages": [
+      34
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_TRIG_TWO_PLANES_ANG"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "由垂線與平面上垂足至直線的垂線，運用三垂線定理證得斜線垂直該直線，進而準確定位兩面交角"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_TRIG_2D_APP",
+     "cacg": "14.9",
+     "name": "解二維三角應用題（方位角、仰角與俯角）",
+     "nf": true,
+     "pages": [
+      34
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_TRIG_SINE_LAW",
+      "MATH_TRIG_COSINE_LAW",
+      "MATH_TRIG_AREA_SIN"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知船隻航行羅盤方位角／真方位角及距離，綜合正弦與餘弦公式求兩地距離與方位角"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_TRIG_3D_ANGLES",
+     "cacg": "14.9",
+     "name": "解三維空間中兩線、線面與兩面交角應用題",
+     "nf": true,
+     "pages": [
+      34
+     ],
+     "notes": [
+      "三維空間的應用題包括求兩直線的交角、直線與平面的交角、兩平面的交角。"
+     ],
+     "prereq": [
+      "MATH_TRIG_THREE_PERP",
+      "MATH_TRIG_SINE_LAW",
+      "MATH_TRIG_COSINE_LAW"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "將平面三角形沿高摺起成四面體，求兩斜面交角、某稜與底面交角及動點上線面角最大／最小值"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_TRIG_3D_DISTANCES",
+     "cacg": "14.9",
+     "name": "解三維空間中點與點、點與線及點與面距離應用題",
+     "nf": true,
+     "pages": [
+      34
+     ],
+     "notes": [
+      "三維空間的應用題包括求點與點的距離、點與線的距離，和點與面的距離。"
+     ],
+     "prereq": [
+      "MATH_TRIG_3D_ANGLES",
+      "MATH_TRIG_HERON"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "利用面積法求點至斜線的最短距離，及利用四面體等體積法求頂點至底面的垂直距離"
+     ],
+     "enrichment": false
+    }
+   ]
+  },
+  {
+   "id": "MATH_DATA_PERMCOMB",
+   "cacgUnit": "15",
+   "name": "排列與組合",
+   "category": "數據處理",
+   "hours": 11,
+   "enrichment": false,
+   "points": [
+    {
+     "id": "MATH_PERMCOMB_ADD_MUL",
+     "cacg": "15.1",
+     "name": "理解計數原理的加法法則與乘法法則",
+     "nf": true,
+     "pages": [
+      35
+     ],
+     "notes": [],
+     "prereq": [],
+     "nfConfidence": "high",
+     "examples": [
+      "辨別「分類互斥用加法」與「分步完成用乘法」，計算路徑數目或密碼組合總數"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_PERMCOMB_PERM_DEF",
+     "cacg": "15.2",
+     "name": "理解排列的概念、階乘與記法 P(n, r)",
+     "nf": true,
+     "pages": [
+      35
+     ],
+     "notes": [
+      "P^n_r、_nP_r、^nP_r 等記法皆可使用。"
+     ],
+     "prereq": [
+      "MATH_PERMCOMB_ADD_MUL"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "從 8 名不同跑手中選出冠亞季軍的排列數，並認識 0! = 1 及 P(n, r) = n!/(n − r)!"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_PERMCOMB_PERM_ADJ",
+     "cacg": "15.3",
+     "name": "解指定物件必須相鄰（捆綁法）的無重排列應用題",
+     "nf": true,
+     "pages": [
+      35
+     ],
+     "notes": [
+      "須包括諸如「求物件的排列，其中三個指定物件必須相鄰」等應用題。",
+      "不包括圓形排列。"
+     ],
+     "prereq": [
+      "MATH_PERMCOMB_PERM_DEF"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "7 名學生排成一列，其中 3 名指定女生必須相鄰，以捆綁法求排列數（防漏乘組內 3!）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_PERMCOMB_PERM_SEP",
+     "cacg": "15.3",
+     "name": "解指定物件互不相鄰（插空法）及位置受限的排列應用題",
+     "nf": true,
+     "pages": [
+      35
+     ],
+     "notes": [
+      "不包括圓形排列。"
+     ],
+     "prereq": [
+      "MATH_PERMCOMB_PERM_ADJ"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "5 男 3 女排成一列且沒有兩名女生相鄰，用插空法 5! × P(6, 3) 求排列數",
+      "由 0–6 組成無重複數字的四位偶數，處理首位非 0 與尾位偶數的限制"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_PERMCOMB_COMB_DEF",
+     "cacg": "15.4",
+     "name": "理解組合的概念與記法 C(n, r)",
+     "nf": true,
+     "pages": [
+      35
+     ],
+     "notes": [
+      "C^n_r、_nC_r、^nC_r、(n choose r) 等記法皆可使用。"
+     ],
+     "prereq": [
+      "MATH_PERMCOMB_PERM_DEF"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "區分選委員（無次序用組合）與選正副主席（有次序用排列），計算 C(n, r)"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_PERMCOMB_COMB_SELECT",
+     "cacg": "15.5",
+     "name": "解含限制條件的無重組合應用題（含至少／至多）",
+     "nf": true,
+     "pages": [
+      35
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_PERMCOMB_COMB_DEF"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "從 6 男 5 女中選 4 人組隊且至少有 2 名女生，用分類加法或總數減對立情況求選法數（防重複點算）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_PERMCOMB_MIXED",
+     "cacg": "15.5",
+     "name": "解先選後排（排列與組合綜合）應用題",
+     "nf": true,
+     "pages": [
+      35
+     ],
+     "notes": [
+      "不包括圓形排列。"
+     ],
+     "prereq": [
+      "MATH_PERMCOMB_COMB_SELECT",
+      "MATH_PERMCOMB_PERM_SEP"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "先從男女生中按條件選出代表，再按相鄰或不相鄰條件排隊",
+      "在平面點集或平行線網格中計算可構成的三角形或平行四邊形數目"
+     ],
+     "enrichment": false
+    }
+   ]
+  },
+  {
+   "id": "MATH_DATA_PROB",
+   "cacgUnit": "16",
+   "name": "續概率",
+   "category": "數據處理",
+   "hours": 10,
+   "enrichment": false,
+   "points": [
+    {
+     "id": "MATH_PROB_SET_VENN",
+     "cacg": "16.1",
+     "name": "認識集合記法（併集、交集、餘集）與溫氏圖",
+     "nf": true,
+     "pages": [
+      35
+     ],
+     "notes": [
+      "須包括溫氏圖的概念。"
+     ],
+     "prereq": [],
+     "nfConfidence": "high",
+     "examples": [
+      "在溫氏圖中標示 A ∪ B、A ∩ B、A' 及 A ∩ B'（只發生 A 而不發生 B）的區域"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_PROB_ADD_LAW",
+     "cacg": "16.2",
+     "name": "理解概率加法定律及互斥事件的概念",
+     "nf": true,
+     "pages": [
+      35
+     ],
+     "notes": [
+      "概率加法定律指「P(A ∪ B) = P(A) + P(B) − P(A ∩ B)」。"
+     ],
+     "prereq": [
+      "MATH_PROB_SET_VENN"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知 P(A)、P(B) 及 P(A ∩ B)，求 P(A ∪ B) 及辨別互斥事件必滿足 P(A ∩ B) = 0"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_PROB_COMPLEMENT",
+     "cacg": "16.2",
+     "name": "運用互補事件求「至少一個」類型概率",
+     "nf": true,
+     "pages": [
+      35
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_PROB_ADD_LAW"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "利用 P(至少中一次) = 1 − P(全不中) 計算多重試驗的概率"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_PROB_INDEP_MUL",
+     "cacg": "16.3",
+     "name": "理解獨立事件與概率乘法定律",
+     "nf": true,
+     "pages": [
+      35
+     ],
+     "notes": [
+      "概率乘法定律指「P(A ∩ B) = P(A) × P(B)，其中 A 和 B 為獨立事件。」"
+     ],
+     "prereq": [
+      "MATH_PROB_COMPLEMENT"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "判斷兩事件是否獨立（驗證 P(A ∩ B) = P(A)P(B)，區分「獨立」與「互斥」），並計算多步獨立事件同時發生的概率"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_PROB_GEOM_SEQ_GAME",
+     "cacg": "16.3",
+     "name": "結合獨立事件與等比數列無限項求和解輪流博弈概率題",
+     "nf": true,
+     "pages": [
+      35
+     ],
+     "notes": [
+      "屬概率乘法定律與單位 7.6 等比數列無限項求和的跨課題經典應用。"
+     ],
+     "prereq": [
+      "MATH_PROB_INDEP_MUL",
+      "MATH_SEQ_GS_SUM_INF"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "甲乙輪流擲骰子直到有人擲出 6 點勝出，用等比數列無限項求和求甲先手勝出的概率"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_PROB_COND_DEF",
+     "cacg": "16.4",
+     "name": "認識條件概率的概念、記法與公式計算",
+     "nf": true,
+     "pages": [
+      36
+     ],
+     "notes": [
+      "須包括法則「P(A ∩ B) = P(A) × P(B | A)」。",
+      "不包括貝葉斯定理。"
+     ],
+     "prereq": [
+      "MATH_PROB_INDEP_MUL"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知事件 A 已發生，運用 P(B | A) = P(A ∩ B) / P(A) 或縮減樣本空間從列聯表或溫氏圖求條件概率"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_PROB_COND_TREE",
+     "cacg": "16.4",
+     "name": "運用條件概率乘法法則與樹形圖解非放回及多階段問題",
+     "nf": true,
+     "pages": [
+      36
+     ],
+     "notes": [
+      "須包括法則「P(A ∩ B) = P(A) × P(B | A)」。",
+      "不包括貝葉斯定理。"
+     ],
+     "prereq": [
+      "MATH_PROB_COND_DEF"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "不放回逐次抽球或兩階段天氣／轉乘問題，繪畫樹形圖計算總概率及已知結果下的簡單條件概率"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_PROB_WITH_PERMCOMB",
+     "cacg": "16.5",
+     "name": "運用排列與組合解等可能事件概率應用題",
+     "nf": true,
+     "pages": [
+      36
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_PROB_COND_TREE",
+      "MATH_PERMCOMB_MIXED"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "從一袋不同顏色球同時抽出 4 球，用組合求至少抽中 2 紅球的概率",
+      "多人隨機排隊，用排列求兩名指定人士相鄰或相隔恰好兩人的概率"
+     ],
+     "enrichment": false
+    }
+   ]
+  },
+  {
+   "id": "MATH_DATA_DISP",
+   "cacgUnit": "17",
+   "name": "離差的度量",
+   "category": "數據處理",
+   "hours": 13,
+   "enrichment": false,
+   "points": [
+    {
+     "id": "MATH_DISP_CONCEPT",
+     "cacg": "17.1",
+     "name": "理解離差的概念",
+     "nf": false,
+     "pages": [
+      36
+     ],
+     "notes": [],
+     "prereq": [],
+     "nfConfidence": "high",
+     "examples": [
+      "比較兩組平均值相同但數據分佈鬆散程度不同的數據，說明單靠集中趨勢不足以描述分佈"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_DISP_RANGE_IQR_UNGRP",
+     "cacg": "17.2",
+     "name": "計算不分組數據的分佈域與四分位數間距（IQR）",
+     "nf": false,
+     "pages": [
+      36
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_DISP_CONCEPT"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "由幹葉圖或頻數表求不分組數據（奇數項及偶數項）的分佈域、Q1、中位數、Q3 及 IQR"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_DISP_RANGE_IQR_GRP",
+     "cacg": "17.2",
+     "name": "求分組數據的分佈域與四分位數間距",
+     "nf": false,
+     "pages": [
+      36
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_DISP_RANGE_IQR_UNGRP"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "由累積頻數多邊形／曲線讀取第 25 及第 75 百分位數（Q1、Q3）並計算 IQR 與分佈域"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_DISP_BOXPLOT",
+     "cacg": "17.3",
+     "name": "製作及闡釋框線圖（箱形圖）並比較不同組別數據分佈",
+     "nf": false,
+     "pages": [
+      36
+     ],
+     "notes": [
+      "框線圖亦可稱為「箱形圖」。"
+     ],
+     "prereq": [
+      "MATH_DISP_RANGE_IQR_UNGRP"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "根據五數總結（最小值、Q1、中位數、Q3、最大值）繪畫框線圖，並比較兩組數據的中位數、分佈域與 IQR"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_DISP_SD_VAR_UNGRP",
+     "cacg": "17.4",
+     "name": "理解及計算不分組數據的標準差與方差",
+     "nf": false,
+     "pages": [
+      36
+     ],
+     "notes": [
+      "學生須認識「方差」這名稱和方差等於標準差的平方。",
+      "學生須理解的標準差公式為：σ = √[((x₁ − μ)² + … + (x_N − μ)²) / N]。"
+     ],
+     "prereq": [
+      "MATH_DISP_CONCEPT"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "計算不分組數據的標準差 σ 與方差 σ²（留意用總體公式除 N 而非樣本公式除 N − 1）"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_DISP_SD_VAR_GRP",
+     "cacg": "17.4",
+     "name": "理解及計算分組數據的標準差與方差",
+     "nf": false,
+     "pages": [
+      36
+     ],
+     "notes": [
+      "學生須認識「方差」這名稱和方差等於標準差的平方。",
+      "分組數據以組中點代表各組計算標準差。"
+     ],
+     "prereq": [
+      "MATH_DISP_SD_VAR_UNGRP"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "由分組頻數分佈表先求組中點，再以計算機或公式求標準差與方差"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_DISP_COMPARE_CHOICE",
+     "cacg": "17.5",
+     "name": "運用合適的離差量度方法比較不同組別數據",
+     "nf": false,
+     "pages": [
+      36
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_DISP_BOXPLOT",
+      "MATH_DISP_SD_VAR_GRP"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "解釋為何數據含極端值時宜用 IQR 而非分佈域，及比較兩班成績穩定性時選擇標準差或 IQR"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_DISP_EFFECT_INSERT_DEL",
+     "cacg": "17.5",
+     "name": "分析增刪個別數據對離差度量及四分位數的影響",
+     "nf": false,
+     "pages": [
+      36
+     ],
+     "notes": [
+      "此為 DSE 常見跨 17.2/17.4/17.5 概念判定題，須逐項核對平均值、中位數、分佈域、IQR 及標準差變化。"
+     ],
+     "prereq": [
+      "MATH_DISP_COMPARE_CHOICE"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "在一組數據中加入一個等於原平均值的數據，判斷新數據的標準差會減少而分佈域不變",
+      "移去數據中一個最小值或最大值後，判斷分佈域、IQR 及方差的必然變化"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_DISP_ZSCORE",
+     "cacg": "17.6",
+     "name": "運用標準分（z 分）比較相對表現及反求數據值",
+     "nf": true,
+     "pages": [
+      36
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_DISP_SD_VAR_UNGRP"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "利用 z = (x − μ) / σ 比較學生在兩份不同平均值與標準差試卷中的相對名次",
+      "已知兩位學生的原始分與對應標準分，解聯立方程求全組平均值 μ 與標準差 σ"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_DISP_NORMAL_RULE",
+     "cacg": "17.6",
+     "name": "運用正態分佈的對稱性及 68%-95%-99.7% 經驗法則解應用題",
+     "nf": true,
+     "pages": [
+      36
+     ],
+     "notes": [
+      "必修部分只限以標準差倍數（μ ± σ、μ ± 2σ、μ ± 3σ）與對稱性估算比例，不涉及延伸單元一的正態分佈查表或積分計算。"
+     ],
+     "prereq": [
+      "MATH_DISP_ZSCORE"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "已知學生成績呈正態分佈，平均值 70、標準差 8，估算分數介乎 62 至 86 之間的人數百分比"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_DISP_EFFECT_ADD",
+     "cacg": "17.7",
+     "name": "理解數據每項加上相同常數對離差的影響",
+     "nf": true,
+     "pages": [
+      37
+     ],
+     "notes": [
+      "對數據的每一項加上一個相同的常數 c：分佈域、IQR、標準差及方差均維持不變。"
+     ],
+     "prereq": [
+      "MATH_DISP_COMPARE_CHOICE"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "全班數學分每人加 5 分，判斷平均數與中位數加 5，而分佈域、IQR、標準差及方差皆不變"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_DISP_EFFECT_MUL",
+     "cacg": "17.7",
+     "name": "理解數據每項乘以相同常數對離差的影響",
+     "nf": true,
+     "pages": [
+      37
+     ],
+     "notes": [
+      "對數據的每一項乘以一個相同的常數 k：分佈域、IQR 及標準差乘以 |k|，方差乘以 k²。"
+     ],
+     "prereq": [
+      "MATH_DISP_EFFECT_ADD"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "將每項數據線性變換為 y = −2x + 7，已知原方差為 9，求新數據的標準差（6）及方差（36，防漏取絕對值或忘記平方）"
+     ],
+     "enrichment": false
+    }
+   ]
+  },
+  {
+   "id": "MATH_DATA_STATUSE",
+   "cacgUnit": "18",
+   "name": "統計的應用及誤用",
+   "category": "數據處理",
+   "hours": 4,
+   "enrichment": false,
+   "points": [
+    {
+     "id": "MATH_STATUSE_SAMPLING",
+     "cacg": "18.1",
+     "name": "認識總體與樣本及概率抽樣與非概率抽樣技巧",
+     "nf": false,
+     "pages": [
+      37
+     ],
+     "notes": [
+      "學生須認識「總體」和「樣本」的概念。",
+      "學生須認識概率抽樣（如簡單隨機抽樣、系統抽樣、分層隨機抽樣）和非概率抽樣（如方便抽樣、自願抽樣）的方法。"
+     ],
+     "prereq": [],
+     "nfConfidence": "high",
+     "examples": [
+      "按不同情境辨別所用抽樣方法（分層、系統、簡單隨機、方便抽樣），並指出樣本為何缺乏代表性"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_STATUSE_QUESTIONNAIRE",
+     "cacg": "18.1",
+     "name": "認識製作問卷的基本原則與信度、效度影響因素",
+     "nf": false,
+     "pages": [
+      37
+     ],
+     "notes": [
+      "學生須認識在製作問卷時，有些因素會對問卷的信度和效度產生影響，例如：問題的形式、用語和排序及回應的選擇。"
+     ],
+     "prereq": [
+      "MATH_STATUSE_SAMPLING"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "指出問卷題目中引導性字眼、雙重問題或回應選項重疊／遺漏（如「1-3 小時、3-5 小時」）的毛病並提出修改"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_STATUSE_MISUSE",
+     "cacg": "18.2",
+     "name": "識別日常活動與調查中統計方法的應用及誤用",
+     "nf": false,
+     "pages": [
+      37
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_STATUSE_SAMPLING",
+      "MATH_DISP_COMPARE_CHOICE"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "指出截斷縱軸、用立體圖形／面積誇大比例或以含極端值的平均值作代表所造成的統計誤導"
+     ],
+     "enrichment": false
+    },
+    {
+     "id": "MATH_STATUSE_EVAL_REPORT",
+     "cacg": "18.3",
+     "name": "評估新聞媒介與研究報告中的統計調查報告",
+     "nf": false,
+     "pages": [
+      37
+     ],
+     "notes": [],
+     "prereq": [
+      "MATH_STATUSE_QUESTIONNAIRE",
+      "MATH_STATUSE_MISUSE"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "閱讀新聞統計報道，從樣本大小、抽樣方法、數據呈現與推論邏輯批判性評估其結論是否可信"
+     ],
+     "enrichment": false
+    }
+   ]
+  },
+  {
+   "id": "MATH_ADV_APP",
+   "cacgUnit": "19",
+   "name": "進階應用",
+   "category": "進階學習單位",
+   "hours": 14,
+   "enrichment": true,
+   "points": [
+    {
+     "id": "MATH_ADVAPP_FINANCE",
+     "cacg": "19(a)",
+     "name": "解較複雜的財務數學應用題（稅項、分期付款等）",
+     "nf": true,
+     "pages": [
+      37,
+      38
+     ],
+     "notes": [
+      "進階學習單位在 CACG 表中未劃分基礎／非基礎；因分期付款須用到等比數列求和（7.7 NF），暫標為 NF 待覆核。",
+      "例子包括：解諸如稅、分期付款等財務上的簡單應用題。"
+     ],
+     "prereq": [
+      "MATH_SEQ_FINANCE_APP"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "按累進稅階與免稅額計算薪俸稅，或比較不同分期付款方案的實際總支出"
+     ],
+     "enrichment": true
+    },
+    {
+     "id": "MATH_ADVAPP_LINEARIZE",
+     "cacg": "19(a)",
+     "name": "為線性相關數據建模及將簡單非線性關係變換為線性關係",
+     "nf": true,
+     "pages": [
+      38
+     ],
+     "notes": [
+      "進階學習單位在 CACG 表中未劃分基礎／非基礎，但 y = k a^x 線性化在 DSE 常作為非基礎對數圖像綜合題考核。",
+      "例子包括：將 y = m√x + c 和 y = k a^x 等簡單的非線性關係變換為線性關係。"
+     ],
+     "prereq": [
+      "MATH_EXPLOG_LOG_LAWS",
+      "MATH_LINE_FEATURES"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "由 log_2 y 對 x 的直線圖像斜率與截距，求 y = k a^x 中的常數 k 與 a",
+      "將 y = m√x + c 繪成 y 對 √x 的直線以估算參數 m 與 c"
+     ],
+     "enrichment": true
+    },
+    {
+     "id": "MATH_ADVAPP_SURVEY_GRAPH",
+     "cacg": "19(a)",
+     "name": "分析及闡釋調查數據與現實生活情境圖像",
+     "nf": false,
+     "pages": [
+      38
+     ],
+     "notes": [
+      "進階學習單位在 CACG 表中未劃分基礎／非基礎。",
+      "例子包括：分析及闡釋由調查得到的數據；探究及闡釋與現實生活情境有關的圖像。"
+     ],
+     "prereq": [
+      "MATH_STATUSE_EVAL_REPORT",
+      "MATH_GRAPH_COMPARE_F"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "綜合闡釋注水容器高度對時間的圖像斜率變化，或解讀跨組別調查數據報告"
+     ],
+     "enrichment": true
+    },
+    {
+     "id": "MATH_ADVAPP_GEOM_THM",
+     "cacg": "19(b)",
+     "name": "探究進階平面幾何定理及其應用（如托勒密定理、塞瓦定理）",
+     "nf": true,
+     "pages": [
+      38
+     ],
+     "notes": [
+      "進階學習單位在 CACG 表中未劃分基礎／非基礎，屬欣賞不同數學環節關連的延伸探究例子。"
+     ],
+     "prereq": [
+      "MATH_CIRCPROP_PROOF"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "利用相似三角形驗證圓內接四邊形的托勒密定理（AC·BD = AB·CD + BC·AD）並作簡單計算"
+     ],
+     "enrichment": true
+    },
+    {
+     "id": "MATH_ADVAPP_CROSS_LINK",
+     "cacg": "19(b)",
+     "name": "探究跨範疇數學關連與策略分析（斐波那契數列、密碼學、數學遊戲）",
+     "nf": true,
+     "pages": [
+      38
+     ],
+     "notes": [
+      "進階學習單位在 CACG 表中未劃分基礎／非基礎；涉及數列極限比與跨課題探究，暫標為 NF 待覆核。",
+      "例子包括：探究斐波那契數列與黃金比之間的關係、欣賞密碼學的應用、分析數學遊戲（例如注水問題的通解）。"
+     ],
+     "prereq": [
+      "MATH_SEQ_GS_TERM",
+      "MATH_QUAD_SOLVE_FORMULA"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "由黃金比定義 x² − x − 1 = 0 連結二次方程與斐波那契數列相鄰兩項之比的極限"
+     ],
+     "enrichment": true
+    }
+   ]
+  },
+  {
+   "id": "MATH_ADV_INQ",
+   "cacgUnit": "20",
+   "name": "探索與研究",
+   "category": "進階學習單位",
+   "hours": 10,
+   "enrichment": true,
+   "points": [
+    {
+     "id": "MATH_ADVINQ_MODELING_FORMULATE",
+     "cacg": "20",
+     "name": "數學建模：從現實問題作簡化假設並建立數學模型",
+     "nf": false,
+     "pages": [
+      38
+     ],
+     "notes": [
+      "此非一個獨立和割裂的學習單位；教師應為學生規劃每學年約 2–3 小時的數學建模學習活動（中六級可作彈性安排至 1–2 小時或自行決定）。",
+      "進階學習單位在 CACG 表中未劃分基礎／非基礎。"
+     ],
+     "prereq": [
+      "MATH_FUNC_CONCEPT"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "針對校園排隊、交通燈週期或資源配置問題，界定變量、列明假設並建構可運算的數學模型"
+     ],
+     "enrichment": true
+    },
+    {
+     "id": "MATH_ADVINQ_MODELING_VALIDATE",
+     "cacg": "20",
+     "name": "數學建模：求解、檢驗模型限制與修正參數",
+     "nf": false,
+     "pages": [
+      38
+     ],
+     "notes": [
+      "進階學習單位在 CACG 表中未劃分基礎／非基礎。"
+     ],
+     "prereq": [
+      "MATH_ADVINQ_MODELING_FORMULATE",
+      "MATH_STATUSE_EVAL_REPORT"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "將數學模型結果放回現實情境檢視合理性，分析誤差來源並修訂假設重構模型"
+     ],
+     "enrichment": true
+    },
+    {
+     "id": "MATH_ADVINQ_CONJECTURE_COMM",
+     "cacg": "20",
+     "name": "透過探究活動形成數學猜想、推廣規律及溝通論證",
+     "nf": false,
+     "pages": [
+      38
+     ],
+     "notes": [
+      "進階學習單位在 CACG 表中未劃分基礎／非基礎。"
+     ],
+     "prereq": [
+      "MATH_ADVINQ_MODELING_FORMULATE"
+     ],
+     "nfConfidence": "high",
+     "examples": [
+      "觀察多個特例歸納幾何或代數規律，提出猜想並嘗試以代數推演或反例檢驗"
+     ],
+     "enrichment": true
+    }
+   ]
+  }
+ ]
+}

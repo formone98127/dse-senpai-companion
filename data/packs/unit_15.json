@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0.0",
+  "unitNumber": 15,
+  "unit": "MATH_DATA_PERMCOMB",
+  "unitName": "排列與組合",
+  "cacgUnit": "15",
+  "enrichment": false,
+  "pointIds": [
+    "MATH_PERMCOMB_ADD_MUL",
+    "MATH_PERMCOMB_PERM_DEF",
+    "MATH_PERMCOMB_PERM_ADJ",
+    "MATH_PERMCOMB_PERM_SEP",
+    "MATH_PERMCOMB_COMB_DEF",
+    "MATH_PERMCOMB_COMB_SELECT",
+    "MATH_PERMCOMB_MIXED"
+  ],
+  "questions": []
+}

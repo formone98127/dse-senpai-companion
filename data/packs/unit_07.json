@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "unitNumber": 7,
+  "unit": "MATH_ALG_SEQ",
+  "unitName": "等差數列與等比數列及其求和法",
+  "cacgUnit": "7",
+  "enrichment": false,
+  "pointIds": [
+    "MATH_SEQ_AS_PROP",
+    "MATH_SEQ_AS_TERM",
+    "MATH_SEQ_GS_PROP",
+    "MATH_SEQ_GS_TERM",
+    "MATH_SEQ_AS_SUM",
+    "MATH_SEQ_GS_SUM",
+    "MATH_SEQ_GS_SUM_INF",
+    "MATH_SEQ_FINANCE_APP"
+  ],
+  "questions": []
+}

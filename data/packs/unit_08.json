@@ -1,0 +1,492 @@
+{
+  "schemaVersion": "1.0.0",
+  "unitNumber": 8,
+  "unit": "MATH_ALG_INEQLP",
+  "unitName": "不等式與線性規畫",
+  "cacgUnit": "8",
+  "enrichment": false,
+  "pointIds": [
+    "MATH_INEQLP_COMP_AND",
+    "MATH_INEQLP_COMP_OR",
+    "MATH_INEQLP_TRIANGLE",
+    "MATH_INEQLP_QUAD_GRAPH",
+    "MATH_INEQLP_QUAD_ALG",
+    "MATH_INEQLP_QUAD_ALWAYS",
+    "MATH_INEQLP_LINEAR_2VAR",
+    "MATH_INEQLP_FEASIBLE_REGION",
+    "MATH_INEQLP_LP_SOLVE",
+    "MATH_INEQLP_LP_WORD"
+  ],
+  "questions": [
+    {
+      "qId": "Q_U08_P01_01",
+      "nodeId": "MATH_INEQLP_COMP_AND",
+      "pointIds": [
+        "MATH_INEQLP_COMP_AND"
+      ],
+      "unit": "MATH_ALG_INEQLP",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "深夜溫書時間，Mina 遞上一題複合不等式：解 $\\frac{2x - 3}{5} < 1$ **和** $4 - x \\le 2x + 7$，寫出所有同時滿足的整數解數目。",
+      "hint": "第一條：$2x - 3 < 5 \\Rightarrow x < 4$；第二條：$-3 \\le 3x \\Rightarrow x \\ge -1$。交集 $-1 \\le x < 4$，整數有 $-1, 0, 1, 2, 3$ 共 $5$ 個！",
+      "funny": false,
+      "senpaiId": "senpai_night_mina",
+      "options": [
+        {
+          "id": "A",
+          "text": "$4$ 個（漏了 $-1$）",
+          "isCorrect": false,
+          "trapTag": "DROPPED_ENDPOINT_NEG1"
+        },
+        {
+          "id": "B",
+          "text": "$6$ 個（包含 $4$）",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        },
+        {
+          "id": "C",
+          "text": "$3$ 個（只計正整數）",
+          "isCorrect": false,
+          "trapTag": "ONLY_COUNTED_POS_INTEGERS"
+        },
+        {
+          "id": "D",
+          "text": "$5$ 個（$-1, 0, 1, 2, 3$）",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U08_P01_02",
+      "nodeId": "MATH_INEQLP_COMP_AND",
+      "pointIds": [
+        "MATH_INEQLP_COMP_AND"
+      ],
+      "unit": "MATH_ALG_INEQLP",
+      "tier": 2,
+      "expectedTimeSec": 25,
+      "stem": "【起手式拆解】化簡複合不等式「$x > 2$ **和** $x \\ge 5$」，結果是？",
+      "hint": "「和」取兩者同時成立的交集：比 $5$ 大或等於 $5$ 的數必然已經大於 $2$（口訣：大大取較大）。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "無解",
+          "isCorrect": false,
+          "trapTag": "MISREAD_OVERLAP"
+        },
+        {
+          "id": "B",
+          "text": "$x > 2$",
+          "isCorrect": false,
+          "trapTag": "USED_OR_INSTEAD_OF_AND"
+        },
+        {
+          "id": "C",
+          "text": "$x \\ge 5$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$2 < x \\le 5$",
+          "isCorrect": false,
+          "trapTag": "REVERSED_BOUND_DIRECTION"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U08_P01_03",
+      "nodeId": "MATH_INEQLP_COMP_AND",
+      "pointIds": [
+        "MATH_INEQLP_COMP_AND"
+      ],
+      "unit": "MATH_ALG_INEQLP",
+      "tier": 1,
+      "expectedTimeSec": 15,
+      "stem": "【概念確認】複合不等式「$x < 1$ **和** $x > 4$」的解是？",
+      "hint": "沒有任何實數可以同時小於 $1$ 又大於 $4$！",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "沒有實數解（無解）",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "所有實數",
+          "isCorrect": false,
+          "trapTag": "CONCEPT_MISUNDERSTANDING"
+        },
+        {
+          "id": "C",
+          "text": "$x < 1$ 或 $x > 4$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_AND_WITH_OR"
+        },
+        {
+          "id": "D",
+          "text": "$1 < x < 4$",
+          "isCorrect": false,
+          "trapTag": "REVERSED_BOTH_SIGNS"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U08_P02_01",
+      "nodeId": "MATH_INEQLP_COMP_OR",
+      "pointIds": [
+        "MATH_INEQLP_COMP_OR"
+      ],
+      "unit": "MATH_ALG_INEQLP",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "Chloe 話今日自修室冷氣壞咗，只要溫度滿足「$3x + 1 > 7$ **或** $5 - 2x \\ge 9$」佢就即刻收隊走人！化簡呢條複合不等式，唔好撈亂「或」同「和」呀！",
+      "hint": "第一條：$3x > 6 \\Rightarrow x > 2$；第二條：$-2x \\ge 4 \\Rightarrow x \\le -2$（除負數轉方向！）。連詞為「或」，取併集！",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "無解",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_OR_WITH_AND"
+        },
+        {
+          "id": "B",
+          "text": "$x \\le -2$ 或 $x > 2$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$x \\ge -2$ 或 $x > 2$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_FLIP_SIGN"
+        },
+        {
+          "id": "D",
+          "text": "$-2 \\le x < 2$",
+          "isCorrect": false,
+          "trapTag": "REVERSED_BOTH_SIGNS"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U08_P02_02",
+      "nodeId": "MATH_INEQLP_COMP_OR",
+      "pointIds": [
+        "MATH_INEQLP_COMP_OR"
+      ],
+      "unit": "MATH_ALG_INEQLP",
+      "tier": 3,
+      "expectedTimeSec": 35,
+      "stem": "化簡複合不等式「$x \\le 6$ **或** $x < 2$」。",
+      "hint": "「或」取併集（符合其中一個就得）：凡是 $x < 2$ 都已包含在 $x \\le 6$ 內！",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$x < 2$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_OR_WITH_AND"
+        },
+        {
+          "id": "B",
+          "text": "所有實數",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_OPPOSITE_DIRECTIONS"
+        },
+        {
+          "id": "C",
+          "text": "$2 < x \\le 6$",
+          "isCorrect": false,
+          "trapTag": "WRONG_INTERVAL_COMBINE"
+        },
+        {
+          "id": "D",
+          "text": "$x \\le 6$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U08_P02_03",
+      "nodeId": "MATH_INEQLP_COMP_OR",
+      "pointIds": [
+        "MATH_INEQLP_COMP_OR"
+      ],
+      "unit": "MATH_ALG_INEQLP",
+      "tier": 2,
+      "expectedTimeSec": 20,
+      "stem": "【起手式拆解】化簡複合不等式「$x > -1$ **或** $x < 3$」，下列哪一項正確？",
+      "hint": "試隨便找一個數：大於 $-1$ 或小於 $3$，整條數線每一點都至少滿足其中一個條件！",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "所有實數",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$x > 3$",
+          "isCorrect": false,
+          "trapTag": "WRONG_UNION_RULE"
+        },
+        {
+          "id": "C",
+          "text": "無解",
+          "isCorrect": false,
+          "trapTag": "MISREAD_UNION"
+        },
+        {
+          "id": "D",
+          "text": "$-1 < x < 3$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_OR_WITH_AND"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U08_P03_01",
+      "nodeId": "MATH_INEQLP_TRIANGLE",
+      "pointIds": [
+        "MATH_INEQLP_TRIANGLE"
+      ],
+      "unit": "MATH_ALG_INEQLP",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "Sora 幫你砌幾何道具三角形，兩條木條長分別係 $5\\text{ cm}$ 同 $8\\text{ cm}$，第三條長 $x\\text{ cm}$。根據三角不等式，$x$ 嘅取值範圍係？",
+      "hint": "兩邊之和大於第三邊、兩邊之差小於第三邊：$|8 - 5| < x < 8 + 5$，注意必須係嚴格不等號 $<$！",
+      "funny": false,
+      "senpaiId": "senpai_visual_sora",
+      "options": [
+        {
+          "id": "A",
+          "text": "$5 < x < 8$",
+          "isCorrect": false,
+          "trapTag": "USED_GIVEN_SIDES_AS_BOUNDS"
+        },
+        {
+          "id": "B",
+          "text": "$x < 13$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_LOWER_BOUND"
+        },
+        {
+          "id": "C",
+          "text": "$3 \\le x \\le 13$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        },
+        {
+          "id": "D",
+          "text": "$3 < x < 13$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U08_P03_02",
+      "nodeId": "MATH_INEQLP_TRIANGLE",
+      "pointIds": [
+        "MATH_INEQLP_TRIANGLE"
+      ],
+      "unit": "MATH_ALG_INEQLP",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "一個等腰三角形的兩條邊長分別為 $4\\text{ cm}$ 及 $9\\text{ cm}$，求這個三角形的周界。",
+      "hint": "若第三邊為 $4$，則 $4 + 4 = 8 < 9$ 違反三角不等式！故第三邊必為 $9\\text{ cm}$，周界 $= 4 + 9 + 9$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$26\\text{ cm}$",
+          "isCorrect": false,
+          "trapTag": "ARITHMETIC_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "$17\\text{ cm}$ 或 $22\\text{ cm}$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_CHECK_TRIANGLE_INEQ"
+        },
+        {
+          "id": "C",
+          "text": "$22\\text{ cm}$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$17\\text{ cm}$",
+          "isCorrect": false,
+          "trapTag": "VIOLATED_TRIANGLE_INEQ"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U08_P03_03",
+      "nodeId": "MATH_INEQLP_TRIANGLE",
+      "pointIds": [
+        "MATH_INEQLP_TRIANGLE",
+        "MATH_INEQLP_COMP_AND"
+      ],
+      "unit": "MATH_ALG_INEQLP",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "Kiki 考你速度：若三角形三邊長為 $x$、$x + 2$ 及 $10$（均為正數），求 $x$ 嘅取值範圍！",
+      "hint": "需滿足 $x + (x + 2) > 10 \\Rightarrow 2x > 8 \\Rightarrow x > 4$，同時 $x + 10 > x + 2$ 恆成立。",
+      "funny": false,
+      "senpaiId": "senpai_speed_kiki",
+      "options": [
+        {
+          "id": "A",
+          "text": "$x > 8$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_DIVIDE_2"
+        },
+        {
+          "id": "B",
+          "text": "$x > 4$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$x \\ge 4$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        },
+        {
+          "id": "D",
+          "text": "$4 < x < 12$",
+          "isCorrect": false,
+          "trapTag": "MISCALCULATED_UPPER_BOUND"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U08_P04_01",
+      "nodeId": "MATH_INEQLP_QUAD_GRAPH",
+      "pointIds": [
+        "MATH_INEQLP_QUAD_GRAPH",
+        "MATH_QUAD_SOLVE_GRAPH"
+      ],
+      "unit": "MATH_ALG_INEQLP",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "Rachel 畫出拋物線 $y = x^2 - 5x + 4$，其開口向上並與 $x$ 軸交於 $(1, 0)$ 與 $(4, 0)$。以圖解法解不等式 $x^2 - 5x + 4 < 0$。",
+      "hint": "$y < 0$ 代表拋物線在 $x$ 軸**下方**的部分，即夾在兩個 $x$ 截距 $1$ 和 $4$ 之間。",
+      "funny": false,
+      "senpaiId": "senpai_system_rachel",
+      "options": [
+        {
+          "id": "A",
+          "text": "$x < 1$ 或 $x > 4$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_ABOVE_BELOW_AXIS"
+        },
+        {
+          "id": "B",
+          "text": "$-4 < x < -1$",
+          "isCorrect": false,
+          "trapTag": "ROOT_SIGN_REVERSED"
+        },
+        {
+          "id": "C",
+          "text": "$1 \\le x \\le 4$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        },
+        {
+          "id": "D",
+          "text": "$1 < x < 4$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U08_P04_02",
+      "nodeId": "MATH_INEQLP_QUAD_GRAPH",
+      "pointIds": [
+        "MATH_INEQLP_QUAD_GRAPH"
+      ],
+      "unit": "MATH_ALG_INEQLP",
+      "tier": 2,
+      "expectedTimeSec": 25,
+      "stem": "【起手式拆解】已知拋物線 $y = -x^2 + 2x + 8$ 開口**向下**，與 $x$ 軸交於 $(-2, 0)$ 及 $(4, 0)$。滿足 $-x^2 + 2x + 8 \\ge 0$ 的區間應在兩根之間還是兩側？",
+      "hint": "開口向下時，拋物線在兩根之間拱起於 $x$ 軸上方（$y \\ge 0$）！千祈咪死背「大於就放兩邊」！",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "兩根兩側（$x \\le -2$ 或 $x \\ge 4$）",
+          "isCorrect": false,
+          "trapTag": "BLIND_RULE_IGNORED_NEG_A"
+        },
+        {
+          "id": "B",
+          "text": "兩根之間（$-2 \\le x \\le 4$）",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "兩根之間但不含端點（$-2 < x < 4$）",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        },
+        {
+          "id": "D",
+          "text": "所有實數",
+          "isCorrect": false,
+          "trapTag": "CONCEPT_MISUNDERSTANDING"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U08_P04_03",
+      "nodeId": "MATH_INEQLP_QUAD_GRAPH",
+      "pointIds": [
+        "MATH_INEQLP_QUAD_GRAPH"
+      ],
+      "unit": "MATH_ALG_INEQLP",
+      "tier": 1,
+      "expectedTimeSec": 15,
+      "stem": "【概念確認】拋物線 $y = (x - 2)^2 + 1$ 整條位於 $x$ 軸上方，則不等式 $(x - 2)^2 + 1 > 0$ 的解是？",
+      "hint": "無論 $x$ 取任何實數，圖像都在 $x$ 軸上方，即 $y$ 恆大於 $0$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$x \\ne 2$",
+          "isCorrect": false,
+          "trapTag": "THINK_ZERO_AT_VERTEX"
+        },
+        {
+          "id": "B",
+          "text": "無解",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_ALL_WITH_NONE"
+        },
+        {
+          "id": "C",
+          "text": "所有實數",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$x > 2$",
+          "isCorrect": false,
+          "trapTag": "SOLVED_LINEAR_MISTAKE"
+        }
+      ]
+    }
+  ]
+}

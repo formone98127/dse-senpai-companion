@@ -1,0 +1,368 @@
+{
+  "schemaVersion": "1.0.0",
+  "unitNumber": 13,
+  "unit": "MATH_GEO_CIRCEQ",
+  "unitName": "圓方程",
+  "cacgUnit": "13",
+  "enrichment": false,
+  "pointIds": [
+    "MATH_CIRCEQ_STD_GEN",
+    "MATH_CIRCEQ_THREE_PTS",
+    "MATH_CIRCEQ_FEATURES",
+    "MATH_CIRCEQ_LINE_INTERSECT",
+    "MATH_CIRCEQ_TANGENT_EQ"
+  ],
+  "questions": [
+    {
+      "qId": "Q_U13_P01_01",
+      "nodeId": "MATH_CIRCEQ_STD_GEN",
+      "pointIds": [
+        "MATH_CIRCEQ_STD_GEN"
+      ],
+      "unit": "MATH_GEO_CIRCEQ",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "Tasha 幫運動場劃鉛球投擲區：已知圓心坐標係 $(3, -2)$、半徑係 $5$，寫出個圓嘅**一般式**方程！",
+      "hint": "由標準式 $(x - 3)^2 + (y + 2)^2 = 5^2$ 展開：$x^2 - 6x + 9 + y^2 + 4y + 4 = 25 \\Rightarrow x^2 + y^2 - 6x + 4y - 12 = 0$。",
+      "funny": false,
+      "senpaiId": "senpai_hype_tasha",
+      "options": [
+        {
+          "id": "A",
+          "text": "$x^2 + y^2 + 6x - 4y - 12 = 0$",
+          "isCorrect": false,
+          "trapTag": "CENTER_SIGN_REVERSED"
+        },
+        {
+          "id": "B",
+          "text": "$x^2 + y^2 - 6x + 4y - 12 = 0$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$x^2 + y^2 - 6x + 4y + 12 = 0$",
+          "isCorrect": false,
+          "trapTag": "CONST_SIGN_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "$x^2 + y^2 - 6x + 4y + 8 = 0$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_SQUARE_RADIUS_5"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U13_P01_02",
+      "nodeId": "MATH_CIRCEQ_STD_GEN",
+      "pointIds": [
+        "MATH_CIRCEQ_STD_GEN"
+      ],
+      "unit": "MATH_GEO_CIRCEQ",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "已知線段 $AB$ 為一圓的直徑，其中 $A(-1, 2)$、$B(5, 10)$。求該圓的標準式方程。",
+      "hint": "圓心為 $AB$ 中點 $(2, 6)$；半徑 $= \\sqrt{(5 - 2)^2 + (10 - 6)^2} = \\sqrt{9 + 16} = 5$，故 $r^2 = 25$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$(x - 2)^2 + (y - 6)^2 = 100$",
+          "isCorrect": false,
+          "trapTag": "USED_DIAMETER_SQUARED"
+        },
+        {
+          "id": "B",
+          "text": "$(x - 2)^2 + (y - 6)^2 = 5$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_SQUARE_RADIUS"
+        },
+        {
+          "id": "C",
+          "text": "$(x - 2)^2 + (y - 6)^2 = 25$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$(x + 2)^2 + (y + 6)^2 = 25$",
+          "isCorrect": false,
+          "trapTag": "CENTER_SIGN_REVERSED"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U13_P01_03",
+      "nodeId": "MATH_CIRCEQ_STD_GEN",
+      "pointIds": [
+        "MATH_CIRCEQ_STD_GEN"
+      ],
+      "unit": "MATH_GEO_CIRCEQ",
+      "tier": 2,
+      "expectedTimeSec": 20,
+      "stem": "【起手式拆解】已知圓心為 $(-4, 1)$ 且半徑為 $3$，其標準式方程是？",
+      "hint": "標準式為 $(x - h)^2 + (y - k)^2 = r^2$，注意 $x - (-4) = x + 4$ 及 $r^2 = 9$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$(x + 4)^2 - (y - 1)^2 = 9$",
+          "isCorrect": false,
+          "trapTag": "MINUS_BETWEEN_SQUARES"
+        },
+        {
+          "id": "B",
+          "text": "$(x + 4)^2 + (y - 1)^2 = 3$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_SQUARE_RADIUS"
+        },
+        {
+          "id": "C",
+          "text": "$(x - 4)^2 + (y + 1)^2 = 9$",
+          "isCorrect": false,
+          "trapTag": "CENTER_SIGN_REVERSED"
+        },
+        {
+          "id": "D",
+          "text": "$(x + 4)^2 + (y - 1)^2 = 9$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U13_P02_01",
+      "nodeId": "MATH_CIRCEQ_THREE_PTS",
+      "pointIds": [
+        "MATH_CIRCEQ_THREE_PTS"
+      ],
+      "unit": "MATH_GEO_CIRCEQ",
+      "tier": 3,
+      "expectedTimeSec": 50,
+      "stem": "Kiki 教你秒殺三點求圓特例：一個圓通過原點 $(0, 0)$、$(6, 0)$ 同 $(0, -8)$ 三點！用直角三角形斜邊係直徑一眼睇出方程！",
+      "hint": "兩條邊喺坐標軸上互相垂直，故 $(6, 0)$ 與 $(0, -8)$ 連線就是直徑！圓心 $(3, -4)$，半徑 $5$，展開得 $x^2 + y^2 - 6x + 8y = 0$。",
+      "funny": false,
+      "senpaiId": "senpai_speed_kiki",
+      "options": [
+        {
+          "id": "A",
+          "text": "$x^2 + y^2 - 3x + 4y = 0$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_MULTIPLY_BY_2"
+        },
+        {
+          "id": "B",
+          "text": "$x^2 + y^2 - 6x + 8y = 0$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$x^2 + y^2 + 6x - 8y = 0$",
+          "isCorrect": false,
+          "trapTag": "CENTER_SIGN_REVERSED"
+        },
+        {
+          "id": "D",
+          "text": "$x^2 + y^2 - 6x + 8y - 25 = 0$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_F_IS_ZERO_AT_ORIGIN"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U13_P02_02",
+      "nodeId": "MATH_CIRCEQ_THREE_PTS",
+      "pointIds": [
+        "MATH_CIRCEQ_THREE_PTS"
+      ],
+      "unit": "MATH_GEO_CIRCEQ",
+      "tier": 3,
+      "expectedTimeSec": 50,
+      "stem": "一個圓的圓心位於第一象限，且同時與 $x$ 軸及 $y$ 軸相切，半徑為 $4$。求該圓的方程。",
+      "hint": "與兩坐標軸相切且在第一象限，圓心必為 $(4, 4)$，半徑 $r = 4$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$(x - 4)^2 + (y - 4)^2 = 4$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_SQUARE_RADIUS"
+        },
+        {
+          "id": "B",
+          "text": "$(x + 4)^2 + (y + 4)^2 = 16$",
+          "isCorrect": false,
+          "trapTag": "WRONG_QUADRANT_SIGN"
+        },
+        {
+          "id": "C",
+          "text": "$(x - 2)^2 + (y - 2)^2 = 16$",
+          "isCorrect": false,
+          "trapTag": "HALVED_CENTER_COORDS"
+        },
+        {
+          "id": "D",
+          "text": "$(x - 4)^2 + (y - 4)^2 = 16$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U13_P02_03",
+      "nodeId": "MATH_CIRCEQ_THREE_PTS",
+      "pointIds": [
+        "MATH_CIRCEQ_THREE_PTS"
+      ],
+      "unit": "MATH_GEO_CIRCEQ",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "已知圓 $x^2 + y^2 + Dx + Ey + F = 0$ 通過 $(0, 0)$、$(2, 0)$ 及 $(0, 4)$。代入三點後求 $(D, E, F)$ 的值。",
+      "hint": "代 $(0,0) \\Rightarrow F = 0$；代 $(2,0) \\Rightarrow 4 + 2D = 0 \\Rightarrow D = -2$；代 $(0,4) \\Rightarrow 16 + 4E = 0 \\Rightarrow E = -4$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$D = -2,\\; E = -4,\\; F = 0$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$D = 2,\\; E = 4,\\; F = 0$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR_SOLVE"
+        },
+        {
+          "id": "C",
+          "text": "$D = -1,\\; E = -2,\\; F = 0$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_D_WITH_CENTER"
+        },
+        {
+          "id": "D",
+          "text": "$D = -2,\\; E = -4,\\; F = 5$",
+          "isCorrect": false,
+          "trapTag": "WRONG_F_VALUE"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U13_P03_01",
+      "nodeId": "MATH_CIRCEQ_FEATURES",
+      "pointIds": [
+        "MATH_CIRCEQ_FEATURES"
+      ],
+      "unit": "MATH_GEO_CIRCEQ",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "Chloe 拎支紅筆敲住 $2x^2 + 2y^2 - 8x + 12y - 6 = 0$ 冷笑：「如果邊個唔記得**先全式除 $2$** 就直接讀圓心，我即刻將佢張草稿紙摺成紙飛機射出窗！」個圓嘅圓心同半徑分別係？",
+      "hint": "先全式除 $2$ 化為 $x^2 + y^2 - 4x + 6y - 3 = 0$！圓心 $= \\left(-\\frac{-4}{2}, -\\frac{6}{2}\\right) = (2, -3)$，半徑 $= \\sqrt{2^2 + (-3)^2 - (-3)} = \\sqrt{16} = 4$！",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "圓心 $(2, -3)$，半徑 $\\sqrt{10}$",
+          "isCorrect": false,
+          "trapTag": "SUBTRACTED_F_SIGN_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "圓心 $(4, -6)$，半徑 $\\sqrt{58}$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_DIVIDE_BY_2_TRAP"
+        },
+        {
+          "id": "C",
+          "text": "圓心 $(2, -3)$，半徑 $4$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "圓心 $(-2, 3)$，半徑 $4$",
+          "isCorrect": false,
+          "trapTag": "CENTER_SIGN_REVERSED"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U13_P03_02",
+      "nodeId": "MATH_CIRCEQ_FEATURES",
+      "pointIds": [
+        "MATH_CIRCEQ_FEATURES"
+      ],
+      "unit": "MATH_GEO_CIRCEQ",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "若方程 $x^2 + y^2 - 6x + 4y + k = 0$ 代表一個**實圓**（半徑大於 $0$），求 $k$ 的取值範圍。",
+      "hint": "實圓條件：$\\left(\\frac{D}{2}\\right)^2 + \\left(\\frac{E}{2}\\right)^2 - F > 0 \\Rightarrow (-3)^2 + 2^2 - k > 0 \\Rightarrow 13 - k > 0 \\Rightarrow k < 13$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$k > 13$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_FLIP_SIGN"
+        },
+        {
+          "id": "B",
+          "text": "$k < 13$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$k \\le 13$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        },
+        {
+          "id": "D",
+          "text": "$k < 52$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_DIVIDE_D_E_BY_2"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U13_P03_03",
+      "nodeId": "MATH_CIRCEQ_FEATURES",
+      "pointIds": [
+        "MATH_CIRCEQ_FEATURES"
+      ],
+      "unit": "MATH_GEO_CIRCEQ",
+      "tier": 3,
+      "expectedTimeSec": 35,
+      "stem": "Mina 叫你代入檢查：點 $P(4, 1)$ 位於圓 $C: (x - 1)^2 + (y + 3)^2 = 20$ 的圓內、圓上抑或圓外？",
+      "hint": "計算 $P$ 至圓心 $(1, -3)$ 距離平方：$(4 - 1)^2 + (1 + 3)^2 = 9 + 16 = 25 > 20$，距離大於半徑，故在圓外！",
+      "funny": false,
+      "senpaiId": "senpai_night_mina",
+      "options": [
+        {
+          "id": "A",
+          "text": "圓外",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "圓上",
+          "isCorrect": false,
+          "trapTag": "ARITHMETIC_ERROR_16_PLUS_9"
+        },
+        {
+          "id": "C",
+          "text": "圓內",
+          "isCorrect": false,
+          "trapTag": "REVERSED_INEQUALITY_COMPARE"
+        },
+        {
+          "id": "D",
+          "text": "正是圓心",
+          "isCorrect": false,
+          "trapTag": "CONCEPT_MISUNDERSTANDING"
+        }
+      ]
+    }
+  ]
+}

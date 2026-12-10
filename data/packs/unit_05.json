@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "unitNumber": 5,
+  "unit": "MATH_ALG_MOREQ",
+  "unitName": "續方程",
+  "cacgUnit": "5",
+  "enrichment": false,
+  "pointIds": [
+    "MATH_MOREQ_SIMUL_GRAPH",
+    "MATH_MOREQ_SIMUL_ALG",
+    "MATH_MOREQ_RED_FRAC",
+    "MATH_MOREQ_RED_RADICAL_HIGH",
+    "MATH_MOREQ_RED_EXP",
+    "MATH_MOREQ_RED_LOG",
+    "MATH_MOREQ_RED_TRIG",
+    "MATH_MOREQ_APP"
+  ],
+  "questions": []
+}

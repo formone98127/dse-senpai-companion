@@ -1,0 +1,607 @@
+{
+  "schemaVersion": "1.0.0",
+  "unitNumber": 4,
+  "unit": "MATH_ALG_POLY",
+  "unitName": "續多項式",
+  "cacgUnit": "4",
+  "enrichment": false,
+  "pointIds": [
+    "MATH_POLY_DIV",
+    "MATH_POLY_REM_THM",
+    "MATH_POLY_REM_QUAD_DIV",
+    "MATH_POLY_FACTOR_THM",
+    "MATH_POLY_FACTOR_CUBIC",
+    "MATH_POLY_HCF_LCM",
+    "MATH_POLY_RAT_MULDIV",
+    "MATH_POLY_RAT_ADDSUB"
+  ],
+  "questions": [
+    {
+      "qId": "Q_U04_P01_01",
+      "nodeId": "MATH_POLY_DIV",
+      "pointIds": [
+        "MATH_POLY_DIV"
+      ],
+      "unit": "MATH_ALG_POLY",
+      "tier": 3,
+      "expectedTimeSec": 50,
+      "stem": "Rachel 提醒你缺項一定要補 $0$！計算 $(2x^3 - 5x + 1) \\div (x - 2)$，所得的商式及餘數分別為？",
+      "hint": "將被除式寫成 $2x^3 + 0x^2 - 5x + 1$，長除法得商式 $2x^2 + 4x + 3$，餘數 $7$（亦可用 $f(2) = 16 - 10 + 1 = 7$ 驗算）。",
+      "funny": false,
+      "senpaiId": "senpai_system_rachel",
+      "options": [
+        {
+          "id": "A",
+          "text": "商式 $2x^2 + 4x + 3$，餘數 $-5$",
+          "isCorrect": false,
+          "trapTag": "SUBTRACTION_SIGN_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "商式 $2x^2 - x - 7$，餘數 $-13$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_ZERO_PLACEHOLDER"
+        },
+        {
+          "id": "C",
+          "text": "商式 $2x^2 + 4x + 3$，餘數 $7$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "商式 $2x^2 - 4x + 3$，餘數 $7$",
+          "isCorrect": false,
+          "trapTag": "LONG_DIV_SIGN_ERROR"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U04_P01_02",
+      "nodeId": "MATH_POLY_DIV",
+      "pointIds": [
+        "MATH_POLY_DIV"
+      ],
+      "unit": "MATH_ALG_POLY",
+      "tier": 2,
+      "expectedTimeSec": 25,
+      "stem": "【起手式拆解】已知多項式 $P(x)$ 除以 $x + 3$ 時，商式為 $2x - 1$，餘數為 $5$。運用除法算式，如何表示 $P(x)$？",
+      "hint": "除法算式：被除式 $=$ 除式 $\\times$ 商式 $+$ 餘式。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$P(x) = (x + 3)(2x - 1) + 5$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$P(x) = (x + 3)(2x - 1 + 5)$",
+          "isCorrect": false,
+          "trapTag": "REMAINDER_INSIDE_BRACKET"
+        },
+        {
+          "id": "C",
+          "text": "$P(x) = (x + 3)(2x - 1) - 5$",
+          "isCorrect": false,
+          "trapTag": "REMAINDER_SIGN_FLIP"
+        },
+        {
+          "id": "D",
+          "text": "$P(x) = (2x - 1) + 5(x + 3)$",
+          "isCorrect": false,
+          "trapTag": "SWAPPED_DIVISOR_REM"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U04_P01_03",
+      "nodeId": "MATH_POLY_DIV",
+      "pointIds": [
+        "MATH_POLY_DIV"
+      ],
+      "unit": "MATH_ALG_POLY",
+      "tier": 1,
+      "expectedTimeSec": 15,
+      "stem": "【概念確認】一個三次多項式除以一個一次多項式，所得的商式次數和餘數次數最高分別可以是？",
+      "hint": "商式次數 $= 3 - 1 = 2$；餘式次數必須嚴格小於除式次數（小於 $1$ 即 $0$ 次常數或 $0$）。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "商式為二次，餘式為一次",
+          "isCorrect": false,
+          "trapTag": "REM_DEGREE_NOT_LESS"
+        },
+        {
+          "id": "B",
+          "text": "商式為一次，餘式為二次",
+          "isCorrect": false,
+          "trapTag": "SWAPPED_QUOTIENT_REM"
+        },
+        {
+          "id": "C",
+          "text": "商式為三次，餘式為一次",
+          "isCorrect": false,
+          "trapTag": "WRONG_DEGREE_SUB"
+        },
+        {
+          "id": "D",
+          "text": "商式為二次，餘式為常數（$0$ 次或零）",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U04_P02_01",
+      "nodeId": "MATH_POLY_REM_THM",
+      "pointIds": [
+        "MATH_POLY_REM_THM"
+      ],
+      "unit": "MATH_ALG_POLY",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "Kiki 話用長除法太慢啦，直接用餘式定理秒殺：求 $f(x) = 4x^3 - 2x^2 + 3x - 5$ 除以 $2x - 1$ 時的餘數！",
+      "hint": "令 $2x - 1 = 0 \\Rightarrow x = \\frac{1}{2}$，代入 $f\\left(\\frac{1}{2}\\right) = 4\\left(\\frac{1}{8}\\right) - 2\\left(\\frac{1}{4}\\right) + \\frac{3}{2} - 5$。",
+      "funny": false,
+      "senpaiId": "senpai_speed_kiki",
+      "options": [
+        {
+          "id": "A",
+          "text": "$-\\frac{15}{2}$",
+          "isCorrect": false,
+          "trapTag": "PLUGGED_NEG_HALF"
+        },
+        {
+          "id": "B",
+          "text": "$-\\frac{5}{2}$",
+          "isCorrect": false,
+          "trapTag": "FRACTION_ARITH_ERROR"
+        },
+        {
+          "id": "C",
+          "text": "$-\\frac{7}{2}$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$0$",
+          "isCorrect": false,
+          "trapTag": "PLUGGED_X_1_INSTEAD_HALF"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U04_P02_02",
+      "nodeId": "MATH_POLY_REM_THM",
+      "pointIds": [
+        "MATH_POLY_REM_THM"
+      ],
+      "unit": "MATH_ALG_POLY",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "已知 $f(x) = x^3 + kx^2 - 4x + 7$ 除以 $x - 1$ 與除以 $x + 2$ 所得的餘數相同，求常數 $k$ 的值。",
+      "hint": "列 $f(1) = f(-2)$：$1 + k - 4 + 7 = -8 + 4k + 8 + 7 \\Rightarrow k + 4 = 4k + 7$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$k = 3$",
+          "isCorrect": false,
+          "trapTag": "NEGATIVE_CUBE_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "$k = -\\frac{11}{3}$",
+          "isCorrect": false,
+          "trapTag": "USED_F_NEG1_AND_F_2"
+        },
+        {
+          "id": "C",
+          "text": "$k = 1$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR_TRANSPOSE"
+        },
+        {
+          "id": "D",
+          "text": "$k = -1$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U04_P02_03",
+      "nodeId": "MATH_POLY_REM_THM",
+      "pointIds": [
+        "MATH_POLY_REM_THM"
+      ],
+      "unit": "MATH_ALG_POLY",
+      "tier": 2,
+      "expectedTimeSec": 20,
+      "stem": "【起手式拆解】根據餘式定理，求多項式 $p(x)$ 除以 $3x + 2$ 的餘數，應計算下列哪一個值？",
+      "hint": "令除式 $3x + 2 = 0$，解得 $x = -\\frac{2}{3}$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$p\\left(-\\frac{3}{2}\\right)$",
+          "isCorrect": false,
+          "trapTag": "RECIPROCAL_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "$p\\left(-\\frac{2}{3}\\right)$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$p(-2)$",
+          "isCorrect": false,
+          "trapTag": "IGNORED_LEADING_COEFF"
+        },
+        {
+          "id": "D",
+          "text": "$p\\left(\\frac{2}{3}\\right)$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR_DIVISOR"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U04_P03_01",
+      "nodeId": "MATH_POLY_REM_QUAD_DIV",
+      "pointIds": [
+        "MATH_POLY_REM_QUAD_DIV",
+        "MATH_POLY_REM_THM"
+      ],
+      "unit": "MATH_ALG_POLY",
+      "tier": 3,
+      "expectedTimeSec": 55,
+      "stem": "Chloe 拎起紅筆圈住呢條 DSE 必考題：已知多項式 $f(x)$ 除以 $x - 1$ 餘 $3$，除以 $x + 2$ 餘 $-6$。求 $f(x)$ 除以 $(x - 1)(x + 2)$ 時的餘式。",
+      "hint": "除式係二次，故設餘式為 $ax + b$。代入 $x = 1$ 得 $a + b = 3$；代入 $x = -2$ 得 $-2a + b = -6$，聯立解出 $a, b$！",
+      "funny": false,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "$3x$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$-3x + 6$",
+          "isCorrect": false,
+          "trapTag": "SWAPPED_REMAINDERS"
+        },
+        {
+          "id": "C",
+          "text": "$3x - 3$",
+          "isCorrect": false,
+          "trapTag": "SIMULTANEOUS_SOLVE_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "$-18$",
+          "isCorrect": false,
+          "trapTag": "MULTIPLIED_REMAINDERS"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U04_P03_02",
+      "nodeId": "MATH_POLY_REM_QUAD_DIV",
+      "pointIds": [
+        "MATH_POLY_REM_QUAD_DIV"
+      ],
+      "unit": "MATH_ALG_POLY",
+      "tier": 3,
+      "expectedTimeSec": 50,
+      "stem": "多項式 $P(x)$ 除以 $x$ 餘 $4$，除以 $x - 2$ 餘 $10$。求 $P(x)$ 除以 $x(x - 2)$ 的餘式。",
+      "hint": "設 $P(x) = x(x - 2)Q(x) + ax + b$。由 $P(0) = 4$ 得 $b = 4$；由 $P(2) = 10$ 得 $2a + 4 = 10 \\Rightarrow a = 3$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$7x + 4$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_SUBTRACT_B"
+        },
+        {
+          "id": "B",
+          "text": "$3x + 4$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$4x + 3$",
+          "isCorrect": false,
+          "trapTag": "SWAPPED_A_AND_B"
+        },
+        {
+          "id": "D",
+          "text": "$3x - 4$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U04_P03_03",
+      "nodeId": "MATH_POLY_REM_QUAD_DIV",
+      "pointIds": [
+        "MATH_POLY_REM_QUAD_DIV"
+      ],
+      "unit": "MATH_ALG_POLY",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "凌晨一點，Mina 望住你喺草稿紙寫「設除以 $(x - 1)(x + 3)$ 嘅餘式為常數 $r$」，即刻冷靜按停你支筆：「除式係二次，你當餘式得常數，係咪想瞓着覺送分？」除以二次多項式時，餘式嘅一般形式應該點設？",
+      "hint": "餘式次數必須小於除式次數（$< 2$），即最高可以是 $1$ 次多項式。",
+      "funny": true,
+      "senpaiId": "senpai_night_mina",
+      "options": [
+        {
+          "id": "A",
+          "text": "$a(x - 1)(x + 3)$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_WITH_DIVISOR"
+        },
+        {
+          "id": "B",
+          "text": "$c$（單一常數）",
+          "isCorrect": false,
+          "trapTag": "REM_ONLY_CONST"
+        },
+        {
+          "id": "C",
+          "text": "$ax^2 + bx + c$",
+          "isCorrect": false,
+          "trapTag": "REM_SAME_DEGREE_AS_DIV"
+        },
+        {
+          "id": "D",
+          "text": "$ax + b$（其中 $a, b$ 為常數）",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U04_P04_01",
+      "nodeId": "MATH_POLY_FACTOR_THM",
+      "pointIds": [
+        "MATH_POLY_FACTOR_THM"
+      ],
+      "unit": "MATH_ALG_POLY",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "Vivi 輕聲提醒你睇實正負號：已知 $2x + 1$ 是 $p(x) = 4x^3 + kx^2 - 5x - 2$ 的因式，求常數 $k$ 的值。",
+      "hint": "由因式定理，$p\\left(-\\frac{1}{2}\\right) = 0$：$4\\left(-\\frac{1}{8}\\right) + k\\left(\\frac{1}{4}\\right) - 5\\left(-\\frac{1}{2}\\right) - 2 = 0 \\Rightarrow -\\frac{1}{2} + \\frac{k}{4} + \\frac{5}{2} - 2 = 0$。",
+      "funny": false,
+      "senpaiId": "senpai_mind_vivi",
+      "options": [
+        {
+          "id": "A",
+          "text": "$k = 4$",
+          "isCorrect": false,
+          "trapTag": "NEGATIVE_CUBE_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "$k = -16$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR_5X"
+        },
+        {
+          "id": "C",
+          "text": "$k = 2$",
+          "isCorrect": false,
+          "trapTag": "PLUGGED_POS_HALF"
+        },
+        {
+          "id": "D",
+          "text": "$k = 0$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U04_P04_02",
+      "nodeId": "MATH_POLY_FACTOR_THM",
+      "pointIds": [
+        "MATH_POLY_FACTOR_THM"
+      ],
+      "unit": "MATH_ALG_POLY",
+      "tier": 2,
+      "expectedTimeSec": 25,
+      "stem": "【起手式拆解】要檢驗 $x - 3$ 是否為 $f(x) = x^3 - 2x^2 - 5x + 6$ 的因式，計算 $f(3)$ 的結果及結論是？",
+      "hint": "$f(3) = 27 - 18 - 15 + 6 = 0$，餘數為 $0$ 即代表可整除。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$f(3) = 0$，故 $x - 3$ 是 $f(x)$ 的因式",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$f(3) = 0$，故 $x + 3$ 是 $f(x)$ 的因式",
+          "isCorrect": false,
+          "trapTag": "FACTOR_SIGN_FLIP"
+        },
+        {
+          "id": "C",
+          "text": "$f(3) = 12$，故 $x - 3$ 不是 $f(x)$ 的因式",
+          "isCorrect": false,
+          "trapTag": "ARITHMETIC_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "$f(-3) = -24$，故 $x - 3$ 不是 $f(x)$ 的因式",
+          "isCorrect": false,
+          "trapTag": "PLUGGED_WRONG_SIGN"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U04_P04_03",
+      "nodeId": "MATH_POLY_FACTOR_THM",
+      "pointIds": [
+        "MATH_POLY_FACTOR_THM"
+      ],
+      "unit": "MATH_ALG_POLY",
+      "tier": 1,
+      "expectedTimeSec": 15,
+      "stem": "【概念確認】根據因式定理，若多項式 $f(x)$ 滿足 $f(-4) = 0$，則下列哪一項必為 $f(x)$ 的因式？",
+      "hint": "$f(a) = 0 \\iff (x - a)$ 是因式；這裏 $a = -4$，所以 $x - (-4) = x + 4$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$x - 4$",
+          "isCorrect": false,
+          "trapTag": "FACTOR_SIGN_FLIP"
+        },
+        {
+          "id": "B",
+          "text": "$x + \\frac{1}{4}$",
+          "isCorrect": false,
+          "trapTag": "RECIPROCAL_ERROR"
+        },
+        {
+          "id": "C",
+          "text": "$x + 4$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$4x + 1$",
+          "isCorrect": false,
+          "trapTag": "RECIPROCAL_ERROR"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U04_P05_01",
+      "nodeId": "MATH_POLY_FACTOR_CUBIC",
+      "pointIds": [
+        "MATH_POLY_FACTOR_CUBIC"
+      ],
+      "unit": "MATH_ALG_POLY",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "Yumi 遞上公式卡俾你熱身：運用立方差公式把 $8x^3 - 27$ 徹底因式分解，結果係？",
+      "hint": "睇成 $(2x)^3 - 3^3$，套用 $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$，留意後面括號中間項係 $+6x$ 唔係 $+12x$！",
+      "funny": false,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "$(2x - 3)(4x^2 - 6x + 9)$",
+          "isCorrect": false,
+          "trapTag": "CUBE_FORMULA_SIGN_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "$(2x - 3)(4x^2 + 12x + 9)$",
+          "isCorrect": false,
+          "trapTag": "USED_2AB_IN_CUBE_FORMULA"
+        },
+        {
+          "id": "C",
+          "text": "$(2x - 3)^3$",
+          "isCorrect": false,
+          "trapTag": "CONFUSE_DIFF_CUBES_WITH_CUBE_DIFF"
+        },
+        {
+          "id": "D",
+          "text": "$(2x - 3)(4x^2 + 6x + 9)$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U04_P05_02",
+      "nodeId": "MATH_POLY_FACTOR_CUBIC",
+      "pointIds": [
+        "MATH_POLY_FACTOR_CUBIC",
+        "MATH_POLY_FACTOR_THM"
+      ],
+      "unit": "MATH_ALG_POLY",
+      "tier": 3,
+      "expectedTimeSec": 50,
+      "stem": "已知 $x - 1$ 是 $f(x) = 2x^3 + 3x^2 - 8x + 3$ 的因式，把 $f(x)$ 徹底因式分解。",
+      "hint": "先長除得 $(x - 1)(2x^2 + 5x - 3)$，再把二次因式十字相乘為 $(2x - 1)(x + 3)$！",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$(x - 1)(2x - 1)(x + 3)$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$(x - 1)(2x + 1)(x - 3)$",
+          "isCorrect": false,
+          "trapTag": "CROSS_SIGN_SWAP"
+        },
+        {
+          "id": "C",
+          "text": "$(x - 1)(2x^2 + 5x - 3)$",
+          "isCorrect": false,
+          "trapTag": "NOT_COMPLETELY_FACTORED"
+        },
+        {
+          "id": "D",
+          "text": "$(x + 1)(2x - 1)(x + 3)$",
+          "isCorrect": false,
+          "trapTag": "FACTOR_SIGN_FLIP"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U04_P05_03",
+      "nodeId": "MATH_POLY_FACTOR_CUBIC",
+      "pointIds": [
+        "MATH_POLY_FACTOR_CUBIC"
+      ],
+      "unit": "MATH_ALG_POLY",
+      "tier": 2,
+      "expectedTimeSec": 25,
+      "stem": "【起手式拆解】Tasha 揮住毛巾幫你打氣：「記住立方和 $a^3 + b^3$ 口訣——前加後減尾加！」咁 $x^3 + 64$ 用立方和公式分解出嚟應該係？",
+      "hint": "$64 = 4^3$，套用 $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$。",
+      "funny": true,
+      "senpaiId": "senpai_hype_tasha",
+      "options": [
+        {
+          "id": "A",
+          "text": "$(x + 4)(x^2 - 8x + 16)$",
+          "isCorrect": false,
+          "trapTag": "USED_2AB_IN_CUBE_FORMULA"
+        },
+        {
+          "id": "B",
+          "text": "$(x - 4)(x^2 + 4x + 16)$",
+          "isCorrect": false,
+          "trapTag": "CONFUSE_SUM_DIFF_CUBES"
+        },
+        {
+          "id": "C",
+          "text": "$(x + 4)(x^2 - 4x + 16)$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$(x + 4)(x^2 + 4x + 16)$",
+          "isCorrect": false,
+          "trapTag": "CUBE_FORMULA_SIGN_ERROR"
+        }
+      ]
+    }
+  ]
+}

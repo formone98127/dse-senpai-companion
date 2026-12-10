@@ -1,0 +1,497 @@
+{
+  "schemaVersion": "1.0.0",
+  "unitNumber": 14,
+  "unit": "MATH_GEO_TRIG",
+  "unitName": "續三角學",
+  "cacgUnit": "14",
+  "enrichment": false,
+  "pointIds": [
+    "MATH_TRIG_ANY_ANGLE",
+    "MATH_TRIG_REDUCE_ID",
+    "MATH_TRIG_FUNC_GRAPH",
+    "MATH_TRIG_EQ_BASIC",
+    "MATH_TRIG_EQ_OTHER",
+    "MATH_TRIG_AREA_SIN",
+    "MATH_TRIG_SINE_LAW",
+    "MATH_TRIG_COSINE_LAW",
+    "MATH_TRIG_HERON",
+    "MATH_TRIG_PROJECTION",
+    "MATH_TRIG_LINE_PLANE_ANG",
+    "MATH_TRIG_TWO_PLANES_ANG",
+    "MATH_TRIG_THREE_PERP",
+    "MATH_TRIG_2D_APP",
+    "MATH_TRIG_3D_ANGLES",
+    "MATH_TRIG_3D_DISTANCES"
+  ],
+  "questions": [
+    {
+      "qId": "Q_U14_P01_01",
+      "nodeId": "MATH_TRIG_ANY_ANGLE",
+      "pointIds": [
+        "MATH_TRIG_ANY_ANGLE"
+      ],
+      "unit": "MATH_GEO_TRIG",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "Sora 幫你喺坐標平面畫出 CAST 四象限：已知 $\\sin \\theta = -\\frac{5}{13}$ 且 $\\theta$ 位於第三象限，求 $\\cos \\theta$ 與 $\\tan \\theta$ 的值。",
+      "hint": "第三象限只有 $\\tan \\theta > 0$，$\\cos \\theta < 0$！由 $5-12-13$ 畢氏三元數得 $\\cos \\theta = -\\frac{12}{13}$，$\\tan \\theta = \\frac{5}{12}$。",
+      "funny": false,
+      "senpaiId": "senpai_visual_sora",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\cos \\theta = -\\frac{12}{13},\\; \\tan \\theta = \\frac{5}{12}$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$\\cos \\theta = \\frac{12}{13},\\; \\tan \\theta = -\\frac{5}{12}$",
+          "isCorrect": false,
+          "trapTag": "CAST_QUADRANT_SIGN_ERROR"
+        },
+        {
+          "id": "C",
+          "text": "$\\cos \\theta = -\\frac{12}{5},\\; \\tan \\theta = \\frac{12}{5}$",
+          "isCorrect": false,
+          "trapTag": "SWAPPED_TRIG_RATIOS"
+        },
+        {
+          "id": "D",
+          "text": "$\\cos \\theta = -\\frac{12}{13},\\; \\tan \\theta = -\\frac{5}{12}$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_TAN_POS_IN_Q3"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U14_P01_02",
+      "nodeId": "MATH_TRIG_ANY_ANGLE",
+      "pointIds": [
+        "MATH_TRIG_ANY_ANGLE"
+      ],
+      "unit": "MATH_GEO_TRIG",
+      "tier": 2,
+      "expectedTimeSec": 25,
+      "stem": "【起手式拆解】已知標準位置角 $\\theta$ 的終邊經過點 $(-3, 4)$，則 $r = \\sqrt{(-3)^2 + 4^2} = 5$，由此 $\\cos \\theta$ 等於？",
+      "hint": "$\\cos \\theta = \\frac{x}{r}$，代入 $x = -3, r = 5$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\frac{4}{5}$",
+          "isCorrect": false,
+          "trapTag": "USED_Y_INSTEAD_X"
+        },
+        {
+          "id": "B",
+          "text": "$-\\frac{4}{3}$",
+          "isCorrect": false,
+          "trapTag": "USED_TAN_INSTEAD_COS"
+        },
+        {
+          "id": "C",
+          "text": "$-\\frac{3}{5}$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{3}{5}$",
+          "isCorrect": false,
+          "trapTag": "DROPPED_NEGATIVE_SIGN"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U14_P01_03",
+      "nodeId": "MATH_TRIG_ANY_ANGLE",
+      "pointIds": [
+        "MATH_TRIG_ANY_ANGLE"
+      ],
+      "unit": "MATH_GEO_TRIG",
+      "tier": 1,
+      "expectedTimeSec": 15,
+      "stem": "【概念確認】根據 CAST 象限法則，若 $\\cos \\theta < 0$ 且 $\\tan \\theta > 0$，則角 $\\theta$ 位於第幾象限？",
+      "hint": "$\\tan > 0$ 在第一、三象限；再配合 $\\cos < 0$，只剩第三象限！",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "第二象限",
+          "isCorrect": false,
+          "trapTag": "CAST_QUADRANT_SIGN_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "第四象限",
+          "isCorrect": false,
+          "trapTag": "CAST_QUADRANT_SIGN_ERROR"
+        },
+        {
+          "id": "C",
+          "text": "第一象限",
+          "isCorrect": false,
+          "trapTag": "IGNORED_COS_NEGATIVE"
+        },
+        {
+          "id": "D",
+          "text": "第三象限",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U14_P02_01",
+      "nodeId": "MATH_TRIG_REDUCE_ID",
+      "pointIds": [
+        "MATH_TRIG_REDUCE_ID"
+      ],
+      "unit": "MATH_GEO_TRIG",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "Kiki 邊拍手邊唸口訣「奇變偶不變，符號看象限」：極速化簡 $\\frac{\\sin(180^\\circ + \\theta)\\cos(90^\\circ - \\theta)}{\\tan(360^\\circ - \\theta)}$！唔好俾幾個負號呃到暈呀！",
+      "hint": "逐項拆：$\\sin(180^\\circ + \\theta) = -\\sin \\theta$，$\\cos(90^\\circ - \\theta) = \\sin \\theta$，$\\tan(360^\\circ - \\theta) = -\\tan \\theta = -\\frac{\\sin \\theta}{\\cos \\theta}$。相除負負得正，得 $\\sin \\theta \\cos \\theta$！",
+      "funny": true,
+      "senpaiId": "senpai_speed_kiki",
+      "options": [
+        {
+          "id": "A",
+          "text": "$-\\sin \\theta \\cos \\theta$",
+          "isCorrect": false,
+          "trapTag": "QUADRANT_SIGN_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "$-\\sin^2 \\theta$",
+          "isCorrect": false,
+          "trapTag": "TAN_EXPANSION_ERROR"
+        },
+        {
+          "id": "C",
+          "text": "$\\cos^2 \\theta$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_CHANGE_COS_90_MINUS"
+        },
+        {
+          "id": "D",
+          "text": "$\\sin \\theta \\cos \\theta$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U14_P02_02",
+      "nodeId": "MATH_TRIG_REDUCE_ID",
+      "pointIds": [
+        "MATH_TRIG_REDUCE_ID"
+      ],
+      "unit": "MATH_GEO_TRIG",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "化簡 $\\cos(180^\\circ - \\theta) + \\sin(270^\\circ + \\theta)$。",
+      "hint": "$\\cos(180^\\circ - \\theta) = -\\cos \\theta$；$270^\\circ + \\theta$ 在第四象限 $\\sin$ 為負且 $270^\\circ$ 為奇倍 $90^\\circ$，故 $\\sin(270^\\circ + \\theta) = -\\cos \\theta$，相加得 $-2\\cos \\theta$！",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$2\\cos \\theta$",
+          "isCorrect": false,
+          "trapTag": "DROPPED_BOTH_MINUS"
+        },
+        {
+          "id": "B",
+          "text": "$-2\\cos \\theta$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$-\\cos \\theta - \\sin \\theta$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_COFUNC_AT_270"
+        },
+        {
+          "id": "D",
+          "text": "$0$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR_270_PLUS"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U14_P02_03",
+      "nodeId": "MATH_TRIG_REDUCE_ID",
+      "pointIds": [
+        "MATH_TRIG_REDUCE_ID"
+      ],
+      "unit": "MATH_GEO_TRIG",
+      "tier": 2,
+      "expectedTimeSec": 20,
+      "stem": "【起手式拆解】化簡 $\\cos(-\\theta)$ 及 $\\sin(-\\theta)$，下列哪一項正確？",
+      "hint": "把 $-\\theta$ 看作第四象限角（$360^\\circ - \\theta$）：$\\cos$ 係正，而 $\\sin$ 係負！",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\cos(-\\theta) = \\cos \\theta$，$\\sin(-\\theta) = \\sin \\theta$",
+          "isCorrect": false,
+          "trapTag": "DROPPED_MINUS_IN_SIN"
+        },
+        {
+          "id": "B",
+          "text": "$\\cos(-\\theta) = -\\cos \\theta$，$\\sin(-\\theta) = -\\sin \\theta$",
+          "isCorrect": false,
+          "trapTag": "PULLED_MINUS_OUT_OF_COS"
+        },
+        {
+          "id": "C",
+          "text": "$\\cos(-\\theta) = \\cos \\theta$，$\\sin(-\\theta) = -\\sin \\theta$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$\\cos(-\\theta) = -\\cos \\theta$，$\\sin(-\\theta) = \\sin \\theta$",
+          "isCorrect": false,
+          "trapTag": "SWAPPED_ODD_EVEN"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U14_P03_01",
+      "nodeId": "MATH_TRIG_FUNC_GRAPH",
+      "pointIds": [
+        "MATH_TRIG_FUNC_GRAPH"
+      ],
+      "unit": "MATH_GEO_TRIG",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "Yumi 同你睇實正負號：對於函數 $y = 3 - 2\\cos x$，求 $y$ 嘅極大值同極小值！",
+      "hint": "因為 $-1 \\le \\cos x \\le 1$，當 $\\cos x = -1$ 時 $y$ 最大 $= 3 - 2(-1) = 5$；當 $\\cos x = 1$ 時 $y$ 最小 $= 3 - 2(1) = 1$。",
+      "funny": false,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "極大值 $3$，極小值 $1$",
+          "isCorrect": false,
+          "trapTag": "USED_0_AS_MIN_COS"
+        },
+        {
+          "id": "B",
+          "text": "極大值 $5$，極小值 $1$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "極大值 $5$，極小值 $-1$",
+          "isCorrect": false,
+          "trapTag": "ARITHMETIC_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "極大值 $1$，極小值 $-5$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR_MINUS_2COS"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U14_P03_02",
+      "nodeId": "MATH_TRIG_FUNC_GRAPH",
+      "pointIds": [
+        "MATH_TRIG_FUNC_GRAPH"
+      ],
+      "unit": "MATH_GEO_TRIG",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "求函數 $y = \\frac{12}{5 - \\sin^2 \\theta}$ 的極大值與極小值。",
+      "hint": "注意 $\\sin^2 \\theta$ 係平方，範圍係 $0 \\le \\sin^2 \\theta \\le 1$（唔係 $-1$ 到 $1$！）。分母最小為 $4$ 得極大值 $3$；分母最大為 $5$ 得極小值 $\\frac{12}{5}$！",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "極大值 $12$，極小值 $2$",
+          "isCorrect": false,
+          "trapTag": "ARITHMETIC_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "極大值 $3$，極小值 $2$",
+          "isCorrect": false,
+          "trapTag": "USED_NEG1_FOR_SIN_SQUARED_TRAP"
+        },
+        {
+          "id": "C",
+          "text": "極大值 $\\frac{12}{5}$，極小值 $3$",
+          "isCorrect": false,
+          "trapTag": "SWAPPED_MAX_MIN_FRACTION"
+        },
+        {
+          "id": "D",
+          "text": "極大值 $3$，極小值 $\\frac{12}{5}$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U14_P03_03",
+      "nodeId": "MATH_TRIG_FUNC_GRAPH",
+      "pointIds": [
+        "MATH_TRIG_FUNC_GRAPH"
+      ],
+      "unit": "MATH_GEO_TRIG",
+      "tier": 3,
+      "expectedTimeSec": 35,
+      "stem": "比較函數 $y = \\sin x$、$y = \\cos x$ 及 $y = \\tan x$ 的基本週期，下列哪一項正確？",
+      "hint": "$\\sin x$ 與 $\\cos x$ 週期均為 $360^\\circ$，而 $\\tan x$ 的週期為 $180^\\circ$！",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\sin x$ 與 $\\cos x$ 的週期為 $360^\\circ$，$\\tan x$ 的週期為 $180^\\circ$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$\\sin x$ 週期為 $180^\\circ$，$\\cos x$ 週期為 $360^\\circ$",
+          "isCorrect": false,
+          "trapTag": "WRONG_SIN_PERIOD"
+        },
+        {
+          "id": "C",
+          "text": "三個函數的週期皆為 $360^\\circ$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_TAN_PERIOD_180"
+        },
+        {
+          "id": "D",
+          "text": "三個函數的週期皆為 $180^\\circ$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_PERIOD_180"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U14_P04_01",
+      "nodeId": "MATH_TRIG_EQ_BASIC",
+      "pointIds": [
+        "MATH_TRIG_EQ_BASIC",
+        "MATH_TRIG_ANY_ANGLE"
+      ],
+      "unit": "MATH_GEO_TRIG",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "Vivi 提醒你唔好漏咗第二個象限解：解方程 $2\\sin \\theta = -\\sqrt{3}$（$0^\\circ \\le \\theta \\le 360^\\circ$）。",
+      "hint": "$\\sin \\theta = -\\frac{\\sqrt{3}}{2}$，參考角為 $60^\\circ$。$\\sin < 0$ 在第三、四象限，故 $\\theta = 180^\\circ + 60^\\circ = 240^\\circ$ 或 $360^\\circ - 60^\\circ = 300^\\circ$！",
+      "funny": false,
+      "senpaiId": "senpai_mind_vivi",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\theta = 210^\\circ$ 或 $330^\\circ$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_SIN_30_60"
+        },
+        {
+          "id": "B",
+          "text": "$\\theta = 240^\\circ$ 或 $300^\\circ$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$\\theta = 60^\\circ$ 或 $120^\\circ$",
+          "isCorrect": false,
+          "trapTag": "IGNORED_MINUS_SIGN"
+        },
+        {
+          "id": "D",
+          "text": "$\\theta = 120^\\circ$ 或 $240^\\circ$",
+          "isCorrect": false,
+          "trapTag": "USED_COS_QUADRANTS"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U14_P04_02",
+      "nodeId": "MATH_TRIG_EQ_BASIC",
+      "pointIds": [
+        "MATH_TRIG_EQ_BASIC"
+      ],
+      "unit": "MATH_GEO_TRIG",
+      "tier": 2,
+      "expectedTimeSec": 25,
+      "stem": "【起手式拆解】解 $\\cos \\theta = \\frac{1}{2}$（$0^\\circ \\le \\theta \\le 360^\\circ$），除了第一象限的 $60^\\circ$ 外，另一象限解是？",
+      "hint": "$\\cos > 0$ 在第一、四象限，第四象限角為 $360^\\circ - 60^\\circ = 300^\\circ$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$300^\\circ$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$240^\\circ$",
+          "isCorrect": false,
+          "trapTag": "USED_TAN_QUADRANT_3"
+        },
+        {
+          "id": "C",
+          "text": "$330^\\circ$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_COS_30_60"
+        },
+        {
+          "id": "D",
+          "text": "$120^\\circ$",
+          "isCorrect": false,
+          "trapTag": "USED_SIN_QUADRANT_2"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U14_P04_03",
+      "nodeId": "MATH_TRIG_EQ_BASIC",
+      "pointIds": [
+        "MATH_TRIG_EQ_BASIC"
+      ],
+      "unit": "MATH_GEO_TRIG",
+      "tier": 1,
+      "expectedTimeSec": 15,
+      "stem": "【概念確認】在 $0^\\circ \\le \\theta \\le 360^\\circ$ 內，方程 $\\sin \\theta = 0$ 共有多少個解？",
+      "hint": "切勿漏掉邊界角！$\\theta = 0^\\circ, 180^\\circ, 360^\\circ$ 均在閉區間 $[0^\\circ, 360^\\circ]$ 內，共 $3$ 個解！",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$2$ 個（$0^\\circ, 180^\\circ$）",
+          "isCorrect": false,
+          "trapTag": "MISSED_BOUNDARY_360"
+        },
+        {
+          "id": "B",
+          "text": "$1$ 個（$0^\\circ$）",
+          "isCorrect": false,
+          "trapTag": "MISSED_180_AND_360"
+        },
+        {
+          "id": "C",
+          "text": "$3$ 個（$0^\\circ, 180^\\circ, 360^\\circ$）",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$2$ 個（$90^\\circ, 270^\\circ$）",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_SIN_WITH_COS_ZERO"
+        }
+      ]
+    }
+  ]
+}

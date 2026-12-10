@@ -1,0 +1,602 @@
+{
+  "schemaVersion": "1.0.0",
+  "unitNumber": 6,
+  "unit": "MATH_ALG_VAR",
+  "unitName": "變分",
+  "cacgUnit": "6",
+  "enrichment": false,
+  "pointIds": [
+    "MATH_VAR_DIRECT",
+    "MATH_VAR_INVERSE",
+    "MATH_VAR_GRAPH",
+    "MATH_VAR_JOINT",
+    "MATH_VAR_PARTIAL"
+  ],
+  "questions": [
+    {
+      "qId": "Q_U06_P01_01",
+      "nodeId": "MATH_VAR_DIRECT",
+      "pointIds": [
+        "MATH_VAR_DIRECT"
+      ],
+      "unit": "MATH_ALG_VAR",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "Kiki 話佢買手搖珍珠奶茶嘅滿足感 $y$ 隨杯徑 $x$ 嘅平方正變！當 $x = 3$ 時 $y = 18$；咁當 $x = 5$ 時，$y$ 係幾多？",
+      "hint": "設 $y = kx^2$，代入 $(3, 18)$ 得 $18 = 9k \\Rightarrow k = 2$，再代入 $x = 5$ 得 $y = 2(25) = 50$。",
+      "funny": true,
+      "senpaiId": "senpai_speed_kiki",
+      "options": [
+        {
+          "id": "A",
+          "text": "$50$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$45$",
+          "isCorrect": false,
+          "trapTag": "ARITHMETIC_ERROR"
+        },
+        {
+          "id": "C",
+          "text": "$30$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_SQUARE_X"
+        },
+        {
+          "id": "D",
+          "text": "$100$",
+          "isCorrect": false,
+          "trapTag": "DOUBLED_K_ERROR"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U06_P01_02",
+      "nodeId": "MATH_VAR_DIRECT",
+      "pointIds": [
+        "MATH_VAR_DIRECT"
+      ],
+      "unit": "MATH_ALG_VAR",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "已知 $y$ 隨 $x^3$ 正變。若 $x$ 增加 $10\\%$，求 $y$ 的百分數變化。",
+      "hint": "新 $y = k(1.1x)^3 = 1.331 kx^3$，故增加了 $(1.331 - 1) \\times 100\\% = 33.1\\%$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "增加 $10\\%$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_CUBE_FACTOR"
+        },
+        {
+          "id": "B",
+          "text": "增加 $30\\%$",
+          "isCorrect": false,
+          "trapTag": "LINEAR_PCT_APPROX_TRAP"
+        },
+        {
+          "id": "C",
+          "text": "增加 $33.1\\%$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "增加 $21\\%$",
+          "isCorrect": false,
+          "trapTag": "SQUARED_INSTEAD_OF_CUBED"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U06_P01_03",
+      "nodeId": "MATH_VAR_DIRECT",
+      "pointIds": [
+        "MATH_VAR_DIRECT"
+      ],
+      "unit": "MATH_ALG_VAR",
+      "tier": 3,
+      "expectedTimeSec": 35,
+      "stem": "若 $p$ 隨 $q$ 正變，且當 $q = 4$ 時 $p = 14$，則當 $p = 35$ 時 $q$ 的值是？",
+      "hint": "$\\frac{p_1}{q_1} = \\frac{p_2}{q_2} \\Rightarrow \\frac{14}{4} = \\frac{35}{q} \\Rightarrow q = 10$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$8$",
+          "isCorrect": false,
+          "trapTag": "ARITHMETIC_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "$10$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$25$",
+          "isCorrect": false,
+          "trapTag": "ADDED_DIFFERENCE_INSTEAD_RATIO"
+        },
+        {
+          "id": "D",
+          "text": "$12.25$",
+          "isCorrect": false,
+          "trapTag": "INVERTED_RATIO"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U06_P02_01",
+      "nodeId": "MATH_VAR_INVERSE",
+      "pointIds": [
+        "MATH_VAR_INVERSE"
+      ],
+      "unit": "MATH_ALG_VAR",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "Chloe 挑眉問你：已知 $y$ 隨 $\\sqrt{x}$ 反變。若 $x$ 減少 $36\\%$，求 $y$ 嘅百分數變化。咪同我答增加 $36\\%$ 呀！",
+      "hint": "新 $x = 0.64x$，故 $\\sqrt{0.64x} = 0.8\\sqrt{x}$。新 $y = \\frac{k}{0.8\\sqrt{x}} = 1.25 y$，增加 $25\\%$！",
+      "funny": false,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "增加 $25\\%$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "增加 $20\\%$",
+          "isCorrect": false,
+          "trapTag": "USED_1_MINUS_0_8_DIRECTLY"
+        },
+        {
+          "id": "C",
+          "text": "減少 $20\\%$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_DIRECT_INVERSE"
+        },
+        {
+          "id": "D",
+          "text": "增加 $36\\%$",
+          "isCorrect": false,
+          "trapTag": "IGNORED_SQRT_AND_RECIP"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U06_P02_02",
+      "nodeId": "MATH_VAR_INVERSE",
+      "pointIds": [
+        "MATH_VAR_INVERSE"
+      ],
+      "unit": "MATH_ALG_VAR",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "已知 $y$ 隨 $x$ 反變。當 $x = 6$ 時 $y = 10$，則當 $x = 15$ 時 $y$ 為？",
+      "hint": "反變即 $xy = k$（常數）：$6 \\times 10 = 15y \\Rightarrow y = 4$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$25$",
+          "isCorrect": false,
+          "trapTag": "USED_DIRECT_VARIATION"
+        },
+        {
+          "id": "B",
+          "text": "$9$",
+          "isCorrect": false,
+          "trapTag": "ARITHMETIC_ERROR"
+        },
+        {
+          "id": "C",
+          "text": "$4$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$1$",
+          "isCorrect": false,
+          "trapTag": "SUBTRACTED_INSTEAD_MULT"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U06_P02_03",
+      "nodeId": "MATH_VAR_INVERSE",
+      "pointIds": [
+        "MATH_VAR_INVERSE"
+      ],
+      "unit": "MATH_ALG_VAR",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "Tasha 話去操場跑定距離 $1200\\text{ m}$，所需時間 $t$ 隨平均速率 $v$ 反變。如果佢今日發力令平均速率變成原本嘅 $1.25$ 倍，所需時間會點變？",
+      "hint": "新時間 $t' = \\frac{k}{1.25v} = 0.8t$，即減少了 $(1 - 0.8) \\times 100\\% = 20\\%$。",
+      "funny": true,
+      "senpaiId": "senpai_hype_tasha",
+      "options": [
+        {
+          "id": "A",
+          "text": "減少 $25\\%$",
+          "isCorrect": false,
+          "trapTag": "CONFUSE_RECIPROCAL_PCT"
+        },
+        {
+          "id": "B",
+          "text": "減少 $20\\%$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "減少 $80\\%$",
+          "isCorrect": false,
+          "trapTag": "READ_FACTOR_AS_CHANGE"
+        },
+        {
+          "id": "D",
+          "text": "增加 $25\\%$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_DIRECT_INVERSE"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U06_P03_01",
+      "nodeId": "MATH_VAR_GRAPH",
+      "pointIds": [
+        "MATH_VAR_GRAPH"
+      ],
+      "unit": "MATH_ALG_VAR",
+      "tier": 3,
+      "expectedTimeSec": 35,
+      "stem": "Sora 喺鏡頭前舉起四張圖像卡問你：若 $y$ 隨 $x$ 正變（$k > 0$），佢嘅 $y$ 對 $x$ 圖像必具備邊個特徵？",
+      "hint": "正變方程係 $y = kx$（沒有常數項 $c$），必為**通過原點 $(0, 0)$** 且斜率為正的直線！",
+      "funny": false,
+      "senpaiId": "senpai_visual_sora",
+      "options": [
+        {
+          "id": "A",
+          "text": "在第一象限下降的雙曲線",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_WITH_INVERSE_GRAPH"
+        },
+        {
+          "id": "B",
+          "text": "通過原點且開口向上的拋物線",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_LINEAR_QUADRATIC"
+        },
+        {
+          "id": "C",
+          "text": "通過 $(0, 3)$ 且斜率為正的直線",
+          "isCorrect": false,
+          "trapTag": "NONZERO_Y_INTERCEPT_TRAP"
+        },
+        {
+          "id": "D",
+          "text": "通過原點 $(0, 0)$ 且向右上傾斜的直線",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U06_P03_02",
+      "nodeId": "MATH_VAR_GRAPH",
+      "pointIds": [
+        "MATH_VAR_GRAPH"
+      ],
+      "unit": "MATH_ALG_VAR",
+      "tier": 2,
+      "expectedTimeSec": 25,
+      "stem": "【起手式拆解】已知 $y$ 隨 $x$ 反變（$x > 0, k > 0$）。若改畫 $y$ 對 $\\frac{1}{x}$ 的圖像，會得到什麼形狀？",
+      "hint": "把 $y = \\frac{k}{x}$ 寫成 $y = k\\left(\\frac{1}{x}\\right)$，以 $\\frac{1}{x}$ 為橫軸就是一條斜率為 $k$、趨近原點的直線！",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "一條趨近原點、斜率為 $k$ 的直線",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "一條下降曲線（雙曲線）",
+          "isCorrect": false,
+          "trapTag": "FORGOT_AXIS_CHANGED_TO_1_OVER_X"
+        },
+        {
+          "id": "C",
+          "text": "一條開口向上的拋物線",
+          "isCorrect": false,
+          "trapTag": "WRONG_GRAPH_SHAPE"
+        },
+        {
+          "id": "D",
+          "text": "一條水平直線",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_CONST_FUNC"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U06_P03_03",
+      "nodeId": "MATH_VAR_GRAPH",
+      "pointIds": [
+        "MATH_VAR_GRAPH"
+      ],
+      "unit": "MATH_ALG_VAR",
+      "tier": 1,
+      "expectedTimeSec": 15,
+      "stem": "【概念確認】直線 $y = 2x + 5$ 是否代表「$y$ 隨 $x$ 正變」？",
+      "hint": "正變必須滿足 $y = kx$ 且通過原點；$y = 2x + 5$ 有非零常數項 $+5$，屬於部分變而非正變。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "是，因為它是直線且斜率為正",
+          "isCorrect": false,
+          "trapTag": "THINK_ANY_LINE_IS_DIRECT"
+        },
+        {
+          "id": "B",
+          "text": "不是，因為該直線不通過原點（$y$ 截距為 $5$）",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "是，變分常數為 $5$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_INTERCEPT_WITH_K"
+        },
+        {
+          "id": "D",
+          "text": "不是，因為它是反變",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_PARTIAL_WITH_INVERSE"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U06_P04_01",
+      "nodeId": "MATH_VAR_JOINT",
+      "pointIds": [
+        "MATH_VAR_JOINT"
+      ],
+      "unit": "MATH_ALG_VAR",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "Rachel 寫下聯變公式：已知 $z$ 隨 $x$ 正變且隨 $y^2$ 反變。當 $x$ 增加 $25\\%$ 而 $y$ 減少 $50\\%$ 時，求 $z$ 的百分數變化。",
+      "hint": "設 $z = \\frac{kx}{y^2}$，新 $z' = \\frac{k(1.25x)}{(0.5y)^2} = \\frac{1.25}{0.25}z = 5z$，增加了 $(5 - 1) \\times 100\\% = 400\\%$！",
+      "funny": false,
+      "senpaiId": "senpai_system_rachel",
+      "options": [
+        {
+          "id": "A",
+          "text": "增加 $400\\%$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "減少 $25\\%$",
+          "isCorrect": false,
+          "trapTag": "SUBTRACTED_PCTS_DIRECTLY"
+        },
+        {
+          "id": "C",
+          "text": "增加 $500\\%$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_SUBTRACT_ORIGINAL_100PCT"
+        },
+        {
+          "id": "D",
+          "text": "增加 $150\\%$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_SQUARE_Y"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U06_P04_02",
+      "nodeId": "MATH_VAR_JOINT",
+      "pointIds": [
+        "MATH_VAR_JOINT"
+      ],
+      "unit": "MATH_ALG_VAR",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "Tasha 幫社際接力隊買水：已知總水費 $w$（港元）隨隊數 $u$ 同人數 $v$ 聯變。當 $u = 3, v = 4$ 時 $w = 24$；咁當 $u = 5, v = 6$ 時，總水費 $w$ 係幾多？",
+      "hint": "設 $w = kuv$，代入得 $24 = k(3)(4) \\Rightarrow k = 2$，故 $w = 2(5)(6) = 60$。",
+      "funny": true,
+      "senpaiId": "senpai_hype_tasha",
+      "options": [
+        {
+          "id": "A",
+          "text": "$40$",
+          "isCorrect": false,
+          "trapTag": "ARITHMETIC_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "$30$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_MULTIPLY_K"
+        },
+        {
+          "id": "C",
+          "text": "$60$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$120$",
+          "isCorrect": false,
+          "trapTag": "WRONG_K_CALC"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U06_P04_03",
+      "nodeId": "MATH_VAR_JOINT",
+      "pointIds": [
+        "MATH_VAR_JOINT"
+      ],
+      "unit": "MATH_ALG_VAR",
+      "tier": 2,
+      "expectedTimeSec": 20,
+      "stem": "【起手式拆解】「$A$ 隨 $r^2$ 正變，且隨 $h$ 反變」應寫成哪一條代數方程？（$k$ 為非零常數）",
+      "hint": "正變放分子、反變放分母，且全程只用一個非零變分常數 $k$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$A = kr^2 + \\frac{k}{h}$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_JOINT_WITH_PARTIAL"
+        },
+        {
+          "id": "B",
+          "text": "$A = \\frac{kr^2}{h}$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$A = kr^2 h$",
+          "isCorrect": false,
+          "trapTag": "BOTH_DIRECT_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "$A = \\frac{kh}{r^2}$",
+          "isCorrect": false,
+          "trapTag": "SWAPPED_DIRECT_INVERSE"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U06_P05_01",
+      "nodeId": "MATH_VAR_PARTIAL",
+      "pointIds": [
+        "MATH_VAR_PARTIAL"
+      ],
+      "unit": "MATH_ALG_VAR",
+      "tier": 3,
+      "expectedTimeSec": 50,
+      "stem": "Yumi 同你印溫書筆記本，每本成本 $C$（港元）一部分為常數，另一部分隨頁數 $n$ 正變。印 $20$ 頁要 $35$ 港元，印 $50$ 頁要 $65$ 港元。印 $80$ 頁要幾多港元？",
+      "hint": "設 $C = k_1 + k_2 n$。兩式相減得 $30k_2 = 30 \\Rightarrow k_2 = 1$，代回得 $k_1 = 15$，故 $C(80) = 15 + 80 = 95$。",
+      "funny": true,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "$140$ 港元",
+          "isCorrect": false,
+          "trapTag": "USED_DIRECT_RATIO_FROM_20"
+        },
+        {
+          "id": "B",
+          "text": "$80$ 港元",
+          "isCorrect": false,
+          "trapTag": "FORGOT_CONSTANT_PART"
+        },
+        {
+          "id": "C",
+          "text": "$95$ 港元",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$104$ 港元",
+          "isCorrect": false,
+          "trapTag": "USED_DIRECT_RATIO_FROM_50"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U06_P05_02",
+      "nodeId": "MATH_VAR_PARTIAL",
+      "pointIds": [
+        "MATH_VAR_PARTIAL"
+      ],
+      "unit": "MATH_ALG_VAR",
+      "tier": 3,
+      "expectedTimeSec": 50,
+      "stem": "已知 $f(x)$ 一部分為常數，另一部分隨 $x^2$ 正變。若 $f(1) = 7$ 及 $f(3) = 31$，求 $f(2)$。",
+      "hint": "設 $f(x) = a + bx^2$。由 $a + b = 7$ 及 $a + 9b = 31$，相減得 $8b = 24 \\Rightarrow b = 3, a = 4$，故 $f(2) = 4 + 3(4) = 16$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$19$",
+          "isCorrect": false,
+          "trapTag": "USED_LINEAR_MIDPOINT"
+        },
+        {
+          "id": "B",
+          "text": "$28$",
+          "isCorrect": false,
+          "trapTag": "USED_DIRECT_SQUARE_RATIO"
+        },
+        {
+          "id": "C",
+          "text": "$12$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_CONST_A"
+        },
+        {
+          "id": "D",
+          "text": "$16$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U06_P05_03",
+      "nodeId": "MATH_VAR_PARTIAL",
+      "pointIds": [
+        "MATH_VAR_PARTIAL"
+      ],
+      "unit": "MATH_ALG_VAR",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "Vivi 提醒你切忌少寫一個常數：若 $y$ 一部分隨 $x$ 正變，另一部分隨 $x^2$ 正變，設方程時必須點寫？",
+      "hint": "部分變兩部分各自獨立，必須設兩個不同常數 $k_1, k_2$，千祈唔好用同一個 $k$！",
+      "funny": false,
+      "senpaiId": "senpai_mind_vivi",
+      "options": [
+        {
+          "id": "A",
+          "text": "$y = k x \\cdot x^2$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_PARTIAL_WITH_JOINT"
+        },
+        {
+          "id": "B",
+          "text": "$y = k_1 x + k_2 x^2$（$k_1, k_2$ 為非零常數）",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$y = k(x + x^2)$（$k$ 為非零常數）",
+          "isCorrect": false,
+          "trapTag": "SAME_K_FOR_BOTH_PARTS"
+        },
+        {
+          "id": "D",
+          "text": "$y = k_1 + k_2 x^2$",
+          "isCorrect": false,
+          "trapTag": "MISREAD_FIRST_PART_AS_CONST"
+        }
+      ]
+    }
+  ]
+}

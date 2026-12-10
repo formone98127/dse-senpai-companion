@@ -1,0 +1,605 @@
+{
+  "schemaVersion": "1.0.0",
+  "unitNumber": 2,
+  "unit": "MATH_ALG_FUNC",
+  "unitName": "函數及其圖像",
+  "cacgUnit": "2",
+  "enrichment": false,
+  "pointIds": [
+    "MATH_FUNC_CONCEPT",
+    "MATH_FUNC_NOTATION_EVAL",
+    "MATH_FUNC_QUAD_OPEN_INTERCEPT",
+    "MATH_FUNC_QUAD_VERTEX_AXIS",
+    "MATH_FUNC_QUAD_GRAPH_EXTREMUM",
+    "MATH_FUNC_QUAD_COMPLETE_SQ",
+    "MATH_FUNC_QUAD_EXTREMUM_APP"
+  ],
+  "questions": [
+    {
+      "qId": "Q_U02_P01_01",
+      "nodeId": "MATH_FUNC_CONCEPT",
+      "pointIds": [
+        "MATH_FUNC_CONCEPT"
+      ],
+      "unit": "MATH_ALG_FUNC",
+      "tier": 3,
+      "expectedTimeSec": 35,
+      "stem": "Sora 擺出名模姿勢話：「一個稱職嘅函數，每一個輸入 $x$ 只可以專一對應**唯一一個**輸出 $y$，唔准一腳踏兩船！」以下邊個對應關係**唔係** $y$ 作為 $x$ 嘅函數？",
+      "hint": "用垂直線測試概念：檢查有沒有同一個 $x$ 值同時對應兩個不同的 $y$ 值。",
+      "funny": true,
+      "senpaiId": "senpai_visual_sora",
+      "options": [
+        {
+          "id": "A",
+          "text": "$y = 5$（常值函數）",
+          "isCorrect": false,
+          "trapTag": "THINK_CONST_NOT_FUNC"
+        },
+        {
+          "id": "B",
+          "text": "$y = 2x - 3$",
+          "isCorrect": false,
+          "trapTag": "LINEAR_IS_FUNC"
+        },
+        {
+          "id": "C",
+          "text": "$y^2 = x$（$x \\ge 0$）",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$y = x^2$",
+          "isCorrect": false,
+          "trapTag": "CONFUSE_MANY_TO_ONE"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U02_P01_02",
+      "nodeId": "MATH_FUNC_CONCEPT",
+      "pointIds": [
+        "MATH_FUNC_CONCEPT"
+      ],
+      "unit": "MATH_ALG_FUNC",
+      "tier": 3,
+      "expectedTimeSec": 35,
+      "stem": "函數 $f(x) = \\frac{1}{x - 4}$ 的實數定義域（domain）是？",
+      "hint": "分母不能等於 $0$，即 $x - 4 \\ne 0$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "所有大於 $4$ 的實數",
+          "isCorrect": false,
+          "trapTag": "CONFUSE_DENOM_WITH_SQRT"
+        },
+        {
+          "id": "B",
+          "text": "所有實數",
+          "isCorrect": false,
+          "trapTag": "IGNORED_ZERO_DENOM"
+        },
+        {
+          "id": "C",
+          "text": "所有不等於 $-4$ 的實數",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "所有不等於 $4$ 的實數",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U02_P01_03",
+      "nodeId": "MATH_FUNC_CONCEPT",
+      "pointIds": [
+        "MATH_FUNC_CONCEPT"
+      ],
+      "unit": "MATH_ALG_FUNC",
+      "tier": 3,
+      "expectedTimeSec": 35,
+      "stem": "函數 $g(x) = \\sqrt{x - 3}$ 在實數系中的定義域是？",
+      "hint": "偶次根號內的數式必須大於或等於 $0$（注意可以等於 $0$，因為 $\\sqrt{0} = 0$）。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$x \\ne 3$",
+          "isCorrect": false,
+          "trapTag": "CONFUSE_SQRT_WITH_DENOM"
+        },
+        {
+          "id": "B",
+          "text": "$x \\ge 3$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$x \\ge -3$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "$x > 3$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U02_P02_01",
+      "nodeId": "MATH_FUNC_NOTATION_EVAL",
+      "pointIds": [
+        "MATH_FUNC_NOTATION_EVAL"
+      ],
+      "unit": "MATH_ALG_FUNC",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "Rachel 幫你整理好代入模板：已知 $f(x) = 2x^2 - 3x + 1$，求 $f(-2)$ 的值。記得負數代入要加括號！",
+      "hint": "把 $x = -2$ 代入：$2(-2)^2 - 3(-2) + 1 = 2(4) + 6 + 1$。",
+      "funny": false,
+      "senpaiId": "senpai_system_rachel",
+      "options": [
+        {
+          "id": "A",
+          "text": "$3$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR_MINUS_3X"
+        },
+        {
+          "id": "B",
+          "text": "$15$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$-1$",
+          "isCorrect": false,
+          "trapTag": "NEGATIVE_SQUARE_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "$-13$",
+          "isCorrect": false,
+          "trapTag": "DOUBLE_SIGN_ERROR"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U02_P02_02",
+      "nodeId": "MATH_FUNC_NOTATION_EVAL",
+      "pointIds": [
+        "MATH_FUNC_NOTATION_EVAL"
+      ],
+      "unit": "MATH_ALG_FUNC",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "若 $f(x) = x^2 - 2x$，求 $f(k + 1) - f(k)$。",
+      "hint": "分別展開 $f(k + 1) = (k + 1)^2 - 2(k + 1) = k^2 - 1$，再減去 $k^2 - 2k$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$1$",
+          "isCorrect": false,
+          "trapTag": "DISTRIBUTED_F_LINEARLY"
+        },
+        {
+          "id": "B",
+          "text": "$2k - 3$",
+          "isCorrect": false,
+          "trapTag": "EXPAND_ARITH_ERROR"
+        },
+        {
+          "id": "C",
+          "text": "$2k - 1$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$2k + 1$",
+          "isCorrect": false,
+          "trapTag": "BRACKET_SIGN_ERROR"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U02_P02_03",
+      "nodeId": "MATH_FUNC_NOTATION_EVAL",
+      "pointIds": [
+        "MATH_FUNC_NOTATION_EVAL"
+      ],
+      "unit": "MATH_ALG_FUNC",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "Kiki 考你代數替換速度：若 $g(x) = 3x - 5$，且 $g(2a) = 7$，則 $a$ 等於幾多？",
+      "hint": "$g(2a) = 3(2a) - 5 = 6a - 5 = 7 \\Rightarrow 6a = 12$。",
+      "funny": false,
+      "senpaiId": "senpai_speed_kiki",
+      "options": [
+        {
+          "id": "A",
+          "text": "$2$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{2}{3}$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR_TRANSPOSE"
+        },
+        {
+          "id": "C",
+          "text": "$1$",
+          "isCorrect": false,
+          "trapTag": "SUBSTITUTION_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "$4$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_DIVIDE_2"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U02_P03_01",
+      "nodeId": "MATH_FUNC_QUAD_OPEN_INTERCEPT",
+      "pointIds": [
+        "MATH_FUNC_QUAD_OPEN_INTERCEPT"
+      ],
+      "unit": "MATH_ALG_FUNC",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "Vivi 閉眼感受圖像走勢：拋物線 $y = ax^2 + bx + c$ 開口**向下**，與 $y$ 軸交於原點上方，且與 $x$ 軸有兩個相異交點。下列哪項關於 $a$、$c$ 及 $\\Delta$ 的符號必為正確？",
+      "hint": "開口向下 $\\Rightarrow a < 0$；$y$ 截距在正半軸 $\\Rightarrow c > 0$；與 $x$ 軸交兩點 $\\Rightarrow \\Delta > 0$。",
+      "funny": false,
+      "senpaiId": "senpai_mind_vivi",
+      "options": [
+        {
+          "id": "A",
+          "text": "$a < 0,\\; c > 0,\\; \\Delta < 0$",
+          "isCorrect": false,
+          "trapTag": "WRONG_DELTA_SIGN"
+        },
+        {
+          "id": "B",
+          "text": "$a < 0,\\; c > 0,\\; \\Delta > 0$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$a < 0,\\; c < 0,\\; \\Delta > 0$",
+          "isCorrect": false,
+          "trapTag": "Y_INTERCEPT_SIGN_FLIP"
+        },
+        {
+          "id": "D",
+          "text": "$a > 0,\\; c > 0,\\; \\Delta > 0$",
+          "isCorrect": false,
+          "trapTag": "OPENING_SIGN_FLIP"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U02_P03_02",
+      "nodeId": "MATH_FUNC_QUAD_OPEN_INTERCEPT",
+      "pointIds": [
+        "MATH_FUNC_QUAD_OPEN_INTERCEPT"
+      ],
+      "unit": "MATH_ALG_FUNC",
+      "tier": 2,
+      "expectedTimeSec": 25,
+      "stem": "【起手式拆解】求二次函數 $y = -2(x - 3)^2 + 5$ 的圖像之 $y$ 截距，第一步應代入哪個值？結果是多少？",
+      "hint": "求 $y$ 截距永遠代入 $x = 0$：$y = -2(0 - 3)^2 + 5 = -18 + 5$，千祈唔好直接讀 $+5$！",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "代入 $x = 0$，得 $y$ 截距為 $-13$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "代入 $x = 0$，得 $y$ 截距為 $23$",
+          "isCorrect": false,
+          "trapTag": "NEGATIVE_SQUARE_ERROR"
+        },
+        {
+          "id": "C",
+          "text": "代入 $y = 0$，得 $y$ 截距為 $3$",
+          "isCorrect": false,
+          "trapTag": "CONFUSE_X_Y_INTERCEPT"
+        },
+        {
+          "id": "D",
+          "text": "直接讀常數項，得 $y$ 截距為 $5$",
+          "isCorrect": false,
+          "trapTag": "CONFUSE_VERTEX_K_WITH_YINT"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U02_P03_03",
+      "nodeId": "MATH_FUNC_QUAD_OPEN_INTERCEPT",
+      "pointIds": [
+        "MATH_FUNC_QUAD_OPEN_INTERCEPT"
+      ],
+      "unit": "MATH_ALG_FUNC",
+      "tier": 1,
+      "expectedTimeSec": 15,
+      "stem": "【概念確認】二次函數 $y = -3x^2 + 7x - 4$ 的圖像開口方向及 $y$ 截距分別是？",
+      "hint": "看 $x^2$ 係數 $a = -3 < 0$ 決定開口方向，常數項 $c = -4$ 就是 $y$ 截距。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "開口向下，$y$ 截距為 $4$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "開口向上，$y$ 截距為 $-4$",
+          "isCorrect": false,
+          "trapTag": "OPENING_SIGN_FLIP"
+        },
+        {
+          "id": "C",
+          "text": "開口向下，$y$ 截距為 $7$",
+          "isCorrect": false,
+          "trapTag": "CONFUSE_B_WITH_C"
+        },
+        {
+          "id": "D",
+          "text": "開口向下，$y$ 截距為 $-4$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U02_P04_01",
+      "nodeId": "MATH_FUNC_QUAD_VERTEX_AXIS",
+      "pointIds": [
+        "MATH_FUNC_QUAD_VERTEX_AXIS"
+      ],
+      "unit": "MATH_ALG_FUNC",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "Chloe 企喺拋物線 $y = 2(x - 3)^2 + 1$ 嘅圖像上，企位坐標係 $(1, 9)$。佢斜眼望住你話：「同我企去**對稱軸**另一邊嘅對稱位，企錯坐標今日唔准放學！」你應該企邊一點？",
+      "hint": "頂點式 $y = a(x - h)^2 + k$ 嘅對稱軸係 $x = 3$。$(1, 9)$ 喺 $x = 3$ 左邊 $2$ 格，對稱點喺右邊 $2$ 格，即 $x = 5$，$y$ 值一樣！",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "$(-5, 9)$",
+          "isCorrect": false,
+          "trapTag": "VERTEX_H_SIGN_FLIP"
+        },
+        {
+          "id": "B",
+          "text": "$(5, -9)$",
+          "isCorrect": false,
+          "trapTag": "FLIPPED_Y_COORD"
+        },
+        {
+          "id": "C",
+          "text": "$(5, 9)$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$(4, 9)$",
+          "isCorrect": false,
+          "trapTag": "SYMMETRY_DIST_ERROR"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U02_P04_02",
+      "nodeId": "MATH_FUNC_QUAD_VERTEX_AXIS",
+      "pointIds": [
+        "MATH_FUNC_QUAD_VERTEX_AXIS"
+      ],
+      "unit": "MATH_ALG_FUNC",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "二次函數 $y = -3(x + 4)^2 - 7$ 的圖像之頂點坐標及對稱軸方程分別為？",
+      "hint": "把 $x + 4$ 寫成 $x - (-4)$，故 $h = -4$、$k = -7$，對稱軸為垂直線 $x = -4$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "頂點 $(-4, -7)$，對稱軸 $x = -4$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "頂點 $(4, -7)$，對稱軸 $x = 4$",
+          "isCorrect": false,
+          "trapTag": "VERTEX_H_SIGN_FLIP"
+        },
+        {
+          "id": "C",
+          "text": "頂點 $(-4, -7)$，對稱軸 $y = -7$",
+          "isCorrect": false,
+          "trapTag": "AXIS_X_Y_SWAP"
+        },
+        {
+          "id": "D",
+          "text": "頂點 $(-4, 7)$，對稱軸 $x = -4$",
+          "isCorrect": false,
+          "trapTag": "VERTEX_K_SIGN_FLIP"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U02_P04_03",
+      "nodeId": "MATH_FUNC_QUAD_VERTEX_AXIS",
+      "pointIds": [
+        "MATH_FUNC_QUAD_VERTEX_AXIS"
+      ],
+      "unit": "MATH_ALG_FUNC",
+      "tier": 2,
+      "expectedTimeSec": 25,
+      "stem": "【起手式拆解】若拋物線 $y = ax^2 + bx + c$ 通過 $(1, 6)$ 與 $(7, 6)$ 兩點，則其對稱軸方程為？",
+      "hint": "兩個相同 $y$ 值的點關於對稱軸對稱，對稱軸位於兩點 $x$ 坐標的中點 $x = \\frac{1 + 7}{2}$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$x = 3$",
+          "isCorrect": false,
+          "trapTag": "USED_HALF_DIFF"
+        },
+        {
+          "id": "B",
+          "text": "$x = 4$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$x = 6$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_Y_AS_AXIS"
+        },
+        {
+          "id": "D",
+          "text": "$y = 4$",
+          "isCorrect": false,
+          "trapTag": "AXIS_X_Y_SWAP"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U02_P05_01",
+      "nodeId": "MATH_FUNC_QUAD_GRAPH_EXTREMUM",
+      "pointIds": [
+        "MATH_FUNC_QUAD_GRAPH_EXTREMUM",
+        "MATH_FUNC_QUAD_VERTEX_AXIS"
+      ],
+      "unit": "MATH_ALG_FUNC",
+      "tier": 3,
+      "expectedTimeSec": 35,
+      "stem": "Tasha 幫籃球隊拍投籃弧線，發現波高 $h$（米）跟水平距離 $x$（米）滿足 $h = -0.5(x - 4)^2 + 3.2$。由圖像頂點一眼讀出：個波最高飛到幾多米？",
+      "hint": "開口向下（$a = -0.5 < 0$），頂點 $(4, 3.2)$ 對應極大值（最高高度），即 $y$ 坐標 $3.2$。",
+      "funny": true,
+      "senpaiId": "senpai_hype_tasha",
+      "options": [
+        {
+          "id": "A",
+          "text": "極大值為 $2.7$ 米",
+          "isCorrect": false,
+          "trapTag": "SUBTRACTED_COEFF_A"
+        },
+        {
+          "id": "B",
+          "text": "極小值為 $3.2$ 米",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_MAX_MIN"
+        },
+        {
+          "id": "C",
+          "text": "極大值為 $4$ 米（當 $x = 3.2$ 時）",
+          "isCorrect": false,
+          "trapTag": "SWAPPED_X_AND_MAX"
+        },
+        {
+          "id": "D",
+          "text": "極大值為 $3.2$ 米（當 $x = 4$ 時）",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U02_P05_02",
+      "nodeId": "MATH_FUNC_QUAD_GRAPH_EXTREMUM",
+      "pointIds": [
+        "MATH_FUNC_QUAD_GRAPH_EXTREMUM"
+      ],
+      "unit": "MATH_ALG_FUNC",
+      "tier": 3,
+      "expectedTimeSec": 35,
+      "stem": "已知二次函數 $y = 4(x - 2)^2 - 9$ 的圖像開口向上，頂點為 $(2, -9)$。下列哪項陳述正確？",
+      "hint": "開口向上代表頂點是最低點，函數有極小值 $-9$，沒有極大值。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "函數的極小值為 $-36$，對應 $x = 2$",
+          "isCorrect": false,
+          "trapTag": "MULTIPLIED_BY_A"
+        },
+        {
+          "id": "B",
+          "text": "函數的極小值為 $-9$，對應 $x = 2$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "函數的極小值為 $2$，對應 $y = -9$",
+          "isCorrect": false,
+          "trapTag": "SWAPPED_X_AND_MIN"
+        },
+        {
+          "id": "D",
+          "text": "函數的極大值為 $-9$，對應 $x = 2$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_MAX_MIN"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U02_P05_03",
+      "nodeId": "MATH_FUNC_QUAD_GRAPH_EXTREMUM",
+      "pointIds": [
+        "MATH_FUNC_QUAD_GRAPH_EXTREMUM"
+      ],
+      "unit": "MATH_ALG_FUNC",
+      "tier": 3,
+      "expectedTimeSec": 35,
+      "stem": "Yumi 畫出拋物線 $y = 10 - (x + 1)^2$ 嘅草圖問你：當 $x$ 等於幾多嗰陣，$y$ 會達到極大值，而該極大值係幾多？",
+      "hint": "因為 $-(x + 1)^2 \\le 0$，當 $x + 1 = 0$ 即 $x = -1$ 時，$(x+1)^2 = 0$，$y$ 達到極大值 $10$。",
+      "funny": false,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "當 $x = -1$ 時，極大值為 $10$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "當 $x = -1$ 時，極小值為 $10$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_MAX_MIN"
+        },
+        {
+          "id": "C",
+          "text": "當 $x = 1$ 時，極大值為 $10$",
+          "isCorrect": false,
+          "trapTag": "VERTEX_H_SIGN_FLIP"
+        },
+        {
+          "id": "D",
+          "text": "當 $x = 0$ 時，極大值為 $9$",
+          "isCorrect": false,
+          "trapTag": "PLUGGED_X_ZERO"
+        }
+      ]
+    }
+  ]
+}

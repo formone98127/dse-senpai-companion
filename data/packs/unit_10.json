@@ -1,0 +1,608 @@
+{
+  "schemaVersion": "1.0.0",
+  "unitNumber": 10,
+  "unit": "MATH_GEO_LINE",
+  "unitName": "直線方程",
+  "cacgUnit": "10",
+  "enrichment": false,
+  "pointIds": [
+    "MATH_LINE_EQUATION_FIND",
+    "MATH_LINE_FEATURES",
+    "MATH_LINE_PAR_PERP",
+    "MATH_LINE_INCLINATION",
+    "MATH_LINE_INTERSECT",
+    "MATH_TRICEN_CENTROID",
+    "MATH_TRICEN_ORTHOCENTRE",
+    "MATH_TRICEN_INCENTRE",
+    "MATH_TRICEN_CIRCUMCENTRE",
+    "MATH_TRICEN_POS_COMPARE"
+  ],
+  "questions": [
+    {
+      "qId": "Q_U10_P01_01",
+      "nodeId": "MATH_LINE_EQUATION_FIND",
+      "pointIds": [
+        "MATH_LINE_EQUATION_FIND"
+      ],
+      "unit": "MATH_GEO_LINE",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "Mina 喺坐標紙點出兩盞路燈 $A(-2, 3)$ 同 $B(4, -1)$，叫你寫出通過 $A$、$B$ 嘅直線一般式方程。",
+      "hint": "先求斜率 $m = \\frac{-1 - 3}{4 - (-2)} = -\\frac{2}{3}$，再用點斜式 $y - 3 = -\\frac{2}{3}(x + 2)$ 化為整數一般式。",
+      "funny": false,
+      "senpaiId": "senpai_night_mina",
+      "options": [
+        {
+          "id": "A",
+          "text": "$2x - 3y + 13 = 0$",
+          "isCorrect": false,
+          "trapTag": "SLOPE_SIGN_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "$2x + 3y - 5 = 0$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$2x + 3y + 5 = 0$",
+          "isCorrect": false,
+          "trapTag": "CONST_SIGN_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "$3x + 2y = 0$",
+          "isCorrect": false,
+          "trapTag": "SWAPPED_DX_DY"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U10_P01_02",
+      "nodeId": "MATH_LINE_EQUATION_FIND",
+      "pointIds": [
+        "MATH_LINE_EQUATION_FIND"
+      ],
+      "unit": "MATH_GEO_LINE",
+      "tier": 2,
+      "expectedTimeSec": 25,
+      "stem": "【起手式拆解】一條直線斜率為 $3$，且 $x$ 截距為 $-2$（即通過 $(-2, 0)$），其直線方程是？",
+      "hint": "留意係 **$x$ 截距** $-2$ 而唔係 $y$ 截距！代入點斜式 $y - 0 = 3(x - (-2))$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$y = -2x + 3$",
+          "isCorrect": false,
+          "trapTag": "SWAPPED_M_AND_C"
+        },
+        {
+          "id": "B",
+          "text": "$y = 3x - 6$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR_POINT_SLOPE"
+        },
+        {
+          "id": "C",
+          "text": "$y = 3x - 2$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_X_Y_INTERCEPT"
+        },
+        {
+          "id": "D",
+          "text": "$y = 3x + 6$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U10_P01_03",
+      "nodeId": "MATH_LINE_EQUATION_FIND",
+      "pointIds": [
+        "MATH_LINE_EQUATION_FIND"
+      ],
+      "unit": "MATH_GEO_LINE",
+      "tier": 1,
+      "expectedTimeSec": 15,
+      "stem": "【概念確認】斜率為 $-2$、$y$ 截距為 $5$ 的直線方程是？",
+      "hint": "直接套用斜截式 $y = mx + c$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$y = 5x - 2$",
+          "isCorrect": false,
+          "trapTag": "SWAPPED_M_AND_C"
+        },
+        {
+          "id": "B",
+          "text": "$y = 2x + 5$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        },
+        {
+          "id": "C",
+          "text": "$y = -2x + 5$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$y = -2x - 5$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U10_P02_01",
+      "nodeId": "MATH_LINE_FEATURES",
+      "pointIds": [
+        "MATH_LINE_FEATURES"
+      ],
+      "unit": "MATH_GEO_LINE",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "Chloe 指住直線 $3x - 4y + 12 = 0$ 問你：「快啲報出佢同兩條坐標軸圍成嘅直角三角形面積！計錯坐標正負搞出個負面積嘅話，我幫你寫進歷史書！」",
+      "hint": "代 $y = 0$ 得 $x$ 截距 $-4$；代 $x = 0$ 得 $y$ 截距 $3$。底高長度為 $4$ 和 $3$，面積 $= \\frac{1}{2} \\times 4 \\times 3 = 6$！",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "$12$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_HALF_TRIANGLE"
+        },
+        {
+          "id": "B",
+          "text": "$-6$",
+          "isCorrect": false,
+          "trapTag": "SIGNED_AREA_ERROR"
+        },
+        {
+          "id": "C",
+          "text": "$6$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$24$",
+          "isCorrect": false,
+          "trapTag": "USED_COEFFS_3_4_DIRECTLY"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U10_P02_02",
+      "nodeId": "MATH_LINE_FEATURES",
+      "pointIds": [
+        "MATH_LINE_FEATURES"
+      ],
+      "unit": "MATH_GEO_LINE",
+      "tier": 3,
+      "expectedTimeSec": 35,
+      "stem": "求直線 $2x + 5y - 10 = 0$ 的斜率及 $y$ 截距。",
+      "hint": "改寫成 $y = -\\frac{2}{5}x + 2$，切記不要直接讀 $x$ 係數 $2$ 作斜率！",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "斜率 $2$，$y$ 截距 $-10$",
+          "isCorrect": false,
+          "trapTag": "READ_GENERAL_FORM_DIRECTLY"
+        },
+        {
+          "id": "B",
+          "text": "斜率 $-\\frac{5}{2}$，$y$ 截距 $5$",
+          "isCorrect": false,
+          "trapTag": "SWAPPED_A_B"
+        },
+        {
+          "id": "C",
+          "text": "斜率 $\\frac{2}{5}$，$y$ 截距 $-2$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_NEGATE_ON_TRANSPOSE"
+        },
+        {
+          "id": "D",
+          "text": "斜率 $-\\frac{2}{5}$，$y$ 截距 $2$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U10_P02_03",
+      "nodeId": "MATH_LINE_FEATURES",
+      "pointIds": [
+        "MATH_LINE_FEATURES"
+      ],
+      "unit": "MATH_GEO_LINE",
+      "tier": 2,
+      "expectedTimeSec": 20,
+      "stem": "【起手式拆解】已知點 $P(k, 3)$ 位於直線 $2x - y - 5 = 0$ 上，求 $k$ 的值。",
+      "hint": "點在直線上即滿足方程，代入 $x = k, y = 3$：$2k - 3 - 5 = 0$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$k = 4$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$k = 1$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        },
+        {
+          "id": "C",
+          "text": "$k = 8$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_DIVIDE_2"
+        },
+        {
+          "id": "D",
+          "text": "$k = -4$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR_TRANSPOSE"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U10_P03_01",
+      "nodeId": "MATH_LINE_PAR_PERP",
+      "pointIds": [
+        "MATH_LINE_PAR_PERP",
+        "MATH_LINE_EQUATION_FIND"
+      ],
+      "unit": "MATH_GEO_LINE",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "Kiki 話垂直線斜率口訣係「倒數加負號」！求通過 $(3, 1)$ 且垂直於直線 $3x - 2y + 5 = 0$ 嘅直線方程！",
+      "hint": "原線斜率 $m_1 = \\frac{3}{2}$，故垂線斜率 $m_2 = -\\frac{2}{3}$。代入 $y - 1 = -\\frac{2}{3}(x - 3)$ 化簡得 $2x + 3y - 9 = 0$。",
+      "funny": false,
+      "senpaiId": "senpai_speed_kiki",
+      "options": [
+        {
+          "id": "A",
+          "text": "$3x - 2y - 7 = 0$",
+          "isCorrect": false,
+          "trapTag": "USED_PARALLEL_INSTEAD_PERP"
+        },
+        {
+          "id": "B",
+          "text": "$2x - 3y - 3 = 0$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_NEGATE_PERP_SLOPE"
+        },
+        {
+          "id": "C",
+          "text": "$2x + 3y - 9 = 0$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$2x + 3y + 9 = 0$",
+          "isCorrect": false,
+          "trapTag": "CONST_SIGN_ERROR"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U10_P03_02",
+      "nodeId": "MATH_LINE_PAR_PERP",
+      "pointIds": [
+        "MATH_LINE_PAR_PERP"
+      ],
+      "unit": "MATH_GEO_LINE",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "已知 $A(1, 2)$ 及 $B(5, 6)$，求線段 $AB$ 的垂直平分線方程。",
+      "hint": "中點 $M = (3, 4)$，$AB$ 斜率 $= \\frac{6 - 2}{5 - 1} = 1$，故垂直平分線斜率為 $-1$：$y - 4 = -(x - 3) \\Rightarrow x + y - 7 = 0$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$x + y + 7 = 0$",
+          "isCorrect": false,
+          "trapTag": "CONST_SIGN_ERROR"
+        },
+        {
+          "id": "B",
+          "text": "$x + y - 3 = 0$",
+          "isCorrect": false,
+          "trapTag": "USED_POINT_A_NOT_MIDPOINT"
+        },
+        {
+          "id": "C",
+          "text": "$x - y + 1 = 0$",
+          "isCorrect": false,
+          "trapTag": "USED_AB_SLOPE_NOT_PERP"
+        },
+        {
+          "id": "D",
+          "text": "$x + y - 7 = 0$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U10_P03_03",
+      "nodeId": "MATH_LINE_PAR_PERP",
+      "pointIds": [
+        "MATH_LINE_PAR_PERP"
+      ],
+      "unit": "MATH_GEO_LINE",
+      "tier": 3,
+      "expectedTimeSec": 35,
+      "stem": "若直線 $kx + 6y - 1 = 0$ 與直線 $2x - 3y + 4 = 0$ 互相**平行**，求 $k$ 的值。",
+      "hint": "兩線平行即斜率相等：$-\\frac{k}{6} = \\frac{2}{3} \\Rightarrow k = -4$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$k = -4$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$k = 9$",
+          "isCorrect": false,
+          "trapTag": "USED_PERP_CONDITION"
+        },
+        {
+          "id": "C",
+          "text": "$k = -9$",
+          "isCorrect": false,
+          "trapTag": "USED_PERP_CONDITION"
+        },
+        {
+          "id": "D",
+          "text": "$k = 4$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR_SLOPE"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U10_P04_01",
+      "nodeId": "MATH_LINE_INCLINATION",
+      "pointIds": [
+        "MATH_LINE_INCLINATION"
+      ],
+      "unit": "MATH_GEO_LINE",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "Sora 幫你打燈構圖：一條直線嘅斜率係 $-1$，請問佢嘅**傾角** $\\theta$（$0^\\circ \\le \\theta < 180^\\circ$）係幾多度？",
+      "hint": "傾角介乎 $0^\\circ$ 至 $180^\\circ$；負斜率對應鈍角，$\\tan 135^\\circ = -1$！",
+      "funny": false,
+      "senpaiId": "senpai_visual_sora",
+      "options": [
+        {
+          "id": "A",
+          "text": "$135^\\circ$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$-45^\\circ$",
+          "isCorrect": false,
+          "trapTag": "NEGATIVE_ANGLE_NOT_INCLINATION"
+        },
+        {
+          "id": "C",
+          "text": "$45^\\circ$",
+          "isCorrect": false,
+          "trapTag": "IGNORED_MINUS_SIGN"
+        },
+        {
+          "id": "D",
+          "text": "$120^\\circ$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_TAN_45_60"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U10_P04_02",
+      "nodeId": "MATH_LINE_INCLINATION",
+      "pointIds": [
+        "MATH_LINE_INCLINATION"
+      ],
+      "unit": "MATH_GEO_LINE",
+      "tier": 2,
+      "expectedTimeSec": 25,
+      "stem": "【起手式拆解】已知直線 $L$ 的傾角為 $60^\\circ$ 且通過 $(0, 2)$，則 $L$ 的斜率及方程分別為？",
+      "hint": "由 $m = \\tan \\theta$，得 $m = \\tan 60^\\circ = \\sqrt{3}$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "斜率 $60$，方程 $y = 60x + 2$",
+          "isCorrect": false,
+          "trapTag": "USED_DEGREE_AS_SLOPE"
+        },
+        {
+          "id": "B",
+          "text": "斜率 $\\frac{\\sqrt{3}}{2}$，方程 $y = \\frac{\\sqrt{3}}{2}x + 2$",
+          "isCorrect": false,
+          "trapTag": "USED_SIN_INSTEAD_TAN"
+        },
+        {
+          "id": "C",
+          "text": "斜率 $\\sqrt{3}$，方程 $y = \\sqrt{3}x + 2$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "斜率 $\\frac{1}{\\sqrt{3}}$，方程 $y = \\frac{1}{\\sqrt{3}}x + 2$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_TAN_30_60"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U10_P04_03",
+      "nodeId": "MATH_LINE_INCLINATION",
+      "pointIds": [
+        "MATH_LINE_INCLINATION"
+      ],
+      "unit": "MATH_GEO_LINE",
+      "tier": 1,
+      "expectedTimeSec": 15,
+      "stem": "【概念確認】直線斜率 $m$ 與其傾角 $\\theta$ 的基本關係公式是？",
+      "hint": "斜率等於鉛垂變化除以水平變化，正正就是正切比 $\\tan \\theta$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$m = \\sin \\theta$",
+          "isCorrect": false,
+          "trapTag": "USED_SIN_INSTEAD_TAN"
+        },
+        {
+          "id": "B",
+          "text": "$m = \\cos \\theta$",
+          "isCorrect": false,
+          "trapTag": "USED_COS_INSTEAD_TAN"
+        },
+        {
+          "id": "C",
+          "text": "$m = \\frac{1}{\\tan \\theta}$",
+          "isCorrect": false,
+          "trapTag": "RECIPROCAL_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "$m = \\tan \\theta$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U10_P05_01",
+      "nodeId": "MATH_LINE_INTERSECT",
+      "pointIds": [
+        "MATH_LINE_INTERSECT"
+      ],
+      "unit": "MATH_GEO_LINE",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "Rachel 幫你分類三種相交情況：若兩條直線 $kx + 3y = 6$ 與 $2x + (k - 1)y = 4$ **沒有交點**，求 $k$ 的值。",
+      "hint": "無交點即兩線平行但不重合：$\\frac{k}{2} = \\frac{3}{k - 1} \\ne \\frac{6}{4}$。解 $k(k - 1) = 6$ 得 $k = 3$ 或 $-2$；檢驗 $k = 3$ 時 $\\frac{3}{2} = \\frac{6}{4}$ 重合，故只取 $k = -2$！",
+      "funny": false,
+      "senpaiId": "senpai_system_rachel",
+      "options": [
+        {
+          "id": "A",
+          "text": "$k = -2$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$k = 3$",
+          "isCorrect": false,
+          "trapTag": "PICKED_COINCIDENT_INSTEAD_PARALLEL"
+        },
+        {
+          "id": "C",
+          "text": "$k = 2$",
+          "isCorrect": false,
+          "trapTag": "FACTOR_SIGN_FLIP"
+        },
+        {
+          "id": "D",
+          "text": "$k = 3$ 或 $k = -2$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_EXCLUDE_COINCIDENT"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U10_P05_02",
+      "nodeId": "MATH_LINE_INTERSECT",
+      "pointIds": [
+        "MATH_LINE_INTERSECT"
+      ],
+      "unit": "MATH_GEO_LINE",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "求兩直線 $2x + y = 7$ 與 $x - y = 2$ 的交點坐標。",
+      "hint": "兩式相加直接消去 $y$：$3x = 9 \\Rightarrow x = 3$，代回得 $y = 1$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$(1, 3)$",
+          "isCorrect": false,
+          "trapTag": "SWAPPED_X_Y_COORD"
+        },
+        {
+          "id": "B",
+          "text": "$(3, 1)$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$(5, -3)$",
+          "isCorrect": false,
+          "trapTag": "ARITHMETIC_ERROR"
+        },
+        {
+          "id": "D",
+          "text": "$(3, -1)$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U10_P05_03",
+      "nodeId": "MATH_LINE_INTERSECT",
+      "pointIds": [
+        "MATH_LINE_INTERSECT"
+      ],
+      "unit": "MATH_GEO_LINE",
+      "tier": 2,
+      "expectedTimeSec": 25,
+      "stem": "【起手式拆解】Yumi 同你喺兩條線搵約會交點：如果兩直線 $L_1: y = m_1 x + c_1$ 同 $L_2: y = m_2 x + c_2$ 滿足 $m_1 = m_2$ 而且 $c_1 = c_2$，咁兩條線有幾多個交點呀？（即係我哋全程並肩同行～）",
+      "hint": "斜率與 $y$ 截距完全一樣，兩條線其實是同一條直線（重合）！",
+      "funny": true,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "剛好 $2$ 個交點",
+          "isCorrect": false,
+          "trapTag": "LINEAR_TWO_INTERSECTIONS_IMPOSSIBLE"
+        },
+        {
+          "id": "B",
+          "text": "沒有交點（兩直線平行）",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_COINCIDENT_WITH_PARALLEL"
+        },
+        {
+          "id": "C",
+          "text": "無限多個交點（兩直線重合）",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "剛好 $1$ 個交點",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_INTERSECTING"
+        }
+      ]
+    }
+  ]
+}

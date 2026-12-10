@@ -1,0 +1,371 @@
+{
+  "schemaVersion": "1.0.0",
+  "unitNumber": 9,
+  "unit": "MATH_ALG_GRAPH",
+  "unitName": "續函數圖像",
+  "cacgUnit": "9",
+  "enrichment": false,
+  "pointIds": [
+    "MATH_GRAPH_COMPARE_F",
+    "MATH_GRAPH_COMPARE_NF",
+    "MATH_GRAPH_SOLVE_EQ",
+    "MATH_GRAPH_SOLVE_INEQ",
+    "MATH_GRAPH_TRANS_SHIFT",
+    "MATH_GRAPH_TRANS_REFLECT",
+    "MATH_GRAPH_TRANS_SCALE"
+  ],
+  "questions": [
+    {
+      "qId": "Q_U09_P01_01",
+      "nodeId": "MATH_GRAPH_COMPARE_F",
+      "pointIds": [
+        "MATH_GRAPH_COMPARE_F"
+      ],
+      "unit": "MATH_ALG_GRAPH",
+      "tier": 3,
+      "expectedTimeSec": 35,
+      "stem": "Yumi 同你一齊整理四大基本函數圖像表：比較線性函數 $y = 2x + 1$、二次函數 $y = x^2$ 及正弦函數 $y = \\sin x$，以下哪個函數具有**週期性**（在整個實數定義域上重複出現）？",
+      "hint": "三角函數 $y = \\sin x$ 每隔 $360^\\circ$ 重複一次，具有週期性；線性與二次函數都沒有週期性。",
+      "funny": false,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "只有 $y = 2x + 1$",
+          "isCorrect": false,
+          "trapTag": "CONCEPT_MISUNDERSTANDING"
+        },
+        {
+          "id": "B",
+          "text": "只有 $y = \\sin x$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$y = x^2$ 和 $y = \\sin x$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_SYMMETRY_WITH_PERIODIC"
+        },
+        {
+          "id": "D",
+          "text": "三個函數都有週期性",
+          "isCorrect": false,
+          "trapTag": "CONCEPT_MISUNDERSTANDING"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U09_P01_02",
+      "nodeId": "MATH_GRAPH_COMPARE_F",
+      "pointIds": [
+        "MATH_GRAPH_COMPARE_F"
+      ],
+      "unit": "MATH_ALG_GRAPH",
+      "tier": 3,
+      "expectedTimeSec": 35,
+      "stem": "在實數定義域上，比較以下四個函數，哪一個**同時沒有極大值也沒有極小值**？",
+      "hint": "非常數的線性函數 $y = mx + c$（$m \\ne 0$）兩端無限延伸，既沒有極大值也沒有極小值。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$y = 4$",
+          "isCorrect": false,
+          "trapTag": "CONST_FUNC_IS_BOUNDED"
+        },
+        {
+          "id": "B",
+          "text": "$y = \\cos x$",
+          "isCorrect": false,
+          "trapTag": "BOUNDED_BETWEEN_NEG1_1"
+        },
+        {
+          "id": "C",
+          "text": "$y = 2x^2 - 1$",
+          "isCorrect": false,
+          "trapTag": "HAS_MIN_VALUE"
+        },
+        {
+          "id": "D",
+          "text": "$y = -3x + 5$",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U09_P01_03",
+      "nodeId": "MATH_GRAPH_COMPARE_F",
+      "pointIds": [
+        "MATH_GRAPH_COMPARE_F"
+      ],
+      "unit": "MATH_ALG_GRAPH",
+      "tier": 2,
+      "expectedTimeSec": 25,
+      "stem": "【起手式拆解】以下哪一項正確比較了常值函數 $y = 5$ 與二次函數 $y = x^2 - 4$ 的圖像對稱性？",
+      "hint": "水平線 $y = 5$ 關於任意垂直線對稱；$y = x^2 - 4$ 則只關於 $y$ 軸（$x = 0$）對稱。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "兩者都沒有對稱軸",
+          "isCorrect": false,
+          "trapTag": "MISSED_SYMMETRY"
+        },
+        {
+          "id": "B",
+          "text": "$y = 5$ 只關於 $x$ 軸對稱",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_X_Y_AXES"
+        },
+        {
+          "id": "C",
+          "text": "$y = x^2 - 4$ 只有一條對稱軸 $x = 0$，而水平線 $y = 5$ 關於任意垂直線對稱",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$y = x^2 - 4$ 有兩條對稱軸",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_INTERCEPTS_WITH_AXES"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U09_P02_01",
+      "nodeId": "MATH_GRAPH_SOLVE_EQ",
+      "pointIds": [
+        "MATH_GRAPH_SOLVE_EQ"
+      ],
+      "unit": "MATH_ALG_GRAPH",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "Vivi 望住函數 $y = f(x)$ 嘅波浪圖像，話：「我幫你畫條水平紅線 $y = 3$ 橫切過去，數下掂到幾多點就睇穿答案啦！」如果水平線 $y = 3$ 同 $y = f(x)$ 圖像剛好交於 $3$ 點，代表方程 $f(x) = 3$ 點樣？",
+      "hint": "方程 $f(x) = k$ 的實根數目，等於曲線 $y = f(x)$ 與水平線 $y = k$ 的交點數目。",
+      "funny": true,
+      "senpaiId": "senpai_mind_vivi",
+      "options": [
+        {
+          "id": "A",
+          "text": "有 $3$ 個相異實根",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "只有 $1$ 個實根 $x = 3$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_K_WITH_ROOT"
+        },
+        {
+          "id": "C",
+          "text": "實根總和必為 $3$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_COUNT_WITH_SUM"
+        },
+        {
+          "id": "D",
+          "text": "沒有實根",
+          "isCorrect": false,
+          "trapTag": "CONCEPT_MISUNDERSTANDING"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U09_P02_02",
+      "nodeId": "MATH_GRAPH_SOLVE_EQ",
+      "pointIds": [
+        "MATH_GRAPH_SOLVE_EQ"
+      ],
+      "unit": "MATH_ALG_GRAPH",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "已知已繪畫 $y = x^3 - 3x$ 的圖像。若要利用該圖像直接加畫一條**水平線**來解方程 $x^3 - 3x + 2 = 0$，應加畫哪一條直線？",
+      "hint": "把方程改寫成「原函數 $=$ 常數」：$x^3 - 3x = -2$，故加畫水平線 $y = -2$！",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$y = 2$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_TRANSPOSE_SIGN"
+        },
+        {
+          "id": "B",
+          "text": "$y = -2$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$x = -2$",
+          "isCorrect": false,
+          "trapTag": "VERTICAL_INSTEAD_HORIZONTAL"
+        },
+        {
+          "id": "D",
+          "text": "$y = x - 2$",
+          "isCorrect": false,
+          "trapTag": "ADDED_EXTRA_X_TERM"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U09_P02_03",
+      "nodeId": "MATH_GRAPH_SOLVE_EQ",
+      "pointIds": [
+        "MATH_GRAPH_SOLVE_EQ"
+      ],
+      "unit": "MATH_ALG_GRAPH",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "已知二次函數 $y = f(x)$ 的頂點為 $(2, 5)$ 且開口向下。若方程 $f(x) = k$ 沒有實根，則水平線 $y = k$ 的常數 $k$ 必須滿足？",
+      "hint": "圖像最高點是 $y = 5$，若水平線高於最高點（$k > 5$），便與圖像沒有交點。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$k < 5$",
+          "isCorrect": false,
+          "trapTag": "REVERSED_OPENING_DIRECTION"
+        },
+        {
+          "id": "B",
+          "text": "$k > 2$",
+          "isCorrect": false,
+          "trapTag": "USED_VERTEX_X_NOT_Y"
+        },
+        {
+          "id": "C",
+          "text": "$k > 5$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$k \\ge 5$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U09_P03_01",
+      "nodeId": "MATH_GRAPH_SOLVE_INEQ",
+      "pointIds": [
+        "MATH_GRAPH_SOLVE_INEQ"
+      ],
+      "unit": "MATH_ALG_GRAPH",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "Tasha 幫你睇住 $y = f(x)$ 嘅圖：曲線 $y = f(x)$ 與水平線 $y = 2$ 交於 $x = -1$ 與 $x = 5$，且只在 $-1 < x < 5$ 之間位於該水平線上方。由圖像寫出 $f(x) \\ge 2$ 的解！",
+      "hint": "$f(x) \\ge 2$ 即曲線位於水平線 $y = 2$ 上方或相交處，包含端點 $-1$ 及 $5$。",
+      "funny": false,
+      "senpaiId": "senpai_hype_tasha",
+      "options": [
+        {
+          "id": "A",
+          "text": "$-1 \\le x \\le 5$",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "$x \\le -1$ 或 $x \\ge 5$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_ABOVE_BELOW"
+        },
+        {
+          "id": "C",
+          "text": "$x \\ge 2$",
+          "isCorrect": false,
+          "trapTag": "READ_Y_VALUE_AS_X"
+        },
+        {
+          "id": "D",
+          "text": "$-1 < x < 5$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U09_P03_02",
+      "nodeId": "MATH_GRAPH_SOLVE_INEQ",
+      "pointIds": [
+        "MATH_GRAPH_SOLVE_INEQ"
+      ],
+      "unit": "MATH_ALG_GRAPH",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "已知在 $0^\\circ \\le x \\le 180^\\circ$ 內，$y = \\sin x$ 與水平線 $y = 0.5$ 交於 $x = 30^\\circ$ 及 $x = 150^\\circ$，並在兩點之間拱起至最高點 $1$。由此解 $\\sin x < 0.5$（$0^\\circ \\le x \\le 180^\\circ$）。",
+      "hint": "$\\sin x < 0.5$ 對應曲線位於 $y = 0.5$ **下方**的部分，即 $0^\\circ \\le x < 30^\\circ$ 或 $150^\\circ < x \\le 180^\\circ$。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$0^\\circ < x < 30^\\circ$ 或 $150^\\circ < x < 180^\\circ$",
+          "isCorrect": false,
+          "trapTag": "DROPPED_BOUNDARY_0_180"
+        },
+        {
+          "id": "B",
+          "text": "$x < 30^\\circ$ 或 $x > 150^\\circ$",
+          "isCorrect": false,
+          "trapTag": "IGNORED_DOMAIN_LIMIT"
+        },
+        {
+          "id": "C",
+          "text": "$0^\\circ \\le x < 30^\\circ$ 或 $150^\\circ < x \\le 180^\\circ$",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "$30^\\circ < x < 150^\\circ$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_ABOVE_BELOW"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U09_P03_03",
+      "nodeId": "MATH_GRAPH_SOLVE_INEQ",
+      "pointIds": [
+        "MATH_GRAPH_SOLVE_INEQ",
+        "MATH_GRAPH_SOLVE_EQ"
+      ],
+      "unit": "MATH_ALG_GRAPH",
+      "tier": 3,
+      "expectedTimeSec": 40,
+      "stem": "已知直線 $y = 2x - 4$ 與水平線 $y = 6$ 相交於點 $(5, 6)$。觀察其上升趨勢，不等式 $2x - 4 \\le 6$ 的解是？",
+      "hint": "直線斜率為正，在交點 $(5, 6)$ 左側（含交點）均位於 $y = 6$ 下方或線上。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "$x \\le 6$",
+          "isCorrect": false,
+          "trapTag": "READ_Y_VALUE_AS_X"
+        },
+        {
+          "id": "B",
+          "text": "$x \\le 5$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "$x \\ge 5$",
+          "isCorrect": false,
+          "trapTag": "REVERSED_INEQUALITY"
+        },
+        {
+          "id": "D",
+          "text": "$x < 5$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP"
+        }
+      ]
+    }
+  ]
+}

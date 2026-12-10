@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "unitNumber": 16,
+  "unit": "MATH_DATA_PROB",
+  "unitName": "續概率",
+  "cacgUnit": "16",
+  "enrichment": false,
+  "pointIds": [
+    "MATH_PROB_SET_VENN",
+    "MATH_PROB_ADD_LAW",
+    "MATH_PROB_COMPLEMENT",
+    "MATH_PROB_INDEP_MUL",
+    "MATH_PROB_GEOM_SEQ_GAME",
+    "MATH_PROB_COND_DEF",
+    "MATH_PROB_COND_TREE",
+    "MATH_PROB_WITH_PERMCOMB"
+  ],
+  "questions": []
+}

@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dse-senpai-companion.local/schemas/points_schema.json",
+  "title": "DSE 學姐伴讀（認真版）知識點驅動題庫 Schema v1.0",
+  "description": "擴充現有 Question 結構，以 data/math_core_map.json 167 個語意知識點為骨架，支援多對多 pointIds、單位歸屬 unit、學姐情境角色 senpaiId、搞笑題標記 funny、Tier 難度分層及 engine.ts 完全相容。",
+  "type": "object",
+  "required": ["schemaVersion", "unitNumber", "unit", "unitName", "cacgUnit", "enrichment", "pointIds", "questions"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0",
+      "description": "題庫包 schema 版本號"
+    },
+    "unitNumber": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20,
+      "description": "CACG 學習單位編號（對應檔名 data/packs/unit_<nn>.json）"
+    },
+    "unit": {
+      "type": "string",
+      "pattern": "^MATH_[A-Z]+_[A-Z]+$",
+      "description": "對應 data/math_core_map.json 的單位語意 ID（例如 MATH_ALG_QUADEQ）"
+    },
+    "unitName": {
+      "type": "string",
+      "description": "HKEAA / CACG 官方中文學習單位名稱"
+    },
+    "cacgUnit": {
+      "type": ["integer", "string"],
+      "description": "CACG 官方學習單位編號"
+    },
+    "enrichment": {
+      "type": "boolean",
+      "description": "是否為進階學習單位（對應 math_core_map.json 的 enrichment 標記）"
+    },
+    "pointIds": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "本單位包涵蓋（或包含於地圖中）的知識點 ID 列表"
+    },
+    "questions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/PointQuestion" },
+      "description": "本單位的練習題目列表（Phase 1 包含所有基礎 F 課題每點 3 題；純 NF 單位於 Phase 1 為空陣列）"
+    }
+  },
+  "$defs": {
+    "SenpaiId": {
+      "type": ["string", "null"],
+      "enum": [
+        "senpai_gentle_yumi",
+        "senpai_strict_chloe",
+        "senpai_speed_kiki",
+        "senpai_night_mina",
+        "senpai_visual_sora",
+        "senpai_system_rachel",
+        "senpai_hype_tasha",
+        "senpai_mind_vivi",
+        null
+      ],
+      "description": "若為學姐情境題，指定對應 8 位學姐之一（senpai_roster.json ID）；非學姐題可為 null 或省略。口吻對應：Yumi 溫柔／Chloe 毒舌／Kiki 爽朗／Mina 冷靜／Sora 自信／Rachel 智性／Tasha 陽光／Vivi 夢幻。"
+    },
+    "QuestionOption": {
+      "type": "object",
+      "required": ["id", "text", "isCorrect"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "enum": ["A", "B", "C", "D"],
+          "description": "選項代號（固定四選一 A/B/C/D）"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "選項內容（支援 KaTeX 行內公式 $...$）"
+        },
+        "isCorrect": {
+          "type": "boolean",
+          "description": "是否為正確答案；每題必須且只可有一個選項為 true"
+        },
+        "trapTag": {
+          "type": "string",
+          "description": "干擾項的常見伏位標籤（供 engine.ts 追蹤弱點與學姐吐槽使用）"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PointQuestion": {
+      "type": "object",
+      "required": ["qId", "nodeId", "pointIds", "unit", "tier", "expectedTimeSec", "stem", "options"],
+      "properties": {
+        "qId": {
+          "type": "string",
+          "pattern": "^Q_U[0-9]{2}_[A-Z0-9_]+$",
+          "description": "全題庫唯一題目編號（例如 Q_U01_01_01）"
+        },
+        "nodeId": {
+          "type": "string",
+          "description": "主知識點語意 ID（等於 pointIds[0]，確保直接相容 src/lib/engine.ts 的 Question.nodeId）"
+        },
+        "pointIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string" },
+          "description": "多對多知識點語意 ID 列表；所有 ID 必須存在於 data/math_core_map.json，pointIds[0] 為主考點"
+        },
+        "unit": {
+          "type": "string",
+          "description": "所屬學習單位 ID（例如 MATH_ALG_QUADEQ）"
+        },
+        "tier": {
+          "type": "integer",
+          "enum": [1, 2, 3],
+          "description": "難度分層：3=DSE標準題（目標70%）、2=起手式拆解題（目標20%）、1=概念確認題（目標10%）"
+        },
+        "expectedTimeSec": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 120,
+          "description": "預期作答秒數（供 engine.ts 隱性評分使用）"
+        },
+        "stem": {
+          "type": "string",
+          "minLength": 5,
+          "description": "題幹文字（支援 KaTeX $...$ 與 **粗體**；對齊 HKEAA 官方術語）"
+        },
+        "hint": {
+          "type": "string",
+          "description": "學姐貼士／解題起手提示（支援 KaTeX）"
+        },
+        "funny": {
+          "type": "boolean",
+          "default": false,
+          "description": "是否為搞笑情境題（搞笑包裝但數學嚴謹正經；全庫目標 >= 15%）"
+        },
+        "senpaiId": {
+          "$ref": "#/$defs/SenpaiId"
+        },
+        "parentQId": {
+          "type": ["string", "null"],
+          "description": "可選，若為拆解子題可指向原題 qId（相容 engine.ts）"
+        },
+        "subSteps": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "可選，拆解子題列表（相容 engine.ts）"
+        },
+        "options": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/QuestionOption" },
+          "description": "四個選項，干擾項設計真實常見伏位，正解於 A/B/C/D 隨機均勻分佈"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

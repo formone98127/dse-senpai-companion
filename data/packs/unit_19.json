@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1.0.0",
+  "unitNumber": 19,
+  "unit": "MATH_ADV_APP",
+  "unitName": "進階應用",
+  "cacgUnit": "19",
+  "enrichment": true,
+  "pointIds": [
+    "MATH_ADVAPP_FINANCE",
+    "MATH_ADVAPP_LINEARIZE",
+    "MATH_ADVAPP_SURVEY_GRAPH",
+    "MATH_ADVAPP_GEOM_THM",
+    "MATH_ADVAPP_CROSS_LINK"
+  ],
+  "questions": [
+    {
+      "qId": "Q_U19_P01_01",
+      "nodeId": "MATH_ADVAPP_SURVEY_GRAPH",
+      "pointIds": [
+        "MATH_ADVAPP_SURVEY_GRAPH"
+      ],
+      "unit": "MATH_ADV_APP",
+      "tier": 3,
+      "expectedTimeSec": 45,
+      "stem": "Sora 幫你沖手沖咖啡，以**恆定速率**向一個「**下窄上闊**」嘅圓錐台形咖啡杯注水。觀察「水位高度 $h$ 對時間 $t$」嘅圖像，曲線嘅斜率（上升快慢）會有咩變化？",
+      "hint": "一開始杯底較窄，等量水流令水位升得好快（斜率大）；越上越闊，水位升得越慢（斜率漸減），圖像呈「先陡後緩」上凸曲線！",
+      "funny": true,
+      "senpaiId": "senpai_visual_sora",
+      "options": [
+        {
+          "id": "A",
+          "text": "高度先升後跌",
+          "isCorrect": false,
+          "trapTag": "WATER_HEIGHT_CANNOT_DROP"
+        },
+        {
+          "id": "B",
+          "text": "斜率保持不變（一條直線）",
+          "isCorrect": false,
+          "trapTag": "ASSUMED_CYLINDER_CONSTANT_SLOPE"
+        },
+        {
+          "id": "C",
+          "text": "高度持續上升，斜率逐漸變大（圖像先緩後陡）",
+          "isCorrect": false,
+          "trapTag": "REVERSED_CONTAINER_WIDTH_EFFECT"
+        },
+        {
+          "id": "D",
+          "text": "高度持續上升，但斜率逐漸變小（圖像先陡後緩）",
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "qId": "Q_U19_P01_02",
+      "nodeId": "MATH_ADVAPP_SURVEY_GRAPH",
+      "pointIds": [
+        "MATH_ADVAPP_SURVEY_GRAPH"
+      ],
+      "unit": "MATH_ADV_APP",
+      "tier": 2,
+      "expectedTimeSec": 25,
+      "stem": "【起手式拆解】在「距離對時間」的行程圖像中，某一段呈現完全**水平**的線段，這代表物體在該時段內處於什麼狀態？",
+      "hint": "時間流逝但距離沒有變化（斜率 $= 0$），即速度為 $0$（靜止）。",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "正在折返起點",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_HORIZONTAL_WITH_NEG_SLOPE"
+        },
+        {
+          "id": "B",
+          "text": "勻加速前進",
+          "isCorrect": false,
+          "trapTag": "WRONG_GRAPH_INTERPRETATION"
+        },
+        {
+          "id": "C",
+          "text": "靜止不動（速率為 $0$）",
+          "isCorrect": true
+        },
+        {
+          "id": "D",
+          "text": "以固定非零速率前進",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_DIST_TIME_WITH_SPEED_TIME"
+        }
+      ]
+    },
+    {
+      "qId": "Q_U19_P01_03",
+      "nodeId": "MATH_ADVAPP_SURVEY_GRAPH",
+      "pointIds": [
+        "MATH_ADVAPP_SURVEY_GRAPH"
+      ],
+      "unit": "MATH_ADV_APP",
+      "tier": 1,
+      "expectedTimeSec": 15,
+      "stem": "【概念確認】若以恆定速率向一個上下粗幼完全一樣的直立**圓柱體**水桶注水，水位高度對時間的圖像形狀是？",
+      "hint": "橫截面面積處處相同，水位每分鐘上升高度恆定，即一條斜率不變的直線！",
+      "funny": false,
+      "senpaiId": null,
+      "options": [
+        {
+          "id": "A",
+          "text": "一條通過原點、斜率恆定的上升直線",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "一條向上彎曲的拋物線",
+          "isCorrect": false,
+          "trapTag": "WRONG_SLOPE_CHANGE"
+        },
+        {
+          "id": "C",
+          "text": "一條水平直線",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_RATE_WITH_HEIGHT"
+        },
+        {
+          "id": "D",
+          "text": "一條下降直線",
+          "isCorrect": false,
+          "trapTag": "REVERSED_SIGN"
+        }
+      ]
+    }
+  ]
+}

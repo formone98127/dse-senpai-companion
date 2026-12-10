@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "unitNumber": 3,
+  "unit": "MATH_ALG_EXPLOG",
+  "unitName": "指數函數與對數函數",
+  "cacgUnit": "3",
+  "enrichment": false,
+  "pointIds": [
+    "MATH_EXPLOG_RATIONAL_DEF",
+    "MATH_EXPLOG_INDEX_LAWS",
+    "MATH_EXPLOG_LOG_DEF",
+    "MATH_EXPLOG_LOG_LAWS",
+    "MATH_EXPLOG_CHANGE_BASE",
+    "MATH_EXPLOG_EXP_GRAPH",
+    "MATH_EXPLOG_LOG_GRAPH",
+    "MATH_EXPLOG_SOLVE_EXP",
+    "MATH_EXPLOG_SOLVE_LOG",
+    "MATH_EXPLOG_LOG_SCALE_APP",
+    "MATH_EXPLOG_LOG_HISTORY"
+  ],
+  "questions": []
+}

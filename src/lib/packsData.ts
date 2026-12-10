@@ -34,6 +34,7 @@ export interface PointQuestion extends Question {
   pointIds: string[];
   unit: string;
   senpaiId?: string | null;
+  conceptNote?: string;
 }
 
 interface RawPackFile {

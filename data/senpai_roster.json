@@ -1,1400 +1,1820 @@
 {
-  "senpais": [
+ "senpais": [
+  {
+   "id": "senpai_gentle_yumi",
+   "number": "01",
+   "name": "Yumi",
+   "title": "溫柔補底型學姐",
+   "status": "active",
+   "themeColor": "#F59E0B",
+   "badgeBg": "#FEF3C7",
+   "personality": "親切鄰家大姐姐，米白色針織衫、暖啡色長直髮，常駐自修室或木系 Cafe。",
+   "specialty": "概念拆解、基礎重溫。適合底子較弱、對數學有恐懼感的考生。",
+   "catchphrase": "唔緊要，我哋拆細一步一步嚟，你一定做到。",
+   "sprites": {
+    "DEFAULT": "/assets/sprites/yumi_default.webp",
+    "HAPPY_SMILE": "/assets/sprites/yumi_happy.webp",
+    "AMAZED_COMBO": "/assets/sprites/yumi_amazed.webp",
+    "TEASING_TRAP": "/assets/sprites/yumi_teasing.webp",
+    "WORRIED_BREAK": "/assets/sprites/yumi_worried.webp",
+    "ANNOYED_SPAM": "/assets/sprites/yumi_teasing.webp",
+    "ENCOURAGING_VID": "/assets/sprites/yumi_worried.webp",
+    "RELIEVED_SMILE": "/assets/sprites/yumi_happy.webp"
+   },
+   "unlockables": [
     {
-      "id": "senpai_gentle_yumi",
-      "number": "01",
-      "name": "Yumi",
-      "title": "溫柔補底型學姐",
-      "status": "active",
-      "themeColor": "#F59E0B",
-      "badgeBg": "#FEF3C7",
-      "personality": "親切鄰家大姐姐，米白色針織衫、暖啡色長直髮，常駐自修室或木系 Cafe。",
-      "specialty": "概念拆解、基礎重溫。適合底子較弱、對數學有恐懼感的考生。",
-      "catchphrase": "唔緊要，我哋拆細一步一步嚟，你一定做到。",
-      "sprites": {
-        "DEFAULT": "/assets/sprites/yumi_default.webp",
-        "HAPPY_SMILE": "/assets/sprites/yumi_happy.webp",
-        "AMAZED_COMBO": "/assets/sprites/yumi_amazed.webp",
-        "TEASING_TRAP": "/assets/sprites/yumi_teasing.webp",
-        "WORRIED_BREAK": "/assets/sprites/yumi_worried.webp",
-        "ANNOYED_SPAM": "/assets/sprites/yumi_teasing.webp",
-        "ENCOURAGING_VID": "/assets/sprites/yumi_worried.webp",
-        "RELIEVED_SMILE": "/assets/sprites/yumi_happy.webp"
-      },
-      "unlockables": [
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 50,
-          "gallery": {
-            "id": "gal_yumi_01",
-            "title": "放學後的手搖珍珠奶茶",
-            "image": "/assets/gallery/yumi_01.webp",
-            "diary": "今日見你做判別式越做越順手，特登買多杯少甜珍奶獎勵你！繼續加油呀～"
-          },
-          "cheatSheetId": "note_quad_delta_01"
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 300,
-          "gallery": {
-            "id": "gal_yumi_02",
-            "title": "木系 Cafe 的午後自習",
-            "image": "/assets/gallery/yumi_02.webp",
-            "diary": "搵到間好靜嘅樓上 Cafe，陽光晒落張數學筆記度好舒服，下次一齊嚟溫書？"
-          },
-          "cheatSheetId": "note_quad_delta_02"
-        },
-        {
-          "unlockLevel": 1,
-          "requiredAffection": 10,
-          "gallery": {
-            "id": "gal_yumi_v3_01",
-            "title": "書房溫習嘅午後",
-            "image": "/assets/gallery2/yumi_L1_01.webp",
-            "diary": "陽光晒落本練習簿度暖笠笠，同你一齊慢慢拆公式其實好治癒呀。"
-          },
-          "cheatSheetId": "note_quad_delta_01"
-        },
-        {
-          "unlockLevel": 1,
-          "requiredAffection": 15,
-          "gallery": {
-            "id": "gal_yumi_v3_02",
-            "title": "凌晨三點嘅杯麵陪讀",
-            "image": "/assets/gallery2/yumi_F_01.webp",
-            "diary": "話好溫多半個鐘就瞓，點知兩個人餓到齊齊烚杯麵，仲要加多隻溏心蛋！"
-          },
-          "cheatSheetId": "note_quad_delta_02"
-        },
-        {
-          "unlockLevel": 1,
-          "requiredAffection": 20,
-          "gallery": {
-            "id": "gal_yumi_v3_03",
-            "title": "窗邊紅筆圈重點",
-            "image": "/assets/gallery2/yumi_L1_02.webp",
-            "diary": "幫你用螢光筆標好晒易錯步驟，下次見到二次方程就唔使驚啦～"
-          },
-          "cheatSheetId": "note_quad_delta_01"
-        },
-        {
-          "unlockLevel": 1,
-          "requiredAffection": 25,
-          "gallery": {
-            "id": "gal_yumi_v3_04",
-            "title": "芝士撈麵誘惑瞬間",
-            "image": "/assets/gallery2/yumi_F_02.webp",
-            "diary": "做數做到個腦當機，唯有靠一碗拉絲芝士撈麵幫我哋即時叉電～"
-          },
-          "cheatSheetId": "note_quad_delta_02"
-        },
-        {
-          "unlockLevel": 1,
-          "requiredAffection": 35,
-          "gallery": {
-            "id": "gal_yumi_v3_05",
-            "title": "圖書館嘅安靜角落",
-            "image": "/assets/gallery2/yumi_L1_03.webp",
-            "diary": "呢個位好靜又夠光，我哋今日就專心搞掂判別式嗰幾條好唔好？"
-          },
-          "cheatSheetId": "note_quad_delta_01"
-        },
-        {
-          "unlockLevel": 1,
-          "requiredAffection": 45,
-          "gallery": {
-            "id": "gal_yumi_v3_06",
-            "title": "便利店雪糕戰利品",
-            "image": "/assets/gallery2/yumi_F_03.webp",
-            "diary": "特登落樓買咗兩杯限量口味雪糕，答啱呢條 MC 先準你開蓋㗎！"
-          },
-          "cheatSheetId": "note_quad_delta_02"
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 55,
-          "gallery": {
-            "id": "gal_yumi_v3_07",
-            "title": "手寫步驟小抄本",
-            "image": "/assets/gallery2/yumi_L1_04.webp",
-            "diary": "見你成日漏寫負號，特登抄咗張口訣卡夾喺你本筆記第一頁。"
-          }
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 65,
-          "gallery": {
-            "id": "gal_yumi_v3_08",
-            "title": "手搖茶微糖去冰研究",
-            "image": "/assets/gallery2/yumi_F_04.webp",
-            "diary": "落單落到好似做數學題咁精準：三成甜、少冰、加波霸，啱晒你口味？"
-          }
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 75,
-          "gallery": {
-            "id": "gal_yumi_v3_09",
-            "title": "木系枱燈下嘅補底課",
-            "image": "/assets/gallery2/yumi_L1_05.webp",
-            "diary": "唔使同人鬥快㗎，最緊要每一步都真係明，學姐有大把耐性陪你。"
-          }
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 85,
-          "gallery": {
-            "id": "gal_yumi_v3_10",
-            "title": "偷食薯片被斷正",
-            "image": "/assets/gallery2/yumi_F_05.webp",
-            "diary": "噓！自修室唔準食嘢，我哋快啲去走廊偷食兩塊薯片當回血～"
-          }
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 95,
-          "gallery": {
-            "id": "gal_yumi_v3_11",
-            "title": "自修室嘅溫柔督促",
-            "image": "/assets/gallery2/yumi_L1_06.webp",
-            "diary": "做完呢三題就俾你唞五分鐘，加油呀，你今日已經進步咗好多！"
-          }
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 105,
-          "gallery": {
-            "id": "gal_yumi_v3_12",
-            "title": "奶茶珍珠塞飲管事故",
-            "image": "/assets/gallery2/yumi_F_06.webp",
-            "diary": "點解最後三粒珍珠永遠吸唔上嚟㗎？比計判別式仲難搞呀哈哈！"
-          }
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 115,
-          "gallery": {
-            "id": "gal_yumi_v3_13",
-            "title": "筆記本邊嘅笑臉貼紙",
-            "image": "/assets/gallery2/yumi_L1_07.webp",
-            "diary": "答啱晒成版基礎題！忍唔住喺你個得分隔離貼返個星星貼紙獎勵你。"
-          }
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 125,
-          "gallery": {
-            "id": "gal_yumi_v3_14",
-            "title": "茶餐廳凍檸茶特訓",
-            "image": "/assets/gallery2/yumi_F_07.webp",
-            "diary": "篤檸檬都要講角度同力度，順便當幫你重溫一下幾何概念啦～"
-          }
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 135,
-          "gallery": {
-            "id": "gal_yumi_v3_15",
-            "title": "傍晚教室嘅餘暉",
-            "image": "/assets/gallery2/yumi_L1_08.webp",
-            "diary": "天開始黑啦，執埋最後一條錯題我哋就放學，你今日好叻仔。"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 150,
-          "gallery": {
-            "id": "gal_yumi_v3_16",
-            "title": "深夜叮叮點心派對",
-            "image": "/assets/gallery2/yumi_F_08.webp",
-            "diary": "微波爐叮一聲嗰刻最治癒，燒賣魚蛋配 Past Paper 簡直係絕配！"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 165,
-          "gallery": {
-            "id": "gal_yumi_v3_17",
-            "title": "麵包店新鮮菠蘿油",
-            "image": "/assets/gallery2/yumi_F_09.webp",
-            "diary": "行過聞到牛油香忍唔住買咗兩個，趁熱夾塊冰牛油食完再衝刺！"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 180,
-          "gallery": {
-            "id": "gal_yumi_v3_18",
-            "title": "放學後嘅暖橙夕陽",
-            "image": "/assets/gallery2/yumi_L2_01.webp",
-            "diary": "同你並肩行返屋企條路好似越行越短，聽日都繼續一齊溫書好嗎？"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 195,
-          "gallery": {
-            "id": "gal_yumi_v3_19",
-            "title": "格仔餅雙醬大滿足",
-            "image": "/assets/gallery2/yumi_F_10.webp",
-            "diary": "花生醬加煉奶多到瀉出嚟，溫書消耗咁多腦力，呢啲卡路里唔計數！"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 210,
-          "gallery": {
-            "id": "gal_yumi_v3_20",
-            "title": "雨天共撐一把傘",
-            "image": "/assets/gallery2/yumi_L2_02.webp",
-            "diary": "落大雨記得企入啲呀，書包同份數學筆記都唔可以淋濕㗎。"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 225,
-          "gallery": {
-            "id": "gal_yumi_v3_21",
-            "title": "自製溏心蛋失敗作",
-            "image": "/assets/gallery2/yumi_F_11.webp",
-            "diary": "原本想整愛心宵夜俾你，點知變咗全熟滷水蛋…你唔準笑我呀！"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 240,
-          "gallery": {
-            "id": "gal_yumi_v3_22",
-            "title": "Cafe 靠窗嘅雙人座",
-            "image": "/assets/gallery2/yumi_L2_03.webp",
-            "diary": "呢度嘅焦糖布丁超好食，我已經幫你霸定最舒服嗰張梳化位啦。"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 255,
-          "gallery": {
-            "id": "gal_yumi_v3_23",
-            "title": "咖啡廳拉花驚喜",
-            "image": "/assets/gallery2/yumi_F_12.webp",
-            "diary": "店員畫咗隻好可愛嘅貓仔喺杯 Latte 面頭，影低佢俾你睇當加油！"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 270,
-          "gallery": {
-            "id": "gal_yumi_v3_24",
-            "title": "借你聽嘅半邊耳機",
-            "image": "/assets/gallery2/yumi_L2_04.webp",
-            "diary": "溫到攰就閉上眼聽陣純音樂，呢首歌我平時壓力大嗰陣都會聽。"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 285,
-          "gallery": {
-            "id": "gal_yumi_v3_25",
-            "title": "超市掃零食嘅背影",
-            "image": "/assets/gallery2/yumi_F_13.webp",
-            "diary": "買齊一星期份量嘅朱古力同軟糖，以後每做完一課就拆一包。"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 300,
-          "gallery": {
-            "id": "gal_yumi_v3_26",
-            "title": "針織袖口嘅溫柔遞茶",
-            "image": "/assets/gallery2/yumi_L2_05.webp",
-            "diary": "出面吹風有啲涼，飲返杯熱蜜糖柚子茶暖暖手先再睇下一題。"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 320,
-          "gallery": {
-            "id": "gal_yumi_v3_27",
-            "title": "雞蛋仔邊行邊溫書",
-            "image": "/assets/gallery2/yumi_F_14.webp",
-            "diary": "一粒雞蛋仔換一條公式，睇下係你背得快定我食得快～"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 340,
-          "gallery": {
-            "id": "gal_yumi_v3_28",
-            "title": "公園長椅嘅深呼吸",
-            "image": "/assets/gallery2/yumi_L2_06.webp",
-            "diary": "唔好成日困喺書房啦，出嚟睇下樹葉吹下風，個腦會清晰好多㗎。"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 360,
-          "gallery": {
-            "id": "gal_yumi_v3_29",
-            "title": "外賣落錯辣度慘劇",
-            "image": "/assets/gallery2/yumi_F_15.webp",
-            "diary": "點解譚仔小辣今日好似大辣咁？！快啲遞紙巾同凍水俾學姐呀！"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 380,
-          "gallery": {
-            "id": "gal_yumi_v3_30",
-            "title": "書店揀參考書嘅午後",
-            "image": "/assets/gallery2/yumi_L2_07.webp",
-            "diary": "幫你揀咗本最淺白嘅練習冊，行完書店順便去食個下午茶啦～"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 400,
-          "gallery": {
-            "id": "gal_yumi_v3_31",
-            "title": "甜品舖芒果班戟時間",
-            "image": "/assets/gallery2/yumi_F_16.webp",
-            "diary": "今日份模擬卷高分過關，話明請你食芒果班戟，學姐講得出做得到！"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 420,
-          "gallery": {
-            "id": "gal_yumi_v3_32",
-            "title": "夜風中嘅輕聲鼓勵",
-            "image": "/assets/gallery2/yumi_L2_08.webp",
-            "diary": "其實每次見你由唔識變到秒懂，學姐都覺得好有成功感呀。"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 440,
-          "gallery": {
-            "id": "gal_yumi_v3_33",
-            "title": "只俾你睇嘅俏皮眨眼",
-            "image": "/assets/gallery2/yumi_L3_01.webp",
-            "diary": "嘿嘿，今次唔准淨係望住條數，都要望下今日特登襯衫嘅學姐㗎！"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 460,
-          "gallery": {
-            "id": "gal_yumi_v3_34",
-            "title": "托腮等你答啱嘅瞬間",
-            "image": "/assets/gallery2/yumi_L3_02.webp",
-            "diary": "如果你呢條三十秒內全對，學姐就話你知一個我平時唔講嘅小秘密～"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 480,
-          "gallery": {
-            "id": "gal_yumi_v3_35",
-            "title": "暖黃燈下嘅近距離微笑",
-            "image": "/assets/gallery2/yumi_L3_03.webp",
-            "diary": "喂，你塊面做咩紅晒呀？係咪溫書溫到發熱定係見我行得太近？"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 500,
-          "gallery": {
-            "id": "gal_yumi_v3_36",
-            "title": "專屬獎勵嘅輕輕摸頭",
-            "image": "/assets/gallery2/yumi_L3_04.webp",
-            "diary": "連續十題全對真係好誇張！過嚟，學姐破例俾你享受下 VIP 摸頭獎勵。"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 525,
-          "gallery": {
-            "id": "gal_yumi_v3_37",
-            "title": "偷拍你認真溫書嘅角度",
-            "image": "/assets/gallery2/yumi_L3_05.webp",
-            "diary": "平時都係你望我，今次到我影返你專心計數個樣，其實幾型仔喎～"
-          }
-        },
-        {
-          "unlockLevel": 5,
-          "requiredAffection": 550,
-          "gallery": {
-            "id": "gal_yumi_v3_38",
-            "title": "放榜前嘅秘密約定",
-            "image": "/assets/gallery2/yumi_L3_06.webp",
-            "diary": "考完 DSE 嗰日一定要第一個話我知，我哋去食最大份嗰個芭菲慶祝！"
-          }
-        },
-        {
-          "unlockLevel": 5,
-          "requiredAffection": 575,
-          "gallery": {
-            "id": "gal_yumi_v3_39",
-            "title": "深夜窗台嘅心事時間",
-            "image": "/assets/gallery2/yumi_L3_07.webp",
-            "diary": "有你陪住一齊熬夜溫書，原來連最枯燥嘅數學題都可以變得好甜。"
-          }
-        },
-        {
-          "unlockLevel": 5,
-          "requiredAffection": 600,
-          "gallery": {
-            "id": "gal_yumi_v3_40",
-            "title": "屬於我哋嘅滿分紀念",
-            "image": "/assets/gallery2/yumi_L3_08.webp",
-            "diary": "多謝你一直無放棄，呢份努力同呢刻嘅笑容，學姐會記一世㗎。"
-          }
-        }
-      ]
+     "unlockLevel": 2,
+     "requiredAffection": 50,
+     "gallery": {
+      "id": "gal_yumi_01",
+      "title": "放學後的手搖珍珠奶茶",
+      "image": "/assets/gallery/yumi_01.webp",
+      "diary": "今日見你做判別式越做越順手，特登買多杯少甜珍奶獎勵你！繼續加油呀～"
+     },
+     "cheatSheetId": "note_quad_delta_01"
     },
     {
-      "id": "senpai_strict_chloe",
-      "number": "02",
-      "name": "Chloe",
-      "title": "毒舌學霸型學姐",
-      "status": "active",
-      "themeColor": "#6366F1",
-      "badgeBg": "#E0E7FF",
-      "personality": "高冷傲嬌 5** 狀元，白恤衫配金絲眼鏡，眼神銳利，對粗心大意零容忍。",
-      "specialty": "Section B 難題、捉考評局伏位。適合目標 5* / 5**、需要鞭策的學生。",
-      "catchphrase": "又中考評局個伏？呢分你都送俾佢，真係激死我。",
-      "sprites": {
-        "DEFAULT": "/assets/sprites/chloe_default.webp",
-        "HAPPY_SMILE": "/assets/sprites/chloe_happy.webp",
-        "AMAZED_COMBO": "/assets/sprites/chloe_amazed.webp",
-        "TEASING_TRAP": "/assets/sprites/chloe_teasing.webp",
-        "WORRIED_BREAK": "/assets/sprites/chloe_worried.webp",
-        "ANNOYED_SPAM": "/assets/sprites/chloe_teasing.webp",
-        "ENCOURAGING_VID": "/assets/sprites/chloe_worried.webp",
-        "RELIEVED_SMILE": "/assets/sprites/chloe_happy.webp"
-      },
-      "unlockables": [
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 50,
-          "gallery": {
-            "id": "gal_chloe_01",
-            "title": "自修室深夜備戰",
-            "image": "/assets/gallery/chloe_01.webp",
-            "diary": "唔好以為答啱幾題就夠，我幫你圈晒近十年 Past Paper 最陰濕嘅伏位，睇熟佢。"
-          },
-          "cheatSheetId": "note_quad_delta_01"
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 300,
-          "gallery": {
-            "id": "gal_chloe_02",
-            "title": "維港海旁的除眼鏡時刻",
-            "image": "/assets/gallery/chloe_02.webp",
-            "diary": "難得今日你冇犯低級錯誤，準你陪我喺海旁吹陣風休息十分鐘啦。"
-          },
-          "cheatSheetId": "note_quad_delta_02"
-        },
-        {
-          "unlockLevel": 1,
-          "requiredAffection": 10,
-          "gallery": {
-            "id": "gal_chloe_v3_01",
-            "title": "金絲眼鏡下嘅銳利審卷",
-            "image": "/assets/gallery2/chloe_L1_01.webp",
-            "diary": "呢條 Section B 已經算送分題，再計錯我就罰你重抄公式十次。"
-          },
-          "cheatSheetId": "note_quad_delta_01"
-        },
-        {
-          "unlockLevel": 1,
-          "requiredAffection": 15,
-          "gallery": {
-            "id": "gal_chloe_v3_02",
-            "title": "高冷學霸嘅杯麵反差萌",
-            "image": "/assets/gallery2/chloe_F_01.webp",
-            "diary": "望咩望？狀元半夜溫書都會肚餓㗎嘛！唔準將我食杯麵個樣講出去！"
-          },
-          "cheatSheetId": "note_quad_delta_02"
-        },
-        {
-          "unlockLevel": 1,
-          "requiredAffection": 20,
-          "gallery": {
-            "id": "gal_chloe_v3_03",
-            "title": "紅筆批改嘅零容忍時刻",
-            "image": "/assets/gallery2/chloe_L1_02.webp",
-            "diary": "睇清楚題目個「實數根」字眼先落筆，考評局最鍾意陰你呢啲細節。"
-          },
-          "cheatSheetId": "note_quad_delta_01"
-        },
-        {
-          "unlockLevel": 1,
-          "requiredAffection": 25,
-          "gallery": {
-            "id": "gal_chloe_v3_04",
-            "title": "黑咖啡苦到皺眉瞬間",
-            "image": "/assets/gallery2/chloe_F_02.webp",
-            "diary": "為咗提神沖濃咗一倍…咳，味道剛剛好，我點會嫌苦呀。"
-          },
-          "cheatSheetId": "note_quad_delta_02"
-        },
-        {
-          "unlockLevel": 1,
-          "requiredAffection": 35,
-          "gallery": {
-            "id": "gal_chloe_v3_05",
-            "title": "自修室最嚴格嘅監場",
-            "image": "/assets/gallery2/chloe_L1_03.webp",
-            "diary": "腰骨挺直、計數機放右手邊，由依家開始計時十五分鐘，唔準偷懶。"
-          },
-          "cheatSheetId": "note_quad_delta_01"
-        },
-        {
-          "unlockLevel": 1,
-          "requiredAffection": 45,
-          "gallery": {
-            "id": "gal_chloe_v3_06",
-            "title": "被辣魚蛋嗆到嘅學霸",
-            "image": "/assets/gallery2/chloe_F_03.webp",
-            "diary": "唔好遞水俾我，我完全唔覺得辣…好啦快啲俾支凍豆漿我！"
-          },
-          "cheatSheetId": "note_quad_delta_02"
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 55,
-          "gallery": {
-            "id": "gal_chloe_v3_07",
-            "title": "十年 Past Paper 精讀筆記",
-            "image": "/assets/gallery2/chloe_L1_04.webp",
-            "diary": "我幫你歸納好近十年伏位分佈圖，睇唔明就即刻舉手問，咪自己亂估。"
-          }
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 65,
-          "gallery": {
-            "id": "gal_chloe_v3_08",
-            "title": "偷食朱古力補腦現場",
-            "image": "/assets/gallery2/chloe_F_04.webp",
-            "diary": "根據腦科學研究，70% 黑朱古力有助記憶，我純粹係科學補給咋。"
-          }
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 75,
-          "gallery": {
-            "id": "gal_chloe_v3_09",
-            "title": "黑板前嘅推導示範",
-            "image": "/assets/gallery2/chloe_L1_05.webp",
-            "diary": "跟住我呢三行步驟做，少一步都唔得，邏輯嚴密先可以穩拎 5**。"
-          }
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 85,
-          "gallery": {
-            "id": "gal_chloe_v3_10",
-            "title": "點錯珍珠奶茶全糖事故",
-            "image": "/assets/gallery2/chloe_F_05.webp",
-            "diary": "明明講咗走甜點解變咗全糖？！…算啦，當你答啱題嘅額外糖分。"
-          }
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 95,
-          "gallery": {
-            "id": "gal_chloe_v3_11",
-            "title": "白恤衫嘅冷靜壓場感",
-            "image": "/assets/gallery2/chloe_L1_06.webp",
-            "diary": "慌咩呀？見到長題目拆做兩段睇就得，跟我呼吸節奏再讀一次題幹。"
-          }
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 105,
-          "gallery": {
-            "id": "gal_chloe_v3_12",
-            "title": "夾公仔竟然唔輸蝕",
-            "image": "/assets/gallery2/chloe_F_06.webp",
-            "diary": "計算好拋物線同重心位置，夾隻公仔對我嚟講只係基礎力學應用。"
-          }
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 115,
-          "gallery": {
-            "id": "gal_chloe_v3_13",
-            "title": "計時器旁嘅精準校對",
-            "image": "/assets/gallery2/chloe_L1_07.webp",
-            "diary": "時間控制啱啱好，不過最後約簡可以再快三秒，下次目標零失誤。"
-          }
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 125,
-          "gallery": {
-            "id": "gal_chloe_v3_14",
-            "title": "便利店飯糰嘅優雅食相",
-            "image": "/assets/gallery2/chloe_F_07.webp",
-            "diary": "拆紫菜包裝紙都要講求順序，好似做數學題咁，撕爛咗就唔專業啦。"
-          }
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 135,
-          "gallery": {
-            "id": "gal_chloe_v3_15",
-            "title": "深夜書桌嘅最後覆盤",
-            "image": "/assets/gallery2/chloe_L1_08.webp",
-            "diary": "今日錯嗰兩題已經幫你標記好，瞓前默唸一次解法先準收隊。"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 150,
-          "gallery": {
-            "id": "gal_chloe_v3_16",
-            "title": "麥當勞深夜薯條交易",
-            "image": "/assets/gallery2/chloe_F_08.webp",
-            "diary": "講明先，答啱呢五題 MC 先分三條薯條俾你，冇得講價。"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 165,
-          "gallery": {
-            "id": "gal_chloe_v3_17",
-            "title": "熱湯雲吞麵吹極唔涼",
-            "image": "/assets/gallery2/chloe_F_09.webp",
-            "diary": "點解呢碗麵散熱咁慢㗎？…喂，唔準笑我怕燙呀！"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 180,
-          "gallery": {
-            "id": "gal_chloe_v3_18",
-            "title": "除低眼鏡嘅短暫放鬆",
-            "image": "/assets/gallery2/chloe_L2_01.webp",
-            "diary": "幫你睇咗成晚數，對眼都攰啦。趁呢十分鐘唔講數學，陪我靜一陣。"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 195,
-          "gallery": {
-            "id": "gal_chloe_v3_19",
-            "title": "茶記西多士罪惡感爆發",
-            "image": "/assets/gallery2/chloe_F_10.webp",
-            "diary": "牛油加糖漿的確超標，但今日幫你改咗三份卷，消耗絕對夠數。"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 210,
-          "gallery": {
-            "id": "gal_chloe_v3_20",
-            "title": "維港海風吹亂長髮",
-            "image": "/assets/gallery2/chloe_L2_02.webp",
-            "diary": "海旁啲風幾舒服…難得今日份卷冇犯低級錯，破例陪你行多半個鐘。"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 225,
-          "gallery": {
-            "id": "gal_chloe_v3_21",
-            "title": "雪糕融晒滴落手指",
-            "image": "/assets/gallery2/chloe_F_11.webp",
-            "diary": "失策！呢隻甜筒溶化速度比預期快兩成，快啲拎張紙巾過嚟！"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 240,
-          "gallery": {
-            "id": "gal_chloe_v3_22",
-            "title": "天橋夜景下嘅傲嬌稱讚",
-            "image": "/assets/gallery2/chloe_L2_03.webp",
-            "diary": "唔係讚你呀，只係你今次解題速度勉強達到我嘅最低標準啫。"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 255,
-          "gallery": {
-            "id": "gal_chloe_v3_23",
-            "title": "掃街碗仔翅認真品評",
-            "image": "/assets/gallery2/chloe_F_12.webp",
-            "diary": "落多兩滴浙醋同胡椒粉先係正統食法，你學住啦。"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 270,
-          "gallery": {
-            "id": "gal_chloe_v3_24",
-            "title": "圖書館外嘅黃昏獨處",
-            "image": "/assets/gallery2/chloe_L2_04.webp",
-            "diary": "啲人走晒啦。今日你表現其實幾好…喂，聽到就夠，唔使特登再問一次。"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 285,
-          "gallery": {
-            "id": "gal_chloe_v3_25",
-            "title": "自動販賣機卡罐危機",
-            "image": "/assets/gallery2/chloe_F_13.webp",
-            "diary": "竟然連部機都同我作對？等我計算下最適合嘅拍打位置。"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 300,
-          "gallery": {
-            "id": "gal_chloe_v3_26",
-            "title": "遞上暖罐裝咖啡嘅距離",
-            "image": "/assets/gallery2/chloe_L2_05.webp",
-            "diary": "見你隻手凍冰冰先順手買多罐咋，咪諗多，快啲飲完返去溫書。"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 320,
-          "gallery": {
-            "id": "gal_chloe_v3_27",
-            "title": "宵夜點心紙畫滿剔號",
-            "image": "/assets/gallery2/chloe_F_14.webp",
-            "diary": "難得考完 Mock，蝦餃燒賣鳳爪全部剔晒，今日准你陪我破戒一次。"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 340,
-          "gallery": {
-            "id": "gal_chloe_v3_28",
-            "title": "雨後咖啡店嘅私密補課",
-            "image": "/assets/gallery2/chloe_L2_06.webp",
-            "diary": "出面落雨唔方便走，既然都坐低咗，我就順便講埋下課重點啦。"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 360,
-          "gallery": {
-            "id": "gal_chloe_v3_29",
-            "title": "凍檸茶少甜變走冰驚魂",
-            "image": "/assets/gallery2/chloe_F_15.webp",
-            "diary": "侍應肯定聽錯單…算，唔好浪費時間，飲完返去繼續操卷。"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 380,
-          "gallery": {
-            "id": "gal_chloe_v3_30",
-            "title": "書頁間嘅手寫便條",
-            "image": "/assets/gallery2/chloe_L2_07.webp",
-            "diary": "『唔好熬太夜，聽朝再操』…呢張紙我隨手寫㗎咋，唔準收藏！"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 400,
-          "gallery": {
-            "id": "gal_chloe_v3_31",
-            "title": "芝士撻出爐嘅真香警告",
-            "image": "/assets/gallery2/chloe_F_16.webp",
-            "diary": "我平時唔好甜食㗎…但呢個半熟芝士撻的確有 5** 級數。"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 420,
-          "gallery": {
-            "id": "gal_chloe_v3_32",
-            "title": "月光下嘅罕見微笑",
-            "image": "/assets/gallery2/chloe_L2_08.webp",
-            "diary": "睇見你由最初驚數學變到依家夠膽挑戰難題，老實講…我有少少開心。"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 440,
-          "gallery": {
-            "id": "gal_chloe_v3_33",
-            "title": "推一推眼鏡嘅挑釁眼神",
-            "image": "/assets/gallery2/chloe_L3_01.webp",
-            "diary": "竟然連我出嘅終極陷阱都識避？哼，開始有啲似我徒弟嘅樣啦。"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 460,
-          "gallery": {
-            "id": "gal_chloe_v3_34",
-            "title": "靠近耳邊揭穿伏位",
-            "image": "/assets/gallery2/chloe_L3_02.webp",
-            "diary": "仲唔知邊度計錯？過嚟啲我指俾你睇——做咩僵硬晒呀？"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 480,
-          "gallery": {
-            "id": "gal_chloe_v3_35",
-            "title": "傲嬌學霸嘅破例撒嬌",
-            "image": "/assets/gallery2/chloe_L3_03.webp",
-            "diary": "成日淨係識溫書唔識陪我行街，你係咪想俾我扣晒啲好感度呀？"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 500,
-          "gallery": {
-            "id": "gal_chloe_v3_36",
-            "title": "深夜私房嘅俏皮反差",
-            "image": "/assets/gallery2/chloe_L3_04.webp",
-            "diary": "淨係得我哋兩個人先俾你見我呢一面㗎，聽日返去我會照樣嚴格！"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 525,
-          "gallery": {
-            "id": "gal_chloe_v3_37",
-            "title": "扯住你衣袖唔準走",
-            "image": "/assets/gallery2/chloe_L3_05.webp",
-            "diary": "仲有五分鐘先夠鐘，急咩返去啫？陪我睇埋呢場日落先準走。"
-          }
-        },
-        {
-          "unlockLevel": 5,
-          "requiredAffection": 550,
-          "gallery": {
-            "id": "gal_chloe_v3_38",
-            "title": "專屬 5** 狀元嘅偏心",
-            "image": "/assets/gallery2/chloe_L3_06.webp",
-            "diary": "全級咁多人想我幫手補習我都推晒，唯獨肯花時間喺你身上，你話點解？"
-          }
-        },
-        {
-          "unlockLevel": 5,
-          "requiredAffection": 575,
-          "gallery": {
-            "id": "gal_chloe_v3_39",
-            "title": "唇角微揚嘅勝負宣言",
-            "image": "/assets/gallery2/chloe_L3_07.webp",
-            "diary": "如果下份模擬卷你拎到滿分，我就答應你一個唔過分嘅要求，敢唔敢賭？"
-          }
-        },
-        {
-          "unlockLevel": 5,
-          "requiredAffection": 600,
-          "gallery": {
-            "id": "gal_chloe_v3_40",
-            "title": "海旁夜色下嘅真心話",
-            "image": "/assets/gallery2/chloe_L3_08.webp",
-            "diary": "以前我覺得溫書係一個人嘅事，但有你喺隔離嘈下鬧下，原來都幾唔錯。"
-          }
-        }
-      ]
+     "unlockLevel": 4,
+     "requiredAffection": 300,
+     "gallery": {
+      "id": "gal_yumi_02",
+      "title": "木系 Cafe 的午後自習",
+      "image": "/assets/gallery/yumi_02.webp",
+      "diary": "搵到間好靜嘅樓上 Cafe，陽光晒落張數學筆記度好舒服，下次一齊嚟溫書？"
+     },
+     "cheatSheetId": "note_quad_delta_02"
     },
     {
-      "id": "senpai_speed_kiki",
-      "number": "03",
-      "name": "Kiki",
-      "title": "實戰秒殺型學姐",
-      "status": "active",
-      "themeColor": "#10B981",
-      "badgeBg": "#D1FAE5",
-      "personality": "爽朗效率派，綠色連帽衛衣，最憎死計爛計。",
-      "specialty": "MC 秒殺技巧、計數機 Program、時間分配。適合臨急抱佛腳或做卷唔夠時間的學生。",
-      "catchphrase": "呢條仲列式？撳三下計數機十秒搞掂啦！",
-      "sprites": {
-        "DEFAULT": "/assets/sprites/kiki_default.webp",
-        "HAPPY_SMILE": "/assets/sprites/kiki_happy.webp",
-        "AMAZED_COMBO": "/assets/sprites/kiki_amazed.webp",
-        "TEASING_TRAP": "/assets/sprites/kiki_teasing.webp",
-        "WORRIED_BREAK": "/assets/sprites/kiki_worried.webp",
-        "ANNOYED_SPAM": "/assets/sprites/kiki_teasing.webp",
-        "ENCOURAGING_VID": "/assets/sprites/kiki_worried.webp",
-        "RELIEVED_SMILE": "/assets/sprites/kiki_happy.webp"
-      },
-      "unlockables": [
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 50,
-          "gallery": {
-            "id": "gal_kiki_01",
-            "title": "便利店深夜凍飲補給",
-            "image": "/assets/gallery/kiki_01.webp",
-            "diary": "做 MC 講求節奏同爆發力！飲啖凍汽水醒一醒神，下局目標全部 15 秒內秒殺！"
-          },
-          "cheatSheetId": "note_quad_delta_01"
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 300,
-          "gallery": {
-            "id": "gal_kiki_02",
-            "title": "天台黃昏的城市散步",
-            "image": "/assets/gallery/kiki_02.webp",
-            "diary": "你最近做題速度快咗好多，上嚟天台吹下風、睇下個城市，當係獎勵自己啦。"
-          },
-          "cheatSheetId": "note_quad_delta_02"
-        },
-        {
-          "unlockLevel": 1,
-          "requiredAffection": 10,
-          "gallery": {
-            "id": "gal_kiki_v3_01",
-            "title": "計數機 Program 極速調校",
-            "image": "/assets/gallery2/kiki_L1_01.webp",
-            "diary": "入好呢條二次方程 Program，以後見到根嘅問題撳三個掣十秒搞掂！"
-          },
-          "cheatSheetId": "note_quad_delta_01"
-        },
-        {
-          "unlockLevel": 1,
-          "requiredAffection": 15,
-          "gallery": {
-            "id": "gal_kiki_v3_02",
-            "title": "便利店零點汽水乾杯",
-            "image": "/assets/gallery2/kiki_F_01.webp",
-            "diary": "操完一套 MC 一定要開罐冰凍汽水，聽下嗰聲「啪」幾爽！"
-          },
-          "cheatSheetId": "note_quad_delta_02"
-        },
-        {
-          "unlockLevel": 1,
-          "requiredAffection": 20,
-          "gallery": {
-            "id": "gal_kiki_v3_03",
-            "title": "衛衣袖捲起嘅實戰模式",
-            "image": "/assets/gallery2/kiki_L1_02.webp",
-            "diary": "唔好同考評局客氣，用最快方法拎分先係王道，計時開始！"
-          },
-          "cheatSheetId": "note_quad_delta_01"
-        },
-        {
-          "unlockLevel": 1,
-          "requiredAffection": 25,
-          "gallery": {
-            "id": "gal_kiki_v3_04",
-            "title": "掃街魚蛋極速補給",
-            "image": "/assets/gallery2/kiki_F_02.webp",
-            "diary": "十蚊一串辣魚蛋三分鐘搞掂，補充完體力即刻返去秒殺下十題！"
-          },
-          "cheatSheetId": "note_quad_delta_02"
-        },
-        {
-          "unlockLevel": 1,
-          "requiredAffection": 35,
-          "gallery": {
-            "id": "gal_kiki_v3_05",
-            "title": "三步秒殺 MC 教學",
-            "image": "/assets/gallery2/kiki_L1_03.webp",
-            "diary": "代數太慢啦，直接代入選項數值試一試，兩秒踢走三個錯答案！"
-          },
-          "cheatSheetId": "note_quad_delta_01"
-        },
-        {
-          "unlockLevel": 1,
-          "requiredAffection": 45,
-          "gallery": {
-            "id": "gal_kiki_v3_06",
-            "title": "深夜拉麵加底大作戰",
-            "image": "/assets/gallery2/kiki_F_03.webp",
-            "diary": "用腦過度消耗超快，呢碗叉燒拉麵我幫你叫埋加底，食飽先有氣勢！"
-          },
-          "cheatSheetId": "note_quad_delta_02"
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 55,
-          "gallery": {
-            "id": "gal_kiki_v3_07",
-            "title": "紅藍筆劃出時間分配表",
-            "image": "/assets/gallery2/kiki_L1_04.webp",
-            "diary": "Section A 最多用廿五分鐘，留足火力衝 Section B，節奏唔可以亂。"
-          }
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 65,
-          "gallery": {
-            "id": "gal_kiki_v3_08",
-            "title": "手搖水果茶搖到起泡",
-            "image": "/assets/gallery2/kiki_F_04.webp",
-            "diary": "飲之前要大力搖十下先夠均勻，順便當活動下手腕防計數機抽筋～"
-          }
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 75,
-          "gallery": {
-            "id": "gal_kiki_v3_09",
-            "title": "自修室碼錶計時特訓",
-            "image": "/assets/gallery2/kiki_L1_05.webp",
-            "diary": "今轉目標每條 MC 唔過三十秒，跟實我節奏，唔好喺一題卡死！"
-          }
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 85,
-          "gallery": {
-            "id": "gal_kiki_v3_10",
-            "title": "炸雞配汽水慶功宴",
-            "image": "/assets/gallery2/kiki_F_05.webp",
-            "diary": "今日連中十題零失誤，梗係要叫桶脆皮炸雞慶祝下先對得住自己！"
-          }
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 95,
-          "gallery": {
-            "id": "gal_kiki_v3_11",
-            "title": "草稿紙極簡運算術",
-            "image": "/assets/gallery2/kiki_L1_06.webp",
-            "diary": "草稿紙唔係畫畫用，寫最關鍵兩行公式就夠，省返啲時間檢查仲實際。"
-          }
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 105,
-          "gallery": {
-            "id": "gal_kiki_v3_12",
-            "title": "茶記沙爹牛麵五分鐘清碗",
-            "image": "/assets/gallery2/kiki_F_06.webp",
-            "diary": "效率派連食飯都講節奏，不過好食嘅嘢都要慢慢歎多兩啖啦哈哈。"
-          }
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 115,
-          "gallery": {
-            "id": "gal_kiki_v3_13",
-            "title": "計數機按鍵殘影教學",
-            "image": "/assets/gallery2/kiki_L1_07.webp",
-            "diary": "睇清楚我隻手指點撳 Shift 同 Calc，熟咗之後你會愛上呢種爽感！"
-          }
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 125,
-          "gallery": {
-            "id": "gal_kiki_v3_14",
-            "title": "便利店關東煮湯底研究",
-            "image": "/assets/gallery2/kiki_F_07.webp",
-            "diary": "蘿蔔一定要浸到入味先正，揀晒你最鍾意嘅竹輪同魚豆腐俾你！"
-          }
-        },
-        {
-          "unlockLevel": 2,
-          "requiredAffection": 135,
-          "gallery": {
-            "id": "gal_kiki_v3_15",
-            "title": "考前五分鐘極速掃描",
-            "image": "/assets/gallery2/kiki_L1_08.webp",
-            "diary": "拎出份錯題清單一眼掃晒啲常錯伏位，呢五分鐘隨時幫你執返十分。"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 150,
-          "gallery": {
-            "id": "gal_kiki_v3_16",
-            "title": "冰室紅豆冰撈到滿瀉",
-            "image": "/assets/gallery2/kiki_F_08.webp",
-            "diary": "哎呀啲冰粒跌咗出嚟！快啲拎匙羹救駕，唔好俾佢浸濕份筆記呀！"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 165,
-          "gallery": {
-            "id": "gal_kiki_v3_17",
-            "title": "實戰模擬卷壓哨過關",
-            "image": "/assets/gallery2/kiki_L1_09.webp",
-            "diary": "叮！時間到仲剩四分鐘覆卷，呢個速度已經夠你喺考場橫行啦！"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 180,
-          "gallery": {
-            "id": "gal_kiki_v3_18",
-            "title": "宵夜串燒外賣開箱",
-            "image": "/assets/gallery2/kiki_F_09.webp",
-            "diary": "燒雞翼、燒魷魚加孜然粉，香到隔離枱都望過嚟，快啲趁熱食！"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 195,
-          "gallery": {
-            "id": "gal_kiki_v3_19",
-            "title": "排除法一箭雙鵰示範",
-            "image": "/assets/gallery2/kiki_L1_10.webp",
-            "diary": "望到個正負號已經可以直接刪走 A 同 C，根本唔使由頭計到尾。"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 210,
-          "gallery": {
-            "id": "gal_kiki_v3_20",
-            "title": "街頭煎釀三寶選擇困難",
-            "image": "/assets/gallery2/kiki_F_10.webp",
-            "diary": "青椒、茄子定紅腸？小孩子先做選擇，實戰派梗係每樣嚟兩件！"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 225,
-          "gallery": {
-            "id": "gal_kiki_v3_21",
-            "title": "圖形題直覺秒判技巧",
-            "image": "/assets/gallery2/kiki_L1_11.webp",
-            "diary": "畫個草圖標晒頂點同截距，個答案基本上自己跳出嚟俾你揀。"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 240,
-          "gallery": {
-            "id": "gal_kiki_v3_22",
-            "title": "能量飲品雙罐並排",
-            "image": "/assets/gallery2/kiki_F_11.webp",
-            "diary": "兩罐凍飲排好隊，今日我哋要打破自己嘅最快做卷紀錄！"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 255,
-          "gallery": {
-            "id": "gal_kiki_v3_23",
-            "title": "最後衝刺嘅高效節拍",
-            "image": "/assets/gallery2/kiki_L1_12.webp",
-            "diary": "保持呢個手速同準度，今日份練習提早半個鐘收工都冇問題！"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 270,
-          "gallery": {
-            "id": "gal_kiki_v3_24",
-            "title": "薯片盲測猜口味大賽",
-            "image": "/assets/gallery2/kiki_F_12.webp",
-            "diary": "試食一塊即刻估中係燒烤味定海苔味，我嘅反應速度唔係浪得虛名㗎。"
-          }
-        },
-        {
-          "unlockLevel": 3,
-          "requiredAffection": 285,
-          "gallery": {
-            "id": "gal_kiki_v3_25",
-            "title": "車仔麵九宮格配料表",
-            "image": "/assets/gallery2/kiki_F_13.webp",
-            "diary": "豬皮、蘿蔔、牛腩配油麵加辣汁，點餐好似寫 Program 咁精準！"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 300,
-          "gallery": {
-            "id": "gal_kiki_v3_26",
-            "title": "深夜糖水舖楊枝甘露",
-            "image": "/assets/gallery2/kiki_F_14.webp",
-            "diary": "溫書溫到眼花花，食碗冰涼楊枝甘露即刻醒神晒，仲有得加底西米！"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 320,
-          "gallery": {
-            "id": "gal_kiki_v3_27",
-            "title": "熱狗店大啖咬落去",
-            "image": "/assets/gallery2/kiki_F_15.webp",
-            "diary": "茄汁芥末醬擠成波浪紋，影完相就即刻開動，唔好等佢凍呀！"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 340,
-          "gallery": {
-            "id": "gal_kiki_v3_28",
-            "title": "迷你蛋撻一盒秒清",
-            "image": "/assets/gallery2/kiki_F_16.webp",
-            "diary": "新鮮出爐酥皮蛋撻真係冇得頂，你食兩個我食兩個啱啱好～"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 360,
-          "gallery": {
-            "id": "gal_kiki_v3_29",
-            "title": "夜市鹽酥雞九層塔香氣",
-            "image": "/assets/gallery2/kiki_F_17.webp",
-            "diary": "行過夜市點可以唔買包鹽酥雞？邊行邊食順便當考前減壓散步！"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 380,
-          "gallery": {
-            "id": "gal_kiki_v3_30",
-            "title": "凍阿華田特濃走冰版",
-            "image": "/assets/gallery2/kiki_F_18.webp",
-            "diary": "濃到可以插住支飲管企喺度，飲完保證你計數快過電光火石！"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 400,
-          "gallery": {
-            "id": "gal_kiki_v3_31",
-            "title": "日式飯糰挑戰三秒拆封",
-            "image": "/assets/gallery2/kiki_F_19.webp",
-            "diary": "一拉、二抽、三搞掂！連拆飯糰都零失誤，今日手感好到爆！"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 420,
-          "gallery": {
-            "id": "gal_kiki_v3_32",
-            "title": "凌晨麥樂雞十八件分享",
-            "image": "/assets/gallery2/kiki_F_20.webp",
-            "diary": "甜酸醬定燒烤醬？全部開晒佢！今晩戰績咁靚，食完先講減肥啦！"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 440,
-          "gallery": {
-            "id": "gal_kiki_v3_33",
-            "title": "天台黃昏嘅自由微風",
-            "image": "/assets/gallery2/kiki_L2_01.webp",
-            "diary": "企喺天台望住成個城市亮燈，做完晒啲卷先覺得陣風特別舒服。"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 460,
-          "gallery": {
-            "id": "gal_kiki_v3_34",
-            "title": "衛衣帽拉起嘅俏皮回眸",
-            "image": "/assets/gallery2/kiki_L2_02.webp",
-            "diary": "喂！行快兩步啦，日落得返五分鐘，唔影相就走寶㗎啦！"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 480,
-          "gallery": {
-            "id": "gal_kiki_v3_35",
-            "title": "霓虹街角嘅輕鬆散步",
-            "image": "/assets/gallery2/kiki_L2_03.webp",
-            "diary": "平時成日催你快啲計數，放學後就慢啲行，陪我行多兩個街口啦。"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 500,
-          "gallery": {
-            "id": "gal_kiki_v3_36",
-            "title": "球場邊長椅嘅暢快大笑",
-            "image": "/assets/gallery2/kiki_L2_04.webp",
-            "diary": "你頭先嗰條竟然快過我兩秒解出嚟！掂喎，學姐甘拜下風啦～"
-          }
-        },
-        {
-          "unlockLevel": 4,
-          "requiredAffection": 525,
-          "gallery": {
-            "id": "gal_kiki_v3_37",
-            "title": "夜市燈影下嘅並肩合照",
-            "image": "/assets/gallery2/kiki_L2_05.webp",
-            "diary": "影張相留念啦，見證你由手忙腳亂變到依家嘅 MC 秒殺拍檔！"
-          }
-        },
-        {
-          "unlockLevel": 5,
-          "requiredAffection": 550,
-          "gallery": {
-            "id": "gal_kiki_v3_38",
-            "title": "海濱跑道嘅黃昏剪影",
-            "image": "/assets/gallery2/kiki_L2_06.webp",
-            "diary": "溫書同長跑一樣，唔係一開始衝最勁就贏，識配速先跑得到終點。"
-          }
-        },
-        {
-          "unlockLevel": 5,
-          "requiredAffection": 575,
-          "gallery": {
-            "id": "gal_kiki_v3_39",
-            "title": "深夜巴士上層第一排",
-            "image": "/assets/gallery2/kiki_L2_07.webp",
-            "diary": "坐車頭睇住街燈一盞盞飛過好減壓，聽日再一齊刷爆個最快紀錄！"
-          }
-        },
-        {
-          "unlockLevel": 5,
-          "requiredAffection": 600,
-          "gallery": {
-            "id": "gal_kiki_v3_40",
-            "title": "天台星空下嘅拍檔擊掌",
-            "image": "/assets/gallery2/kiki_L2_08.webp",
-            "diary": "High five！同你拍檔溫書真係好爽，DSE 嗰日我哋一齊輕鬆秒殺佢！"
-          }
-        }
-      ]
+     "unlockLevel": 1,
+     "requiredAffection": 10,
+     "gallery": {
+      "id": "gal_yumi_v3_01",
+      "title": "書房溫習嘅午後",
+      "image": "/assets/gallery2/yumi_L1_01.webp",
+      "diary": "陽光晒落本練習簿度暖笠笠，同你一齊慢慢拆公式其實好治癒呀。"
+     },
+     "cheatSheetId": "note_quad_delta_01"
     },
     {
-      "id": "senpai_night_mina",
-      "number": "04",
-      "name": "Mina",
-      "title": "深夜伴讀型學姐",
-      "status": "coming_soon",
-      "specialty": "番茄鐘靜音伴讀、考前減壓治癒"
+     "unlockLevel": 1,
+     "requiredAffection": 15,
+     "gallery": {
+      "id": "gal_yumi_v3_02",
+      "title": "凌晨三點嘅杯麵陪讀",
+      "image": "/assets/gallery2/yumi_F_01.webp",
+      "diary": "話好溫多半個鐘就瞓，點知兩個人餓到齊齊烚杯麵，仲要加多隻溏心蛋！"
+     },
+     "cheatSheetId": "note_quad_delta_02"
     },
     {
-      "id": "senpai_visual_sora",
-      "number": "05",
-      "name": "Sora",
-      "title": "視覺圖解型學姐",
-      "status": "coming_soon",
-      "specialty": "幾何坐標、拋物線圖像視覺拆解"
+     "unlockLevel": 1,
+     "requiredAffection": 20,
+     "gallery": {
+      "id": "gal_yumi_v3_03",
+      "title": "窗邊紅筆圈重點",
+      "image": "/assets/gallery2/yumi_L1_02.webp",
+      "diary": "幫你用螢光筆標好晒易錯步驟，下次見到二次方程就唔使驚啦～"
+     },
+     "cheatSheetId": "note_quad_delta_01"
     },
     {
-      "id": "senpai_system_rachel",
-      "number": "06",
-      "name": "Rachel",
-      "title": "系統整理型學姐",
-      "status": "coming_soon",
-      "specialty": "Anki 遺忘曲線精準排程、跨課題筆記整合"
+     "unlockLevel": 1,
+     "requiredAffection": 25,
+     "gallery": {
+      "id": "gal_yumi_v3_04",
+      "title": "芝士撈麵誘惑瞬間",
+      "image": "/assets/gallery2/yumi_F_02.webp",
+      "diary": "做數做到個腦當機，唯有靠一碗拉絲芝士撈麵幫我哋即時叉電～"
+     },
+     "cheatSheetId": "note_quad_delta_02"
     },
     {
-      "id": "senpai_hype_tasha",
-      "number": "07",
-      "name": "Tasha",
-      "title": "熱血打氣型學姐",
-      "status": "coming_soon",
-      "specialty": "連擊衝刺激勵、克服棄坑期"
+     "unlockLevel": 1,
+     "requiredAffection": 35,
+     "gallery": {
+      "id": "gal_yumi_v3_05",
+      "title": "圖書館嘅安靜角落",
+      "image": "/assets/gallery2/yumi_L1_03.webp",
+      "diary": "呢個位好靜又夠光，我哋今日就專心搞掂判別式嗰幾條好唔好？"
+     },
+     "cheatSheetId": "note_quad_delta_01"
     },
     {
-      "id": "senpai_mind_vivi",
-      "number": "08",
-      "name": "Vivi",
-      "title": "讀心術神秘型學姐",
-      "status": "coming_soon",
-      "specialty": "拆穿考評局字眼陷阱、Marker's Report 分析"
+     "unlockLevel": 1,
+     "requiredAffection": 45,
+     "gallery": {
+      "id": "gal_yumi_v3_06",
+      "title": "便利店雪糕戰利品",
+      "image": "/assets/gallery2/yumi_F_03.webp",
+      "diary": "特登落樓買咗兩杯限量口味雪糕，答啱呢條 MC 先準你開蓋㗎！"
+     },
+     "cheatSheetId": "note_quad_delta_02"
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 55,
+     "gallery": {
+      "id": "gal_yumi_v3_07",
+      "title": "手寫步驟小抄本",
+      "image": "/assets/gallery2/yumi_L1_04.webp",
+      "diary": "見你成日漏寫負號，特登抄咗張口訣卡夾喺你本筆記第一頁。"
+     }
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 65,
+     "gallery": {
+      "id": "gal_yumi_v3_08",
+      "title": "手搖茶微糖去冰研究",
+      "image": "/assets/gallery2/yumi_F_04.webp",
+      "diary": "落單落到好似做數學題咁精準：三成甜、少冰、加波霸，啱晒你口味？"
+     }
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 75,
+     "gallery": {
+      "id": "gal_yumi_v3_09",
+      "title": "木系枱燈下嘅補底課",
+      "image": "/assets/gallery2/yumi_L1_05.webp",
+      "diary": "唔使同人鬥快㗎，最緊要每一步都真係明，學姐有大把耐性陪你。"
+     }
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 85,
+     "gallery": {
+      "id": "gal_yumi_v3_10",
+      "title": "偷食薯片被斷正",
+      "image": "/assets/gallery2/yumi_F_05.webp",
+      "diary": "噓！自修室唔準食嘢，我哋快啲去走廊偷食兩塊薯片當回血～"
+     }
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 95,
+     "gallery": {
+      "id": "gal_yumi_v3_11",
+      "title": "自修室嘅溫柔督促",
+      "image": "/assets/gallery2/yumi_L1_06.webp",
+      "diary": "做完呢三題就俾你唞五分鐘，加油呀，你今日已經進步咗好多！"
+     }
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 105,
+     "gallery": {
+      "id": "gal_yumi_v3_12",
+      "title": "奶茶珍珠塞飲管事故",
+      "image": "/assets/gallery2/yumi_F_06.webp",
+      "diary": "點解最後三粒珍珠永遠吸唔上嚟㗎？比計判別式仲難搞呀哈哈！"
+     }
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 115,
+     "gallery": {
+      "id": "gal_yumi_v3_13",
+      "title": "筆記本邊嘅笑臉貼紙",
+      "image": "/assets/gallery2/yumi_L1_07.webp",
+      "diary": "答啱晒成版基礎題！忍唔住喺你個得分隔離貼返個星星貼紙獎勵你。"
+     }
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 125,
+     "gallery": {
+      "id": "gal_yumi_v3_14",
+      "title": "茶餐廳凍檸茶特訓",
+      "image": "/assets/gallery2/yumi_F_07.webp",
+      "diary": "篤檸檬都要講角度同力度，順便當幫你重溫一下幾何概念啦～"
+     }
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 135,
+     "gallery": {
+      "id": "gal_yumi_v3_15",
+      "title": "傍晚教室嘅餘暉",
+      "image": "/assets/gallery2/yumi_L1_08.webp",
+      "diary": "天開始黑啦，執埋最後一條錯題我哋就放學，你今日好叻仔。"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 150,
+     "gallery": {
+      "id": "gal_yumi_v3_16",
+      "title": "深夜叮叮點心派對",
+      "image": "/assets/gallery2/yumi_F_08.webp",
+      "diary": "微波爐叮一聲嗰刻最治癒，燒賣魚蛋配 Past Paper 簡直係絕配！"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 165,
+     "gallery": {
+      "id": "gal_yumi_v3_17",
+      "title": "麵包店新鮮菠蘿油",
+      "image": "/assets/gallery2/yumi_F_09.webp",
+      "diary": "行過聞到牛油香忍唔住買咗兩個，趁熱夾塊冰牛油食完再衝刺！"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 180,
+     "gallery": {
+      "id": "gal_yumi_v3_18",
+      "title": "放學後嘅暖橙夕陽",
+      "image": "/assets/gallery2/yumi_L2_01.webp",
+      "diary": "同你並肩行返屋企條路好似越行越短，聽日都繼續一齊溫書好嗎？"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 195,
+     "gallery": {
+      "id": "gal_yumi_v3_19",
+      "title": "格仔餅雙醬大滿足",
+      "image": "/assets/gallery2/yumi_F_10.webp",
+      "diary": "花生醬加煉奶多到瀉出嚟，溫書消耗咁多腦力，呢啲卡路里唔計數！"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 210,
+     "gallery": {
+      "id": "gal_yumi_v3_20",
+      "title": "雨天共撐一把傘",
+      "image": "/assets/gallery2/yumi_L2_02.webp",
+      "diary": "落大雨記得企入啲呀，書包同份數學筆記都唔可以淋濕㗎。"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 225,
+     "gallery": {
+      "id": "gal_yumi_v3_21",
+      "title": "自製溏心蛋失敗作",
+      "image": "/assets/gallery2/yumi_F_11.webp",
+      "diary": "原本想整愛心宵夜俾你，點知變咗全熟滷水蛋…你唔準笑我呀！"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 240,
+     "gallery": {
+      "id": "gal_yumi_v3_22",
+      "title": "Cafe 靠窗嘅雙人座",
+      "image": "/assets/gallery2/yumi_L2_03.webp",
+      "diary": "呢度嘅焦糖布丁超好食，我已經幫你霸定最舒服嗰張梳化位啦。"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 255,
+     "gallery": {
+      "id": "gal_yumi_v3_23",
+      "title": "咖啡廳拉花驚喜",
+      "image": "/assets/gallery2/yumi_F_12.webp",
+      "diary": "店員畫咗隻好可愛嘅貓仔喺杯 Latte 面頭，影低佢俾你睇當加油！"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 270,
+     "gallery": {
+      "id": "gal_yumi_v3_24",
+      "title": "借你聽嘅半邊耳機",
+      "image": "/assets/gallery2/yumi_L2_04.webp",
+      "diary": "溫到攰就閉上眼聽陣純音樂，呢首歌我平時壓力大嗰陣都會聽。"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 285,
+     "gallery": {
+      "id": "gal_yumi_v3_25",
+      "title": "超市掃零食嘅背影",
+      "image": "/assets/gallery2/yumi_F_13.webp",
+      "diary": "買齊一星期份量嘅朱古力同軟糖，以後每做完一課就拆一包。"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 300,
+     "gallery": {
+      "id": "gal_yumi_v3_26",
+      "title": "針織袖口嘅溫柔遞茶",
+      "image": "/assets/gallery2/yumi_L2_05.webp",
+      "diary": "出面吹風有啲涼，飲返杯熱蜜糖柚子茶暖暖手先再睇下一題。"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 320,
+     "gallery": {
+      "id": "gal_yumi_v3_27",
+      "title": "雞蛋仔邊行邊溫書",
+      "image": "/assets/gallery2/yumi_F_14.webp",
+      "diary": "一粒雞蛋仔換一條公式，睇下係你背得快定我食得快～"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 340,
+     "gallery": {
+      "id": "gal_yumi_v3_28",
+      "title": "公園長椅嘅深呼吸",
+      "image": "/assets/gallery2/yumi_L2_06.webp",
+      "diary": "唔好成日困喺書房啦，出嚟睇下樹葉吹下風，個腦會清晰好多㗎。"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 360,
+     "gallery": {
+      "id": "gal_yumi_v3_29",
+      "title": "外賣落錯辣度慘劇",
+      "image": "/assets/gallery2/yumi_F_15.webp",
+      "diary": "點解譚仔小辣今日好似大辣咁？！快啲遞紙巾同凍水俾學姐呀！"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 380,
+     "gallery": {
+      "id": "gal_yumi_v3_30",
+      "title": "書店揀參考書嘅午後",
+      "image": "/assets/gallery2/yumi_L2_07.webp",
+      "diary": "幫你揀咗本最淺白嘅練習冊，行完書店順便去食個下午茶啦～"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 400,
+     "gallery": {
+      "id": "gal_yumi_v3_31",
+      "title": "甜品舖芒果班戟時間",
+      "image": "/assets/gallery2/yumi_F_16.webp",
+      "diary": "今日份模擬卷高分過關，話明請你食芒果班戟，學姐講得出做得到！"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 420,
+     "gallery": {
+      "id": "gal_yumi_v3_32",
+      "title": "夜風中嘅輕聲鼓勵",
+      "image": "/assets/gallery2/yumi_L2_08.webp",
+      "diary": "其實每次見你由唔識變到秒懂，學姐都覺得好有成功感呀。"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 440,
+     "gallery": {
+      "id": "gal_yumi_v3_33",
+      "title": "只俾你睇嘅俏皮眨眼",
+      "image": "/assets/gallery2/yumi_L3_01.webp",
+      "diary": "嘿嘿，今次唔准淨係望住條數，都要望下今日特登襯衫嘅學姐㗎！"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 460,
+     "gallery": {
+      "id": "gal_yumi_v3_34",
+      "title": "托腮等你答啱嘅瞬間",
+      "image": "/assets/gallery2/yumi_L3_02.webp",
+      "diary": "如果你呢條三十秒內全對，學姐就話你知一個我平時唔講嘅小秘密～"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 480,
+     "gallery": {
+      "id": "gal_yumi_v3_35",
+      "title": "暖黃燈下嘅近距離微笑",
+      "image": "/assets/gallery2/yumi_L3_03.webp",
+      "diary": "喂，你塊面做咩紅晒呀？係咪溫書溫到發熱定係見我行得太近？"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 500,
+     "gallery": {
+      "id": "gal_yumi_v3_36",
+      "title": "專屬獎勵嘅輕輕摸頭",
+      "image": "/assets/gallery2/yumi_L3_04.webp",
+      "diary": "連續十題全對真係好誇張！過嚟，學姐破例俾你享受下 VIP 摸頭獎勵。"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 525,
+     "gallery": {
+      "id": "gal_yumi_v3_37",
+      "title": "偷拍你認真溫書嘅角度",
+      "image": "/assets/gallery2/yumi_L3_05.webp",
+      "diary": "平時都係你望我，今次到我影返你專心計數個樣，其實幾型仔喎～"
+     }
+    },
+    {
+     "unlockLevel": 5,
+     "requiredAffection": 550,
+     "gallery": {
+      "id": "gal_yumi_v3_38",
+      "title": "放榜前嘅秘密約定",
+      "image": "/assets/gallery2/yumi_L3_06.webp",
+      "diary": "考完 DSE 嗰日一定要第一個話我知，我哋去食最大份嗰個芭菲慶祝！"
+     }
+    },
+    {
+     "unlockLevel": 5,
+     "requiredAffection": 575,
+     "gallery": {
+      "id": "gal_yumi_v3_39",
+      "title": "深夜窗台嘅心事時間",
+      "image": "/assets/gallery2/yumi_L3_07.webp",
+      "diary": "有你陪住一齊熬夜溫書，原來連最枯燥嘅數學題都可以變得好甜。"
+     }
+    },
+    {
+     "unlockLevel": 5,
+     "requiredAffection": 600,
+     "gallery": {
+      "id": "gal_yumi_v3_40",
+      "title": "屬於我哋嘅滿分紀念",
+      "image": "/assets/gallery2/yumi_L3_08.webp",
+      "diary": "多謝你一直無放棄，呢份努力同呢刻嘅笑容，學姐會記一世㗎。"
+     }
+    },
+    {
+     "requiredAffection": 650,
+     "gallery": {
+      "id": "gal_yumi_L4_01",
+      "title": "運動系學姐嘅放學操練",
+      "image": "/assets/gallery2/yumi_L4_01.webp",
+      "diary": "睇到你咁努力，我都唔可以偷懶呀，一齊加操啦！"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 680,
+     "gallery": {
+      "id": "gal_yumi_L4_02",
+      "title": "體育堂後嘅補水時刻",
+      "image": "/assets/gallery2/yumi_L4_02.webp",
+      "diary": "運動完個人精神晒，你溫書都要記得郁下身體㗎！"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 710,
+     "gallery": {
+      "id": "gal_yumi_L4_03",
+      "title": "朝早跑道嘅晨運約定",
+      "image": "/assets/gallery2/yumi_L4_03.webp",
+      "diary": "今朝早咗十分鐘影低呢張，晨光係唔會等人嘅～"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 740,
+     "gallery": {
+      "id": "gal_yumi_L4_04",
+      "title": "公園拉筋嘅週末",
+      "image": "/assets/gallery2/yumi_L4_04.webp",
+      "diary": "週末唔想溫書？出嚟跑兩圈先，頭腦清醒啲！"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 770,
+     "gallery": {
+      "id": "gal_yumi_L4_05",
+      "title": "體育館嘅扣殺瞬間",
+      "image": "/assets/gallery2/yumi_L4_05.webp",
+      "diary": "睇到你咁努力，我都唔可以偷懶呀，一齊加操啦！"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 800,
+     "gallery": {
+      "id": "gal_yumi_L4_06",
+      "title": "跑道上嘅追逐戰",
+      "image": "/assets/gallery2/yumi_L4_06.webp",
+      "diary": "運動完個人精神晒，你溫書都要記得郁下身體㗎！"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 830,
+     "gallery": {
+      "id": "gal_yumi_L4_07",
+      "title": "拉伸課嘅親身指導",
+      "image": "/assets/gallery2/yumi_L4_07.webp",
+      "diary": "今朝早咗十分鐘影低呢張，晨光係唔會等人嘅～"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 860,
+     "gallery": {
+      "id": "gal_yumi_L4_08",
+      "title": "運動場黃昏嘅衝線",
+      "image": "/assets/gallery2/yumi_L4_08.webp",
+      "diary": "週末唔想溫書？出嚟跑兩圈先，頭腦清醒啲！"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 890,
+     "gallery": {
+      "id": "gal_yumi_L5_01",
+      "title": "沙灘嘅夏日約定",
+      "image": "/assets/gallery2/yumi_L5_01.webp",
+      "diary": "呢個夏天最記得，係同你一齊溫書嘅每一晚。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 940,
+     "gallery": {
+      "id": "gal_yumi_L5_02",
+      "title": "攤喺床看書嘅偷懶下午",
+      "image": "/assets/gallery2/yumi_L5_02.webp",
+      "diary": "偷懶半日充咗電，聽日再同你拼過！"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 990,
+     "gallery": {
+      "id": "gal_yumi_L5_03",
+      "title": "天台 party 嘅醉人夜",
+      "image": "/assets/gallery2/yumi_L5_03.webp",
+      "diary": "考完試我哋就嚟呢度慶祝，講定先！"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1040,
+     "gallery": {
+      "id": "gal_yumi_L5_04",
+      "title": "游水後嘅氹氹轉",
+      "image": "/assets/gallery2/yumi_L5_04.webp",
+      "diary": "游完水個腦都清醒晒，返去繼續戦鬥啦。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1090,
+     "gallery": {
+      "id": "gal_yumi_L5_05",
+      "title": "窗台晨光嘅寧靜時分",
+      "image": "/assets/gallery2/yumi_L5_05.webp",
+      "diary": "晨光照住嘅時候，突然好想同你講聲多謝。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1140,
+     "gallery": {
+      "id": "gal_yumi_L5_06",
+      "title": "夕陽水花嘅最後一舞",
+      "image": "/assets/gallery2/yumi_L5_06.webp",
+      "diary": "夕陽落得一日得一次，你嘅 5** 都一樣，要爭取。"
+     },
+     "cheatSheetId": ""
     }
-  ]
+   ]
+  },
+  {
+   "id": "senpai_strict_chloe",
+   "number": "02",
+   "name": "Chloe",
+   "title": "毒舌學霸型學姐",
+   "status": "active",
+   "themeColor": "#6366F1",
+   "badgeBg": "#E0E7FF",
+   "personality": "高冷傲嬌 5** 狀元，白恤衫配金絲眼鏡，眼神銳利，對粗心大意零容忍。",
+   "specialty": "Section B 難題、捉考評局伏位。適合目標 5* / 5**、需要鞭策的學生。",
+   "catchphrase": "又中考評局個伏？呢分你都送俾佢，真係激死我。",
+   "sprites": {
+    "DEFAULT": "/assets/sprites/chloe_default.webp",
+    "HAPPY_SMILE": "/assets/sprites/chloe_happy.webp",
+    "AMAZED_COMBO": "/assets/sprites/chloe_amazed.webp",
+    "TEASING_TRAP": "/assets/sprites/chloe_teasing.webp",
+    "WORRIED_BREAK": "/assets/sprites/chloe_worried.webp",
+    "ANNOYED_SPAM": "/assets/sprites/chloe_teasing.webp",
+    "ENCOURAGING_VID": "/assets/sprites/chloe_worried.webp",
+    "RELIEVED_SMILE": "/assets/sprites/chloe_happy.webp"
+   },
+   "unlockables": [
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 50,
+     "gallery": {
+      "id": "gal_chloe_01",
+      "title": "自修室深夜備戰",
+      "image": "/assets/gallery/chloe_01.webp",
+      "diary": "唔好以為答啱幾題就夠，我幫你圈晒近十年 Past Paper 最陰濕嘅伏位，睇熟佢。"
+     },
+     "cheatSheetId": "note_quad_delta_01"
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 300,
+     "gallery": {
+      "id": "gal_chloe_02",
+      "title": "維港海旁的除眼鏡時刻",
+      "image": "/assets/gallery/chloe_02.webp",
+      "diary": "難得今日你冇犯低級錯誤，準你陪我喺海旁吹陣風休息十分鐘啦。"
+     },
+     "cheatSheetId": "note_quad_delta_02"
+    },
+    {
+     "unlockLevel": 1,
+     "requiredAffection": 10,
+     "gallery": {
+      "id": "gal_chloe_v3_01",
+      "title": "金絲眼鏡下嘅銳利審卷",
+      "image": "/assets/gallery2/chloe_L1_01.webp",
+      "diary": "呢條 Section B 已經算送分題，再計錯我就罰你重抄公式十次。"
+     },
+     "cheatSheetId": "note_quad_delta_01"
+    },
+    {
+     "unlockLevel": 1,
+     "requiredAffection": 15,
+     "gallery": {
+      "id": "gal_chloe_v3_02",
+      "title": "高冷學霸嘅杯麵反差萌",
+      "image": "/assets/gallery2/chloe_F_01.webp",
+      "diary": "望咩望？狀元半夜溫書都會肚餓㗎嘛！唔準將我食杯麵個樣講出去！"
+     },
+     "cheatSheetId": "note_quad_delta_02"
+    },
+    {
+     "unlockLevel": 1,
+     "requiredAffection": 20,
+     "gallery": {
+      "id": "gal_chloe_v3_03",
+      "title": "紅筆批改嘅零容忍時刻",
+      "image": "/assets/gallery2/chloe_L1_02.webp",
+      "diary": "睇清楚題目個「實數根」字眼先落筆，考評局最鍾意陰你呢啲細節。"
+     },
+     "cheatSheetId": "note_quad_delta_01"
+    },
+    {
+     "unlockLevel": 1,
+     "requiredAffection": 25,
+     "gallery": {
+      "id": "gal_chloe_v3_04",
+      "title": "黑咖啡苦到皺眉瞬間",
+      "image": "/assets/gallery2/chloe_F_02.webp",
+      "diary": "為咗提神沖濃咗一倍…咳，味道剛剛好，我點會嫌苦呀。"
+     },
+     "cheatSheetId": "note_quad_delta_02"
+    },
+    {
+     "unlockLevel": 1,
+     "requiredAffection": 35,
+     "gallery": {
+      "id": "gal_chloe_v3_05",
+      "title": "自修室最嚴格嘅監場",
+      "image": "/assets/gallery2/chloe_L1_03.webp",
+      "diary": "腰骨挺直、計數機放右手邊，由依家開始計時十五分鐘，唔準偷懶。"
+     },
+     "cheatSheetId": "note_quad_delta_01"
+    },
+    {
+     "unlockLevel": 1,
+     "requiredAffection": 45,
+     "gallery": {
+      "id": "gal_chloe_v3_06",
+      "title": "被辣魚蛋嗆到嘅學霸",
+      "image": "/assets/gallery2/chloe_F_03.webp",
+      "diary": "唔好遞水俾我，我完全唔覺得辣…好啦快啲俾支凍豆漿我！"
+     },
+     "cheatSheetId": "note_quad_delta_02"
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 55,
+     "gallery": {
+      "id": "gal_chloe_v3_07",
+      "title": "十年 Past Paper 精讀筆記",
+      "image": "/assets/gallery2/chloe_L1_04.webp",
+      "diary": "我幫你歸納好近十年伏位分佈圖，睇唔明就即刻舉手問，咪自己亂估。"
+     }
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 65,
+     "gallery": {
+      "id": "gal_chloe_v3_08",
+      "title": "偷食朱古力補腦現場",
+      "image": "/assets/gallery2/chloe_F_04.webp",
+      "diary": "根據腦科學研究，70% 黑朱古力有助記憶，我純粹係科學補給咋。"
+     }
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 75,
+     "gallery": {
+      "id": "gal_chloe_v3_09",
+      "title": "黑板前嘅推導示範",
+      "image": "/assets/gallery2/chloe_L1_05.webp",
+      "diary": "跟住我呢三行步驟做，少一步都唔得，邏輯嚴密先可以穩拎 5**。"
+     }
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 85,
+     "gallery": {
+      "id": "gal_chloe_v3_10",
+      "title": "點錯珍珠奶茶全糖事故",
+      "image": "/assets/gallery2/chloe_F_05.webp",
+      "diary": "明明講咗走甜點解變咗全糖？！…算啦，當你答啱題嘅額外糖分。"
+     }
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 95,
+     "gallery": {
+      "id": "gal_chloe_v3_11",
+      "title": "白恤衫嘅冷靜壓場感",
+      "image": "/assets/gallery2/chloe_L1_06.webp",
+      "diary": "慌咩呀？見到長題目拆做兩段睇就得，跟我呼吸節奏再讀一次題幹。"
+     }
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 105,
+     "gallery": {
+      "id": "gal_chloe_v3_12",
+      "title": "夾公仔竟然唔輸蝕",
+      "image": "/assets/gallery2/chloe_F_06.webp",
+      "diary": "計算好拋物線同重心位置，夾隻公仔對我嚟講只係基礎力學應用。"
+     }
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 115,
+     "gallery": {
+      "id": "gal_chloe_v3_13",
+      "title": "計時器旁嘅精準校對",
+      "image": "/assets/gallery2/chloe_L1_07.webp",
+      "diary": "時間控制啱啱好，不過最後約簡可以再快三秒，下次目標零失誤。"
+     }
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 125,
+     "gallery": {
+      "id": "gal_chloe_v3_14",
+      "title": "便利店飯糰嘅優雅食相",
+      "image": "/assets/gallery2/chloe_F_07.webp",
+      "diary": "拆紫菜包裝紙都要講求順序，好似做數學題咁，撕爛咗就唔專業啦。"
+     }
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 135,
+     "gallery": {
+      "id": "gal_chloe_v3_15",
+      "title": "深夜書桌嘅最後覆盤",
+      "image": "/assets/gallery2/chloe_L1_08.webp",
+      "diary": "今日錯嗰兩題已經幫你標記好，瞓前默唸一次解法先準收隊。"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 150,
+     "gallery": {
+      "id": "gal_chloe_v3_16",
+      "title": "麥當勞深夜薯條交易",
+      "image": "/assets/gallery2/chloe_F_08.webp",
+      "diary": "講明先，答啱呢五題 MC 先分三條薯條俾你，冇得講價。"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 165,
+     "gallery": {
+      "id": "gal_chloe_v3_17",
+      "title": "熱湯雲吞麵吹極唔涼",
+      "image": "/assets/gallery2/chloe_F_09.webp",
+      "diary": "點解呢碗麵散熱咁慢㗎？…喂，唔準笑我怕燙呀！"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 180,
+     "gallery": {
+      "id": "gal_chloe_v3_18",
+      "title": "除低眼鏡嘅短暫放鬆",
+      "image": "/assets/gallery2/chloe_L2_01.webp",
+      "diary": "幫你睇咗成晚數，對眼都攰啦。趁呢十分鐘唔講數學，陪我靜一陣。"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 195,
+     "gallery": {
+      "id": "gal_chloe_v3_19",
+      "title": "茶記西多士罪惡感爆發",
+      "image": "/assets/gallery2/chloe_F_10.webp",
+      "diary": "牛油加糖漿的確超標，但今日幫你改咗三份卷，消耗絕對夠數。"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 210,
+     "gallery": {
+      "id": "gal_chloe_v3_20",
+      "title": "維港海風吹亂長髮",
+      "image": "/assets/gallery2/chloe_L2_02.webp",
+      "diary": "海旁啲風幾舒服…難得今日份卷冇犯低級錯，破例陪你行多半個鐘。"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 225,
+     "gallery": {
+      "id": "gal_chloe_v3_21",
+      "title": "雪糕融晒滴落手指",
+      "image": "/assets/gallery2/chloe_F_11.webp",
+      "diary": "失策！呢隻甜筒溶化速度比預期快兩成，快啲拎張紙巾過嚟！"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 240,
+     "gallery": {
+      "id": "gal_chloe_v3_22",
+      "title": "天橋夜景下嘅傲嬌稱讚",
+      "image": "/assets/gallery2/chloe_L2_03.webp",
+      "diary": "唔係讚你呀，只係你今次解題速度勉強達到我嘅最低標準啫。"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 255,
+     "gallery": {
+      "id": "gal_chloe_v3_23",
+      "title": "掃街碗仔翅認真品評",
+      "image": "/assets/gallery2/chloe_F_12.webp",
+      "diary": "落多兩滴浙醋同胡椒粉先係正統食法，你學住啦。"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 270,
+     "gallery": {
+      "id": "gal_chloe_v3_24",
+      "title": "圖書館外嘅黃昏獨處",
+      "image": "/assets/gallery2/chloe_L2_04.webp",
+      "diary": "啲人走晒啦。今日你表現其實幾好…喂，聽到就夠，唔使特登再問一次。"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 285,
+     "gallery": {
+      "id": "gal_chloe_v3_25",
+      "title": "自動販賣機卡罐危機",
+      "image": "/assets/gallery2/chloe_F_13.webp",
+      "diary": "竟然連部機都同我作對？等我計算下最適合嘅拍打位置。"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 300,
+     "gallery": {
+      "id": "gal_chloe_v3_26",
+      "title": "遞上暖罐裝咖啡嘅距離",
+      "image": "/assets/gallery2/chloe_L2_05.webp",
+      "diary": "見你隻手凍冰冰先順手買多罐咋，咪諗多，快啲飲完返去溫書。"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 320,
+     "gallery": {
+      "id": "gal_chloe_v3_27",
+      "title": "宵夜點心紙畫滿剔號",
+      "image": "/assets/gallery2/chloe_F_14.webp",
+      "diary": "難得考完 Mock，蝦餃燒賣鳳爪全部剔晒，今日准你陪我破戒一次。"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 340,
+     "gallery": {
+      "id": "gal_chloe_v3_28",
+      "title": "雨後咖啡店嘅私密補課",
+      "image": "/assets/gallery2/chloe_L2_06.webp",
+      "diary": "出面落雨唔方便走，既然都坐低咗，我就順便講埋下課重點啦。"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 360,
+     "gallery": {
+      "id": "gal_chloe_v3_29",
+      "title": "凍檸茶少甜變走冰驚魂",
+      "image": "/assets/gallery2/chloe_F_15.webp",
+      "diary": "侍應肯定聽錯單…算，唔好浪費時間，飲完返去繼續操卷。"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 380,
+     "gallery": {
+      "id": "gal_chloe_v3_30",
+      "title": "書頁間嘅手寫便條",
+      "image": "/assets/gallery2/chloe_L2_07.webp",
+      "diary": "『唔好熬太夜，聽朝再操』…呢張紙我隨手寫㗎咋，唔準收藏！"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 400,
+     "gallery": {
+      "id": "gal_chloe_v3_31",
+      "title": "芝士撻出爐嘅真香警告",
+      "image": "/assets/gallery2/chloe_F_16.webp",
+      "diary": "我平時唔好甜食㗎…但呢個半熟芝士撻的確有 5** 級數。"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 420,
+     "gallery": {
+      "id": "gal_chloe_v3_32",
+      "title": "月光下嘅罕見微笑",
+      "image": "/assets/gallery2/chloe_L2_08.webp",
+      "diary": "睇見你由最初驚數學變到依家夠膽挑戰難題，老實講…我有少少開心。"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 440,
+     "gallery": {
+      "id": "gal_chloe_v3_33",
+      "title": "推一推眼鏡嘅挑釁眼神",
+      "image": "/assets/gallery2/chloe_L3_01.webp",
+      "diary": "竟然連我出嘅終極陷阱都識避？哼，開始有啲似我徒弟嘅樣啦。"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 460,
+     "gallery": {
+      "id": "gal_chloe_v3_34",
+      "title": "靠近耳邊揭穿伏位",
+      "image": "/assets/gallery2/chloe_L3_02.webp",
+      "diary": "仲唔知邊度計錯？過嚟啲我指俾你睇——做咩僵硬晒呀？"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 480,
+     "gallery": {
+      "id": "gal_chloe_v3_35",
+      "title": "傲嬌學霸嘅破例撒嬌",
+      "image": "/assets/gallery2/chloe_L3_03.webp",
+      "diary": "成日淨係識溫書唔識陪我行街，你係咪想俾我扣晒啲好感度呀？"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 500,
+     "gallery": {
+      "id": "gal_chloe_v3_36",
+      "title": "深夜私房嘅俏皮反差",
+      "image": "/assets/gallery2/chloe_L3_04.webp",
+      "diary": "淨係得我哋兩個人先俾你見我呢一面㗎，聽日返去我會照樣嚴格！"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 525,
+     "gallery": {
+      "id": "gal_chloe_v3_37",
+      "title": "扯住你衣袖唔準走",
+      "image": "/assets/gallery2/chloe_L3_05.webp",
+      "diary": "仲有五分鐘先夠鐘，急咩返去啫？陪我睇埋呢場日落先準走。"
+     }
+    },
+    {
+     "unlockLevel": 5,
+     "requiredAffection": 550,
+     "gallery": {
+      "id": "gal_chloe_v3_38",
+      "title": "專屬 5** 狀元嘅偏心",
+      "image": "/assets/gallery2/chloe_L3_06.webp",
+      "diary": "全級咁多人想我幫手補習我都推晒，唯獨肯花時間喺你身上，你話點解？"
+     }
+    },
+    {
+     "unlockLevel": 5,
+     "requiredAffection": 575,
+     "gallery": {
+      "id": "gal_chloe_v3_39",
+      "title": "唇角微揚嘅勝負宣言",
+      "image": "/assets/gallery2/chloe_L3_07.webp",
+      "diary": "如果下份模擬卷你拎到滿分，我就答應你一個唔過分嘅要求，敢唔敢賭？"
+     }
+    },
+    {
+     "unlockLevel": 5,
+     "requiredAffection": 600,
+     "gallery": {
+      "id": "gal_chloe_v3_40",
+      "title": "海旁夜色下嘅真心話",
+      "image": "/assets/gallery2/chloe_L3_08.webp",
+      "diary": "以前我覺得溫書係一個人嘅事，但有你喺隔離嘈下鬧下，原來都幾唔錯。"
+     }
+    },
+    {
+     "requiredAffection": 650,
+     "gallery": {
+      "id": "gal_chloe_L4_01",
+      "title": "運動系學姐嘅放學操練",
+      "image": "/assets/gallery2/chloe_L4_01.webp",
+      "diary": "睇到你咁努力，我都唔可以偷懶呀，一齊加操啦！"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 680,
+     "gallery": {
+      "id": "gal_chloe_L4_02",
+      "title": "體育堂後嘅補水時刻",
+      "image": "/assets/gallery2/chloe_L4_02.webp",
+      "diary": "運動完個人精神晒，你溫書都要記得郁下身體㗎！"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 710,
+     "gallery": {
+      "id": "gal_chloe_L4_03",
+      "title": "朝早跑道嘅晨運約定",
+      "image": "/assets/gallery2/chloe_L4_03.webp",
+      "diary": "今朝早咗十分鐘影低呢張，晨光係唔會等人嘅～"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 740,
+     "gallery": {
+      "id": "gal_chloe_L4_04",
+      "title": "公園拉筋嘅週末",
+      "image": "/assets/gallery2/chloe_L4_04.webp",
+      "diary": "週末唔想溫書？出嚟跑兩圈先，頭腦清醒啲！"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 770,
+     "gallery": {
+      "id": "gal_chloe_L4_05",
+      "title": "體育館嘅扣殺瞬間",
+      "image": "/assets/gallery2/chloe_L4_05.webp",
+      "diary": "睇到你咁努力，我都唔可以偷懶呀，一齊加操啦！"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 800,
+     "gallery": {
+      "id": "gal_chloe_L4_06",
+      "title": "跑道上嘅追逐戰",
+      "image": "/assets/gallery2/chloe_L4_06.webp",
+      "diary": "運動完個人精神晒，你溫書都要記得郁下身體㗎！"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 830,
+     "gallery": {
+      "id": "gal_chloe_L4_07",
+      "title": "拉伸課嘅親身指導",
+      "image": "/assets/gallery2/chloe_L4_07.webp",
+      "diary": "今朝早咗十分鐘影低呢張，晨光係唔會等人嘅～"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 860,
+     "gallery": {
+      "id": "gal_chloe_L4_08",
+      "title": "運動場黃昏嘅衝線",
+      "image": "/assets/gallery2/chloe_L4_08.webp",
+      "diary": "週末唔想溫書？出嚟跑兩圈先，頭腦清醒啲！"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 890,
+     "gallery": {
+      "id": "gal_chloe_L5_01",
+      "title": "沙灘嘅夏日約定",
+      "image": "/assets/gallery2/chloe_L5_01.webp",
+      "diary": "呢個夏天最記得，係同你一齊溫書嘅每一晚。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 940,
+     "gallery": {
+      "id": "gal_chloe_L5_02",
+      "title": "攤喺床看書嘅偷懶下午",
+      "image": "/assets/gallery2/chloe_L5_02.webp",
+      "diary": "偷懶半日充咗電，聽日再同你拼過！"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 990,
+     "gallery": {
+      "id": "gal_chloe_L5_03",
+      "title": "天台 party 嘅醉人夜",
+      "image": "/assets/gallery2/chloe_L5_03.webp",
+      "diary": "考完試我哋就嚟呢度慶祝，講定先！"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1040,
+     "gallery": {
+      "id": "gal_chloe_L5_04",
+      "title": "游水後嘅氹氹轉",
+      "image": "/assets/gallery2/chloe_L5_04.webp",
+      "diary": "游完水個腦都清醒晒，返去繼續戦鬥啦。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1090,
+     "gallery": {
+      "id": "gal_chloe_L5_05",
+      "title": "窗台晨光嘅寧靜時分",
+      "image": "/assets/gallery2/chloe_L5_05.webp",
+      "diary": "晨光照住嘅時候，突然好想同你講聲多謝。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1140,
+     "gallery": {
+      "id": "gal_chloe_L5_06",
+      "title": "夕陽水花嘅最後一舞",
+      "image": "/assets/gallery2/chloe_L5_06.webp",
+      "diary": "夕陽落得一日得一次，你嘅 5** 都一樣，要爭取。"
+     },
+     "cheatSheetId": ""
+    }
+   ]
+  },
+  {
+   "id": "senpai_speed_kiki",
+   "number": "03",
+   "name": "Kiki",
+   "title": "實戰秒殺型學姐",
+   "status": "active",
+   "themeColor": "#10B981",
+   "badgeBg": "#D1FAE5",
+   "personality": "爽朗效率派，綠色連帽衛衣，最憎死計爛計。",
+   "specialty": "MC 秒殺技巧、計數機 Program、時間分配。適合臨急抱佛腳或做卷唔夠時間的學生。",
+   "catchphrase": "呢條仲列式？撳三下計數機十秒搞掂啦！",
+   "sprites": {
+    "DEFAULT": "/assets/sprites/kiki_default.webp",
+    "HAPPY_SMILE": "/assets/sprites/kiki_happy.webp",
+    "AMAZED_COMBO": "/assets/sprites/kiki_amazed.webp",
+    "TEASING_TRAP": "/assets/sprites/kiki_teasing.webp",
+    "WORRIED_BREAK": "/assets/sprites/kiki_worried.webp",
+    "ANNOYED_SPAM": "/assets/sprites/kiki_teasing.webp",
+    "ENCOURAGING_VID": "/assets/sprites/kiki_worried.webp",
+    "RELIEVED_SMILE": "/assets/sprites/kiki_happy.webp"
+   },
+   "unlockables": [
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 50,
+     "gallery": {
+      "id": "gal_kiki_01",
+      "title": "便利店深夜凍飲補給",
+      "image": "/assets/gallery/kiki_01.webp",
+      "diary": "做 MC 講求節奏同爆發力！飲啖凍汽水醒一醒神，下局目標全部 15 秒內秒殺！"
+     },
+     "cheatSheetId": "note_quad_delta_01"
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 300,
+     "gallery": {
+      "id": "gal_kiki_02",
+      "title": "天台黃昏的城市散步",
+      "image": "/assets/gallery/kiki_02.webp",
+      "diary": "你最近做題速度快咗好多，上嚟天台吹下風、睇下個城市，當係獎勵自己啦。"
+     },
+     "cheatSheetId": "note_quad_delta_02"
+    },
+    {
+     "unlockLevel": 1,
+     "requiredAffection": 10,
+     "gallery": {
+      "id": "gal_kiki_v3_01",
+      "title": "計數機 Program 極速調校",
+      "image": "/assets/gallery2/kiki_L1_01.webp",
+      "diary": "入好呢條二次方程 Program，以後見到根嘅問題撳三個掣十秒搞掂！"
+     },
+     "cheatSheetId": "note_quad_delta_01"
+    },
+    {
+     "unlockLevel": 1,
+     "requiredAffection": 15,
+     "gallery": {
+      "id": "gal_kiki_v3_02",
+      "title": "便利店零點汽水乾杯",
+      "image": "/assets/gallery2/kiki_F_01.webp",
+      "diary": "操完一套 MC 一定要開罐冰凍汽水，聽下嗰聲「啪」幾爽！"
+     },
+     "cheatSheetId": "note_quad_delta_02"
+    },
+    {
+     "unlockLevel": 1,
+     "requiredAffection": 20,
+     "gallery": {
+      "id": "gal_kiki_v3_03",
+      "title": "衛衣袖捲起嘅實戰模式",
+      "image": "/assets/gallery2/kiki_L1_02.webp",
+      "diary": "唔好同考評局客氣，用最快方法拎分先係王道，計時開始！"
+     },
+     "cheatSheetId": "note_quad_delta_01"
+    },
+    {
+     "unlockLevel": 1,
+     "requiredAffection": 25,
+     "gallery": {
+      "id": "gal_kiki_v3_04",
+      "title": "掃街魚蛋極速補給",
+      "image": "/assets/gallery2/kiki_F_02.webp",
+      "diary": "十蚊一串辣魚蛋三分鐘搞掂，補充完體力即刻返去秒殺下十題！"
+     },
+     "cheatSheetId": "note_quad_delta_02"
+    },
+    {
+     "unlockLevel": 1,
+     "requiredAffection": 35,
+     "gallery": {
+      "id": "gal_kiki_v3_05",
+      "title": "三步秒殺 MC 教學",
+      "image": "/assets/gallery2/kiki_L1_03.webp",
+      "diary": "代數太慢啦，直接代入選項數值試一試，兩秒踢走三個錯答案！"
+     },
+     "cheatSheetId": "note_quad_delta_01"
+    },
+    {
+     "unlockLevel": 1,
+     "requiredAffection": 45,
+     "gallery": {
+      "id": "gal_kiki_v3_06",
+      "title": "深夜拉麵加底大作戰",
+      "image": "/assets/gallery2/kiki_F_03.webp",
+      "diary": "用腦過度消耗超快，呢碗叉燒拉麵我幫你叫埋加底，食飽先有氣勢！"
+     },
+     "cheatSheetId": "note_quad_delta_02"
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 55,
+     "gallery": {
+      "id": "gal_kiki_v3_07",
+      "title": "紅藍筆劃出時間分配表",
+      "image": "/assets/gallery2/kiki_L1_04.webp",
+      "diary": "Section A 最多用廿五分鐘，留足火力衝 Section B，節奏唔可以亂。"
+     }
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 65,
+     "gallery": {
+      "id": "gal_kiki_v3_08",
+      "title": "手搖水果茶搖到起泡",
+      "image": "/assets/gallery2/kiki_F_04.webp",
+      "diary": "飲之前要大力搖十下先夠均勻，順便當活動下手腕防計數機抽筋～"
+     }
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 75,
+     "gallery": {
+      "id": "gal_kiki_v3_09",
+      "title": "自修室碼錶計時特訓",
+      "image": "/assets/gallery2/kiki_L1_05.webp",
+      "diary": "今轉目標每條 MC 唔過三十秒，跟實我節奏，唔好喺一題卡死！"
+     }
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 85,
+     "gallery": {
+      "id": "gal_kiki_v3_10",
+      "title": "炸雞配汽水慶功宴",
+      "image": "/assets/gallery2/kiki_F_05.webp",
+      "diary": "今日連中十題零失誤，梗係要叫桶脆皮炸雞慶祝下先對得住自己！"
+     }
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 95,
+     "gallery": {
+      "id": "gal_kiki_v3_11",
+      "title": "草稿紙極簡運算術",
+      "image": "/assets/gallery2/kiki_L1_06.webp",
+      "diary": "草稿紙唔係畫畫用，寫最關鍵兩行公式就夠，省返啲時間檢查仲實際。"
+     }
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 105,
+     "gallery": {
+      "id": "gal_kiki_v3_12",
+      "title": "茶記沙爹牛麵五分鐘清碗",
+      "image": "/assets/gallery2/kiki_F_06.webp",
+      "diary": "效率派連食飯都講節奏，不過好食嘅嘢都要慢慢歎多兩啖啦哈哈。"
+     }
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 115,
+     "gallery": {
+      "id": "gal_kiki_v3_13",
+      "title": "計數機按鍵殘影教學",
+      "image": "/assets/gallery2/kiki_L1_07.webp",
+      "diary": "睇清楚我隻手指點撳 Shift 同 Calc，熟咗之後你會愛上呢種爽感！"
+     }
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 125,
+     "gallery": {
+      "id": "gal_kiki_v3_14",
+      "title": "便利店關東煮湯底研究",
+      "image": "/assets/gallery2/kiki_F_07.webp",
+      "diary": "蘿蔔一定要浸到入味先正，揀晒你最鍾意嘅竹輪同魚豆腐俾你！"
+     }
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 135,
+     "gallery": {
+      "id": "gal_kiki_v3_15",
+      "title": "考前五分鐘極速掃描",
+      "image": "/assets/gallery2/kiki_L1_08.webp",
+      "diary": "拎出份錯題清單一眼掃晒啲常錯伏位，呢五分鐘隨時幫你執返十分。"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 150,
+     "gallery": {
+      "id": "gal_kiki_v3_16",
+      "title": "冰室紅豆冰撈到滿瀉",
+      "image": "/assets/gallery2/kiki_F_08.webp",
+      "diary": "哎呀啲冰粒跌咗出嚟！快啲拎匙羹救駕，唔好俾佢浸濕份筆記呀！"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 165,
+     "gallery": {
+      "id": "gal_kiki_v3_17",
+      "title": "實戰模擬卷壓哨過關",
+      "image": "/assets/gallery2/kiki_L1_09.webp",
+      "diary": "叮！時間到仲剩四分鐘覆卷，呢個速度已經夠你喺考場橫行啦！"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 180,
+     "gallery": {
+      "id": "gal_kiki_v3_18",
+      "title": "宵夜串燒外賣開箱",
+      "image": "/assets/gallery2/kiki_F_09.webp",
+      "diary": "燒雞翼、燒魷魚加孜然粉，香到隔離枱都望過嚟，快啲趁熱食！"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 195,
+     "gallery": {
+      "id": "gal_kiki_v3_19",
+      "title": "排除法一箭雙鵰示範",
+      "image": "/assets/gallery2/kiki_L1_10.webp",
+      "diary": "望到個正負號已經可以直接刪走 A 同 C，根本唔使由頭計到尾。"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 210,
+     "gallery": {
+      "id": "gal_kiki_v3_20",
+      "title": "街頭煎釀三寶選擇困難",
+      "image": "/assets/gallery2/kiki_F_10.webp",
+      "diary": "青椒、茄子定紅腸？小孩子先做選擇，實戰派梗係每樣嚟兩件！"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 225,
+     "gallery": {
+      "id": "gal_kiki_v3_21",
+      "title": "圖形題直覺秒判技巧",
+      "image": "/assets/gallery2/kiki_L1_11.webp",
+      "diary": "畫個草圖標晒頂點同截距，個答案基本上自己跳出嚟俾你揀。"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 240,
+     "gallery": {
+      "id": "gal_kiki_v3_22",
+      "title": "能量飲品雙罐並排",
+      "image": "/assets/gallery2/kiki_F_11.webp",
+      "diary": "兩罐凍飲排好隊，今日我哋要打破自己嘅最快做卷紀錄！"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 255,
+     "gallery": {
+      "id": "gal_kiki_v3_23",
+      "title": "最後衝刺嘅高效節拍",
+      "image": "/assets/gallery2/kiki_L1_12.webp",
+      "diary": "保持呢個手速同準度，今日份練習提早半個鐘收工都冇問題！"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 270,
+     "gallery": {
+      "id": "gal_kiki_v3_24",
+      "title": "薯片盲測猜口味大賽",
+      "image": "/assets/gallery2/kiki_F_12.webp",
+      "diary": "試食一塊即刻估中係燒烤味定海苔味，我嘅反應速度唔係浪得虛名㗎。"
+     }
+    },
+    {
+     "unlockLevel": 3,
+     "requiredAffection": 285,
+     "gallery": {
+      "id": "gal_kiki_v3_25",
+      "title": "車仔麵九宮格配料表",
+      "image": "/assets/gallery2/kiki_F_13.webp",
+      "diary": "豬皮、蘿蔔、牛腩配油麵加辣汁，點餐好似寫 Program 咁精準！"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 300,
+     "gallery": {
+      "id": "gal_kiki_v3_26",
+      "title": "深夜糖水舖楊枝甘露",
+      "image": "/assets/gallery2/kiki_F_14.webp",
+      "diary": "溫書溫到眼花花，食碗冰涼楊枝甘露即刻醒神晒，仲有得加底西米！"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 320,
+     "gallery": {
+      "id": "gal_kiki_v3_27",
+      "title": "熱狗店大啖咬落去",
+      "image": "/assets/gallery2/kiki_F_15.webp",
+      "diary": "茄汁芥末醬擠成波浪紋，影完相就即刻開動，唔好等佢凍呀！"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 340,
+     "gallery": {
+      "id": "gal_kiki_v3_28",
+      "title": "迷你蛋撻一盒秒清",
+      "image": "/assets/gallery2/kiki_F_16.webp",
+      "diary": "新鮮出爐酥皮蛋撻真係冇得頂，你食兩個我食兩個啱啱好～"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 360,
+     "gallery": {
+      "id": "gal_kiki_v3_29",
+      "title": "夜市鹽酥雞九層塔香氣",
+      "image": "/assets/gallery2/kiki_F_17.webp",
+      "diary": "行過夜市點可以唔買包鹽酥雞？邊行邊食順便當考前減壓散步！"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 380,
+     "gallery": {
+      "id": "gal_kiki_v3_30",
+      "title": "凍阿華田特濃走冰版",
+      "image": "/assets/gallery2/kiki_F_18.webp",
+      "diary": "濃到可以插住支飲管企喺度，飲完保證你計數快過電光火石！"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 400,
+     "gallery": {
+      "id": "gal_kiki_v3_31",
+      "title": "日式飯糰挑戰三秒拆封",
+      "image": "/assets/gallery2/kiki_F_19.webp",
+      "diary": "一拉、二抽、三搞掂！連拆飯糰都零失誤，今日手感好到爆！"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 420,
+     "gallery": {
+      "id": "gal_kiki_v3_32",
+      "title": "凌晨麥樂雞十八件分享",
+      "image": "/assets/gallery2/kiki_F_20.webp",
+      "diary": "甜酸醬定燒烤醬？全部開晒佢！今晩戰績咁靚，食完先講減肥啦！"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 440,
+     "gallery": {
+      "id": "gal_kiki_v3_33",
+      "title": "天台黃昏嘅自由微風",
+      "image": "/assets/gallery2/kiki_L2_01.webp",
+      "diary": "企喺天台望住成個城市亮燈，做完晒啲卷先覺得陣風特別舒服。"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 460,
+     "gallery": {
+      "id": "gal_kiki_v3_34",
+      "title": "衛衣帽拉起嘅俏皮回眸",
+      "image": "/assets/gallery2/kiki_L2_02.webp",
+      "diary": "喂！行快兩步啦，日落得返五分鐘，唔影相就走寶㗎啦！"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 480,
+     "gallery": {
+      "id": "gal_kiki_v3_35",
+      "title": "霓虹街角嘅輕鬆散步",
+      "image": "/assets/gallery2/kiki_L2_03.webp",
+      "diary": "平時成日催你快啲計數，放學後就慢啲行，陪我行多兩個街口啦。"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 500,
+     "gallery": {
+      "id": "gal_kiki_v3_36",
+      "title": "球場邊長椅嘅暢快大笑",
+      "image": "/assets/gallery2/kiki_L2_04.webp",
+      "diary": "你頭先嗰條竟然快過我兩秒解出嚟！掂喎，學姐甘拜下風啦～"
+     }
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 525,
+     "gallery": {
+      "id": "gal_kiki_v3_37",
+      "title": "夜市燈影下嘅並肩合照",
+      "image": "/assets/gallery2/kiki_L2_05.webp",
+      "diary": "影張相留念啦，見證你由手忙腳亂變到依家嘅 MC 秒殺拍檔！"
+     }
+    },
+    {
+     "unlockLevel": 5,
+     "requiredAffection": 550,
+     "gallery": {
+      "id": "gal_kiki_v3_38",
+      "title": "海濱跑道嘅黃昏剪影",
+      "image": "/assets/gallery2/kiki_L2_06.webp",
+      "diary": "溫書同長跑一樣，唔係一開始衝最勁就贏，識配速先跑得到終點。"
+     }
+    },
+    {
+     "unlockLevel": 5,
+     "requiredAffection": 575,
+     "gallery": {
+      "id": "gal_kiki_v3_39",
+      "title": "深夜巴士上層第一排",
+      "image": "/assets/gallery2/kiki_L2_07.webp",
+      "diary": "坐車頭睇住街燈一盞盞飛過好減壓，聽日再一齊刷爆個最快紀錄！"
+     }
+    },
+    {
+     "unlockLevel": 5,
+     "requiredAffection": 600,
+     "gallery": {
+      "id": "gal_kiki_v3_40",
+      "title": "天台星空下嘅拍檔擊掌",
+      "image": "/assets/gallery2/kiki_L2_08.webp",
+      "diary": "High five！同你拍檔溫書真係好爽，DSE 嗰日我哋一齊輕鬆秒殺佢！"
+     }
+    },
+    {
+     "requiredAffection": 650,
+     "gallery": {
+      "id": "gal_kiki_L4_01",
+      "title": "運動系學姐嘅放學操練",
+      "image": "/assets/gallery2/kiki_L4_01.webp",
+      "diary": "睇到你咁努力，我都唔可以偷懶呀，一齊加操啦！"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 680,
+     "gallery": {
+      "id": "gal_kiki_L4_02",
+      "title": "體育堂後嘅補水時刻",
+      "image": "/assets/gallery2/kiki_L4_02.webp",
+      "diary": "運動完個人精神晒，你溫書都要記得郁下身體㗎！"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 710,
+     "gallery": {
+      "id": "gal_kiki_L4_03",
+      "title": "朝早跑道嘅晨運約定",
+      "image": "/assets/gallery2/kiki_L4_03.webp",
+      "diary": "今朝早咗十分鐘影低呢張，晨光係唔會等人嘅～"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 740,
+     "gallery": {
+      "id": "gal_kiki_L4_04",
+      "title": "公園拉筋嘅週末",
+      "image": "/assets/gallery2/kiki_L4_04.webp",
+      "diary": "週末唔想溫書？出嚟跑兩圈先，頭腦清醒啲！"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 770,
+     "gallery": {
+      "id": "gal_kiki_L4_05",
+      "title": "體育館嘅扣殺瞬間",
+      "image": "/assets/gallery2/kiki_L4_05.webp",
+      "diary": "睇到你咁努力，我都唔可以偷懶呀，一齊加操啦！"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 800,
+     "gallery": {
+      "id": "gal_kiki_L4_06",
+      "title": "跑道上嘅追逐戰",
+      "image": "/assets/gallery2/kiki_L4_06.webp",
+      "diary": "運動完個人精神晒，你溫書都要記得郁下身體㗎！"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 830,
+     "gallery": {
+      "id": "gal_kiki_L4_07",
+      "title": "拉伸課嘅親身指導",
+      "image": "/assets/gallery2/kiki_L4_07.webp",
+      "diary": "今朝早咗十分鐘影低呢張，晨光係唔會等人嘅～"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 860,
+     "gallery": {
+      "id": "gal_kiki_L4_08",
+      "title": "運動場黃昏嘅衝線",
+      "image": "/assets/gallery2/kiki_L4_08.webp",
+      "diary": "週末唔想溫書？出嚟跑兩圈先，頭腦清醒啲！"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 890,
+     "gallery": {
+      "id": "gal_kiki_L5_01",
+      "title": "沙灘嘅夏日約定",
+      "image": "/assets/gallery2/kiki_L5_01.webp",
+      "diary": "呢個夏天最記得，係同你一齊溫書嘅每一晚。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 940,
+     "gallery": {
+      "id": "gal_kiki_L5_02",
+      "title": "攤喺床看書嘅偷懶下午",
+      "image": "/assets/gallery2/kiki_L5_02.webp",
+      "diary": "偷懶半日充咗電，聽日再同你拼過！"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 990,
+     "gallery": {
+      "id": "gal_kiki_L5_03",
+      "title": "天台 party 嘅醉人夜",
+      "image": "/assets/gallery2/kiki_L5_03.webp",
+      "diary": "考完試我哋就嚟呢度慶祝，講定先！"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1040,
+     "gallery": {
+      "id": "gal_kiki_L5_04",
+      "title": "游水後嘅氹氹轉",
+      "image": "/assets/gallery2/kiki_L5_04.webp",
+      "diary": "游完水個腦都清醒晒，返去繼續戦鬥啦。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1090,
+     "gallery": {
+      "id": "gal_kiki_L5_05",
+      "title": "窗台晨光嘅寧靜時分",
+      "image": "/assets/gallery2/kiki_L5_05.webp",
+      "diary": "晨光照住嘅時候，突然好想同你講聲多謝。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1140,
+     "gallery": {
+      "id": "gal_kiki_L5_06",
+      "title": "夕陽水花嘅最後一舞",
+      "image": "/assets/gallery2/kiki_L5_06.webp",
+      "diary": "夕陽落得一日得一次，你嘅 5** 都一樣，要爭取。"
+     },
+     "cheatSheetId": ""
+    }
+   ]
+  },
+  {
+   "id": "senpai_night_mina",
+   "number": "04",
+   "name": "Mina",
+   "title": "深夜伴讀型學姐",
+   "status": "coming_soon",
+   "specialty": "番茄鐘靜音伴讀、考前減壓治癒"
+  },
+  {
+   "id": "senpai_visual_sora",
+   "number": "05",
+   "name": "Sora",
+   "title": "視覺圖解型學姐",
+   "status": "coming_soon",
+   "specialty": "幾何坐標、拋物線圖像視覺拆解"
+  },
+  {
+   "id": "senpai_system_rachel",
+   "number": "06",
+   "name": "Rachel",
+   "title": "系統整理型學姐",
+   "status": "coming_soon",
+   "specialty": "Anki 遺忘曲線精準排程、跨課題筆記整合"
+  },
+  {
+   "id": "senpai_hype_tasha",
+   "number": "07",
+   "name": "Tasha",
+   "title": "熱血打氣型學姐",
+   "status": "coming_soon",
+   "specialty": "連擊衝刺激勵、克服棄坑期"
+  },
+  {
+   "id": "senpai_mind_vivi",
+   "number": "08",
+   "name": "Vivi",
+   "title": "讀心術神秘型學姐",
+   "status": "coming_soon",
+   "specialty": "拆穿考評局字眼陷阱、Marker's Report 分析"
+  }
+ ]
 }

@@ -4,6 +4,7 @@ import RemedialModal from './RemedialModal';
 import IntruderOverlay from './IntruderOverlay';
 import RushMode, { RUSH_AFFECTION_PER_HIT } from './RushMode';
 import RollingNumber from './RollingNumber';
+import GalleryLightbox, { type LightboxPhoto } from './GalleryLightbox';
 import {
   SenpaiCanteenSheet,
   CanteenEmojiPop,
@@ -447,7 +448,7 @@ export default function DemoApp() {
   const [floatText, setFloatText] = useState<{ id: number; delta: number } | null>(null);
   const [dustBurstId, setDustBurstId] = useState<number>(0);
   const [reveal, setReveal] = useState<GalleryUnlock | null>(null);
-  const [lightbox, setLightbox] = useState<GalleryUnlock | null>(null);
+  const [lightboxId, setLightboxId] = useState<string | null>(null);
   const [revealCeremony, setRevealCeremony] = useState<RevealCeremony | null>(null);
   // 🏪 學姐小賣部 Bottom Sheet + 搞笑台詞／emoji 彈出 + 30 張「考前一夜」打氣信
   const [canteenOpen, setCanteenOpen] = useState(false);
@@ -546,18 +547,28 @@ export default function DemoApp() {
       ),
     [profile.revealed]
   );
-  const totalUnlockedPhotos = useMemo(
+  const unlockedGalleryItems = useMemo<LightboxPhoto[]>(
     () =>
-      gallerySenpais.reduce((sum, s) => {
+      gallerySenpais.flatMap(s => {
         const aff = profile.affection[s.id] ?? 0;
         const unlocked = profile.unlocked[s.id] ?? [];
-        const count = (s.unlockables ?? []).filter(
-          u => aff >= u.requiredAffection || unlocked.includes(u.gallery.id)
-        ).length;
-        return sum + count;
-      }, 0),
+        return (s.unlockables ?? [])
+          .filter(u => aff >= u.requiredAffection || unlocked.includes(u.gallery.id))
+          .map(u => ({
+            id: u.gallery.id,
+            title: u.gallery.title,
+            image: u.gallery.image,
+            diary: u.gallery.diary,
+            senpaiName: s.name,
+          }));
+      }),
     [gallerySenpais, profile.affection, profile.unlocked]
   );
+  const lightboxIndex = useMemo(
+    () => (lightboxId ? unlockedGalleryItems.findIndex(item => item.id === lightboxId) : -1),
+    [lightboxId, unlockedGalleryItems]
+  );
+  const totalUnlockedPhotos = unlockedGalleryItems.length;
   const totalActivePhotos = useMemo(
     () => gallerySenpais.reduce((sum, s) => sum + (s.unlockables?.length ?? 0), 0),
     [gallerySenpais]
@@ -1998,7 +2009,7 @@ export default function DemoApp() {
                               data-testid="gallery-card"
                               data-unlocked={isOpen ? 'true' : 'false'}
                               disabled={!isOpen}
-                              onClick={() => setLightbox(g)}
+                              onClick={() => setLightboxId(g.id)}
                               className="relative overflow-hidden rounded-xl border border-white/15 bg-[#1A1622] active:scale-[0.98]"
                               style={{ aspectRatio: '3 / 4' }}
                             >
@@ -2334,23 +2345,17 @@ export default function DemoApp() {
         onClose={() => setExamEveLetterOpen(false)}
       />
 
-      {/* 燈箱 */}
-      {lightbox && (
-        <div
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0B0910]/90 p-6"
-          onClick={() => setLightbox(null)}
-        >
-          <img src={galleryPath(lightbox.image)} alt={lightbox.title} className="max-h-[55%] w-auto rounded-xl border-4 border-[#FAF4E8]" />
-          <h3 className="mt-4 text-base font-bold text-[#FAF4E8]">{lightbox.title}</h3>
-          <p className="mt-2 max-w-xs text-center text-sm leading-relaxed text-[#F8F4EC]/85">📖 {lightbox.diary}</p>
-          <button
-            type="button"
-            className="mt-5 rounded-full border border-[#FFB85C]/40 bg-[#1A1622] px-6 py-2 text-sm text-[#FAF4E8] active:scale-[0.98]"
-            onClick={() => setLightbox(null)}
-          >
-            關閉
-          </button>
-        </div>
+      {/* 燈箱：全屏預覽＋左右滑動／chevron 切換＋Esc 關閉 */}
+      {lightboxIndex >= 0 && (
+        <GalleryLightbox
+          items={unlockedGalleryItems}
+          index={lightboxIndex}
+          onIndexChange={nextIdx => {
+            const next = unlockedGalleryItems[nextIdx];
+            if (next) setLightboxId(next.id);
+          }}
+          onClose={() => setLightboxId(null)}
+        />
       )}
     </div>
   );

@@ -514,6 +514,49 @@ body:has(.night-study-root) {
   animation: pbBoom 340ms ease-out;
 }
 
+/* 神秘學姐「答啱即現身」演出動畫（只動 opacity / transform） */
+@keyframes revealWhiteFlash {
+  0%   { opacity: 0; }
+  18%  { opacity: 0.96; }
+  45%  { opacity: 0.62; }
+  100% { opacity: 0; }
+}
+.reveal-white-flash {
+  background: radial-gradient(circle at 50% 44%, #FFFDF8 0%, rgba(255, 245, 224, 0.92) 48%, rgba(255, 184, 92, 0.42) 100%);
+  animation: revealWhiteFlash 640ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes revealSilhouetteFade {
+  0%   { opacity: 0.92; transform: scale(1); }
+  35%  { opacity: 0.65; transform: scale(1.02); }
+  100% { opacity: 0; transform: scale(1.06); }
+}
+.reveal-silhouette-fade {
+  animation: revealSilhouetteFade 520ms ease-out forwards;
+}
+
+@keyframes revealColorIn {
+  0%   { opacity: 0.25; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.reveal-color-in {
+  animation: revealColorIn 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes revealCardPop {
+  0%   { opacity: 0; transform: translateY(14px) scale(0.88); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.reveal-card-enter {
+  animation: revealCardPop 380ms cubic-bezier(0.34, 1.56, 0.64, 1) 140ms both;
+}
+
+/* 已現身新學姐（未有真圖 fallback）舞台名牌 */
+.revealed-nameplate {
+  background: rgba(20, 18, 26, 0.86);
+  box-shadow: 0 4px 14px rgba(8, 6, 14, 0.55);
+}
+
 /* 尊重系統減少動態偏好 */
 @media (prefers-reduced-motion: reduce) {
   .stage-fade,
@@ -531,6 +574,10 @@ body:has(.night-study-root) {
   .rush-shake,
   .rush-last5-vignette,
   .pb-shake,
+  .reveal-white-flash,
+  .reveal-silhouette-fade,
+  .reveal-color-in,
+  .reveal-card-enter,
   .toast-enter,
   .sheet-enter {
     animation-duration: 0.01ms !important;

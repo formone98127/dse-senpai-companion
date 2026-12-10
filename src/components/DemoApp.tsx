@@ -9,6 +9,7 @@ import {
   activeSenpais,
   upcomingSenpais,
   dialogues,
+  assetPath,
   spritePath,
   spriteObjectPosition,
   isCloseupSprite,
@@ -38,8 +39,8 @@ const DOUBLE_BET_WRONG_PENALTY = 4;
 const SPAM_PENALTY = 2;
 const SPAM_THRESHOLD_SEC = 2.5;
 const DEFAULT_AFFECTION_GOAL = 600; // 單角色相冊最高解鎖門檻（各張門檻見 senpai_roster.json）
-const MYSTERY_TOAST_AT = 50; // 剪影學姐好感度達 50 觸發預告 toast
 const QUESTIONS_PER_TURN = 2; // 每 2 題輪換下一位學姐
+const REVEAL_CEREMONY_DELAY_MS = 2800; // 答啱即現身演出展示時間（可點擊提早繼續）
 const INTRUDER_CHANCE = 0.35;
 const INTRUDER_DURATION_MS = 3000;
 
@@ -87,62 +88,161 @@ const ROTATION_SENPAIS: Senpai[] = ROTATION_IDS.map(
   id => roster.find(s => s.id === id) ?? activeSenpais[0]
 );
 
-// 5 位剪影學姐借用 active 立繪作黑影底圖（確保預載 0 延遲、輪廓各有分別）
-const SILHOUETTE_SOURCE_ID: Record<string, string> = {
-  senpai_night_mina: 'senpai_gentle_yumi',
-  senpai_visual_sora: 'senpai_strict_chloe',
-  senpai_system_rachel: 'senpai_speed_kiki',
-  senpai_hype_tasha: 'senpai_gentle_yumi',
-  senpai_mind_vivi: 'senpai_strict_chloe',
+export interface MysteryPersonaConfig {
+  charKey: string; // 存於 localStorage revealed & 對接 /assets/sprites/{char}_default.webp
+  mysteryHint: string; // 剪影未現身時顯示嘅 persona 提示一句
+  personaTag: string; // 短風格標籤（名牌／現身卡）
+  personaLine: string; // 現身卡 persona 一句介紹
+  revealedIntro: string; // 現身後日常出場台詞
+  accentColor: string; // 主題色
+  fallbackSourceId: string; // 未有真圖時借用嘅 active 學姐立繪（同剪影底圖一致，現身即場順滑轉彩）
+  fallbackMood: SenpaiMood | 'DEFAULT';
+  fallbackFilter: string; // 區分色溫濾鏡
+  fallbackTint: string; // 舞台夜讀融合色溫
+}
+
+// 5 位新學姐 persona 與 fallback 色溫設定（Mina 冷艷／Sora 名模／Rachel 智性／Tasha 陽光／Vivi 空靈）
+const MYSTERY_PERSONAS: Record<string, MysteryPersonaConfig> = {
+  senpai_night_mina: {
+    charKey: 'mina',
+    mysteryHint: '傳聞深夜溫書系，冷艷安靜但超溫柔…',
+    personaTag: '冷艷深夜系',
+    personaLine: '冷艷深夜伴讀學姐 · 陪你點起枱燈、靜心衝過每個夜晚',
+    revealedIntro: '又係深夜溫書時間。開盞枱燈較好番茄鐘，呢 2 題我陪你靜靜搞掂。',
+    accentColor: '#A78BFA',
+    fallbackSourceId: 'senpai_strict_chloe',
+    fallbackMood: 'DEFAULT',
+    fallbackFilter: 'hue-rotate(24deg) saturate(1.18) brightness(0.96) contrast(1.06)',
+    fallbackTint: 'rgba(76, 52, 148, 0.24)',
+  },
+  senpai_visual_sora: {
+    charKey: 'sora',
+    mysteryHint: '傳聞名模視覺系，一眼睇穿拋物線…',
+    personaTag: '名模視覺系',
+    personaLine: '名模級視覺圖解學姐 · 腦內畫草圖拆穿幾何同坐標伏位',
+    revealedIntro: '鏡頭對準、思路拉闊！喺個腦畫返幅圖像草圖，呢 2 題一望即穿～',
+    accentColor: '#38BDF8',
+    fallbackSourceId: 'senpai_speed_kiki',
+    fallbackMood: 'AMAZED_COMBO',
+    fallbackFilter: 'hue-rotate(-28deg) saturate(1.24) brightness(1.02) contrast(1.06)',
+    fallbackTint: 'rgba(14, 116, 144, 0.22)',
+  },
+  senpai_system_rachel: {
+    charKey: 'rachel',
+    mysteryHint: '傳聞智性整理系，公式條理零漏洞…',
+    personaTag: '智性系統系',
+    personaLine: '智性系統整理學姐 · 用遺忘曲線幫你砌出最強筆記庫',
+    revealedIntro: '輪到我做系統檢測啦。拆清步驟、核對邊界條件，穩陣拿下呢 2 題。',
+    accentColor: '#34D399',
+    fallbackSourceId: 'senpai_strict_chloe',
+    fallbackMood: 'HAPPY_SMILE',
+    fallbackFilter: 'hue-rotate(106deg) saturate(0.96) brightness(0.98) contrast(1.05)',
+    fallbackTint: 'rgba(16, 108, 84, 0.22)',
+  },
+  senpai_hype_tasha: {
+    charKey: 'tasha',
+    mysteryHint: '傳聞陽光打氣系，專醫溫書棄坑症…',
+    personaTag: '陽光熱血系',
+    personaLine: '陽光熱血打氣學姐 · 連擊衝刺幫你將倦意一拳打飛',
+    revealedIntro: 'Yo！陽光戰友報到！手熱起上嚟咪停低，一齊衝爆呢 2 題啦 Let’s go！',
+    accentColor: '#FB923C',
+    fallbackSourceId: 'senpai_speed_kiki',
+    fallbackMood: 'HAPPY_SMILE',
+    fallbackFilter: 'sepia(0.26) hue-rotate(-14deg) saturate(1.36) brightness(1.04)',
+    fallbackTint: 'rgba(180, 83, 9, 0.20)',
+  },
+  senpai_mind_vivi: {
+    charKey: 'vivi',
+    mysteryHint: '傳聞空靈讀心系，專門拆穿考評局心思…',
+    personaTag: '空靈讀心系',
+    personaLine: '空靈讀心術學姐 · 靜心一眼睇穿 Marker 陷阱字眼',
+    revealedIntro: '深呼吸三秒…我睇穿咗出題人今次想陰你咩位，靜靜跟直覺做完呢 2 題。',
+    accentColor: '#F472B6',
+    fallbackSourceId: 'senpai_gentle_yumi',
+    fallbackMood: 'AMAZED_COMBO',
+    fallbackFilter: 'hue-rotate(-36deg) saturate(1.14) brightness(1.04) contrast(0.96)',
+    fallbackTint: 'rgba(157, 23, 77, 0.20)',
+  },
 };
+
+function charKeyFor(senpai: Senpai): string {
+  return MYSTERY_PERSONAS[senpai.id]?.charKey ?? senpai.name.toLowerCase();
+}
+
+function isSenpaiRevealed(revealed: Record<string, boolean>, senpai: Senpai): boolean {
+  if (senpai.status === 'active') return true;
+  const key = charKeyFor(senpai);
+  return Boolean(revealed[key] || revealed[senpai.id]);
+}
+
+/**
+ * 預留新學姐真圖對接路徑：`/assets/sprites/{char}_default.webp`
+ * （對應 `public/assets/sprites/mina_default.webp`、`sora_default.webp`、
+ * `rachel_default.webp`、`tasha_default.webp`、`vivi_default.webp`）。
+ * 日後只要將對應立繪放入 `public/assets/sprites/`，下方自動載入偵測就會即刻切換為真圖（免改 code）；
+ * 現階段未有真圖時，自動退回彩色色溫濾鏡 fallback 姿勢圖＋名牌（唔再顯示黑剪影）。
+ */
+function reservedSpritePathFor(senpai: Senpai): string {
+  const fromRoster = spritePath(senpai, 'DEFAULT');
+  if (fromRoster) return fromRoster;
+  return assetPath(`/assets/sprites/${charKeyFor(senpai)}_default.webp`);
+}
 
 interface MysteryDialogueSet {
   intro: string;
   correct: string;
   wrong: string;
+  wrongLeave: string;
   bonus: string;
 }
 
-// 5 位神秘突襲官專屬 4 句台詞（寫死於 DemoApp，不改 data/*.json）
+// 5 位神秘學姐專屬台詞（寫死於 DemoApp，不改 data/*.json）
 const MYSTERY_DIALOGUES: Record<string, MysteryDialogueSet> = {
   senpai_night_mina: {
-    intro: '噓…深夜突襲考驗開始。開盞枱燈較好番茄鐘，陪我靜靜做完呢 2 題，答完送你 🎁 獎券～',
+    intro: '噓…深夜神秘考驗開始。呢 2 題只要答啱 1 題我就現身見你，答完再送 🎁 獎券～',
     correct: '做得好穩呀，夜深人靜頭腦反而最清醒！保持住呢份平靜節奏繼續落去～',
-    wrong: '唔緊要，深夜溫書最緊要唔好急躁。飲啖暖水再睇真啲正負號，你可以㗎。',
-    bonus: '呢份專注力好治癒！過埋我呢輪 2 題突襲，張 🎁 獎券即刻歸你啦～',
+    wrong: '唔緊要，深夜溫書最緊要唔好急躁。飲啖暖水再睇真啲正負號，仲有 1 題機會！',
+    wrongLeave: '今次仲未認出我呢…我先匿返去溫書，下次輪到我答啱 1 題就會現身啦～',
+    bonus: '呢份專注力好治癒！以後深夜溫書就等我陪你，張 🎁 獎券亦即刻歸你啦～',
   },
   senpai_visual_sora: {
-    intro: '神秘突襲官報到！試下喺個腦入面畫幅拋物線草圖，睇穿呢 2 題就拎走 🎁 獎券！',
+    intro: '神秘學姐報到！試下喺個腦畫幅拋物線草圖，答啱 1 題即現身，答完送 🎁 獎券！',
     correct: '畫面感滿分！一畫到個圖像結構，條數即刻由複雜變簡單啦～',
-    wrong: '哎呀爭少少！用螢光筆標低關鍵字眼同圖像位置，下次一眼就睇穿伏位！',
-    bonus: '好靚嘅解題視野！已經幫你記低喺視覺筆記度，完成突襲即拎 🎁 獎券！',
+    wrong: '哎呀爭少少！用螢光筆標低關鍵字眼同圖像位置，下題一眼睇穿就見到我！',
+    wrongLeave: '今次鏡頭失焦少少～我繼續保持神秘先，下次輪到我答啱 1 題再正式見面！',
+    bonus: '好靚嘅解題視野！已經幫你記低喺視覺筆記度，完成呢輪即拎 🎁 獎券！',
   },
   senpai_system_rachel: {
-    intro: '系統突襲檢測啟動。拆清步驟、對齊條件，穩陣完成呢 2 題我就派發 🎁 獎券。',
+    intro: '神秘系統檢測啟動。拆清步驟答啱 1 題我就正式現身，完成 2 題再派 🎁 獎券。',
     correct: '邏輯零漏洞，步驟清晰到位。呢個知識點已經成功寫入你嘅長期記憶庫。',
-    wrong: '偵測到微小誤差，先停一拍核對公式同邊界條件，修正系統就唔會再中伏。',
+    wrong: '偵測到微小誤差，先停一拍核對公式同邊界條件，仲有 1 題可以觸發現身。',
+    wrongLeave: '檢測未達現身條件，資料暫時加密離場。下次輪到我答啱 1 題即刻解鎖。',
     bonus: '效率同準確率同步達標！整理完呢輪 2 題數據，🎁 獎券馬上入帳。',
   },
   senpai_hype_tasha: {
-    intro: 'Yo！熱血突襲官殺到！唔好俾倦意打敗，衝埋呢 2 題即拎 🎁 獎券，Let’s go！',
+    intro: 'Yo！神秘戰友殺到！2 題入面答啱 1 題我就現身同你擊掌，答完再送 🎁 獎券！',
     correct: 'BOOM！就係呢股氣勢！你嘅手感已經燒起咗，完全停唔到落嚟呀！',
-    wrong: '冇有怕！跌低即刻彈返起身先係真戰士，下題幫你攞返雙倍威風！',
-    bonus: '太燃啦！！全速衝刺過晒突襲關卡，呢張 🎁 獎券你值得擁有！',
+    wrong: '冇有怕！跌低即刻彈返起身先係真戰士，下題答啱即刻同你現身擊掌！',
+    wrongLeave: '哈哈今次俾我繼續賣個關子！下次出場答啱 1 題就即刻衝出嚟幫你打氣！',
+    bonus: '太燃啦！！全速衝刺過晒關卡，呢張 🎁 獎券你值得擁有！',
   },
   senpai_mind_vivi: {
-    intro: '深呼吸三秒，放空雜念…神秘突襲開始。靜心感受題目背後嘅考點，完成 2 題拎 🎁 獎券。',
+    intro: '深呼吸三秒…神秘考驗開始。靜心答啱 1 題我就現身，完成 2 題收好 🎁 獎券。',
     correct: '心靜如水，一眼洞悉題意。當你完全專注嘅時候，考評局都呃唔到你。',
-    wrong: '個心有少少浮躁咗喎…先吸一口氣，將注意力拉返去題目字眼，再試一次。',
-    bonus: '純粹嘅專注狀態已經覺醒…完成呢 2 題冥想突襲，收好你嘅 🎁 獎券啦。',
+    wrong: '個心有少少浮躁咗喎…吸一口氣拉返注意力，下題答啱我就會喺你面前出現。',
+    wrongLeave: '緣分差少少呢…我先化作剪影離場，下次輪到我再靜心答啱 1 題見面啦。',
+    bonus: '純粹嘅專注狀態已經覺醒…完成呢 2 題考驗，收好你嘅 🎁 獎券啦。',
   },
 };
 
 function silhouetteSpriteFor(senpaiId: string): { src: string; pos: string } {
-  const sourceId = SILHOUETTE_SOURCE_ID[senpaiId] ?? activeSenpais[0].id;
+  const persona = MYSTERY_PERSONAS[senpaiId];
+  const sourceId = persona?.fallbackSourceId ?? activeSenpais[0].id;
+  const mood = persona?.fallbackMood ?? 'DEFAULT';
   const sourceSenpai = activeSenpais.find(s => s.id === sourceId) ?? activeSenpais[0];
   return {
-    src: spritePath(sourceSenpai, 'DEFAULT'),
-    pos: spriteObjectPosition(sourceSenpai.id, 'DEFAULT'),
+    src: spritePath(sourceSenpai, mood),
+    pos: spriteObjectPosition(sourceSenpai.id, mood),
   };
 }
 
@@ -228,8 +328,8 @@ interface DemoProfile {
   selectedSenpaiId: string; // 保留舊欄位兼容，唔再作揀人用途
   rotationIndex: number; // 全員輪流考目前位置（0 .. ROTATION_SENPAIS.length - 1）
   turnQuestionCount: number; // 當前學姐本輪已答題數（0 或 1，滿 2 題換人）
-  raffleTickets: number; // 🎁 獎券累計（完成神秘突襲官 2 題獲得）
-  mysteryMilestoneToasted: string[]; // 已觸發過「50♥ 即將正式登場」toast 嘅剪影學姐
+  raffleTickets: number; // 🎁 獎券累計（留作盲盒／抽獎獎勵，非解鎖門檻）
+  revealed: Record<string, boolean>; // 已現身神秘學姐 { mina: true, sora: true, ... }
   affection: Record<string, number>;
   unlocked: Record<string, string[]>;
   starredCheatSheets: string[];
@@ -238,13 +338,23 @@ interface DemoProfile {
   combo: number;
 }
 
+interface RevealCeremony {
+  senpai: Senpai;
+  charKey: string;
+  personaTag: string;
+  personaLine: string;
+  accentColor: string;
+  silhouetteSrc: string;
+  silhouettePos: string;
+}
+
 function defaultProfile(): DemoProfile {
   return {
     selectedSenpaiId: 'senpai_gentle_yumi',
     rotationIndex: 0,
     turnQuestionCount: 0,
     raffleTickets: 0,
-    mysteryMilestoneToasted: [],
+    revealed: {},
     affection: {},
     unlocked: {},
     starredCheatSheets: [],
@@ -269,13 +379,19 @@ function loadProfile(): DemoProfile {
       const ticketsRaw = typeof parsed.raffleTickets === 'number' && Number.isFinite(parsed.raffleTickets) && parsed.raffleTickets >= 0
         ? Math.floor(parsed.raffleTickets)
         : 0;
+      const revealedRaw: Record<string, boolean> = {};
+      if (parsed.revealed && typeof parsed.revealed === 'object') {
+        for (const [k, v] of Object.entries(parsed.revealed)) {
+          if (v === true) revealedRaw[k] = true;
+        }
+      }
       return {
         ...defaultProfile(),
         ...parsed,
         rotationIndex: rotRaw,
         turnQuestionCount: turnRaw,
         raffleTickets: ticketsRaw,
-        mysteryMilestoneToasted: Array.isArray(parsed.mysteryMilestoneToasted) ? parsed.mysteryMilestoneToasted : [],
+        revealed: revealedRaw,
         starredCheatSheets: Array.isArray(parsed.starredCheatSheets) ? parsed.starredCheatSheets : [],
       };
     }
@@ -317,6 +433,10 @@ export default function DemoApp() {
   const [dustBurstId, setDustBurstId] = useState<number>(0);
   const [reveal, setReveal] = useState<GalleryUnlock | null>(null);
   const [lightbox, setLightbox] = useState<GalleryUnlock | null>(null);
+  const [revealCeremony, setRevealCeremony] = useState<RevealCeremony | null>(null);
+  // 自動偵測已放入 public/assets/sprites/{char}_default.webp 嘅真圖
+  const [realSpritesReady, setRealSpritesReady] = useState<Record<string, boolean>>({});
+  const probedSpritesRef = useRef<Set<string>>(new Set());
 
   // 翻卷舊卡暫留（240ms 左抽動畫）
   const [exitingQ, setExitingQ] = useState<{ key: string; stem: string } | null>(null);
@@ -370,7 +490,13 @@ export default function DemoApp() {
 
   const rotationIdx = profile.rotationIndex % ROTATION_SENPAIS.length;
   const senpai = ROTATION_SENPAIS[rotationIdx] ?? activeSenpais[0];
-  const isMysterySenpai = senpai.status === 'coming_soon';
+  const isUpcomingSlot = senpai.status === 'coming_soon';
+  const isRevealed = isSenpaiRevealed(profile.revealed, senpai);
+  const isUnrevealedMystery = isUpcomingSlot && !isRevealed;
+  const isRevealedNewSenpai = isUpcomingSlot && isRevealed;
+  const mysteryPersona = MYSTERY_PERSONAS[senpai.id];
+  const currentCharKey = charKeyFor(senpai);
+  const hasRealSprite = senpai.status === 'active' || Boolean(realSpritesReady[currentCharKey]);
   const silhouette = useMemo(() => silhouetteSpriteFor(senpai.id), [senpai.id]);
   const qIdx = profile.qIdx % QUESTIONS.length;
   const currentQ = QUESTIONS[questionOrder[qIdx]];
@@ -380,9 +506,18 @@ export default function DemoApp() {
     () => roster.reduce((sum, s) => sum + (profile.affection[s.id] ?? 0), 0),
     [profile.affection]
   );
+  const gallerySenpais = useMemo(
+    () =>
+      roster.filter(
+        s =>
+          (s.status === 'active' || isSenpaiRevealed(profile.revealed, s)) &&
+          (s.unlockables?.length ?? 0) > 0
+      ),
+    [profile.revealed]
+  );
   const totalUnlockedPhotos = useMemo(
     () =>
-      activeSenpais.reduce((sum, s) => {
+      gallerySenpais.reduce((sum, s) => {
         const aff = profile.affection[s.id] ?? 0;
         const unlocked = profile.unlocked[s.id] ?? [];
         const count = (s.unlockables ?? []).filter(
@@ -390,11 +525,11 @@ export default function DemoApp() {
         ).length;
         return sum + count;
       }, 0),
-    [profile.affection, profile.unlocked]
+    [gallerySenpais, profile.affection, profile.unlocked]
   );
   const totalActivePhotos = useMemo(
-    () => activeSenpais.reduce((sum, s) => sum + (s.unlockables?.length ?? 0), 0),
-    []
+    () => gallerySenpais.reduce((sum, s) => sum + (s.unlockables?.length ?? 0), 0),
+    [gallerySenpais]
   );
   const currentMood: SenpaiMood | 'DEFAULT' = feedback?.mood ?? 'DEFAULT';
 
@@ -404,6 +539,28 @@ export default function DemoApp() {
       localStorage.setItem(STORE_KEY, JSON.stringify(profile));
     } catch { /* ignore */ }
   }, [profile]);
+
+  // 偵測已現身新學姐嘅真圖 `/assets/sprites/{char}_default.webp` 是否已經放入 public
+  // 日後真圖入咗 public/assets/sprites/ 就自動生效，免改 code
+  useEffect(() => {
+    for (const u of upcomingSenpais) {
+      if (!isSenpaiRevealed(profile.revealed, u)) continue;
+      const charKey = charKeyFor(u);
+      if (probedSpritesRef.current.has(charKey)) continue;
+      probedSpritesRef.current.add(charKey);
+      const url = reservedSpritePathFor(u);
+      const img = new Image();
+      img.onload = () => {
+        if (img.naturalWidth > 0) {
+          setRealSpritesReady(prev => (prev[charKey] ? prev : { ...prev, [charKey]: true }));
+        }
+      };
+      img.onerror = () => {
+        // 真圖尚未入庫：繼續沿用彩色色溫濾鏡 fallback 姿勢圖＋名牌
+      };
+      img.src = url;
+    }
+  }, [profile.revealed]);
 
   // 翻卷微互動：記錄上一題作左抽退場 240ms
   useEffect(() => {
@@ -461,7 +618,8 @@ export default function DemoApp() {
   }, []);
 
   const checkUnlocks = useCallback((senpaiId: string, aff: number, already: string[]): GalleryUnlock[] => {
-    const s = activeSenpais.find(x => x.id === senpaiId);
+    // 支援全部 8 位學姐：日後新學姐加入 unlockables 生活照資料亦自動生效
+    const s = roster.find(x => x.id === senpaiId);
     if (!s?.unlockables) return [];
     const newly: GalleryUnlock[] = [];
     for (const u of s.unlockables) {
@@ -478,6 +636,7 @@ export default function DemoApp() {
       feedbackTimer.current = null;
     }
     setFeedback(null);
+    setRevealCeremony(null);
     qStartRef.current = performance.now();
     if (pending.type === 'NEXT_QUESTION') {
       setBetMode(null);
@@ -490,6 +649,8 @@ export default function DemoApp() {
       const nextRotIdx = shouldRotate ? (curRotIdx + 1) % ROTATION_SENPAIS.length : curRotIdx;
       const earnedTicket = shouldRotate && curSenpai.status === 'coming_soon' ? 1 : 0;
       const nextTickets = cur.raffleTickets + earnedTicket;
+      const departedUnrevealed =
+        shouldRotate && curSenpai.status === 'coming_soon' && !isSenpaiRevealed(cur.revealed, curSenpai);
       const nextProfile: DemoProfile = {
         ...cur,
         qIdx: (cur.qIdx + 1) % QUESTIONS.length,
@@ -499,7 +660,12 @@ export default function DemoApp() {
       };
       profileRef.current = nextProfile;
       setProfile(nextProfile);
-      if (earnedTicket > 0) {
+      if (departedUnrevealed) {
+        pushToast('🌫️ 神秘學姐保持神秘離場…下次答啱 1 題即現身！');
+        if (earnedTicket > 0) {
+          pushToast(`🎁 完成神秘突襲！獲得 1 張獎券（共 ${nextTickets} 張）`);
+        }
+      } else if (earnedTicket > 0) {
         pushToast(`🎁 完成 ${curSenpai.name} 突襲考驗！獲得 1 張獎券（共 ${nextTickets} 張）`);
       }
       if (shouldRotate) {
@@ -586,17 +752,25 @@ export default function DemoApp() {
     let line: string;
     let delta = 0;
     let pending: PendingAction;
+    let triggeredReveal = false;
 
     if (opt.isCorrect) {
       setT3WrongStreak(0);
       intruderWrongStreakRef.current = 0;
       setDustBurstId(id => id + 1);
-      if (currentTier === 1) {
+
+      // 神秘學姐答啱任何 1 題 → 即時現身並永久加入輪流考名單
+      triggeredReveal = isUnrevealedMystery;
+      const nextRevealed = triggeredReveal
+        ? { ...profile.revealed, [currentCharKey]: true }
+        : profile.revealed;
+
+      if (currentTier === 1 && !triggeredReveal) {
         mood = 'RELIEVED_SMILE';
         delta = 5;
         line = dialogueFor(senpai.id, mood, 'NEXT_QUESTION', profile.turnQuestionCount);
         pending = { type: 'SET_TIER', qId: currentQ.id, tier: 2 };
-      } else if (currentTier === 2) {
+      } else if (currentTier === 2 && !triggeredReveal) {
         mood = 'HAPPY_SMILE';
         delta = 10;
         line = dialogueFor(senpai.id, mood, 'RETRY_TIER_3', profile.turnQuestionCount);
@@ -613,26 +787,31 @@ export default function DemoApp() {
 
       const aff = Math.max(0, (profile.affection[senpai.id] ?? 0) + delta);
       const already = profile.unlocked[senpai.id] ?? [];
-      const newlyList = senpai.status === 'active' ? checkUnlocks(senpai.id, aff, already) : [];
+      const newlyList = isRevealed || triggeredReveal ? checkUnlocks(senpai.id, aff, already) : [];
       const nextUnlocked = newlyList.length > 0 ? [...already, ...newlyList.map(g => g.id)] : already;
-
-      let nextMysteryToasted = profile.mysteryMilestoneToasted;
-      if (
-        senpai.status === 'coming_soon' &&
-        aff >= MYSTERY_TOAST_AT &&
-        !nextMysteryToasted.includes(senpai.id)
-      ) {
-        nextMysteryToasted = [...nextMysteryToasted, senpai.id];
-        pushToast(`${senpai.name} 即將正式登場！敬請期待`);
-      }
 
       const newProfile: DemoProfile = {
         ...profile,
+        revealed: nextRevealed,
         affection: { ...profile.affection, [senpai.id]: aff },
         unlocked: { ...profile.unlocked, [senpai.id]: nextUnlocked },
-        mysteryMilestoneToasted: nextMysteryToasted,
         combo: profile.combo + 1,
       };
+      if (triggeredReveal) {
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(newProfile));
+        } catch { /* ignore */ }
+        setRevealCeremony({
+          senpai,
+          charKey: currentCharKey,
+          personaTag: mysteryPersona?.personaTag ?? senpai.title,
+          personaLine: mysteryPersona?.personaLine ?? senpai.specialty ?? senpai.title,
+          accentColor: mysteryPersona?.accentColor ?? '#FFB85C',
+          silhouetteSrc: silhouette.src,
+          silhouettePos: silhouette.pos,
+        });
+        pushToast(`✨ ${senpai.name} 加入伴讀行列！`);
+      }
       if (newlyList.length > 0) {
         const firstNew = newlyList[0];
         pushToast(
@@ -664,7 +843,13 @@ export default function DemoApp() {
         }
       }
 
-      if (currentTier === 3) {
+      if (isUnrevealedMystery) {
+        // 剪影學姐每輪固定出 2 題；答錯即前進至下一題，2 題都錯則保持神秘離場（唔落 Tier 2 滯留）
+        mood = spam ? 'ANNOYED_SPAM' : 'TEASING_TRAP';
+        const isLastQOfTurn = profile.turnQuestionCount >= QUESTIONS_PER_TURN - 1;
+        line = dialogueFor(senpai.id, mood, 'NEXT_QUESTION', profile.turnQuestionCount, isLastQOfTurn);
+        pending = { type: 'NEXT_QUESTION' };
+      } else if (currentTier === 3) {
         const nextStreak = t3WrongStreak + 1;
         if (nextStreak >= 2) {
           setT3WrongStreak(0);
@@ -712,37 +897,40 @@ export default function DemoApp() {
     }
 
     setFeedback({ mood, line, isCorrect: opt.isCorrect, selectedId: optionId, isSpam: spam, pending });
-    const delay = spam ? 1800 : 1400;
+    const delay = triggeredReveal ? REVEAL_CEREMONY_DELAY_MS : spam ? 1800 : 1400;
     feedbackTimer.current = window.setTimeout(() => applyPendingAction(pending), delay);
-  }, [feedback, spamLock, modalOpen, currentQ, currentTier, t3WrongStreak, profile, senpai, betMode, applyPendingAction, pushToast, checkUnlocks, triggerIntruder]);
+  }, [feedback, spamLock, modalOpen, currentQ, currentTier, t3WrongStreak, profile, senpai, isRevealed, isUnrevealedMystery, currentCharKey, mysteryPersona, silhouette, betMode, applyPendingAction, pushToast, checkUnlocks, triggerIntruder]);
 
-  // ★3 狂熱快閃：答對即時 +2 好感，且照用每 2 題輪換次序
+  // ★3 狂熱快閃：答對即時 +2 好感，且照用每 2 題輪換次序（神秘學姐答啱同樣即刻現身）
   const onRushAnswer = useCallback((isCorrect: boolean) => {
     const cur = profileRef.current;
     const curRotIdx = cur.rotationIndex % ROTATION_SENPAIS.length;
     const curSenpai = ROTATION_SENPAIS[curRotIdx] ?? activeSenpais[0];
     const sid = curSenpai.id;
+    const wasRevealed = isSenpaiRevealed(cur.revealed, curSenpai);
 
     let nextAff = cur.affection[sid] ?? 0;
     let nextUnlocked = cur.unlocked[sid] ?? [];
-    let nextMysteryToasted = cur.mysteryMilestoneToasted;
+    let nextRevealed = cur.revealed;
+    let justRevealed = false;
 
     if (isCorrect) {
       rushScoreRef.current += 1;
       nextAff = Math.max(0, nextAff + RUSH_AFFECTION_PER_HIT);
-      if (curSenpai.status === 'active') {
-        const newlyList = checkUnlocks(sid, nextAff, nextUnlocked);
-        if (newlyList.length > 0) {
-          nextUnlocked = [...nextUnlocked, ...newlyList.map(g => g.id)];
-          pushToast(
-            newlyList.length > 1
-              ? `📸 解鎖「${newlyList[0].title}」等 ${newlyList.length} 張！`
-              : `📸 解鎖「${newlyList[0].title}」！`
-          );
-        }
-      } else if (nextAff >= MYSTERY_TOAST_AT && !nextMysteryToasted.includes(sid)) {
-        nextMysteryToasted = [...nextMysteryToasted, sid];
-        pushToast(`${curSenpai.name} 即將正式登場！敬請期待`);
+      if (curSenpai.status === 'coming_soon' && !wasRevealed) {
+        const key = charKeyFor(curSenpai);
+        nextRevealed = { ...cur.revealed, [key]: true };
+        justRevealed = true;
+        pushToast(`✨ ${curSenpai.name} 加入伴讀行列！`);
+      }
+      const newlyList = checkUnlocks(sid, nextAff, nextUnlocked);
+      if (newlyList.length > 0) {
+        nextUnlocked = [...nextUnlocked, ...newlyList.map(g => g.id)];
+        pushToast(
+          newlyList.length > 1
+            ? `📸 解鎖「${newlyList[0].title}」等 ${newlyList.length} 張！`
+            : `📸 解鎖「${newlyList[0].title}」！`
+        );
       }
     }
 
@@ -751,20 +939,32 @@ export default function DemoApp() {
     const nextRotIdx = shouldRotate ? (curRotIdx + 1) % ROTATION_SENPAIS.length : curRotIdx;
     const earnedTicket = shouldRotate && curSenpai.status === 'coming_soon' ? 1 : 0;
     const nextTickets = cur.raffleTickets + earnedTicket;
+    const departedUnrevealed =
+      shouldRotate && curSenpai.status === 'coming_soon' && !wasRevealed && !justRevealed;
 
     const nextProfile: DemoProfile = {
       ...cur,
+      revealed: nextRevealed,
       affection: { ...cur.affection, [sid]: nextAff },
       unlocked: { ...cur.unlocked, [sid]: nextUnlocked },
-      mysteryMilestoneToasted: nextMysteryToasted,
       rotationIndex: nextRotIdx,
       turnQuestionCount: shouldRotate ? 0 : nextTurnCount,
       raffleTickets: nextTickets,
     };
     profileRef.current = nextProfile;
     setProfile(nextProfile);
+    if (justRevealed) {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(nextProfile));
+      } catch { /* ignore */ }
+    }
 
-    if (earnedTicket > 0) {
+    if (departedUnrevealed) {
+      pushToast('🌫️ 神秘學姐保持神秘離場…下次答啱 1 題即現身！');
+      if (earnedTicket > 0) {
+        pushToast(`🎁 完成神秘突襲！獲得 1 張獎券（共 ${nextTickets} 張）`);
+      }
+    } else if (earnedTicket > 0) {
       pushToast(`🎁 完成 ${curSenpai.name} 突襲考驗！獲得 1 張獎券（共 ${nextTickets} 張）`);
     }
   }, [checkUnlocks, pushToast]);
@@ -805,6 +1005,7 @@ export default function DemoApp() {
       window.clearTimeout(feedbackTimer.current);
       feedbackTimer.current = null;
       setFeedback(null);
+      setRevealCeremony(null);
     }
     if (screen === 'rush' && next !== 'rush' && rushActiveRef.current) {
       settleRush(rushScoreRef.current, true);
@@ -844,11 +1045,12 @@ export default function DemoApp() {
     });
   }, []);
 
-  // 獎券抽獎互動（消費 1 張獎券，贈送當前學姐 +15♥ 夜讀應援）
+  // 獎券抽獎互動（消費 1 張獎券，贈送隨機已現身學姐 +15♥ 夜讀應援；獎券純作獎勵非解鎖門檻）
   const onDrawTicket = useCallback(() => {
     const cur = profileRef.current;
     if (cur.raffleTickets <= 0) return;
-    const pick = activeSenpais[Math.floor(Math.random() * activeSenpais.length)];
+    const pool = roster.filter(s => isSenpaiRevealed(cur.revealed, s));
+    const pick = (pool.length > 0 ? pool : activeSenpais)[Math.floor(Math.random() * (pool.length || activeSenpais.length))];
     const bonus = 15;
     const nextAff = (cur.affection[pick.id] ?? 0) + bonus;
     const already = cur.unlocked[pick.id] ?? [];
@@ -893,8 +1095,8 @@ export default function DemoApp() {
       .sort((a, b) => a - b);
     return thresholds.find(t => t > affection) ?? thresholds[thresholds.length - 1] ?? DEFAULT_AFFECTION_GOAL;
   }, [senpai, affection]);
-  const affPct = isMysterySenpai
-    ? Math.min(100, (affection / MYSTERY_TOAST_AT) * 100)
+  const affPct = isUnrevealedMystery
+    ? 0
     : Math.min(100, (affection / activeGoal) * 100);
   const visibleOptions = useMemo(
     () => (eliminatedIds.length > 0 ? options.filter(o => !eliminatedIds.includes(o.id)) : options),
@@ -903,7 +1105,12 @@ export default function DemoApp() {
   const filteredNotes = pack.cheatSheets.filter(n =>
     starOnly ? profile.starredCheatSheets.includes(n.id) : true
   );
-  const nightTint = SENPAI_NIGHT_TINT[senpai.id] ?? 'rgba(20, 18, 26, 0.25)';
+  const nightTint = isRevealedNewSenpai
+    ? (mysteryPersona?.fallbackTint ?? 'rgba(20, 18, 26, 0.25)')
+    : (SENPAI_NIGHT_TINT[senpai.id] ?? 'rgba(20, 18, 26, 0.25)');
+  const senpaiAccentColor = isUnrevealedMystery
+    ? '#818CF8'
+    : (mysteryPersona?.accentColor ?? senpai.themeColor ?? '#FFB85C');
 
   return (
     <div
@@ -938,6 +1145,7 @@ export default function DemoApp() {
             data-testid="stage-section"
             data-senpai-id={senpai.id}
             data-senpai-status={senpai.status}
+            data-revealed={isRevealed ? 'true' : 'false'}
             className="relative h-[clamp(210px,42dvh,350px)] w-full shrink-0 overflow-hidden bg-[#14121A]"
           >
             {/* 1. 頂浮 7%：absolute 疊頂毛玻璃無框單行（名·進度·♥·券） */}
@@ -946,17 +1154,18 @@ export default function DemoApp() {
                 <span
                   aria-hidden="true"
                   className="h-2 w-2 shrink-0 rounded-full"
-                  style={{ backgroundColor: isMysterySenpai ? '#818CF8' : (senpai.themeColor ?? '#FFB85C') }}
+                  style={{ backgroundColor: senpaiAccentColor }}
                 />
                 <span
                   data-testid="current-senpai-banner"
                   data-senpai-id={senpai.id}
                   data-senpai-status={senpai.status}
+                  data-revealed={isRevealed ? 'true' : 'false'}
                   className={`truncate font-bold tracking-tight ${
-                    isMysterySenpai ? 'text-indigo-200' : 'text-[#FAF4E8]'
+                    isUnrevealedMystery ? 'text-indigo-200' : 'text-[#FAF4E8]'
                   }`}
                 >
-                  {senpai.name}
+                  {isUnrevealedMystery ? '❓ 神秘學姐' : senpai.name}
                 </span>
                 <span className="text-[#F8F4EC]/35">·</span>
                 <span
@@ -1012,7 +1221,7 @@ export default function DemoApp() {
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-white/10">
                 <div
                   className={`h-full transition-[width] duration-300 ${
-                    isMysterySenpai ? 'bg-indigo-400' : 'bg-[#FFB85C]'
+                    isUnrevealedMystery ? 'bg-indigo-400' : 'bg-[#FFB85C]'
                   }`}
                   style={{ width: `${affPct}%` }}
                 />
@@ -1021,7 +1230,7 @@ export default function DemoApp() {
 
             {/* 學姐立繪層（切學姐 scale(1.03→1) 320ms 淡入） */}
             <div key={`${senpai.id}-${rotationIdx}`} className="stage-fade absolute inset-0">
-              {isMysterySenpai ? (
+              {isUnrevealedMystery ? (
                 <div className="mystery-silhouette-wrap absolute inset-0 bg-[#141222]">
                   <div
                     aria-hidden="true"
@@ -1034,7 +1243,7 @@ export default function DemoApp() {
                   <img
                     data-testid="silhouette-img"
                     src={silhouette.src}
-                    alt={`${senpai.name}（神秘突襲官）`}
+                    alt="神秘學姐剪影"
                     className="sprite-img mystery-silhouette absolute inset-0 h-full w-full"
                     style={{ objectPosition: silhouette.pos, filter: 'brightness(0) contrast(1.2)' }}
                   />
@@ -1045,6 +1254,35 @@ export default function DemoApp() {
                     ?
                   </span>
                 </div>
+              ) : isRevealedNewSenpai ? (
+                hasRealSprite ? (
+                  /* 真圖已放入 public/assets/sprites/{char}_default.webp → 自動生效 */
+                  <img
+                    key={`${senpai.id}-real`}
+                    data-testid="revealed-sprite-img"
+                    src={reservedSpritePathFor(senpai)}
+                    alt={senpai.name}
+                    className={`sprite-img absolute inset-0 h-full w-full ${
+                      revealCeremony ? 'reveal-color-in' : ''
+                    }`}
+                    style={{ objectPosition: '50% 20%' }}
+                  />
+                ) : (
+                  /* 未有真圖 fallback：彩色 active 姿勢圖 + 專屬色溫濾鏡（唔再黑剪影） */
+                  <img
+                    key={`${senpai.id}-fallback`}
+                    data-testid="revealed-fallback-img"
+                    src={silhouette.src}
+                    alt={senpai.name}
+                    className={`sprite-img absolute inset-0 h-full w-full ${
+                      revealCeremony ? 'reveal-color-in' : ''
+                    }`}
+                    style={{
+                      objectPosition: silhouette.pos,
+                      filter: mysteryPersona?.fallbackFilter ?? 'hue-rotate(24deg) saturate(1.15)',
+                    }}
+                  />
+                )
               ) : (() => {
                 const src = spritePath(senpai, currentMood);
                 const pos = spriteObjectPosition(senpai.id, currentMood);
@@ -1073,7 +1311,7 @@ export default function DemoApp() {
             </div>
 
             {/* 學姐背景融合色溫濾層（320ms 緩變） */}
-            {!isMysterySenpai && (
+            {!isUnrevealedMystery && (
               <div
                 aria-hidden="true"
                 className="stage-temp-tint pointer-events-none absolute inset-0 z-[1]"
@@ -1114,26 +1352,114 @@ export default function DemoApp() {
               </div>
             )}
 
-            {/* 神秘突襲官標記（位於頂列下方） */}
-            {isMysterySenpai && (
-              <div className="pointer-events-none absolute left-3 top-12 z-10 flex flex-col items-start gap-1">
-                <div className="flex items-center gap-1.5">
+            {/* 剪影學姐（未現身）標記＋persona 提示（位於頂列下方） */}
+            {isUnrevealedMystery && (
+              <div className="pointer-events-none absolute left-3 top-12 z-10 flex max-w-[82%] flex-col items-start gap-1">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <span
-                    data-testid="silhouette-question-mark"
-                    className="flex h-5 w-5 items-center justify-center rounded-full border border-[#FFB85C]/65 bg-[#14121A]/90 text-[11px] font-black text-[#FFB85C]"
+                    data-testid="mystery-badge"
+                    className="rounded-sm border border-indigo-400/55 bg-[#14121A]/90 px-2 py-0.5 text-[10px] font-extrabold tracking-wide text-indigo-100"
                   >
-                    ?
+                    ❓ 神秘學姐
                   </span>
-                  <span
-                    data-testid="coming-soon-badge"
-                    className="rounded-sm border border-indigo-400/45 bg-[#14121A]/85 px-2 py-0.5 text-[10px] font-extrabold tracking-wide text-indigo-100"
-                  >
-                    神秘突襲官 · Coming Soon
+                  <span className="rounded-sm border border-[#FFB85C]/45 bg-[#14121A]/85 px-1.5 py-0.5 text-[10px] font-bold text-[#FFD79A]">
+                    答啱 1 題即現身 · 🎁獎券
                   </span>
                 </div>
-                <span className="rounded-sm border border-[#FFB85C]/35 bg-[#14121A]/80 px-2 py-0.5 text-[10px] font-semibold text-[#FFD79A]">
-                  🎁 答完 2 題送 1 張獎券（{profile.turnQuestionCount}/{QUESTIONS_PER_TURN}）
-                </span>
+                {mysteryPersona && (
+                  <span
+                    data-testid="mystery-persona-hint"
+                    className="rounded-sm border border-white/15 bg-[#14121A]/82 px-2 py-0.5 text-[10px] font-medium text-[#F8F4EC]/90"
+                  >
+                    「{mysteryPersona.mysteryHint}」
+                  </span>
+                )}
+              </div>
+            )}
+
+            {/* 已現身新學姐（未有真圖 fallback）彩色舞台名牌（左下肩位，唔遮面亦唔撞頂部 toast） */}
+            {isRevealedNewSenpai && !hasRealSprite && !revealCeremony && (
+              <div
+                data-testid="revealed-nameplate"
+                className="revealed-nameplate pointer-events-none absolute bottom-[72px] left-3 z-[8] flex items-center gap-2 rounded-lg border px-2.5 py-1.5"
+                style={{ borderColor: `${senpaiAccentColor}80` }}
+              >
+                <span
+                  aria-hidden="true"
+                  className="h-6 w-1 shrink-0 rounded-full"
+                  style={{ backgroundColor: senpaiAccentColor }}
+                />
+                <div className="min-w-0 leading-tight">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-black tracking-tight text-[#FAF4E8]">
+                      {senpai.name}
+                    </span>
+                    {mysteryPersona && (
+                      <span
+                        className="rounded-xs px-1.5 py-0.5 text-[9px] font-extrabold leading-none text-[#14121A]"
+                        style={{ backgroundColor: senpaiAccentColor }}
+                      >
+                        {mysteryPersona.personaTag}
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-0.5 text-[9px] font-medium text-[#F8F4EC]/70">
+                    {senpai.title} · 已加入輪流考
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* 神秘學姐「答啱即現身」演出層：白光閃 + 剪影淡出 + Persona 卡彈出 */}
+            {revealCeremony && (
+              <div
+                data-testid="reveal-ceremony"
+                className="pointer-events-none absolute inset-0 z-[15] overflow-hidden"
+              >
+                {/* 剪影淡出層 */}
+                <img
+                  aria-hidden="true"
+                  src={revealCeremony.silhouetteSrc}
+                  alt=""
+                  className="sprite-img mystery-silhouette reveal-silhouette-fade absolute inset-0 h-full w-full"
+                  style={{ objectPosition: revealCeremony.silhouettePos, filter: 'brightness(0) contrast(1.2)' }}
+                />
+                {/* 白光閃層 */}
+                <div aria-hidden="true" className="reveal-white-flash absolute inset-0 z-[1]" />
+                {/* Persona 現身卡 */}
+                <div className="absolute inset-x-4 bottom-[66px] top-[52px] z-[2] flex items-center justify-center">
+                  <div
+                    data-testid="reveal-persona-card"
+                    className="reveal-card-enter w-full max-w-[300px] rounded-2xl border bg-[#14121A]/92 px-4 py-3 text-center shadow-[0_14px_34px_rgba(0,0,0,0.72)]"
+                    style={{ borderColor: `${revealCeremony.accentColor}B3` }}
+                  >
+                    <div className="flex items-center justify-center gap-1.5">
+                      <span className="rounded-full bg-[#FFB85C]/20 px-2 py-0.5 text-[10px] font-black text-[#FFD79A]">
+                        ✨ 神秘學姐現身
+                      </span>
+                      <span
+                        className="rounded-full px-2 py-0.5 text-[10px] font-black text-[#14121A]"
+                        style={{ backgroundColor: revealCeremony.accentColor }}
+                      >
+                        {revealCeremony.personaTag}
+                      </span>
+                    </div>
+                    <div className="mt-1.5 flex items-baseline justify-center gap-1.5">
+                      <span className="text-xl font-black tracking-tight text-[#FAF4E8]">
+                        {revealCeremony.senpai.name}
+                      </span>
+                      <span className="text-[11px] font-semibold text-[#F8F4EC]/70">
+                        {revealCeremony.senpai.title}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-[11px] leading-snug text-[#F8F4EC]/90">
+                      {revealCeremony.personaLine}
+                    </p>
+                    <div className="mt-2 inline-flex items-center gap-1 rounded-full bg-[#FFB85C] px-3 py-0.5 text-[11px] font-black text-[#14121A]">
+                      ✨ 正式加入輪流考！
+                    </div>
+                  </div>
+                </div>
               </div>
             )}
 
@@ -1147,7 +1473,7 @@ export default function DemoApp() {
                 }`}
               >
                 <p className="line-clamp-2 min-w-0 flex-1 text-xs leading-snug text-[#F8F4EC]">
-                  <MathText text={feedback?.line ?? defaultLine(senpai.id)} />
+                  <MathText text={feedback?.line ?? defaultLine(senpai.id, isRevealed)} />
                 </p>
                 <span className="shrink-0 text-[9px] leading-none tabular-nums text-[#FFB85C]/85">
                   23:47 ✓✓
@@ -1341,6 +1667,20 @@ export default function DemoApp() {
           runId={rushRunId}
           questions={QUESTIONS}
           senpai={senpai}
+          isRevealed={isRevealed}
+          revealedSprite={
+            isRevealedNewSenpai
+              ? {
+                  src: hasRealSprite ? reservedSpritePathFor(senpai) : silhouette.src,
+                  pos: hasRealSprite ? '50% 20%' : silhouette.pos,
+                  filter: hasRealSprite ? undefined : mysteryPersona?.fallbackFilter,
+                  tint: mysteryPersona?.fallbackTint,
+                  isFallback: !hasRealSprite,
+                  accentColor: senpaiAccentColor,
+                  personaTag: mysteryPersona?.personaTag ?? senpai.title,
+                }
+              : undefined
+          }
           rotationKey={`${senpai.id}-${rotationIdx}`}
           turnQuestionCount={profile.turnQuestionCount}
           questionsPerTurn={QUESTIONS_PER_TURN}
@@ -1354,12 +1694,12 @@ export default function DemoApp() {
           onTimeUp={count => settleRush(count, false)}
         />
       ) : screen === 'tickets' ? (
-        /* 獎券票根頁：鋸齒票根風 + 抽獎券 + 總好感 + 神秘學姐進度 */
+        /* 獎券票根頁：鋸齒票根風 + 抽獎券 + 總好感 + 神秘學姐現身圖鑑 */
         <section className="relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden px-4 pb-3 pt-4">
           <div className="mb-3 flex shrink-0 items-center justify-between">
             <div>
               <h2 className="text-base font-black tracking-tight text-[#FAF4E8]">🎟 深夜獎券袋</h2>
-              <p className="text-[11px] text-[#F8F4EC]/60">完成神秘突襲官 2 題即獲 1 張抽獎券</p>
+              <p className="text-[11px] text-[#F8F4EC]/60">神秘輪次完成 2 題獲獎券（盲盒獎勵，唔係解鎖門檻）</p>
             </div>
             <button
               type="button"
@@ -1389,7 +1729,7 @@ export default function DemoApp() {
             </div>
             <div className="mt-3 flex items-center justify-between gap-3">
               <p className="text-[11px] leading-snug text-[#44403C]">
-                消耗 1 張獎券可抽學姐深夜打氣卡（隨機 active 學姐 +15♥）
+                消耗 1 張獎券可抽學姐深夜打氣卡（隨機已現身學姐 +15♥）
               </p>
               <button
                 type="button"
@@ -1408,30 +1748,56 @@ export default function DemoApp() {
           </div>
 
           <h3 className="mb-2 shrink-0 text-xs font-bold text-[#FFB85C]/90">
-            🕶️ 神秘突襲官預熱進度（達 50♥ 觸發預告）
+            ✨ 神秘學姐現身圖鑑（輪到時答啱 1 題即現身）
           </h3>
           <div className="min-h-0 flex-1 space-y-2 overflow-y-auto pr-0.5">
             {upcomingSenpais.map(u => {
+              const uRevealed = isSenpaiRevealed(profile.revealed, u);
               const uAff = profile.affection[u.id] ?? 0;
-              const pct = Math.min(100, (uAff / MYSTERY_TOAST_AT) * 100);
+              const uPersona = MYSTERY_PERSONAS[u.id];
               return (
                 <div
                   key={u.id}
+                  data-testid={`mystery-roster-${charKeyFor(u)}`}
+                  data-revealed={uRevealed ? 'true' : 'false'}
                   className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#1A1622]/90 px-3 py-2"
                 >
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-[#FAF4E8]">{u.name}</span>
-                      <span className="tabular-nums text-[11px] font-bold text-indigo-300">
-                        {uAff}/{MYSTERY_TOAST_AT} ♥
-                      </span>
-                    </div>
-                    <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-                      <div
-                        className="h-full rounded-full bg-indigo-400 transition-[width] duration-300"
-                        style={{ width: `${pct}%` }}
+                    <div className="flex items-center gap-1.5 text-xs">
+                      <span
+                        aria-hidden="true"
+                        className="h-2 w-2 shrink-0 rounded-full"
+                        style={{ backgroundColor: uRevealed ? (uPersona?.accentColor ?? '#FFB85C') : '#6366F1' }}
                       />
+                      <span className="truncate font-bold text-[#FAF4E8]">
+                        {uRevealed ? u.name : '❓ 神秘學姐'}
+                      </span>
+                      {uRevealed && uPersona && (
+                        <span
+                          className="shrink-0 rounded-xs px-1.5 py-0.5 text-[9px] font-black leading-none text-[#14121A]"
+                          style={{ backgroundColor: uPersona.accentColor }}
+                        >
+                          {uPersona.personaTag}
+                        </span>
+                      )}
                     </div>
+                    <p className="mt-0.5 truncate text-[10px] text-[#F8F4EC]/65">
+                      {uRevealed
+                        ? (uPersona?.personaLine ?? u.specialty)
+                        : `「${uPersona?.mysteryHint ?? '傳聞中嘅神秘學姐…'}」`}
+                    </p>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    {uRevealed ? (
+                      <>
+                        <div className="text-[10px] font-extrabold text-[#FFB85C]">✨ 已加入</div>
+                        <div className="text-[10px] font-bold tabular-nums text-rose-300">{uAff} ♥</div>
+                      </>
+                    ) : (
+                      <span className="rounded-full border border-indigo-400/40 bg-indigo-500/15 px-2 py-0.5 text-[10px] font-bold text-indigo-200">
+                        答啱1題現身
+                      </span>
+                    )}
                   </div>
                 </div>
               );
@@ -1482,7 +1848,7 @@ export default function DemoApp() {
           <div data-testid="gallery-scroll-area" className="min-h-0 flex-1 overflow-y-auto px-3 pb-4 pt-1">
             {galleryTab === 'photos' ? (
               <>
-                {activeSenpais.map(s => {
+                {gallerySenpais.map(s => {
                   const aff = profile.affection[s.id] ?? 0;
                   const unlocked = profile.unlocked[s.id] ?? [];
                   const unlockables = s.unlockables ?? [];
@@ -1541,6 +1907,37 @@ export default function DemoApp() {
                     </div>
                   );
                 })}
+                {/* 已現身但生活照尚未入庫嘅新學姐：照常顯示獨立好感度線 */}
+                {upcomingSenpais
+                  .filter(u => isSenpaiRevealed(profile.revealed, u) && (u.unlockables?.length ?? 0) === 0)
+                  .map(u => {
+                    const uAff = profile.affection[u.id] ?? 0;
+                    const uPersona = MYSTERY_PERSONAS[u.id];
+                    return (
+                      <div
+                        key={u.id}
+                        className="mb-3 flex items-center justify-between rounded-xl border border-white/10 bg-[#1A1622]/90 px-3 py-2.5"
+                      >
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5">
+                            <span
+                              aria-hidden="true"
+                              className="h-2 w-2 shrink-0 rounded-full"
+                              style={{ backgroundColor: uPersona?.accentColor ?? '#FFB85C' }}
+                            />
+                            <span className="text-sm font-bold text-[#FAF4E8]">{u.name}</span>
+                            <span className="text-xs font-semibold text-[#FFB85C]">{uAff} ♥</span>
+                          </div>
+                          <p className="mt-0.5 text-[10px] text-[#F8F4EC]/60">
+                            ✨ 已加入伴讀行列 · 生活照籌備中
+                          </p>
+                        </div>
+                        <span className="shrink-0 rounded-full border border-white/15 px-2 py-0.5 text-[10px] font-bold text-[#F8F4EC]/70">
+                          {uPersona?.personaTag ?? u.title}
+                        </span>
+                      </div>
+                    );
+                  })}
               </>
             ) : (
               <div className="space-y-3">
@@ -1807,12 +2204,13 @@ export default function DemoApp() {
   );
 }
 
-/** 取得對應學姐嘅情緒／動作台詞（active 沿用正式版 dialogue 字典；coming_soon 用 4 句神秘突襲官台詞池） */
+/** 取得對應學姐嘅情緒／動作台詞（active 沿用正式版 dialogue 字典；coming_soon 用神秘學姐台詞池） */
 function dialogueFor(
   senpaiId: string,
   mood: SenpaiMood,
   nextAction: EngineResult['nextAction'] = 'NEXT_QUESTION',
-  turnQuestionCount = 0
+  turnQuestionCount = 0,
+  isMysteryLastWrong = false
 ): string {
   const mystery = MYSTERY_DIALOGUES[senpaiId];
   if (mystery) {
@@ -1824,7 +2222,7 @@ function dialogueFor(
       }
       return mystery.correct;
     }
-    return mystery.wrong;
+    return isMysteryLastWrong ? mystery.wrongLeave : mystery.wrong;
   }
   const fake = {
     senpaiMood: mood,
@@ -1835,7 +2233,9 @@ function dialogueFor(
   return getDialogue(senpaiId, fake);
 }
 
-function defaultLine(senpaiId: string): string {
+function defaultLine(senpaiId: string, isRevealed = false): string {
+  const persona = MYSTERY_PERSONAS[senpaiId];
+  if (persona && isRevealed) return persona.revealedIntro;
   const mystery = MYSTERY_DIALOGUES[senpaiId];
   if (mystery) return mystery.intro;
   const fake = {

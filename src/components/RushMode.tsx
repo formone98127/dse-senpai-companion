@@ -10,10 +10,22 @@ export interface RushQuestion {
   options: { id: string; text: string; isCorrect: boolean }[];
 }
 
+export interface RushRevealedSprite {
+  src: string;
+  pos: string;
+  filter?: string;
+  tint?: string;
+  isFallback: boolean;
+  accentColor: string;
+  personaTag: string;
+}
+
 interface RushModeProps {
   runId: number;
   questions: RushQuestion[];
   senpai: Senpai;
+  isRevealed?: boolean;
+  revealedSprite?: RushRevealedSprite;
   rotationKey: string;
   turnQuestionCount: number;
   questionsPerTurn: number;
@@ -54,6 +66,8 @@ export default function RushMode({
   runId,
   questions,
   senpai,
+  isRevealed = false,
+  revealedSprite,
   rotationKey,
   turnQuestionCount,
   questionsPerTurn,
@@ -145,7 +159,8 @@ export default function RushMode({
   const pct = Math.max(0, Math.min(100, (timeLeftMs / RUSH_DURATION_MS) * 100));
   const secText = (timeLeftMs / 1000).toFixed(1);
   const isLastFive = active && timeLeftMs > 0 && timeLeftMs <= 5000;
-  const isMystery = senpai.status === 'coming_soon';
+  const isUnrevealedMystery = senpai.status === 'coming_soon' && !isRevealed;
+  const isRevealedNewSenpai = senpai.status === 'coming_soon' && isRevealed && !!revealedSprite;
   const spriteMood = flash?.isCorrect ? 'AMAZED_COMBO' : 'DEFAULT';
 
   return (
@@ -194,7 +209,7 @@ export default function RushMode({
               data-testid="rush-senpai-badge"
               className="truncate text-[11px] font-semibold text-[#F8F4EC]/85"
             >
-              {isMystery ? `? ${senpai.name}` : senpai.name}·{turnQuestionCount + 1}/{questionsPerTurn}
+              {isUnrevealedMystery ? '❓ 神秘學姐' : senpai.name}·{turnQuestionCount + 1}/{questionsPerTurn}
             </span>
           </div>
 
@@ -208,7 +223,7 @@ export default function RushMode({
         </header>
 
         <div key={rotationKey} className="stage-fade absolute inset-0">
-          {isMystery ? (
+          {isUnrevealedMystery ? (
             <div className="mystery-silhouette-wrap absolute inset-0">
               <div
                 aria-hidden="true"
@@ -220,11 +235,43 @@ export default function RushMode({
               />
               <img
                 src={silhouetteSrc}
-                alt={`${senpai.name}（神秘突襲官）`}
+                alt="神秘學姐剪影"
                 className="sprite-img mystery-silhouette absolute inset-0 h-full w-full"
                 style={{ objectPosition: silhouettePos, filter: 'brightness(0) contrast(1.2)' }}
               />
             </div>
+          ) : isRevealedNewSenpai && revealedSprite ? (
+            <>
+              <img
+                src={revealedSprite.src}
+                alt={senpai.name}
+                className="sprite-img absolute inset-0 h-full w-full"
+                style={{
+                  objectPosition: revealedSprite.pos,
+                  filter: revealedSprite.filter,
+                }}
+              />
+              {revealedSprite.tint && (
+                <div
+                  aria-hidden="true"
+                  className="stage-temp-tint pointer-events-none absolute inset-0 z-[1]"
+                  style={{ backgroundColor: revealedSprite.tint }}
+                />
+              )}
+              {revealedSprite.isFallback && (
+                <div
+                  className="revealed-nameplate pointer-events-none absolute bottom-[64px] left-3 z-[8] flex items-center gap-1.5 rounded-md border px-2 py-0.5"
+                  style={{ borderColor: `${revealedSprite.accentColor}80` }}
+                >
+                  <span
+                    className="h-3 w-1 rounded-full"
+                    style={{ backgroundColor: revealedSprite.accentColor }}
+                  />
+                  <span className="text-[10px] font-black text-[#FAF4E8]">{senpai.name}</span>
+                  <span className="text-[9px] font-semibold text-[#F8F4EC]/70">{revealedSprite.personaTag}</span>
+                </div>
+              )}
+            </>
           ) : (
             <img
               src={spritePath(senpai, spriteMood)}
@@ -244,9 +291,9 @@ export default function RushMode({
           <div className="im-bubble flex items-end justify-between gap-2 rounded-2xl rounded-bl-sm px-3 py-1.5">
             <p className="line-clamp-2 text-[11px] font-medium leading-snug text-[#F8F4EC]">
               {isLastFive
-                ? `🔥 最後 5 秒衝刺！${senpai.name} 幫你打氣！`
-                : isMystery
-                  ? `🕶️ 神秘突襲官 ${senpai.name} 出題！答完 2 題送 🎁 獎券！`
+                ? `🔥 最後 5 秒衝刺！${isUnrevealedMystery ? '神秘學姐' : senpai.name} 幫你打氣！`
+                : isUnrevealedMystery
+                  ? `❓ 神秘學姐出題！答啱 1 題即現身 · 完 2 題送 🎁 獎券！`
                   : `⚡ 狂熱快閃：答啱即刻 +${RUSH_AFFECTION_PER_HIT}♥，目前 ${affection}♥`}
             </p>
             <span className="shrink-0 text-[9px] tabular-nums text-[#FFB85C]/80">23:47 ✓✓</span>

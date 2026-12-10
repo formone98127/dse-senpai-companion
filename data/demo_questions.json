@@ -2,510 +2,510 @@
   "questions": [
     {
       "id": "D01",
-      "stem": "二次方程 $ax^2+bx+c=0$ 嘅判別式 $\\Delta$ 係？",
-      "hint": "背熟黃金公式：$b$ 平方減 $4ac$！",
+      "stem": "買一打雞蛋返屋企，即係總共有幾多隻？",
+      "hint": "一打就係十二，常識嚟㗎～",
       "options": [
-        { "id": "A", "text": "$b^2 - 4ac$", "isCorrect": true },
-        { "id": "B", "text": "$b^2 + 4ac$", "isCorrect": false },
-        { "id": "C", "text": "$a^2 - 4bc$", "isCorrect": false }
+        { "id": "A", "text": "10 隻", "isCorrect": false },
+        { "id": "B", "text": "12 隻", "isCorrect": true },
+        { "id": "C", "text": "24 隻", "isCorrect": false }
       ]
     },
     {
       "id": "D02",
-      "stem": "喺 $2x^2 - 5x + 3 = 0$ 中，係數 $b$ 係幾多？",
-      "hint": "記得連埋前面個負號一齊睇！",
+      "stem": "一個標準直角係幾多度？",
+      "hint": "牆角同書角都係呢個角度！",
       "options": [
-        { "id": "A", "text": "$5$", "isCorrect": false },
-        { "id": "B", "text": "$-5$", "isCorrect": true },
-        { "id": "C", "text": "$2$", "isCorrect": false }
+        { "id": "A", "text": "90°", "isCorrect": true },
+        { "id": "B", "text": "180°", "isCorrect": false },
+        { "id": "C", "text": "45°", "isCorrect": false }
       ]
     },
     {
       "id": "D03",
-      "stem": "計 $\\Delta = b^2-4ac$ 前，方程一定要整理成點？",
-      "hint": "搬晒去同一邊，令右邊等於零先讀 $a,b,c$！",
+      "stem": "圓周率 π 取兩位小數約等於幾多？",
+      "hint": "3月14號就係 π Day！",
       "options": [
-        { "id": "A", "text": "右邊等於 $1$", "isCorrect": false },
-        { "id": "B", "text": "常數放右邊", "isCorrect": false },
-        { "id": "C", "text": "右邊等於 $0$", "isCorrect": true }
+        { "id": "A", "text": "3.12", "isCorrect": false },
+        { "id": "B", "text": "3.41", "isCorrect": false },
+        { "id": "C", "text": "3.14", "isCorrect": true }
       ]
     },
     {
       "id": "D04",
-      "stem": "判別式 $\\Delta > 0$，二次方程有咩根？",
-      "hint": "大過零＝開根號出正負兩個唔同嘅數！",
+      "stem": "1 + 1 × 2 等於幾多？",
+      "hint": "記住先乘除、後加減呀！",
       "options": [
-        { "id": "A", "text": "沒有實根", "isCorrect": false },
-        { "id": "B", "text": "2 個相異實根", "isCorrect": true },
-        { "id": "C", "text": "1 個二重實根", "isCorrect": false }
+        { "id": "A", "text": "4", "isCorrect": false },
+        { "id": "B", "text": "3", "isCorrect": true },
+        { "id": "C", "text": "2", "isCorrect": false }
       ]
     },
     {
       "id": "D05",
-      "stem": "方程有「兩個不同實根」，判別式係？",
-      "hint": "「不同實根」唔包等於零，要嚴格大過零！",
+      "stem": "標準氣壓下，清水嘅沸點係幾多度？",
+      "hint": "煲水滾起嗰下啱啱一百度！",
       "options": [
-        { "id": "A", "text": "$\\Delta > 0$", "isCorrect": true },
-        { "id": "B", "text": "$\\Delta \\ge 0$", "isCorrect": false },
-        { "id": "C", "text": "$\\Delta = 0$", "isCorrect": false }
+        { "id": "A", "text": "100°C", "isCorrect": true },
+        { "id": "B", "text": "0°C", "isCorrect": false },
+        { "id": "C", "text": "50°C", "isCorrect": false }
       ]
     },
     {
       "id": "D06",
       "funny": true,
-      "stem": "Yumi 冷笑話：「兩條心唔同路」，對應邊個 $\\Delta$？",
-      "hint": "兩個唔同嘅實根，即係判別式大過零～",
+      "stem": "Yumi 考你腦筋急轉彎：一年入面，有幾多個月份有「28 號」？",
+      "hint": "唔係問得28日，係有冇28號！",
       "options": [
-        { "id": "A", "text": "$\\Delta < 0$", "isCorrect": false },
-        { "id": "B", "text": "$\\Delta = 0$", "isCorrect": false },
-        { "id": "C", "text": "$\\Delta > 0$", "isCorrect": true }
+        { "id": "A", "text": "1 個", "isCorrect": false },
+        { "id": "B", "text": "6 個", "isCorrect": false },
+        { "id": "C", "text": "12 個", "isCorrect": true }
       ]
     },
     {
       "id": "D07",
-      "stem": "判別式 $\\Delta = 0$，二次方程有幾多個實根？",
-      "hint": "兩個根啱啱重疊變同一個（二重根）～",
+      "stem": "數學符號「≠」代表咩意思？",
+      "hint": "等號上面斜斜哋劃一筆～",
       "options": [
-        { "id": "A", "text": "1 個（重根）", "isCorrect": true },
-        { "id": "B", "text": "2 個不同實根", "isCorrect": false },
-        { "id": "C", "text": "0 個", "isCorrect": false }
+        { "id": "A", "text": "唔等於", "isCorrect": true },
+        { "id": "B", "text": "約等於", "isCorrect": false },
+        { "id": "C", "text": "大過", "isCorrect": false }
       ]
     },
     {
       "id": "D08",
-      "stem": "拋物線啱啱「相切」$x$ 軸於一點，即係？",
-      "hint": "相切＝只掂到一點＝重根＝判別式等於零！",
+      "stem": "數學符號「≥」點解？",
+      "hint": "大過個嘴下面多咗一條等號線～",
       "options": [
-        { "id": "A", "text": "$\\Delta > 0$", "isCorrect": false },
-        { "id": "B", "text": "$\\Delta < 0$", "isCorrect": false },
-        { "id": "C", "text": "$\\Delta = 0$", "isCorrect": true }
+        { "id": "A", "text": "只係大過", "isCorrect": false },
+        { "id": "B", "text": "大於或等於", "isCorrect": true },
+        { "id": "C", "text": "小於或等於", "isCorrect": false }
       ]
     },
     {
       "id": "D09",
-      "stem": "題目講「有相等實根」，應該列咩式？",
-      "hint": "「相等實根」即係重根，$\\Delta$ 啱啱係零！",
+      "stem": "圓周率 π 係咪完全等於 22/7？",
+      "hint": "22/7 只係常用近似值咋！",
       "options": [
-        { "id": "A", "text": "$\\Delta > 0$", "isCorrect": false },
-        { "id": "B", "text": "$\\Delta = 0$", "isCorrect": true },
-        { "id": "C", "text": "$\\Delta < 0$", "isCorrect": false }
+        { "id": "A", "text": "完全等於", "isCorrect": false },
+        { "id": "B", "text": "比 22/7 大", "isCorrect": false },
+        { "id": "C", "text": "唔係，只係約等於", "isCorrect": true }
       ]
     },
     {
       "id": "D10",
-      "stem": "判別式 $\\Delta < 0$ 表示拋物線同 $x$ 軸點樣？",
-      "hint": "冇實根＝圖像完全掂唔到 $x$ 軸！",
+      "stem": "任何一個三角形，三隻內角加埋一定係幾多度？",
+      "hint": "唔理咩形狀，加埋都係平角～",
       "options": [
-        { "id": "A", "text": "相交於兩點", "isCorrect": false },
-        { "id": "B", "text": "相切於一點", "isCorrect": false },
-        { "id": "C", "text": "完全唔相交", "isCorrect": true }
+        { "id": "A", "text": "180°", "isCorrect": true },
+        { "id": "B", "text": "90°", "isCorrect": false },
+        { "id": "C", "text": "360°", "isCorrect": false }
       ]
     },
     {
       "id": "D11",
-      "stem": "二次方程「沒有實根」，判別式一定係？",
-      "hint": "根號入面係負數就冇實數解，要嚴格細過零！",
+      "stem": "波鞋原價 500 蚊，做「八折」即係要俾原價嘅幾多？",
+      "hint": "香港講八折，即係俾八成價錢！",
       "options": [
-        { "id": "A", "text": "$\\Delta < 0$", "isCorrect": true },
-        { "id": "B", "text": "$\\Delta = 0$", "isCorrect": false },
-        { "id": "C", "text": "$\\Delta \\le 0$", "isCorrect": false }
+        { "id": "A", "text": "20%", "isCorrect": false },
+        { "id": "B", "text": "80%", "isCorrect": true },
+        { "id": "C", "text": "8%", "isCorrect": false }
       ]
     },
     {
       "id": "D12",
       "funny": true,
-      "stem": "考場心聲：「我同 $x$ 軸零交集」，即係邊個 $\\Delta$？",
-      "hint": "零交集＝冇交點＝冇實根，細過零！",
+      "stem": "考場腦袋放空，見到 9999 × 0 仲想撳計數機，其實答案係？",
+      "hint": "任何數乘零都即刻歸零啦！",
       "options": [
-        { "id": "A", "text": "$\\Delta < 0$", "isCorrect": true },
-        { "id": "B", "text": "$\\Delta = 0$", "isCorrect": false },
-        { "id": "C", "text": "$\\Delta > 0$", "isCorrect": false }
+        { "id": "A", "text": "0", "isCorrect": true },
+        { "id": "B", "text": "9999", "isCorrect": false },
+        { "id": "C", "text": "1", "isCorrect": false }
       ]
     },
     {
       "id": "D13",
-      "stem": "題目只講「有實根」（冇講相異），條件係？",
-      "hint": "有實根包括「2 個不同」同「1 個重根」！",
+      "stem": "1 小時等於幾多分鐘？",
+      "hint": "睇下隻錶行一圈幾多格～",
       "options": [
-        { "id": "A", "text": "$\\Delta > 0$", "isCorrect": false },
-        { "id": "B", "text": "$\\Delta \\ge 0$", "isCorrect": true },
-        { "id": "C", "text": "$\\Delta = 0$", "isCorrect": false }
+        { "id": "A", "text": "100 分鐘", "isCorrect": false },
+        { "id": "B", "text": "30 分鐘", "isCorrect": false },
+        { "id": "C", "text": "60 分鐘", "isCorrect": true }
       ]
     },
     {
       "id": "D14",
-      "stem": "條件「有實根」包唔包括重根（$\\Delta=0$）？",
-      "hint": "重根都係實根，所以千祈唔好漏等號！",
+      "stem": "買杯 35 蚊嘅珍珠奶茶，俾一張 100 蚊紙，應該找返幾多？",
+      "hint": "100 減 35，一眼睇穿！",
       "options": [
-        { "id": "A", "text": "唔包括", "isCorrect": false },
-        { "id": "B", "text": "包括", "isCorrect": true },
-        { "id": "C", "text": "視乎 $a$ 正負", "isCorrect": false }
+        { "id": "A", "text": "55 蚊", "isCorrect": false },
+        { "id": "B", "text": "65 蚊", "isCorrect": true },
+        { "id": "C", "text": "75 蚊", "isCorrect": false }
       ]
     },
     {
       "id": "D15",
-      "funny": true,
-      "stem": "Chloe 捉到你「有實根」漏寫等號，佢即刻改返？",
-      "hint": "冇「相異」兩隻字就要大於或等於零！",
+      "stem": "1 米（m）等於幾多厘米（cm）？",
+      "hint": "centi 代表百分之一呀！",
       "options": [
-        { "id": "A", "text": "$\\Delta > 0$", "isCorrect": false },
-        { "id": "B", "text": "$\\Delta \\le 0$", "isCorrect": false },
-        { "id": "C", "text": "$\\Delta \\ge 0$", "isCorrect": true }
+        { "id": "A", "text": "100 厘米", "isCorrect": true },
+        { "id": "B", "text": "10 厘米", "isCorrect": false },
+        { "id": "C", "text": "1000 厘米", "isCorrect": false }
       ]
     },
     {
       "id": "D16",
-      "stem": "實係數二次方程 $\\Delta < 0$ 時，兩個根係？",
-      "hint": "負數開根號會出現 $\\pm ki$，成對出現！",
+      "stem": "符號「%」代表咩意思？",
+      "hint": "每 100 份入面佔幾多份～",
       "options": [
-        { "id": "A", "text": "共軛複數根", "isCorrect": true },
-        { "id": "B", "text": "兩個負實根", "isCorrect": false },
-        { "id": "C", "text": "一個重根", "isCorrect": false }
+        { "id": "A", "text": "十分之幾", "isCorrect": false },
+        { "id": "B", "text": "千分之幾", "isCorrect": false },
+        { "id": "C", "text": "百分之幾", "isCorrect": true }
       ]
     },
     {
       "id": "D17",
-      "stem": "實係數二次方程有一根係 $2+3i$，另一根必為？",
-      "hint": "共軛複數只係虛部變號（$+$ 變 $-$）！",
+      "stem": "巴士以時速 60 公里行駛，行足 2 小時行咗幾多公里？",
+      "hint": "一粒鐘 60，兩粒鐘就乘二！",
       "options": [
-        { "id": "A", "text": "$-2+3i$", "isCorrect": false },
-        { "id": "B", "text": "$-2-3i$", "isCorrect": false },
-        { "id": "C", "text": "$2-3i$", "isCorrect": true }
+        { "id": "A", "text": "30 公里", "isCorrect": false },
+        { "id": "B", "text": "120 公里", "isCorrect": true },
+        { "id": "C", "text": "62 公里", "isCorrect": false }
       ]
     },
     {
       "id": "D18",
-      "stem": "拋物線與 $x$ 軸有 $2$ 個交點，表示？",
-      "hint": "每個交點對應一個實根，2 個交點即 2 個相異實根！",
+      "funny": true,
+      "stem": "Chloe 問你：一隻指針時鐘停咗唔郁，一日入面有幾多次會指啱時間？",
+      "hint": "十二小時制，上下午各撞啱一次！",
       "options": [
-        { "id": "A", "text": "$\\Delta = 0$", "isCorrect": false },
-        { "id": "B", "text": "$\\Delta > 0$", "isCorrect": true },
-        { "id": "C", "text": "$\\Delta < 0$", "isCorrect": false }
+        { "id": "A", "text": "0 次", "isCorrect": false },
+        { "id": "B", "text": "2 次", "isCorrect": true },
+        { "id": "C", "text": "24 次", "isCorrect": false }
       ]
     },
     {
       "id": "D19",
-      "stem": "拋物線 $y=ax^2+bx+c$ 嘅 $x$ 截距，其實係？",
-      "hint": "代 $y=0$ 就變返解二次方程！",
+      "stem": "一個圓形嘅直徑係半徑嘅幾多倍？",
+      "hint": "直徑由邊穿過圓心去對面邊～",
       "options": [
-        { "id": "A", "text": "方程嘅實根", "isCorrect": true },
-        { "id": "B", "text": "常數項 $c$", "isCorrect": false },
-        { "id": "C", "text": "頂點 $y$ 坐標", "isCorrect": false }
+        { "id": "A", "text": "2 倍", "isCorrect": true },
+        { "id": "B", "text": "半倍", "isCorrect": false },
+        { "id": "C", "text": "3 倍", "isCorrect": false }
       ]
     },
     {
       "id": "D20",
-      "stem": "拋物線頂點啱啱落喺 $x$ 軸上面，交點數係？",
-      "hint": "頂點掂住 $x$ 軸＝相切＝只有 1 個交點！",
+      "stem": "1 公斤（kg）等於幾多克（g）？",
+      "hint": "kilo（千）即係一千倍！",
       "options": [
-        { "id": "A", "text": "$0$ 個", "isCorrect": false },
-        { "id": "B", "text": "$2$ 個", "isCorrect": false },
-        { "id": "C", "text": "$1$ 個", "isCorrect": true }
+        { "id": "A", "text": "10 克", "isCorrect": false },
+        { "id": "B", "text": "100 克", "isCorrect": false },
+        { "id": "C", "text": "1000 克", "isCorrect": true }
       ]
     },
     {
       "id": "D21",
-      "stem": "$ax^2+bx+c=0$ 要係二次方程，必先滿足？",
-      "hint": "如果 $x^2$ 嗰項消失咗，就唔再係二次啦！",
+      "stem": "以下邊一個數係「最細嘅質數」？",
+      "hint": "唯一嘅偶數質數就係佢！",
       "options": [
-        { "id": "A", "text": "$c \\neq 0$", "isCorrect": false },
-        { "id": "B", "text": "$a \\neq 0$", "isCorrect": true },
-        { "id": "C", "text": "$b \\neq 0$", "isCorrect": false }
+        { "id": "A", "text": "2", "isCorrect": true },
+        { "id": "B", "text": "1", "isCorrect": false },
+        { "id": "C", "text": "3", "isCorrect": false }
       ]
     },
     {
       "id": "D22",
-      "stem": "若 $a=0$ 但 $b\\neq 0$，$ax^2+bx+c=0$ 係？",
-      "hint": "冇咗 $x^2$，剩低 $bx+c=0$ 就變咗一次方程！",
+      "stem": "圍住一個圓行足一圈，轉咗幾多度？",
+      "hint": "成日講360度無死角呀嘛！",
       "options": [
-        { "id": "A", "text": "一次方程", "isCorrect": true },
-        { "id": "B", "text": "二次方程", "isCorrect": false },
-        { "id": "C", "text": "沒有解", "isCorrect": false }
+        { "id": "A", "text": "180°", "isCorrect": false },
+        { "id": "B", "text": "360°", "isCorrect": true },
+        { "id": "C", "text": "90°", "isCorrect": false }
       ]
     },
     {
       "id": "D23",
-      "stem": "$y=ax^2+bx+c$ 中 $a > 0$，拋物線開口向邊？",
-      "hint": "正數 $a>0$ 開心笑臉，開口向上！",
+      "stem": "便利店飲品做「買一送一」，即係每支平均係幾多折？",
+      "hint": "俾一支錢拎兩支，即係半價！",
       "options": [
-        { "id": "A", "text": "向下", "isCorrect": false },
-        { "id": "B", "text": "向右", "isCorrect": false },
-        { "id": "C", "text": "向上", "isCorrect": true }
+        { "id": "A", "text": "一折", "isCorrect": false },
+        { "id": "B", "text": "八折", "isCorrect": false },
+        { "id": "C", "text": "五折", "isCorrect": true }
       ]
     },
     {
       "id": "D24",
-      "stem": "拋物線開口向下，代表 $a$ 一定係？",
-      "hint": "開口向下似倒轉 U 字，係負數 $a$！",
+      "funny": true,
+      "stem": "Kiki 笑問：買鞋買「一對」、食飯用「一對」筷子，其實「一對」即係幾多個？",
+      "hint": "成雙成對，當然係呢個數啦～",
       "options": [
-        { "id": "A", "text": "$a < 0$", "isCorrect": true },
-        { "id": "B", "text": "$a > 0$", "isCorrect": false },
-        { "id": "C", "text": "$a = 0$", "isCorrect": false }
+        { "id": "A", "text": "2 個", "isCorrect": true },
+        { "id": "B", "text": "3 個", "isCorrect": false },
+        { "id": "C", "text": "4 個", "isCorrect": false }
       ]
     },
     {
       "id": "D25",
-      "funny": true,
-      "stem": "笑臉向上、喊臉向下，咁 $a < 0$ 係邊塊面？",
-      "hint": "負數 $a<0$ 心情灰，嘴角向下彎～",
+      "stem": "數學符號「∞」（打橫嘅 8 字）代表咩？",
+      "hint": "數極都數唔完，一路延伸落去～",
       "options": [
-        { "id": "A", "text": "笑臉（向上）", "isCorrect": false },
-        { "id": "B", "text": "喊臉（向下）", "isCorrect": true },
-        { "id": "C", "text": "平嘴（直線）", "isCorrect": false }
+        { "id": "A", "text": "等於零", "isCorrect": false },
+        { "id": "B", "text": "無限大", "isCorrect": true },
+        { "id": "C", "text": "百分之八", "isCorrect": false }
       ]
     },
     {
       "id": "D26",
-      "stem": "拋物線開口向上（$a > 0$），頂點係？",
-      "hint": "U 字形嘅底部係最低點！",
+      "stem": "「閏年」嘅 2 月總共有幾多日？",
+      "hint": "每四年多一日，2 月尾多咗號！",
       "options": [
-        { "id": "A", "text": "最高點（極大）", "isCorrect": false },
-        { "id": "B", "text": "一定係原點", "isCorrect": false },
-        { "id": "C", "text": "最低點（極小）", "isCorrect": true }
+        { "id": "A", "text": "28 日", "isCorrect": false },
+        { "id": "B", "text": "30 日", "isCorrect": false },
+        { "id": "C", "text": "29 日", "isCorrect": true }
       ]
     },
     {
       "id": "D27",
-      "stem": "二次函數有「極大值」，代表開口向邊？",
-      "hint": "有山頂（最高點），條線一定要倒轉 U 形！",
+      "stem": "正方形有幾條邊，而且佢哋長度係點？",
+      "hint": "四四方方，每條邊一樣長！",
       "options": [
-        { "id": "A", "text": "向上（$a>0$）", "isCorrect": false },
-        { "id": "B", "text": "向下（$a<0$）", "isCorrect": true },
-        { "id": "C", "text": "向左", "isCorrect": false }
+        { "id": "A", "text": "4 條一樣長", "isCorrect": true },
+        { "id": "B", "text": "4 條唔同長", "isCorrect": false },
+        { "id": "C", "text": "3 條一樣長", "isCorrect": false }
       ]
     },
     {
       "id": "D28",
-      "stem": "拋物線嘅極大值或極小值，一定出現喺邊？",
-      "hint": "全條拋物線最凸出嗰一點就係頂點！",
+      "stem": "食完 120 蚊早餐，同朋友兩個人 AA 制，每人要俾幾多蚊？",
+      "hint": "一人一半，120除2就搞掂！",
       "options": [
-        { "id": "A", "text": "頂點", "isCorrect": true },
-        { "id": "B", "text": "$y$ 截距", "isCorrect": false },
-        { "id": "C", "text": "$x$ 截距", "isCorrect": false }
+        { "id": "A", "text": "40 蚊", "isCorrect": false },
+        { "id": "B", "text": "60 蚊", "isCorrect": true },
+        { "id": "C", "text": "80 蚊", "isCorrect": false }
       ]
     },
     {
       "id": "D29",
-      "stem": "$y=ax^2+bx+c$ 嘅 $y$ 截距係幾多？",
-      "hint": "代 $x=0$ 入去，前面兩項消失，剩低 $c$！",
+      "stem": "羅馬數字「X」代表阿拉伯數字幾多？",
+      "hint": "十週年型號就係叫 X 呀！",
       "options": [
-        { "id": "A", "text": "$a$", "isCorrect": false },
-        { "id": "B", "text": "$c$", "isCorrect": true },
-        { "id": "C", "text": "$b$", "isCorrect": false }
+        { "id": "A", "text": "5", "isCorrect": false },
+        { "id": "B", "text": "100", "isCorrect": false },
+        { "id": "C", "text": "10", "isCorrect": true }
       ]
     },
     {
       "id": "D30",
-      "stem": "拋物線 $y=ax^2+bx+c$ 穿過原點，即係？",
-      "hint": "穿過 $(0,0)$ 即係 $y$ 截距等於 $0$！",
+      "funny": true,
+      "stem": "學姐冷笑話：「13 個月有幾多日？」醒目嘅你即刻反問：一年明明只有幾多個月？",
+      "hint": "唔好俾佢呃到，一年得十二個月！",
       "options": [
-        { "id": "A", "text": "$a = 0$", "isCorrect": false },
-        { "id": "B", "text": "$b = 0$", "isCorrect": false },
-        { "id": "C", "text": "$c = 0$", "isCorrect": true }
+        { "id": "A", "text": "10 個月", "isCorrect": false },
+        { "id": "B", "text": "13 個月", "isCorrect": false },
+        { "id": "C", "text": "12 個月", "isCorrect": true }
       ]
     },
     {
       "id": "D31",
-      "stem": "拋物線同「正 $y$ 軸」相交，代表？",
-      "hint": "交喺 $x$ 軸以上嘅 $y$ 軸，即係 $y$ 截距係正數！",
+      "stem": "長方形嘅面積公式係咩？",
+      "hint": "將長同闊相乘就計到面積！",
       "options": [
-        { "id": "A", "text": "$c > 0$", "isCorrect": true },
-        { "id": "B", "text": "$c < 0$", "isCorrect": false },
-        { "id": "C", "text": "$a > 0$", "isCorrect": false }
+        { "id": "A", "text": "長 × 闊", "isCorrect": true },
+        { "id": "B", "text": "長 + 闊", "isCorrect": false },
+        { "id": "C", "text": "長 ÷ 闊", "isCorrect": false }
       ]
     },
     {
       "id": "D32",
-      "stem": "頂點式 $y = a(x-h)^2 + k$ 嘅頂點坐標係？",
-      "hint": "括號內「減 $h$」就取 $+h$，後面 $+k$ 照抄！",
+      "stem": "跑步比賽跑「1 公里（km）」，即係等於幾多米？",
+      "hint": "一公里就係一千米，好易記！",
       "options": [
-        { "id": "A", "text": "$(h, k)$", "isCorrect": true },
-        { "id": "B", "text": "$(-h, k)$", "isCorrect": false },
-        { "id": "C", "text": "$(h, -k)$", "isCorrect": false }
+        { "id": "A", "text": "100 米", "isCorrect": false },
+        { "id": "B", "text": "1000 米", "isCorrect": true },
+        { "id": "C", "text": "10 米", "isCorrect": false }
       ]
     },
     {
       "id": "D33",
-      "stem": "拋物線 $y = 2(x-3)^2 + 5$ 嘅頂點係？",
-      "hint": "令 $(x-3)=0$ 得 $x=3$，此時 $y=5$！",
+      "stem": "數學符號「≈」係咩意思？",
+      "hint": "兩條波浪線，即係差唔多咁上下～",
       "options": [
-        { "id": "A", "text": "$(-3, 5)$", "isCorrect": false },
-        { "id": "B", "text": "$(3, -5)$", "isCorrect": false },
-        { "id": "C", "text": "$(3, 5)$", "isCorrect": true }
+        { "id": "A", "text": "約等於", "isCorrect": true },
+        { "id": "B", "text": "完全相等", "isCorrect": false },
+        { "id": "C", "text": "平行", "isCorrect": false }
       ]
     },
     {
       "id": "D34",
-      "funny": true,
-      "stem": "Kiki 話 $y=(x+4)^2-1$ 唔使計數機，頂點係？",
-      "hint": "括號入面要變號，$+4$ 變 $-4$，出面 $-1$ 照抄！",
+      "stem": "10 嘅平方（10²）係幾多？",
+      "hint": "即係 10 乘以自己一次！",
       "options": [
-        { "id": "A", "text": "$(-4, -1)$", "isCorrect": true },
-        { "id": "B", "text": "$(4, -1)$", "isCorrect": false },
-        { "id": "C", "text": "$(-4, 1)$", "isCorrect": false }
+        { "id": "A", "text": "20", "isCorrect": false },
+        { "id": "B", "text": "1000", "isCorrect": false },
+        { "id": "C", "text": "100", "isCorrect": true }
       ]
     },
     {
       "id": "D35",
-      "stem": "頂點係 $(3, -2)$ 嘅拋物線，對稱軸係？",
-      "hint": "對稱軸係穿過頂點嘅垂直線 $x = h$！",
+      "stem": "「一世紀」等於幾多年？",
+      "hint": "一百年就係一個世紀啦！",
       "options": [
-        { "id": "A", "text": "$y = -2$", "isCorrect": false },
-        { "id": "B", "text": "$x = 3$", "isCorrect": true },
-        { "id": "C", "text": "$x = -2$", "isCorrect": false }
+        { "id": "A", "text": "10 年", "isCorrect": false },
+        { "id": "B", "text": "100 年", "isCorrect": true },
+        { "id": "C", "text": "1000 年", "isCorrect": false }
       ]
     },
     {
       "id": "D36",
-      "stem": "$y = ax^2+bx+c$ 嘅對稱軸方程係？",
-      "hint": "即係求根公式入面 $\\pm$ 左邊嗰舊！",
+      "funny": true,
+      "stem": "Yumi 冷笑話：點解 6 最驚 7？因為 7 8 9（ate nine）！咁 7 + 8 + 9 等於幾多？",
+      "hint": "7+8=15，再加9就搞掂！",
       "options": [
-        { "id": "A", "text": "$x = \\frac{b}{2a}$", "isCorrect": false },
-        { "id": "B", "text": "$x = -\\frac{b}{a}$", "isCorrect": false },
-        { "id": "C", "text": "$x = -\\frac{b}{2a}$", "isCorrect": true }
+        { "id": "A", "text": "21", "isCorrect": false },
+        { "id": "B", "text": "24", "isCorrect": true },
+        { "id": "C", "text": "27", "isCorrect": false }
       ]
     },
     {
       "id": "D37",
-      "funny": true,
-      "stem": "你同 Yumi 對稱軸係 $x=3$，你企 $x=1$，佢企邊？",
-      "hint": "左右距離對稱軸一樣：左 2 格配右 2 格！",
+      "stem": "原價 100 蚊嘅筆記本「減價 20%」，即係而家賣幾多蚊？",
+      "hint": "100蚊減走20蚊就係啦！",
       "options": [
-        { "id": "A", "text": "$x = 4$", "isCorrect": false },
-        { "id": "B", "text": "$x = 5$", "isCorrect": true },
-        { "id": "C", "text": "$x = 6$", "isCorrect": false }
+        { "id": "A", "text": "80 蚊", "isCorrect": true },
+        { "id": "B", "text": "20 蚊", "isCorrect": false },
+        { "id": "C", "text": "120 蚊", "isCorrect": false }
       ]
     },
     {
       "id": "D38",
-      "stem": "用求根公式解 $ax^2+bx+c=0$，分母係乜？",
-      "hint": "分子係 $-b \\pm \\sqrt{\\Delta}$，分母係 $2a$！",
+      "stem": "同一平面上，兩條「平行線」一直延伸落去會點？",
+      "hint": "好似火車軌咁，永遠唔會撞埋！",
       "options": [
-        { "id": "A", "text": "$2a$", "isCorrect": true },
-        { "id": "B", "text": "$a$", "isCorrect": false },
-        { "id": "C", "text": "$4ac$", "isCorrect": false }
+        { "id": "A", "text": "相交於一點", "isCorrect": false },
+        { "id": "B", "text": "變成直角", "isCorrect": false },
+        { "id": "C", "text": "永不相交", "isCorrect": true }
       ]
     },
     {
       "id": "D39",
-      "stem": "配方法將一般式變做頂點式，最主要想搵？",
-      "hint": "一寫成 $a(x-h)^2+k$，頂點同極值即刻現形！",
+      "stem": "以下邊一個係「偶數」（雙數）？",
+      "hint": "可以俾 2 整除嘅就係雙數！",
       "options": [
-        { "id": "A", "text": "$y$ 截距", "isCorrect": false },
-        { "id": "B", "text": "頂點同極值", "isCorrect": true },
-        { "id": "C", "text": "判別式數值", "isCorrect": false }
+        { "id": "A", "text": "14", "isCorrect": true },
+        { "id": "B", "text": "15", "isCorrect": false },
+        { "id": "C", "text": "17", "isCorrect": false }
       ]
     },
     {
       "id": "D40",
-      "stem": "$ax^2+bx+c=0$ 嘅兩根之和 $\\alpha+\\beta$ 係？",
-      "hint": "記得「和」係負 $b$ 除 $a$！",
+      "stem": "一樽 1 公升（1L）嘅礦泉水，等於幾多毫升（mL）？",
+      "hint": "milli 代表千分之一呀！",
       "options": [
-        { "id": "A", "text": "$\\frac{b}{a}$", "isCorrect": false },
-        { "id": "B", "text": "$\\frac{c}{a}$", "isCorrect": false },
-        { "id": "C", "text": "$-\\frac{b}{a}$", "isCorrect": true }
+        { "id": "A", "text": "100 毫升", "isCorrect": false },
+        { "id": "B", "text": "1000 毫升", "isCorrect": true },
+        { "id": "C", "text": "500 毫升", "isCorrect": false }
       ]
     },
     {
       "id": "D41",
-      "stem": "$ax^2+bx+c=0$ 嘅兩根之積 $\\alpha\\beta$ 係？",
-      "hint": "「積」冇負號，直接係 $c$ 除 $a$！",
+      "stem": "一條直線拉平形成嘅「平角」，係幾多度？",
+      "hint": "兩個直角拼埋一齊就變直線！",
       "options": [
-        { "id": "A", "text": "$\\frac{c}{a}$", "isCorrect": true },
-        { "id": "B", "text": "$-\\frac{c}{a}$", "isCorrect": false },
-        { "id": "C", "text": "$-\\frac{b}{a}$", "isCorrect": false }
+        { "id": "A", "text": "90°", "isCorrect": false },
+        { "id": "B", "text": "360°", "isCorrect": false },
+        { "id": "C", "text": "180°", "isCorrect": true }
       ]
     },
     {
       "id": "D42",
       "funny": true,
-      "stem": "Chloe 睇住你寫「兩根之和」，最驚你漏乜？",
-      "hint": "$\\alpha+\\beta = -\\frac{b}{a}$，個負號最多人漏！",
+      "stem": "Chloe 見你計 50 ÷ 0.5 答 25 即刻搖頭！除以 0.5 其實等於乘 2，正解係？",
+      "hint": "50蚊換晒5毫子有幾多個？",
       "options": [
-        { "id": "A", "text": "分子個 $c$", "isCorrect": false },
-        { "id": "B", "text": "分母個 $2$", "isCorrect": false },
-        { "id": "C", "text": "前面個負號", "isCorrect": true }
+        { "id": "A", "text": "100", "isCorrect": true },
+        { "id": "B", "text": "25", "isCorrect": false },
+        { "id": "C", "text": "50.5", "isCorrect": false }
       ]
     },
     {
       "id": "D43",
-      "stem": "若 $(x-2)(x+5)=0$，方程嘅根係？",
-      "hint": "令每個括號等於 $0$，記得變正負號！",
+      "stem": "「半打」蛋撻總共有幾多件？",
+      "hint": "一打係 12，半打即係一半！",
       "options": [
-        { "id": "A", "text": "$-2$ 或 $5$", "isCorrect": false },
-        { "id": "B", "text": "$2$ 或 $-5$", "isCorrect": true },
-        { "id": "C", "text": "$2$ 或 $5$", "isCorrect": false }
+        { "id": "A", "text": "12 件", "isCorrect": false },
+        { "id": "B", "text": "6 件", "isCorrect": true },
+        { "id": "C", "text": "4 件", "isCorrect": false }
       ]
     },
     {
       "id": "D44",
-      "stem": "若 $x(x-4)=0$，方程嘅根係？",
-      "hint": "千祈唔好兩邊約走 $x$，會唔見咗 $x=0$！",
+      "stem": "行路速度係每分鐘 100 米，行 5 分鐘會行到幾遠？",
+      "hint": "100乘5，好似數銀紙咁易！",
       "options": [
-        { "id": "A", "text": "$0$ 或 $4$", "isCorrect": true },
-        { "id": "B", "text": "只有 $4$", "isCorrect": false },
-        { "id": "C", "text": "$0$ 或 $-4$", "isCorrect": false }
+        { "id": "A", "text": "500 米", "isCorrect": true },
+        { "id": "B", "text": "20 米", "isCorrect": false },
+        { "id": "C", "text": "105 米", "isCorrect": false }
       ]
     },
     {
       "id": "D45",
-      "funny": true,
-      "stem": "考試見 $x^2=9$ 你只寫 $x=3$，學姐話你漏咗邊個？",
-      "hint": "$(-3)^2$ 一樣係 $9$，開方記得出 $\\pm$！",
+      "stem": "「3 < 5」入面個符號「<」點解？",
+      "hint": "個嘴向住邊邊，邊邊就大啲！",
       "options": [
-        { "id": "A", "text": "$x = 0$", "isCorrect": false },
-        { "id": "B", "text": "$x = -3$", "isCorrect": true },
-        { "id": "C", "text": "$x = 9$", "isCorrect": false }
+        { "id": "A", "text": "大於", "isCorrect": false },
+        { "id": "B", "text": "等於", "isCorrect": false },
+        { "id": "C", "text": "小於", "isCorrect": true }
       ]
     },
     {
       "id": "D46",
-      "stem": "拋物線全條浮喺 $x$ 軸上方，要滿足？",
-      "hint": "開口向上（$a>0$）兼且唔掂 $x$ 軸（$\\Delta<0$）！",
+      "stem": "一個正五邊形總共有幾條邊？",
+      "hint": "個名已經劇透咗答案啦！",
       "options": [
-        { "id": "A", "text": "$a>0$ 且 $\\Delta>0$", "isCorrect": false },
-        { "id": "B", "text": "$a<0$ 且 $\\Delta<0$", "isCorrect": false },
-        { "id": "C", "text": "$a>0$ 且 $\\Delta<0$", "isCorrect": true }
+        { "id": "A", "text": "4 條", "isCorrect": false },
+        { "id": "B", "text": "5 條", "isCorrect": true },
+        { "id": "C", "text": "6 條", "isCorrect": false }
       ]
     },
     {
       "id": "D47",
-      "stem": "拋物線全條沉喺 $x$ 軸下方，要滿足？",
-      "hint": "開口向下（$a<0$）兼且唔掂 $x$ 軸（$\\Delta<0$）！",
+      "stem": "買支 12 蚊嘅筆，俾一張 20 蚊紙，收銀員要找幾多？",
+      "hint": "20減12，唔使拎手機計啦～",
       "options": [
-        { "id": "A", "text": "$a<0$ 且 $\\Delta<0$", "isCorrect": true },
-        { "id": "B", "text": "$a<0$ 且 $\\Delta>0$", "isCorrect": false },
-        { "id": "C", "text": "$a>0$ 且 $\\Delta<0$", "isCorrect": false }
+        { "id": "A", "text": "8 蚊", "isCorrect": true },
+        { "id": "B", "text": "12 蚊", "isCorrect": false },
+        { "id": "C", "text": "6 蚊", "isCorrect": false }
       ]
     },
     {
       "id": "D48",
-      "stem": "拋物線喺 $x$ 軸上方或相切，條件係？",
-      "hint": "容許掂到 $x$ 軸一點，所以包埋 $\\Delta=0$！",
+      "funny": true,
+      "stem": "Kiki 急口令：1 公斤鐵定 1 公斤棉花重啲？唔好答錯俾學姐笑呀！",
+      "hint": "一樣係1公斤，唔好中伏呀！",
       "options": [
-        { "id": "A", "text": "$a>0$ 且 $\\Delta<0$", "isCorrect": false },
-        { "id": "B", "text": "$a>0$ 且 $\\Delta\\le 0$", "isCorrect": true },
-        { "id": "C", "text": "$a>0$ 且 $\\Delta\\ge 0$", "isCorrect": false }
+        { "id": "A", "text": "鐵重啲", "isCorrect": false },
+        { "id": "B", "text": "棉花重啲", "isCorrect": false },
+        { "id": "C", "text": "一樣重", "isCorrect": true }
       ]
     },
     {
       "id": "D49",
-      "stem": "$y=ax^2$ 入面 $|a|$ 愈大，拋物線開口愈點？",
-      "hint": "$|a|$ 愈大升得愈急，兩邊夾得愈埋！",
+      "stem": "一日總共有幾多小時？",
+      "hint": "24 小時便利店就係答案！",
       "options": [
-        { "id": "A", "text": "愈闊", "isCorrect": false },
-        { "id": "B", "text": "愈窄", "isCorrect": true },
-        { "id": "C", "text": "唔變", "isCorrect": false }
+        { "id": "A", "text": "12 小時", "isCorrect": false },
+        { "id": "B", "text": "24 小時", "isCorrect": true },
+        { "id": "C", "text": "48 小時", "isCorrect": false }
       ]
     },
     {
       "id": "D50",
-      "stem": "將 $y=x^2$ 向上平移 $3$ 單位，新方程係？",
-      "hint": "上下平移直接喺整條式後面加減！",
+      "stem": "普通六面骰仔，最大嗰面係幾多點？",
+      "hint": "由 1 點數到最大嗰面～",
       "options": [
-        { "id": "A", "text": "$y=(x+3)^2$", "isCorrect": false },
-        { "id": "B", "text": "$y=(x-3)^2$", "isCorrect": false },
-        { "id": "C", "text": "$y=x^2+3$", "isCorrect": true }
+        { "id": "A", "text": "8 點", "isCorrect": false },
+        { "id": "B", "text": "10 點", "isCorrect": false },
+        { "id": "C", "text": "6 點", "isCorrect": true }
       ]
     }
   ]

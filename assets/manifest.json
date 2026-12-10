@@ -1,0 +1,27 @@
+{
+  "sprites": [
+    "/assets/sprites/yumi_default.svg",
+    "/assets/sprites/yumi_happy.svg",
+    "/assets/sprites/yumi_amazed.svg",
+    "/assets/sprites/yumi_teasing.svg",
+    "/assets/sprites/yumi_worried.svg",
+    "/assets/sprites/chloe_default.svg",
+    "/assets/sprites/chloe_happy.svg",
+    "/assets/sprites/chloe_amazed.svg",
+    "/assets/sprites/chloe_teasing.svg",
+    "/assets/sprites/chloe_worried.svg",
+    "/assets/sprites/kiki_default.svg",
+    "/assets/sprites/kiki_happy.svg",
+    "/assets/sprites/kiki_amazed.svg",
+    "/assets/sprites/kiki_teasing.svg",
+    "/assets/sprites/kiki_worried.svg"
+  ],
+  "gallery": [
+    "/assets/gallery/yumi_01.svg",
+    "/assets/gallery/yumi_02.svg",
+    "/assets/gallery/chloe_01.svg",
+    "/assets/gallery/chloe_02.svg",
+    "/assets/gallery/kiki_01.svg",
+    "/assets/gallery/kiki_02.svg"
+  ]
+}

@@ -72,33 +72,33 @@
       "unit": "MATH_GEO_TRIG",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】在直角坐標平面上，若標準位置角 $\\theta$ 的終邊經過點 $P(x, y)$，且點 $P$ 與原點的距離為 $r$（$r > 0$），則 $\\cos \\theta$ 的定義是？",
-      "hint": "任意角定義為 $\\sin \\theta = \\frac{y}{r}$、$\\cos \\theta = \\frac{x}{r}$、$\\tan \\theta = \\frac{y}{x}$，其中 $r$ 恆為正，而 $x, y$ 必須保留原本的正負號！",
+      "stem": "【起手式拆解】標準位置角 $\\theta$ 的終邊經過第二象限一點 $P(x, y)$（其中 $x < 0$），點 $P$ 至原點距離為 $r > 0$。某同學寫成「$\\cos \\theta = \\frac{|x|}{r}$，因為鄰邊長度必須取正數」。這一步錯在哪裏？",
+      "hint": "任意角三角比定義為 $\\cos \\theta = \\frac{x}{r}$，其中 $r$ 恆為正，但 $x$、$y$ 必須保留原本的正負號（第二象限 $x < 0$ 故 $\\cos \\theta < 0$）！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$\\frac{y}{r}$",
+          "text": "錯在 $\\cos \\theta$ 的定義應該是 $\\frac{y}{r}$ 而非與 $x$ 有關",
           "isCorrect": false,
-          "trapTag": "USED_Y_INSTEAD_X"
+          "trapTag": "SWAPPED_SIN_AND_COS"
         },
         {
           "id": "B",
-          "text": "$\\frac{y}{x}$",
+          "text": "錯在 $\\cos \\theta$ 的定義應該是 $\\frac{y}{x}$",
           "isCorrect": false,
-          "trapTag": "USED_TAN_INSTEAD_COS"
+          "trapTag": "CONFUSED_COS_WITH_TAN"
         },
         {
           "id": "C",
-          "text": "$\\frac{x}{r}$",
+          "text": "任意角定義為 $\\cos \\theta = \\frac{x}{r}$，$x$ 必須保留原本的負號而非加絕對值，故第二象限 $\\cos \\theta < 0$",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$\\frac{|x|}{r}$",
+          "text": "沒有錯誤，因為所有象限的 $\\cos \\theta$ 都必須為正數",
           "isCorrect": false,
-          "trapTag": "DROPPED_SIGN_OF_X"
+          "trapTag": "TRIG_ALWAYS_POSITIVE"
         }
       ]
     },
@@ -228,33 +228,33 @@
       "unit": "MATH_GEO_TRIG",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】化簡負角三角比 $\\cos(-\\theta)$ 及 $\\sin(-\\theta)$，下列哪一項正確？",
-      "hint": "把 $-\\theta$ 看作由正 $x$ 軸順時針轉入第四象限：按 CAST 第四象限 $\\cos$ 為正，而 $\\sin$ 為負！",
+      "stem": "【起手式拆解】化簡負角三角比 $\\cos(-\\theta)$ 與 $\\sin(-\\theta)$ 時，起手先把銳角取負得到的 $-\\theta$ 視為由正 $x$ 軸順時針轉入哪一個象限，再按 CAST 得出甚麼結果？",
+      "hint": "由正 $x$ 軸順時針轉一個銳角便進入**第四象限**；按 CAST 第四象限只有 $\\cos$ 為正，故 $\\cos(-\\theta) = \\cos \\theta$，而 $\\sin(-\\theta) = -\\sin \\theta$！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$\\cos(-\\theta) = \\cos \\theta$，$\\sin(-\\theta) = \\sin \\theta$",
+          "text": "視為第一象限，得出 $\\cos(-\\theta) = \\cos \\theta$ 且 $\\sin(-\\theta) = \\sin \\theta$",
           "isCorrect": false,
-          "trapTag": "DROPPED_MINUS_IN_SIN"
+          "trapTag": "DROPPED_NEGATIVE_SIGN_BOTH"
         },
         {
           "id": "B",
-          "text": "$\\cos(-\\theta) = -\\cos \\theta$，$\\sin(-\\theta) = -\\sin \\theta$",
+          "text": "視為第三象限，得出 $\\cos(-\\theta) = -\\cos \\theta$ 且 $\\sin(-\\theta) = -\\sin \\theta$",
           "isCorrect": false,
-          "trapTag": "PULLED_MINUS_OUT_OF_COS"
+          "trapTag": "PULLED_NEGATIVE_OUT_OF_BOTH"
         },
         {
           "id": "C",
-          "text": "$\\cos(-\\theta) = \\cos \\theta$，$\\sin(-\\theta) = -\\sin \\theta$",
+          "text": "視為落入**第四象限**（僅 $\\cos$ 為正），得出 $\\cos(-\\theta) = \\cos \\theta$，而 $\\sin(-\\theta) = -\\sin \\theta$",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$\\cos(-\\theta) = -\\cos \\theta$，$\\sin(-\\theta) = \\sin \\theta$",
+          "text": "視為第二象限（僅 $\\sin$ 為正），得出 $\\cos(-\\theta) = -\\cos \\theta$，而 $\\sin(-\\theta) = \\sin \\theta$",
           "isCorrect": false,
-          "trapTag": "SWAPPED_ODD_EVEN"
+          "trapTag": "SWAPPED_EVEN_ODD_FUNCS"
         }
       ]
     },

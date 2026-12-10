@@ -185,33 +185,33 @@
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】在同一個圓中，兩條等長弦 $PQ = RS = 10\\text{ cm}$。已知圓心 $O$ 至弦 $PQ$ 的垂直距離為 $3\\text{ cm}$，則 $O$ 至弦 $RS$ 的垂直距離是？",
-      "hint": "等弦至圓心等距，不需使用畢氏定理即可直接讀出距離同樣為 $3\\text{ cm}$。",
+      "stem": "【起手式拆解】在同一個圓中，已知兩條弦等長（$PQ = RS = 10\\text{ cm}$），且圓心 $O$ 至弦 $PQ$ 的垂直距離為 $3\\text{ cm}$。要求 $O$ 至弦 $RS$ 的垂直距離，最直接的起手決策應是？",
+      "hint": "見到同圓內兩條等弦，起手即刻套用「等弦與圓心等距」，毋須先算半徑或用畢氏定理，直接讀出距離為 $3\\text{ cm}$！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "資料不足，無法決定",
+          "text": "因未提供圓半徑長度，故資料不足無法起手",
           "isCorrect": false,
-          "trapTag": "MISSED_EQUAL_CHORDS_THEOREM"
+          "trapTag": "THOUGHT_NEED_RADIUS"
         },
         {
           "id": "B",
-          "text": "$3\\text{ cm}$",
+          "text": "直接套用「等弦與圓心等距」，毋須用畢氏定理計半徑，立即得出距離同為 $3\\text{ cm}$",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "$5\\text{ cm}$",
+          "text": "先將弦長 $10\\text{ cm}$ 除以 $2$，得出弦心距必為 $5\\text{ cm}$",
           "isCorrect": false,
           "trapTag": "CONFUSED_HALF_CHORD_WITH_DIST"
         },
         {
           "id": "D",
-          "text": "$6\\text{ cm}$",
+          "text": "因為有兩條弦，所以須將距離乘以 $2$ 得 $6\\text{ cm}$",
           "isCorrect": false,
-          "trapTag": "DOUBLED_DIST_ERROR"
+          "trapTag": "DOUBLED_DISTANCE"
         }
       ]
     },
@@ -341,32 +341,32 @@
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】在同一個圓中，若已知兩條弦等長（$AB = CD$），則它們所截取的兩條劣弧必定有什麼關係？",
-      "hint": "在同圓或等圓中，等弦截取等弧（$\\widehat{AB} = \\widehat{CD}$）。",
+      "stem": "【起手式拆解】題目只給出兩條弦等長（$AB = CD$），某同學立即套用「等弦截等弧」寫出 $\\widehat{AB} = \\widehat{CD}$。起手檢查這一步是否合法時，**必須先核對**哪一個前提條件？",
+      "hint": "「等弦截等弧」只在**同一個圓或半徑相等的等圓**中成立！若兩條弦屬於半徑不同的圓，即使弦長相等，所截弧長亦不相等！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$\\widehat{AB} = 2\\widehat{CD}$",
+          "text": "必須先核對弦 $AB$ 與弦 $CD$ 是否互相平行",
           "isCorrect": false,
-          "trapTag": "FACTOR_ERROR"
+          "trapTag": "REQUIRED_PARALLEL_CHORDS"
         },
         {
           "id": "B",
-          "text": "兩條劣弧合起來必成一個半圓",
+          "text": "必須先核對兩條弦合起來是否構成半圓",
           "isCorrect": false,
-          "trapTag": "CONFUSED_WITH_SEMICIRCLE"
+          "trapTag": "REQUIRED_SEMICIRCLE"
         },
         {
           "id": "C",
-          "text": "無法確定兩弧關係",
+          "text": "毋須任何前提條件，任何兩個圓中只要弦等長，所截弧必等長",
           "isCorrect": false,
-          "trapTag": "MISSED_EQUAL_CHORD_ARC"
+          "trapTag": "IGNORED_SAME_CIRCLE_CONDITION"
         },
         {
           "id": "D",
-          "text": "$\\widehat{AB} = \\widehat{CD}$",
+          "text": "必須先核對 $AB$ 與 $CD$ 位於**同一個圓或等圓**中，並對應同為劣弧（或同為優弧），$\\widehat{AB} = \\widehat{CD}$ 才成立",
           "isCorrect": true
         }
       ]
@@ -458,32 +458,32 @@
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "在圓 $O$ 上有 $A$、$B$、$C$ 三點。若要使用「圓心角兩倍於圓周角」來斷定 $\\angle AOB = 2\\angle ACB$，以下哪一個條件是**必須滿足**的？",
-      "hint": "定理要求圓心角與圓周角必須對應**同一段弧**（同為劣弧 $AB$ 或同為優弧 $AB$）；若一個對劣弧、另一個對優弧，便不滿足兩倍關係！",
+      "stem": "在圓 $O$ 上有 $A$、$B$、$C$ 三點，其中點 $C$ 位於**劣弧** $AB$ 上。某同學見到劣弧 $AB$ 所對的圓心角 $\\angle AOB$，便直接寫「$\\angle AOB = 2\\angle ACB$」。這一步犯了甚麼錯誤？",
+      "hint": "「圓心角兩倍於圓周角」必須對應**同一段弧**！點 $C$ 在劣弧上時，$\\angle ACB$ 望住的是**優弧** $AB$，應對應優弧的反角圓心角而非劣弧圓心角！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "弦 $AB$ 必須是圓的直徑",
+          "text": "錯在必須先證明弦 $AB$ 是圓的直徑才可使用定理",
           "isCorrect": false,
-          "trapTag": "OVER_RESTRICTED_TO_DIAMETER"
+          "trapTag": "REQUIRED_DIAMETER"
         },
         {
           "id": "B",
-          "text": "點 $C$ 必須位於 $AB$ 的垂直平分線上",
+          "text": "錯在點 $C$ 必須位於 $AB$ 的垂直平分線上定理才成立",
           "isCorrect": false,
-          "trapTag": "ASSUMED_SYMMETRY_REQUIRED"
+          "trapTag": "REQUIRED_SYMMETRIC_C"
         },
         {
           "id": "C",
-          "text": "$\\triangle OAB$ 必須是等邊三角形",
+          "text": "錯在應該改寫成 $\\angle ACB = 2\\angle AOB$",
           "isCorrect": false,
-          "trapTag": "IRRELEVANT_EQUILATERAL_CONDITION"
+          "trapTag": "INVERTED_2X_RATIO"
         },
         {
           "id": "D",
-          "text": "$\\angle AOB$ 與 $\\angle ACB$ 必須對應同一段弧 $AB$",
+          "text": "兩隻角沒有對應**同一段弧**（$\\angle ACB$ 對應優弧 $AB$，應等於優弧所對的**反角** $\\angle AOB$ 之一半）",
           "isCorrect": true
         }
       ]
@@ -536,33 +536,33 @@
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "在圓中，點 $A$、$B$、$C$、$D$ 順次位於圓周上，兩條弦 $AC$ 與 $BD$ 相交於圓內一點 $E$。根據「同弓形內的圓周角相等」，哪一對角必定相等？",
-      "hint": "找「同一個底邊（同一段弧）」的兩個頂點！弧 $AD$ 同時對住 $\\angle ABD$ 與 $\\angle ACD$，故 $\\angle ABD = \\angle ACD$。",
+      "stem": "在圓中，點 $A$、$B$、$C$、$D$ 順次位於圓周上，兩條弦 $AC$ 與 $BD$ 相交於圓內一點 $E$。要運用「同弓形內的圓周角相等」快速鎖定一對等角，正確的**起手找法**及結果是？",
+      "hint": "找同弓形等角的起手秘訣：先鎖定「同一段弧（同一底邊）」，再找兩個在圓周上的頂點！弧 $AD$ 同時張開 $\\angle ABD$ 與 $\\angle ACD$！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$\\angle ABD = \\angle BDC$",
+          "text": "直接把相鄰的兩個角配對，寫出 $\\angle ABD = \\angle BDC$",
           "isCorrect": false,
-          "trapTag": "MATCHED_WRONG_ARC"
+          "trapTag": "PAIRED_ALTERNATE_WITHOUT_PARALLEL"
         },
         {
           "id": "B",
-          "text": "$\\angle BAC = \\angle ACD$",
+          "text": "假設兩條弦平行，直接寫出 $\\angle BAC = \\angle ACD$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_ALTERNATE_ANGLES_WITHOUT_PARALLEL"
+          "trapTag": "ASSUMED_PARALLEL_CHORDS"
         },
         {
           "id": "C",
-          "text": "$\\angle ABD = \\angle ACD$",
+          "text": "先鎖定同一段弧（如弧 $AD$），找出由其兩端點張開的圓周角，即得 $\\angle ABD = \\angle ACD$",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$\\angle AEB = \\angle ABD$",
+          "text": "把圓內交點角當成圓周角，寫出 $\\angle AEB = \\angle ABD$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_INTERSECTION_ANGLE_WITH_INSCRIBED"
+          "trapTag": "CONFUSED_INTERIOR_ANGLE_WITH_INSCRIBED"
         }
       ]
     },
@@ -653,31 +653,31 @@
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】已知 $AB$ 是圓的直徑，$C$ 是圓周上異於 $A$、$B$ 的一點。不給任何角度數值，以下哪一項關於 $\\triangle ABC$ 內角的結論必定成立？",
-      "hint": "先用「半圓上的圓周角」得 $\\angle ACB$ 為直角；再由三角形內角和，其餘兩角 $\\angle CAB$ 與 $\\angle CBA$ 必互餘（兩角之和等於一個直角）。",
+      "stem": "【起手式拆解】幾何題中出現「$AB$ 是圓的直徑，$C$ 是圓周上異於 $A$、$B$ 的一點」，但未給出任何角度數值。解題第一步應先在圖中標記哪兩項必然關係？",
+      "hint": "見到直徑配圓周上一點，第一步條件反射標記「半圓上的圓周角」$\\angle ACB$ 為直角，隨即知道其餘兩內角 $\\angle CAB$ 與 $\\angle CBA$ 互餘！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$\\angle ACB$ 為直角，且 $\\angle CAB$ 與 $\\angle CBA$ 之和等於一個直角",
+          "text": "先標記 $\\angle ACB$ 為直角，再標記其餘兩角 $\\angle CAB$ 與 $\\angle CBA$ 之和等於一個直角（互餘）",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$\\angle CAB$ 必定等於 $\\angle CBA$",
+          "text": "先標記 $AC = BC$，並假設 $\\angle CAB = \\angle CBA$",
           "isCorrect": false,
           "trapTag": "ASSUMED_ISOSCELES"
         },
         {
           "id": "C",
-          "text": "$\\angle ACB$ 必為鈍角",
+          "text": "先標記 $\\angle ACB$ 為鈍角，因它對著整條直徑",
           "isCorrect": false,
-          "trapTag": "CONFUSED_RIGHT_WITH_OBTUSE"
+          "trapTag": "THOUGHT_OBTUSE"
         },
         {
           "id": "D",
-          "text": "$\\angle CAB$ 與 $\\angle CBA$ 互補（兩角之和等於平角）",
+          "text": "先標記 $\\angle CAB$ 與 $\\angle CBA$ 互補（兩角之和等於平角）",
           "isCorrect": false,
           "trapTag": "CONFUSED_COMPLEMENTARY_SUPPLEMENTARY"
         }

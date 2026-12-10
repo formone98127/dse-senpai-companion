@@ -418,33 +418,33 @@
       "unit": "MATH_GEO_LINE",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】兩條直線 $L_1$ 與 $L_2$ 的傾角皆為銳角，且 $L_1$ 比 $L_2$ 更陡峭（即 $L_1$ 的傾角較大）。比較兩者的斜率 $m_1$ 與 $m_2$，下列哪項正確？",
-      "hint": "由 $m = \\tan \\theta$ 可知，在銳角範圍內，傾角越大，正切值（斜率）越大，因此 $m_1 > m_2 > 0$。",
+      "stem": "【起手式拆解】某同學聲稱：「兩條非鉛垂線中，只要 $L_1$ 的傾角比 $L_2$ 大，斜率就必然滿足 $m_1 > m_2$。」要一針見血捉出這說法的漏洞，應該舉出哪一組反例？",
+      "hint": "$m = \\tan \\theta$ 只在同為銳角（或同為鈍角）時單調遞增！一旦跨過直角，鈍角的斜率為負、銳角的斜率為正，傾角較大反而斜率較小！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$m_1 < m_2 < 0$",
+          "text": "兩線傾角同為銳角，且 $L_1$ 傾角較大時會得出 $m_1 < m_2$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_ACUTE_WITH_OBTUSE"
+          "trapTag": "REVERSED_ACUTE_MONOTONICITY"
         },
         {
           "id": "B",
-          "text": "$0 < m_1 < m_2$",
+          "text": "該說法完全正確，因為 $\\tan \\theta$ 在由零角至平角全程不斷增大",
           "isCorrect": false,
-          "trapTag": "REVERSED_STEEPNESS_SLOPE"
+          "trapTag": "IGNORED_SIGN_JUMP_AT_90"
         },
         {
           "id": "C",
-          "text": "$m_1 > m_2 > 0$",
+          "text": "取 $L_1$ 傾角為鈍角（$m_1 < 0$）、$L_2$ 傾角為銳角（$m_2 > 0$）：雖然 $L_1$ 傾角較大，但反而 $m_1 < m_2$",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$m_1 = m_2$",
+          "text": "傾角與斜率毫無關係，任何兩條直線都能作為反例",
           "isCorrect": false,
-          "trapTag": "IGNORED_INCLINATION_DIFFERENCE"
+          "trapTag": "DENIED_M_TAN_THETA"
         }
       ]
     },
@@ -535,33 +535,33 @@
       "unit": "MATH_GEO_LINE",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "不用解方程，觀察兩條直線 $L_1: y = 2x + 1$ 與 $L_2: y = -x + 4$，它們在坐標平面上有多少個交點？為什麼？",
-      "hint": "只要兩條直線的斜率不相等（$2 \\ne -1$），兩線既不平行也不重合，因此必然相交於剛好 $1$ 點。",
+      "stem": "題目只問「兩條直線 $L_1: y = 2x + 1$ 與 $L_2: y = -x + 4$ 在坐標平面上有多少個交點」，而無須求出交點坐標。最省時的**起手判斷策略**及結論是？",
+      "hint": "判斷交點數目不用解聯立方程！起手先比較斜率：只要斜率不相等（$2 \\ne -1$），兩線必相交於剛好 $1$ 點！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "沒有交點，因為它們的 $y$ 截距不相同",
+          "text": "只須比較 $y$ 截距；因 $1 \\ne 4$，直接斷定沒有交點",
           "isCorrect": false,
-          "trapTag": "JUDGED_BY_INTERCEPT_ONLY"
+          "trapTag": "CHECKED_INTERCEPT_WITHOUT_SLOPE"
         },
         {
           "id": "B",
-          "text": "剛好 $1$ 個交點，因為兩線斜率不相等（$2 \\ne -1$）",
+          "text": "直接比較兩線斜率；因斜率不相等（$2 \\ne -1$），毋須解聯立方程即可斷定剛好有 $1$ 個交點",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "有 $2$ 個交點，因為兩條直線斜率一正一負",
+          "text": "因為兩線斜率一正一負，所以必定有 $2$ 個交點",
           "isCorrect": false,
-          "trapTag": "LINEAR_TWO_INTERSECTIONS_IMPOSSIBLE"
+          "trapTag": "TWO_LINES_TWO_INTERSECTIONS"
         },
         {
           "id": "D",
-          "text": "無限多個交點，因為兩條直線都會一直延伸",
+          "text": "必須先用代入法解出交點的 $(x, y)$ 坐標，否則無法確定交點數目",
           "isCorrect": false,
-          "trapTag": "CONCEPT_MISUNDERSTANDING"
+          "trapTag": "UNNECESSARY_SOLVING"
         }
       ]
     },

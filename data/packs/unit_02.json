@@ -102,31 +102,31 @@
       "unit": "MATH_ALG_FUNC",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "函數 $g(x) = \\sqrt{x - 3}$ 在實數系中的定義域是？",
-      "hint": "偶次根號內的數式必須大於或等於 $0$（可以等於 $0$，因為 $\\sqrt{0} = 0$）。",
+      "stem": "某同學求函數 $g(x) = \\sqrt{x - 3}$ 在實數系中的定義域時，寫成「$x > 3$，因為根號內不可為零」。這一步犯了甚麼錯誤？",
+      "hint": "$\\sqrt{0} = 0$ 在實數系完全有定義！偶次根號只禁止負數，所以條件應是 $x - 3 \\ge 0$，即 $x \\ge 3$（不可漏掉 $x = 3$）。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$x \\ne 3$",
+          "text": "錯在只需要寫 $x \\ne 3$，根號內可以是負數",
           "isCorrect": false,
-          "trapTag": "CONFUSE_SQRT_WITH_DENOM"
+          "trapTag": "CONFUSED_WITH_DENOMINATOR"
         },
         {
           "id": "B",
-          "text": "$x \\ge 3$",
+          "text": "偶次根號內可以等於 $0$（$\\sqrt{0} = 0$ 有定義），故不可排除 $x = 3$，正確定義域應為 $x \\ge 3$",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "$x \\ge -3$",
+          "text": "錯在移項符號錯誤，正確定義域應為 $x \\ge -3$",
           "isCorrect": false,
-          "trapTag": "SIGN_ERROR"
+          "trapTag": "SIGN_ERROR_IN_DOMAIN"
         },
         {
           "id": "D",
-          "text": "$x > 3$",
+          "text": "沒有錯誤，因為根號內嚴格要求大於 $0$",
           "isCorrect": false,
           "trapTag": "STRICT_INEQUALITY_TRAP"
         }
@@ -453,33 +453,33 @@
       "unit": "MATH_ALG_FUNC",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】若拋物線 $y = ax^2 + bx + c$ 通過 $(1, 6)$ 與 $(7, 6)$ 兩點，則其對稱軸方程為？",
-      "hint": "兩個相同 $y$ 值的點關於對稱軸左右對稱，對稱軸必為兩點 $x$ 坐標的正中點。",
+      "stem": "【起手式拆解】已知拋物線 $y = ax^2 + bx + c$ 通過兩個相同高度的點 $(p, 6)$ 與 $(q, 6)$（$p \\ne q$）。毋須先求出 $a, b, c$，求該拋物線對稱軸方程的第一步應如何起手？",
+      "hint": "拋物線左右對稱，兩個相同 $y$ 值的點必關於對稱軸對稱，因此直接取兩點 $x$ 坐標的平均值 $\\frac{p + q}{2}$ 即可寫出對稱軸！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$x = 3$",
+          "text": "用兩點 $x$ 坐標相減除以 $2$，寫出 $x = \\frac{p - q}{2}$",
           "isCorrect": false,
-          "trapTag": "USED_HALF_DIFF"
+          "trapTag": "SUBTRACT_INSTEAD_OF_AVERAGE"
         },
         {
           "id": "B",
-          "text": "$x = 4$",
+          "text": "利用對稱性取兩點 $x$ 坐標的正中點，直接寫出對稱軸 $x = \\frac{p + q}{2}$",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "$x = 6$",
+          "text": "因為兩點的 $y$ 坐標同為 $6$，直接寫出對稱軸 $x = 6$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_Y_AS_AXIS"
+          "trapTag": "USED_Y_COORD_AS_AXIS"
         },
         {
           "id": "D",
-          "text": "$y = 4$",
+          "text": "把對稱軸寫成水平線 $y = \\frac{p + q}{2}$",
           "isCorrect": false,
-          "trapTag": "AXIS_X_Y_SWAP"
+          "trapTag": "CONFUSED_HORIZONTAL_VERTICAL_AXIS"
         }
       ]
     },
@@ -532,33 +532,33 @@
       "unit": "MATH_ALG_FUNC",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "已知二次函數 $y = 2(x - 3)^2 - 5$ 的圖像開口向上，頂點為 $(3, -5)$。下列哪項陳述正確？",
-      "hint": "開口向上代表頂點是最低點，函數只有極小值（即頂點 $y$ 坐標 $-5$），沒有極大值；外面的係數 $2$ 不會乘進 $-5$ 裡面。",
+      "stem": "某同學由二次函數 $y = 2(x - 3)^2 - 5$ 判斷極值時，寫出「因為括號外乘了 $2$，所以極小值是 $2 \\times (-5) = -10$」。這一步犯了甚麼概念錯誤？",
+      "hint": "當 $x = 3$ 時，$(x - 3)^2 = 0$，外面的係數 $2$ 只會乘在平方項上（$2 \\times 0 = 0$），不會乘進常數項 $-5$，因此極小值為 $-5$！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "函數的極小值為 $-10$，對應 $x = 3$",
+          "text": "沒有錯誤，頂點式外的係數必須乘進常數項 $-5$",
           "isCorrect": false,
-          "trapTag": "MULTIPLIED_BY_A"
+          "trapTag": "MULTIPLIED_A_INTO_K"
         },
         {
           "id": "B",
-          "text": "函數的極小值為 $-5$，對應 $x = 3$",
+          "text": "當 $(x - 3)^2 = 0$ 時，係數 $2$ 乘以 $0$ 仍為 $0$，並不影響 $-5$，故極小值為 $-5$（於 $x = 3$ 達到）",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "函數的極小值為 $3$，對應 $y = -5$",
+          "text": "錯在把 $x = 3$ 與 $y = -5$ 調轉，極小值其實是 $3$",
           "isCorrect": false,
-          "trapTag": "SWAPPED_X_AND_MIN"
+          "trapTag": "SWAPPED_X_AND_EXTREMUM"
         },
         {
           "id": "D",
-          "text": "函數的極大值為 $-5$，對應 $x = 3$",
+          "text": "錯在開口向上應該有極大值 $-5$，而非極小值",
           "isCorrect": false,
-          "trapTag": "CONFUSED_MAX_MIN"
+          "trapTag": "CONFUSED_MAX_AND_MIN"
         }
       ]
     },

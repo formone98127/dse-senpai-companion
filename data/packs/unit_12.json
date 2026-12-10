@@ -61,33 +61,33 @@
       "unit": "MATH_GEO_LOCUS",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "動點 $P$ 滿足某幾何條件，形成軌跡 $\\Gamma$。關於「軌跡」的數學意義，下列哪一項說法最準確？",
-      "hint": "軌跡必須「不遺漏、不超出」：所有滿足條件的點都在 $\\Gamma$ 上，且 $\\Gamma$ 上每一點都滿足條件。",
+      "stem": "某同學在紙上畫了 $5$ 個與定點 $A$ 相距 $3\\text{ cm}$ 的點，便宣稱「這 $5$ 個點就是動點 $P$ 的完整軌跡 $\\Gamma$」。這句說話違背了軌跡的哪一項核心定義？",
+      "hint": "軌跡必須「不遺漏、不超出」：所有滿足條件的點都要在 $\\Gamma$ 上，只畫 $5$ 個點遺漏了圓周上其餘無限多個點！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "軌跡必定是一個封閉圖形",
+          "text": "軌跡必須是一條無限延伸的直線，不可能是點集",
           "isCorrect": false,
-          "trapTag": "THINK_LOCUS_ALWAYS_CLOSED"
+          "trapTag": "LOCUS_MUST_BE_LINE"
         },
         {
           "id": "B",
-          "text": "軌跡必然是一條無限延伸的直線",
+          "text": "沒有違背，只要畫出數個代表點便已完整代表軌跡",
           "isCorrect": false,
-          "trapTag": "THINK_LOCUS_ALWAYS_LINE"
+          "trapTag": "SAMPLE_POINTS_ARE_ENOUGH"
         },
         {
           "id": "C",
-          "text": "所有滿足該條件的點都在 $\\Gamma$ 上，且 $\\Gamma$ 上每一點都滿足該條件",
+          "text": "軌跡必須包含**所有**滿足條件的點，且 $\\Gamma$ 上每一點都滿足條件；只畫 $5$ 個點嚴重遺漏了其餘滿足條件的點",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "只要畫出數個滿足條件的代表點便已完整代表軌跡",
+          "text": "因為這 $5$ 個點沒有連成封閉正方形，所以不算軌跡",
           "isCorrect": false,
-          "trapTag": "INCOMPLETE_LOCUS_CONCEPT"
+          "trapTag": "LOCUS_MUST_BE_CLOSED_POLYGON"
         }
       ]
     },
@@ -178,33 +178,33 @@
       "unit": "MATH_GEO_LOCUS",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】在平面上，動點 $P$ 與兩個定點 $A$ 及 $B$ 保持相等距離（即 $PA = PB$），則 $P$ 的軌跡是？",
-      "hint": "到兩定點等距的所有點，形成線段 $AB$ 的垂直平分線！",
+      "stem": "【起手式拆解】在平面上，動點 $P$ 與兩個定點 $A$ 及 $B$ 保持相等距離（$PA = PB$）。有同學答「$P$ 的軌跡只是線段 $AB$ 的中點（單一點）」。這個答案漏掉了甚麼，完整軌跡應是？",
+      "hint": "中點只是其中一個滿足 $PA = PB$ 的點！把中點上下垂直延伸出去，線上每一點都與 $A, B$ 等距，構成線段 $AB$ 的**垂直平分線**！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "只限於線段 $AB$ 的中點（單一點）",
+          "text": "沒有遺漏，平面上只有線段 $AB$ 的中點才與 $A$、$B$ 等距",
           "isCorrect": false,
-          "trapTag": "FORGOT_WHOLE_PERP_BISECTOR"
+          "trapTag": "ONLY_MIDPOINT_TRAP"
         },
         {
           "id": "B",
-          "text": "線段 $AB$ 的垂直平分線",
+          "text": "遺漏了中點以外所有對稱的等距點，完整軌跡應是線段 $AB$ 的整條**垂直平分線**",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "以 $AB$ 為直徑的圓",
+          "text": "遺漏了整個圓周，完整軌跡應是以 $AB$ 為直徑的圓",
           "isCorrect": false,
-          "trapTag": "CONFUSED_WITH_RIGHT_ANGLE_LOCUS"
+          "trapTag": "CONFUSED_WITH_DIAMETER_CIRCLE"
         },
         {
           "id": "D",
-          "text": "通過 $A$ 與 $B$ 的直線",
+          "text": "遺漏了兩端的延長線，完整軌跡應是通過 $A$ 與 $B$ 的直線",
           "isCorrect": false,
-          "trapTag": "WRONG_LINE_DIRECTION"
+          "trapTag": "CONFUSED_WITH_LINE_AB"
         }
       ]
     },
@@ -295,32 +295,32 @@
       "unit": "MATH_GEO_LOCUS",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "在平面上，動點 $P$ 與兩條**相交**直線 $L_1$ 及 $L_2$ 保持相等距離，則 $P$ 的軌跡是？",
-      "hint": "兩條相交直線形成兩對對頂角，因此軌跡必為兩條互相垂直的角平分線，而非只有一條！",
+      "stem": "在平面上，動點 $P$ 與兩條**相交**直線 $L_1$ 及 $L_2$ 保持相等距離。某同學在答卷只寫了「$L_1$ 與 $L_2$ 夾角的一條角平分線」結果被扣分，原因何在？",
+      "hint": "兩條相交直線形成兩對對頂角（一對銳角、一對鈍角），每一對角都有一條角平分線，因此完整軌跡必為**一對互相垂直的角平分線**！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "只有一條角平分線",
+          "text": "因為兩相交直線只有一條角平分線，不應該被扣分",
           "isCorrect": false,
-          "trapTag": "MISSED_SECOND_ANGLE_BISECTOR"
+          "trapTag": "ONLY_ONE_BISECTOR"
         },
         {
           "id": "B",
-          "text": "一個圓",
+          "text": "因為軌跡其實是一個圓，並非角平分線",
           "isCorrect": false,
-          "trapTag": "WRONG_LOCUS_SHAPE"
+          "trapTag": "CONFUSED_WITH_CIRCLE"
         },
         {
           "id": "C",
-          "text": "一條與 $L_1$ 平行的直線",
+          "text": "因為軌跡應該是一條與 $L_1$ 平行的直線",
           "isCorrect": false,
-          "trapTag": "CONFUSED_INTERSECT_WITH_PARALLEL"
+          "trapTag": "CONFUSED_WITH_PARALLEL_LINES"
         },
         {
           "id": "D",
-          "text": "$L_1$ 與 $L_2$ 夾角的一對（兩條互相垂直的）角平分線",
+          "text": "兩相交直線構成兩對對頂角，漏掉了另一對角的平分線；完整軌跡應是一對（兩條互相垂直的）角平分線",
           "isCorrect": true
         }
       ]

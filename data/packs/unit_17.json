@@ -107,33 +107,33 @@
       "unit": "MATH_DATA_DISP",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】以下哪一項**不屬於**離差的度量？",
-      "hint": "中位數用來找出數據的「中間位置」，屬於集中趨勢的度量，而非離差度量。",
+      "stem": "【起手式拆解】某同學想比較兩班測驗成績的「分散程度」，於是在報告中只計算了兩班的**中位數**便作比較。為甚麼這個做法方向出錯？",
+      "hint": "中位數用來量度「集中趨勢」（中間位置），根本不屬於離差度量！要比較分散程度必須選用分佈域、四分位數間距或標準差／方差。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "中位數",
+          "text": "中位數屬於**集中趨勢**的度量而非離差度量，無法反映數據的分散程度（應改用分佈域、IQR 或標準差）",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "分佈域",
+          "text": "其實分佈域才不屬於離差度量，中位數完全適合用來比較分散程度",
           "isCorrect": false,
-          "trapTag": "IS_DISPERSION"
+          "trapTag": "SWAPPED_RANGE_AND_MEDIAN"
         },
         {
           "id": "C",
-          "text": "方差",
+          "text": "中位數沒有問題，只是應該改用眾數來量度離差",
           "isCorrect": false,
-          "trapTag": "IS_DISPERSION"
+          "trapTag": "CONFUSED_MODE_AS_DISPERSION"
         },
         {
           "id": "D",
-          "text": "四分位數間距",
+          "text": "只要計算中位數加上平均值，就已經量度了離差",
           "isCorrect": false,
-          "trapTag": "IS_DISPERSION"
+          "trapTag": "BOTH_CENTRAL_TENDENCY"
         }
       ]
     },
@@ -263,32 +263,32 @@
       "unit": "MATH_DATA_DISP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Mina 夜深人靜幫你睇一幅累積頻數多邊形（共 $20$ 名學生嘅小測分數）：圖中累積頻數 $5$ 對應 $4$ 分、累積頻數 $10$ 對應 $9$ 分、累積頻數 $15$ 對應 $12$ 分。只睇呢三個讀數，呢組數據嘅四分位數間距（IQR）係幾多分？",
-      "hint": "總人數係 $20$：四分之一位置（累積頻數 $5$）對應 $Q_1 = 4$ 分；四分之三位置（累積頻數 $15$）對應 $Q_3 = 12$ 分；記住要用**橫軸分數**相減：$\\text{IQR} = 12 - 4 = 8$ 分。",
+      "stem": "凌晨一點，Mina 見你望住一幅共 $20$ 名學生小測分數嘅累積頻數多邊形計 IQR：縱軸累積頻數 $5$ 同 $15$ 分別對應橫軸 $4$ 分同 $12$ 分，你竟喺草稿紙寫低「$\\text{IQR} = 15 - 5 = 10$」。Mina 輕輕點一點你個答案，冷靜咁問：「你計緊嘅係分數差定係人數差？」呢步錯喺邊？",
+      "hint": "累積頻數多邊形中，**縱軸（累積頻數）只負責定位**，真正的 $Q_1$ 與 $Q_3$ 數值必須由**橫軸（數據分數）**讀出再相減：$Q_3 - Q_1$！",
       "funny": false,
       "senpaiId": "senpai_night_mina",
       "options": [
         {
           "id": "A",
-          "text": "$9$ 分",
+          "text": "錯在應該用縱軸總人數減去中位數位置，即計算 $20 - 10$",
           "isCorrect": false,
-          "trapTag": "READ_MEDIAN_INSTEAD_IQR"
+          "trapTag": "SUBTRACT_TOTAL_AND_MEDIAN_POS"
         },
         {
           "id": "B",
-          "text": "$10$ 分",
+          "text": "沒有錯誤，因為四分位數間距正是縱軸兩個累積頻數刻度之差",
           "isCorrect": false,
-          "trapTag": "SUBTRACTED_CUMULATIVE_FREQ_INSTEAD_SCORE"
+          "trapTag": "CONFUSE_VERTICAL_AXIS_WITH_IQR"
         },
         {
           "id": "C",
-          "text": "$3$ 分",
+          "text": "錯在四分位數間距應直接讀出縱軸一半位置（$10$）對應的橫軸分數",
           "isCorrect": false,
-          "trapTag": "USED_Q3_MINUS_MEDIAN"
+          "trapTag": "CONFUSE_MEDIAN_WITH_IQR"
         },
         {
           "id": "D",
-          "text": "$8$ 分",
+          "text": "縱軸的 $5$ 與 $15$ 只用來定位四分之一與四分之三位置，計算 $\\text{IQR}$ 必須相減橫軸對應分數（即 $Q_3 - Q_1 = 12 - 4$）",
           "isCorrect": true
         }
       ]
@@ -419,32 +419,32 @@
       "unit": "MATH_DATA_DISP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "比較甲、乙兩班小測分數（滿分 $20$ 分）的框線圖：兩班的中位數同為 $12$ 分，但甲班中間的箱子明顯比乙班窄（甲班 $\\text{IQR} = 3$，乙班 $\\text{IQR} = 8$）。以下哪項結論必然正確？",
-      "hint": "框線圖的箱子涵蓋中段一半數據，箱子越窄（IQR 越小）表示該段數據越集中；注意框線圖**無法讀出總人數或準確平均值**！",
+      "stem": "比較甲、乙兩班小測分數（滿分 $20$ 分）的框線圖：兩班中位數同為 $12$ 分，甲班箱子較窄（$\\text{IQR} = 3$），乙班箱子較闊（$\\text{IQR} = 8$）。有同學解讀說「乙班箱子較闊，代表乙班學生人數必定比甲班多」。這句解讀錯在哪裏，正確結論應是？",
+      "hint": "框線圖**無法讀出總人數或平均值**！箱子涵蓋中段一半數據，箱子較窄（IQR 較小）只表示該段分數較集中。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "乙班的學生人數一定比甲班多",
+          "text": "解讀正確，框線圖的箱子越闊代表該組數據人數越多",
           "isCorrect": false,
-          "trapTag": "THINK_BOX_LENGTH_MEANS_COUNT_TRAP"
+          "trapTag": "WIDTH_MEANS_SAMPLE_SIZE"
         },
         {
           "id": "B",
-          "text": "甲班的平均值一定等於 $12$ 分",
+          "text": "錯在甲班平均值必然等於 $12$ 分，與箱子闊度無關",
           "isCorrect": false,
           "trapTag": "CONFUSED_MEDIAN_WITH_MEAN"
         },
         {
           "id": "C",
-          "text": "乙班沒有學生低於 $12$ 分",
+          "text": "錯在乙班箱子較闊代表乙班沒有學生低於 $12$ 分",
           "isCorrect": false,
-          "trapTag": "MISREAD_BOXPLOT"
+          "trapTag": "MISREAD_BOXPLOT_LOWER_HALF"
         },
         {
           "id": "D",
-          "text": "甲班中段一半學生的分數較乙班集中",
+          "text": "框線圖無法顯示總人數；箱子較窄只反映甲班中段一半學生的分數較乙班集中",
           "isCorrect": true
         }
       ]

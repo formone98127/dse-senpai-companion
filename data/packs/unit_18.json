@@ -333,33 +333,33 @@
       "unit": "MATH_DATA_STATUSE",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】某初創公司有 $9$ 名普通員工薪金相若，但 $1$ 名老闆的月薪比員工高出十多倍。招聘廣告卻只標榜極高的「公司平均月薪」來吸引求職者。這屬於哪種統計誤用？",
-      "hint": "平均值極易被極端高值（老闆月薪）大幅拉高，單用平均值會誤導求職者；這類情況應一併查看**中位數**。",
+      "stem": "【起手式拆解】某初創公司有 $9$ 名普通員工薪金相若，但 $1$ 名老闆的月薪高出十多倍。若要客觀向求職者反映一般員工的薪酬水平而避免統計誤導，起手最合適選用哪一個做法？",
+      "hint": "數據含有極端高值（老闆月薪）時，單用平均值會被大幅拉高；起手應改用**中位數**（或同時披露中位數與平均值），避免誤導求職者！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "沒有任何問題，平均值永遠最客觀",
+          "text": "只標榜公司平均月薪即可，因為平均值永遠最客觀",
           "isCorrect": false,
-          "trapTag": "IGNORED_OUTLIER_EFFECT"
+          "trapTag": "MEAN_ALWAYS_OBJECTIVE"
         },
         {
           "id": "B",
-          "text": "數據含極端高值卻單以平均值作代表，誇大了一般員工的薪酬水平",
+          "text": "改以**中位數**作代表（或同時列出中位數與平均值），避免極端高值拉高平均值造成誤導",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "截斷縱軸造成的視覺誤差",
+          "text": "改用截斷縱軸的棒形圖來呈現平均月薪",
           "isCorrect": false,
-          "trapTag": "WRONG_MISUSE_TYPE"
+          "trapTag": "ADDED_TRUNCATED_AXIS_MISUSE"
         },
         {
           "id": "D",
-          "text": "因為員工只有 $10$ 人所以不能計算平均值",
+          "text": "因為只有 $10$ 人所以不能作任何統計，只應隨機抽 $1$ 人薪金公佈",
           "isCorrect": false,
-          "trapTag": "WRONG_MEAN_RULE"
+          "trapTag": "SINGLE_SAMPLE_INSTEAD_OF_MEDIAN"
         }
       ]
     },
@@ -450,33 +450,33 @@
       "unit": "MATH_DATA_STATUSE",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "某網站在首頁設公開投票「你支持取消所有功課嗎？」，由瀏覽者自願點擊投票，結果絕大多數投票者表示支持。這份調查結果能否代表全港中學生的意見？",
-      "hint": "網上公開自願投票屬**自願抽樣**（非概率抽樣），有強烈意見者更傾向投票，且未能控制非中學生或重複投票，不能推論至全港中學生。",
+      "stem": "學生會想製作一份能客觀推論至「全港中學生對功課量意見」的調查報告，避免網上公開自願投票的嚴重偏差。設計調查方案時，**起手最關鍵的改進策略**應是？",
+      "hint": "網上公開投票屬自願抽樣（非概率抽樣），易有自願回應偏差及重複投票；要推論至全港中學生，必須改用**概率抽樣**並核實受訪者身份！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "不能；自願抽樣易產生自願回應偏差，且無法核實受訪者身份及防止重複投票",
+          "text": "改用概率抽樣（如按學校／年級分層隨機抽樣），並核實受訪者身份與防止重複作答",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "能；因為支持比例極高已足以代表全港",
+          "text": "維持網上公開投票，只要把支持比例改用圓形圖展示即可代表全港",
           "isCorrect": false,
-          "trapTag": "HIGH_PROPORTION_DOES_NOT_FIX_BIAS"
+          "trapTag": "CHART_TYPE_FIXES_BIAS"
         },
         {
           "id": "C",
-          "text": "不能；只因投票沒有在紙本進行",
+          "text": "把同一條網上投票連結轉成紙本擺在一個商場入口任人自願填寫",
           "isCorrect": false,
-          "trapTag": "WRONG_REASON"
+          "trapTag": "STILL_CONVENIENCE_VOLUNTARY"
         },
         {
           "id": "D",
-          "text": "能；因為網上公開投票屬於簡單隨機抽樣",
+          "text": "只需邀請身邊意見最一致的 $10$ 位同學作答即可減少分歧",
           "isCorrect": false,
-          "trapTag": "CONFUSED_VOLUNTARY_WITH_SRS"
+          "trapTag": "TINY_BIASED_SAMPLE"
         }
       ]
     }

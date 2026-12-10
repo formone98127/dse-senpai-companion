@@ -416,33 +416,33 @@
       "unit": "MATH_ALG_POLY",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】已知三次多項式函數 $y = f(x)$ 的圖像與 $x$ 軸相交於點 $(3, 0)$。根據因式定理，可直接得出什麼結論？",
-      "hint": "圖像與 $x$ 軸交於 $(3, 0)$ 代表 $f(3) = 0$；由因式定理，餘數為 $0$ 即表示 $x - 3$ 是 $f(x)$ 的因式。",
+      "stem": "【起手式拆解】題目給出三次多項式函數 $y = f(x)$ 的圖像與 $x$ 軸相交於點 $(3, 0)$，要求將 $f(x)$ 因式分解。根據因式定理，第一步應先鎖定哪一個線性因式作為除式？",
+      "hint": "圖像與 $x$ 軸交於 $(3, 0)$ 代表 $f(3) = 0$；由因式定理，起手即刻鎖定 $x - 3$ 作為 $f(x)$ 的一個線性因式！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$f(3) = 0$，故 $x - 3$ 是 $f(x)$ 的因式",
+          "text": "由 $f(3) = 0$ 鎖定 $x - 3$ 是 $f(x)$ 的因式，並以 $x - 3$ 進行長除拆解",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$f(3) = 0$，故 $x + 3$ 是 $f(x)$ 的因式",
+          "text": "由 $f(3) = 0$ 鎖定 $x + 3$ 是 $f(x)$ 的因式",
           "isCorrect": false,
-          "trapTag": "FACTOR_SIGN_FLIP"
+          "trapTag": "SIGN_REVERSED_FACTOR"
         },
         {
           "id": "C",
-          "text": "$f(0) = 3$，故 $x - 3$ 不是 $f(x)$ 的因式",
+          "text": "先代入 $f(0) = 3$，以確認 $x - 3$ 不是因式",
           "isCorrect": false,
-          "trapTag": "SWAPPED_X_AND_Y"
+          "trapTag": "SWAPPED_X_Y_INTERCEPT"
         },
         {
           "id": "D",
-          "text": "$f(-3) = 0$，故 $x - 3$ 不是 $f(x)$ 的因式",
+          "text": "直接用二次公式求解，毋須尋找線性因式",
           "isCorrect": false,
-          "trapTag": "PLUGGED_WRONG_SIGN"
+          "trapTag": "WRONG_METHOD_FOR_CUBIC"
         }
       ]
     },
@@ -534,31 +534,31 @@
       "unit": "MATH_ALG_POLY",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "將某三次多項式分解為 $f(x) = (x - 1)(x^2 + 4)$ 後，關於 $f(x) = 0$ 的實根數目及能否在實數範圍內繼續分解，下列哪一項正確？",
-      "hint": "對任何實數 $x$，$x^2 + 4 \\ge 4 > 0$ 恆不為零，所以 $x^2 + 4$ 無實根亦不可在實數範圍內再分解；$f(x) = 0$ 只有唯一實根 $x = 1$。",
+      "stem": "某同學把三次多項式分解成 $f(x) = (x - 1)(x^2 + 4)$ 後，再把 $x^2 + 4$ 寫成 $(x + 2)(x - 2)$，宣稱 $f(x) = 0$ 有 $3$ 個實根。這一步錯在哪裏，而原方程其實有多少個實根？",
+      "hint": "平方差公式只適用於 $x^2 - 4$！對任何實數 $x$，$x^2 + 4 \\ge 4 > 0$ 恆不為零，在實數範圍內不可再分解，故 $f(x) = 0$ 只有 $1$ 個實根 $x = 1$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "只有 $1$ 個實根（$x = 1$），且 $x^2 + 4$ 在實數範圍內不可再分解",
+          "text": "誤將「平方和」當作「平方差」；$x^2 + 4 > 0$ 在實數範圍內不可再分解，故 $f(x) = 0$ 只有 $1$ 個實根（$x = 1$）",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "有 $3$ 個相異實根，因為 $x^2 + 4$ 可分解為 $(x + 2)(x - 2)$",
+          "text": "沒有錯誤，$x^2 + 4$ 確實可分解為 $(x + 2)(x - 2)$，共有 $3$ 個相異實根",
           "isCorrect": false,
-          "trapTag": "SUM_OF_SQUARES_FACTOR_TRAP"
+          "trapTag": "FACTORED_SUM_OF_SQUARES"
         },
         {
           "id": "C",
-          "text": "有 $2$ 個實根，分別為 $x = 1$ 及 $x = -2$",
+          "text": "錯在應把 $x^2 + 4$ 分解成 $(x + 2)^2$，故共有 $2$ 個實根",
           "isCorrect": false,
-          "trapTag": "SQUARED_EQUAL_NEG_TRAP"
+          "trapTag": "CONFUSED_WITH_PERFECT_SQUARE"
         },
         {
           "id": "D",
-          "text": "沒有實根，因為括號內出現了 $+4$",
+          "text": "因為出現了 $+4$，整條方程根本沒有任何實根",
           "isCorrect": false,
           "trapTag": "IGNORED_LINEAR_FACTOR"
         }

@@ -61,31 +61,31 @@
       "unit": "MATH_ALG_VAR",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "已知 $y$ 隨 $x^3$ 正變。若 $x$ 變為原來的 $2$ 倍，則 $y$ 會變為原來的多少倍？",
-      "hint": "設 $y = kx^3$，當 $x$ 變為 $2x$ 時，新 $y' = k(2x)^3 = 8kx^3 = 8y$。",
+      "stem": "已知 $y$ 隨 $x^3$ 正變。有同學說：「當 $x$ 變為原來的 $2$ 倍時，把倍數 $2$ 乘以指數 $3$，所以 $y$ 會變為原來的 $6$ 倍。」這個推論錯在哪裏？",
+      "hint": "設 $y = kx^3$，代入 $2x$ 得 $y' = k(2x)^3 = 2^3 kx^3 = 8y$；倍數要**取立方**而非乘以 $3$！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$2$ 倍",
+          "text": "正變不論次方多少，倍數都保持相同，故 $y$ 只變為原來的 $2$ 倍",
           "isCorrect": false,
-          "trapTag": "FORGOT_CUBE_FACTOR"
+          "trapTag": "IGNORED_POWER_IN_VARIATION"
         },
         {
           "id": "B",
-          "text": "$6$ 倍",
+          "text": "推論沒有錯，因為次方為 $3$ 時倍數直接乘以 $3$ 得 $6$ 倍",
           "isCorrect": false,
-          "trapTag": "MULTIPLIED_FACTOR_BY_EXPONENT"
+          "trapTag": "MULTIPLIED_BY_EXPONENT"
         },
         {
           "id": "C",
-          "text": "$8$ 倍",
+          "text": "錯把「取立方」當成「乘以 $3$」；代入 $2x$ 得 $(2x)^3 = 8x^3$，故 $y$ 應變為原來的 $8$ 倍",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$4$ 倍",
+          "text": "應該把倍數平方而非立方，故 $y$ 變為原來的 $4$ 倍",
           "isCorrect": false,
           "trapTag": "SQUARED_INSTEAD_OF_CUBED"
         }
@@ -295,33 +295,33 @@
       "unit": "MATH_ALG_VAR",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】已知 $y$ 隨 $x$ 反變（$x > 0, k > 0$）。若改畫 $y$ 對 $\\frac{1}{x}$ 的圖像，會得到什麼形狀？",
-      "hint": "把 $y = \\frac{k}{x}$ 寫成 $y = k\\left(\\frac{1}{x}\\right)$，以 $\\frac{1}{x}$ 為橫軸就是一條斜率為 $k$、趨近原點的直線！",
+      "stem": "【起手式拆解】已知 $y$ 隨 $x$ 反變（$x > 0, k > 0$），原本的 $y$ 對 $x$ 圖像是一條下降曲線。若想把它化成**直線圖像**以便直接從斜率讀出變分常數 $k$，起手應改畫哪一對坐標軸的圖像？",
+      "hint": "把反變式 $y = \\frac{k}{x}$ 改寫成 $y = k\\left(\\frac{1}{x}\\right)$：以 $\\frac{1}{x}$ 為橫軸、$y$ 為縱軸，就能得到一條趨近原點、斜率為 $k$ 的直線！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "一條趨近原點、斜率為 $k$ 的直線",
+          "text": "改畫 $y$ 對 $\\frac{1}{x}$ 的圖像（因 $y = k\\left(\\frac{1}{x}\\right)$ 是一條趨近原點、斜率為 $k$ 的直線）",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "一條下降曲線（雙曲線）",
+          "text": "改畫 $y$ 對 $x^2$ 的圖像，將曲線拉直",
           "isCorrect": false,
-          "trapTag": "FORGOT_AXIS_CHANGED_TO_1_OVER_X"
+          "trapTag": "WRONG_LINEARIZATION_AXIS_X2"
         },
         {
           "id": "C",
-          "text": "一條開口向上的拋物線",
+          "text": "改畫 $y$ 對 $-x$ 的圖像，使斜率變成正數",
           "isCorrect": false,
-          "trapTag": "WRONG_GRAPH_SHAPE"
+          "trapTag": "WRONG_LINEARIZATION_AXIS_NEGX"
         },
         {
           "id": "D",
-          "text": "一條水平直線",
+          "text": "反變圖像永遠無法以任何變數替換轉成直線",
           "isCorrect": false,
-          "trapTag": "CONFUSED_CONST_FUNC"
+          "trapTag": "THOUGHT_UNLINEARIZABLE"
         }
       ]
     },
@@ -373,33 +373,33 @@
       "unit": "MATH_ALG_VAR",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Rachel 寫低聯變結構 $z = \\frac{kx}{y^2}$ 考你直覺：如果 $x$ 變成原本嘅 $2$ 倍，而 $y$ 變成原本嘅一半（$\\frac{1}{2}$），咁 $z$ 會變成原本嘅幾多倍？",
-      "hint": "分子 $x$ 變 $2$ 倍；分母 $y^2$ 變 $\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$ 倍；所以 $z$ 變成 $\\frac{2}{\\frac{1}{4}} = 8$ 倍！",
+      "stem": "Rachel 幫你拆解聯變公式 $z = \\frac{kx}{y^2}$（$k > 0$）：有同學見到「$x$ 變原本 $2$ 倍、$y$ 亦變原本 $2$ 倍」，就拍心口話分子分母各自乘 $2$ 剛好約走，所以 $z$ 維持不變。Rachel 即刻用紅筆圈起分母個次方——點解呢個推論錯晒，而且 $z$ 其實會點變？",
+      "hint": "代入新值檢視公式結構：$z' = \\frac{k(2x)}{(2y)^2} = \\frac{2}{4} \\cdot \\frac{kx}{y^2} = \\frac{1}{2}z$；千祈唔好漏咗分母嘅平方！",
       "funny": false,
       "senpaiId": "senpai_system_rachel",
       "options": [
         {
           "id": "A",
-          "text": "$8$ 倍",
+          "text": "分母是 $y^2$ 而非 $y$，當 $y$ 變 $2$ 倍時分母變為 $2^2 = 4$ 倍，大過分子的 $2$ 倍，故 $z$ 會減小（變為原本的一半）",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$4$ 倍",
+          "text": "推論沒有錯，因為分子與分母同樣變為 $2$ 倍，倍數必定完全抵消",
           "isCorrect": false,
-          "trapTag": "FORGOT_SQUARE_Y"
+          "trapTag": "FORGOT_SQUARE_IN_DENOMINATOR"
         },
         {
           "id": "C",
-          "text": "$1$ 倍（不變）",
+          "text": "因為聯變必定越乘越大，所以 $z$ 應變為原本的 $4$ 倍",
           "isCorrect": false,
-          "trapTag": "TREATED_Y_AS_DIRECT"
+          "trapTag": "TREATED_INVERSE_AS_DIRECT"
         },
         {
           "id": "D",
-          "text": "$\\frac{1}{2}$ 倍",
+          "text": "無法判斷，因為當 $x$ 與 $y$ 改變時，變分常數 $k$ 亦會跟著改變",
           "isCorrect": false,
-          "trapTag": "INVERTED_SCALING_RATIO"
+          "trapTag": "MISUNDERSTOOD_CONSTANT_K"
         }
       ]
     },

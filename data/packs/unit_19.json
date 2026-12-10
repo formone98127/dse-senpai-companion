@@ -61,33 +61,33 @@
       "unit": "MATH_ADV_APP",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】在「距離對時間」的行程圖像中，某一段呈現完全**水平**的線段，這代表物體在該時段內處於什麼狀態？",
-      "hint": "時間流逝但距離維持不變（斜率 $= 0$），代表物體停留在同一位置，即靜止不動（注意不要與「速率對時間」圖像混淆）。",
+      "stem": "【起手式拆解】在「距離對時間」行程圖像中，某一段呈現完全**水平**的線段。有同學答「這代表物體正以固定非零速率勻速前進」。這判斷犯了甚麼概念錯誤？",
+      "hint": "看清楚縱軸名稱！在「距離對時間」圖中，水平線表示時間流逝但距離不變（斜率 $= 0$），即**靜止不動**；「速率對時間」圖的水平線才代表勻速前進！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "正在折返起點",
+          "text": "錯在水平線段代表物體正在加速折返起點",
           "isCorrect": false,
-          "trapTag": "CONFUSED_HORIZONTAL_WITH_NEG_SLOPE"
+          "trapTag": "CONFUSED_WITH_RETURN"
         },
         {
           "id": "B",
-          "text": "勻加速前進",
+          "text": "錯在水平線段代表物體正以勻加速前進",
           "isCorrect": false,
-          "trapTag": "WRONG_GRAPH_INTERPRETATION"
+          "trapTag": "CONFUSED_WITH_ACCELERATION"
         },
         {
           "id": "C",
-          "text": "靜止不動（速率為 $0$）",
+          "text": "混淆了「距離對時間」與「速率對時間」圖像；距離不變（斜率為 $0$）代表物體在該時段內**靜止不動**",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "以固定非零速率前進",
+          "text": "沒有錯誤，任何行程圖像的水平線都代表以固定非零速率前進",
           "isCorrect": false,
-          "trapTag": "CONFUSED_DIST_TIME_WITH_SPEED_TIME"
+          "trapTag": "IGNORED_AXIS_LABEL"
         }
       ]
     },

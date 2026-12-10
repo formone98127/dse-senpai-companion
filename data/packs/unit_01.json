@@ -308,33 +308,33 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "已知拋物線 $y = -x^2 + 6x - 9$ 的頂點剛好落在 $x$ 軸的 $(3, 0)$ 上，由此可得方程 $-x^2 + 6x - 9 = 0$ 有多少個實根？",
-      "hint": "拋物線與 $x$ 軸相切於一點（頂點在 $x$ 軸上），代表方程只有一個二重實根，且對應 $\\Delta = 0$。",
+      "stem": "拋物線 $y = -x^2 + 6x - 9$ 與 $y$ 軸交於 $(0, -9)$，頂點剛好落在 $x$ 軸的 $(3, 0)$ 上。有同學因此寫出「方程 $-x^2 + 6x - 9 = 0$ 的唯一實根是 $x = -9$」。這一步犯了甚麼錯誤？",
+      "hint": "方程 $= 0$ 對應 $y = 0$，即圖像的 **$x$ 截距**而非 $y$ 截距！頂點切於 $x$ 軸的 $(3, 0)$，代表方程有 $1$ 個二重實根 $x = 3$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$2$ 個相異實根",
+          "text": "其實方程有 $2$ 個相異實根，分別是 $x = 3$ 與 $x = -9$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_TANGENT_INTERSECT"
+          "trapTag": "MIXED_X_AND_Y_INTERCEPTS"
         },
         {
           "id": "B",
-          "text": "$1$ 個實根 $x = -9$",
+          "text": "沒有錯，常數項 $-9$ 就是方程的實根",
           "isCorrect": false,
-          "trapTag": "CONFUSED_Y_INTERCEPT"
+          "trapTag": "CONFUSED_Y_INTERCEPT_WITH_ROOT"
         },
         {
           "id": "C",
-          "text": "$1$ 個二重實根（$x = 3$）",
+          "text": "誤把 $y$ 截距 $-9$ 當成方程的根；實根應看 $x$ 截距，故正確答案是 $1$ 個二重實根 $x = 3$",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "沒有實根",
+          "text": "因為拋物線開口向下，所以方程沒有實根",
           "isCorrect": false,
-          "trapTag": "MISREAD_NEGATIVE_OPENING"
+          "trapTag": "DOWNWARD_MEANS_NO_ROOTS"
         }
       ]
     },
@@ -894,33 +894,33 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "下列哪一個數屬於**無理數**？",
-      "hint": "$0.\\dot{3}$ 是循環小數、$\\sqrt{16} = 4$ 是整數、$3.14$ 是有限小數（並非 $\\pi$ 本身），三者全為有理數；開不盡的 $\\sqrt{12}$ 才是無理數。",
+      "stem": "某同學斷言：「凡是帶有根號的數（如 $\\sqrt{16}$）或小數點後無限長的數（如 $0.\\dot{3}$）都必定是無理數。」以下哪一項最準確捉出這個說法的漏洞？",
+      "hint": "$\\sqrt{16} = 4$ 是整數、$0.\\dot{3} = \\frac{1}{3}$ 是循環小數，兩者皆可寫成分數（有理數）；只有開不盡的根式（如 $\\sqrt{12}$）或無限不循環小數才是無理數！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$0.\\dot{3}$",
+          "text": "說法完全正確，因為 $\\sqrt{16}$ 與 $0.\\dot{3}$ 都屬於無理數",
           "isCorrect": false,
-          "trapTag": "THINK_RECURRING_IRRATIONAL"
+          "trapTag": "ALL_RADICALS_AND_INFINITE_IRRATIONAL"
         },
         {
           "id": "B",
-          "text": "$\\sqrt{12}$",
+          "text": "兩者皆屬有理數（$\\sqrt{16} = 4$ 是整數、$0.\\dot{3}$ 可化成分數）；像開不盡的 $\\sqrt{12}$ 才是無理數",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "$\\sqrt{16}$",
+          "text": "只有 $\\sqrt{16}$ 是無理數，而 $0.\\dot{3}$ 因為是循環小數所以是有理數",
           "isCorrect": false,
-          "trapTag": "FORGOT_SIMPLIFY_SQRT"
+          "trapTag": "MISSED_PERFECT_SQUARE"
         },
         {
           "id": "D",
-          "text": "$3.14$",
+          "text": "只有 $0.\\dot{3}$ 是無理數，而 $\\sqrt{16}$ 是非實數",
           "isCorrect": false,
-          "trapTag": "CONFUSE_PI_WITH_APPROX"
+          "trapTag": "CONFUSED_RATIONAL_AND_COMPLEX"
         }
       ]
     },

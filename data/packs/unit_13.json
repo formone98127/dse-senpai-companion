@@ -217,33 +217,33 @@
       "unit": "MATH_GEO_CIRCEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "下列哪一種條件**不可能**唯一確定一個圓的方程？",
-      "hint": "三個不共線的點才能唯一確定一個圓；若三點共線，兩條弦的垂直平分線互相平行而不相交，無法定出圓心！",
+      "stem": "某同學聲稱：「只要隨便給出坐標平面上任意 $3$ 個相異點，就必定可以唯一確定一個圓的方程。」以下哪一種情況正好推翻這個說法？",
+      "hint": "只有三個**不共線**的點才能唯一確定一個圓！若三點共線，兩條弦的垂直平分線互相平行而不相交，根本無法定出圓心！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "只知道圓通過三個共線（位於同一直線上）的點",
+          "text": "當這 $3$ 個相異點**共線**（位於同一直線上）時，無法構成任何圓",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "知道圓通過三個不共線的點",
+          "text": "當這 $3$ 個點構成一個鈍角三角形時，無法構成圓",
           "isCorrect": false,
-          "trapTag": "VALID_THREE_NONCOLLINEAR"
+          "trapTag": "OBTUSE_TRIANGLE_HAS_NO_CIRCUMCIRCLE"
         },
         {
           "id": "C",
-          "text": "知道圓心的坐標及圓上任何一點的坐標",
+          "text": "當其中一點是原點 $(0, 0)$ 時，無法唯一確定圓方程",
           "isCorrect": false,
-          "trapTag": "VALID_CENTER_AND_POINT"
+          "trapTag": "ORIGIN_INVALID_POINT"
         },
         {
           "id": "D",
-          "text": "知道該圓一條直徑的兩個端點坐標",
+          "text": "該說法完全正確，任何 $3$ 個相異點都能唯一確定一個圓",
           "isCorrect": false,
-          "trapTag": "VALID_DIAMETER_ENDPOINTS"
+          "trapTag": "IGNORED_COLLINEAR_EXCEPTION"
         }
       ]
     },
@@ -256,33 +256,33 @@
       "unit": "MATH_GEO_CIRCEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Chloe 拎住支紅筆敲住 $2x^2 + 2y^2 - 8x + 12y - 6 = 0$ 冷笑：「如果邊個唔記得**先全式除 $2$** 就直接套公式讀圓心，我即刻將佢張草稿紙摺成紙飛機射出窗！」呢個圓嘅圓心坐標其實係？",
-      "hint": "先全式除以 $2$ 化為 $x^2 + y^2 - 4x + 6y - 3 = 0$，再用 $\\left(-\\frac{D}{2}, -\\frac{E}{2}\\right)$ 讀出圓心為 $(2, -3)$！",
+      "stem": "Chloe 拎住支紅筆敲住圓方程 $2x^2 + 2y^2 - 8x + 12y - 6 = 0$ 冷笑：「有人未睇清首項係數就衝去套圓心公式 $\\left(-\\frac{D}{2}, -\\frac{E}{2}\\right)$，再犯我就將你張草稿紙摺成紙飛機射出窗！」要套用一般式圓心公式前，**第一步**必須先將方程化成邊條標準一般式？",
+      "hint": "一般式圓心公式 $\\left(-\\frac{D}{2}, -\\frac{E}{2}\\right)$ 的前提是 $x^2$ 與 $y^2$ 的係數必須先化為 $1$！所以第一步一定要全式同除 $2$！",
       "funny": true,
       "senpaiId": "senpai_strict_chloe",
       "options": [
         {
           "id": "A",
-          "text": "$(-2, 3)$",
+          "text": "毋須化簡，直接把 $D = -8$、$E = 12$ 代入 $\\left(-\\frac{D}{2}, -\\frac{E}{2}\\right)$ 即可",
           "isCorrect": false,
-          "trapTag": "CENTER_SIGN_REVERSED"
+          "trapTag": "FORGOT_DIVIDE_LEADING_COEFF"
         },
         {
           "id": "B",
-          "text": "$(4, -6)$",
+          "text": "只把 $2x^2 + 2y^2$ 除以 $2$，化成 $x^2 + y^2 - 8x + 12y - 6 = 0$",
           "isCorrect": false,
-          "trapTag": "FORGOT_DIVIDE_BY_2_TRAP"
+          "trapTag": "DIVIDED_ONLY_QUADRATIC_TERMS"
         },
         {
           "id": "C",
-          "text": "$(2, -3)$",
+          "text": "先全式除以 $2$，令 $x^2$ 與 $y^2$ 的係數同為 $1$，化成 $x^2 + y^2 - 4x + 6y - 3 = 0$",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$(-4, 6)$",
+          "text": "先全式乘以 $-1$，化成 $-2x^2 - 2y^2 + 8x - 12y + 6 = 0$ 才可套公式",
           "isCorrect": false,
-          "trapTag": "FORGOT_DIVIDE_AND_SIGN_REVERSED"
+          "trapTag": "FLIPPED_SIGN_INSTEAD_OF_DIVIDE"
         }
       ]
     },
@@ -334,33 +334,33 @@
       "unit": "MATH_GEO_CIRCEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "深夜溫書時間，Mina 語氣平靜咁同你核對最後一個概念：設某實圓嘅圓心係 $G$、半徑係 $r$。如果一點 $P$ 到圓心 $G$ 嘅距離 $PG$ 滿足 $PG > r$，點 $P$ 位於個圓嘅咩位置？",
-      "hint": "直接比較點至圓心的距離 $d$ 與半徑 $r$：$d < r$ 在圓內，$d = r$ 在圓上，$d > r$ 則在圓外！",
+      "stem": "深夜兩點，Mina 望住你把點 $P$ 坐標代入圓方程 $(x - 2)^2 + (y + 1)^2 = 9$ 計到左邊等於 $16$，然後斷言「$16 > 9$ 即係數值大過個圓，所以點 $P$ 被包喺圓入面」。Mina 淡淡咁按住你支筆話你調轉咗邏輯——點解佢話點 $P$ 其實喺**圓外**？",
+      "hint": "標準式左邊正是點 $P$ 至圓心距離的平方 $PG^2$：$PG^2 < r^2$ 在圓內、$PG^2 = r^2$ 在圓上、$PG^2 > r^2$ 則代表距離大過半徑，位於**圓外**！",
       "funny": false,
       "senpaiId": "senpai_night_mina",
       "options": [
         {
           "id": "A",
-          "text": "圓外",
+          "text": "左邊 $(x - 2)^2 + (y + 1)^2$ 代表點 $P$ 至圓心距離的平方 $PG^2$；$PG^2 = 16 > 9 = r^2$ 表示 $PG > r$，故點 $P$ 位於圓外",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "圓上",
+          "text": "應先將 $16$ 除以 $2$ 得 $8 < 9$，其實原說法說點 $P$ 位於圓內才是正確的",
           "isCorrect": false,
-          "trapTag": "CONFUSED_GREATER_WITH_EQUAL"
+          "trapTag": "DIVIDE_DISTANCE_BY_2"
         },
         {
           "id": "C",
-          "text": "圓內",
+          "text": "只要代入圓方程左邊得出正數，點 $P$ 就必定落在圓周上",
           "isCorrect": false,
-          "trapTag": "REVERSED_INEQUALITY_COMPARE"
+          "trapTag": "POSITIVE_MEANS_ON_CIRCLE"
         },
         {
           "id": "D",
-          "text": "正是圓心",
+          "text": "標準式不能用來判斷點的位置，必須先展開成一般式才能比較",
           "isCorrect": false,
-          "trapTag": "CONFUSED_WITH_ZERO_DISTANCE"
+          "trapTag": "NEED_GENERAL_FORM"
         }
       ]
     }

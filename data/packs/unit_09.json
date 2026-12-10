@@ -102,33 +102,33 @@
       "unit": "MATH_ALG_GRAPH",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】比較常值函數 $y = 5$ 與二次函數 $y = x^2 - 4$ 的圖像對稱性，以下哪一項描述正確？",
-      "hint": "常值函數 $y = 5$ 是一條水平線，沿任何一條鉛垂線對摺都能重合；$y = x^2 - 4$ 則是拋物線，只有一條對稱軸 $x = 0$。",
+      "stem": "【起手式拆解】某同學比較常值函數 $y = 5$ 與二次函數 $y = x^2 - 4$ 的圖像對稱性，寫下：「水平線 $y = 5$ 沒有對稱軸，而拋物線 $y = x^2 - 4$ 有兩條對稱軸。」以下哪項糾正完全正確？",
+      "hint": "常值函數 $y = 5$ 是一條水平線，沿**任何一條鉛垂線**對摺都能重合；而拋物線 $y = x^2 - 4$ 只有一條對稱軸 $x = 0$！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "兩者都沒有對稱軸",
+          "text": "兩個函數的圖像其實都沒有任何對稱軸",
           "isCorrect": false,
-          "trapTag": "MISSED_SYMMETRY"
+          "trapTag": "NO_SYMMETRY_AT_ALL"
         },
         {
           "id": "B",
-          "text": "$y = 5$ 只關於 $x$ 軸對稱",
+          "text": "水平線 $y = 5$ 只關於 $x$ 軸對稱，而 $y = x^2 - 4$ 沒有對稱軸",
           "isCorrect": false,
-          "trapTag": "CONFUSED_X_Y_AXES"
+          "trapTag": "WRONG_AXIS_FOR_CONSTANT_FUNC"
         },
         {
           "id": "C",
-          "text": "$y = x^2 - 4$ 只有一條對稱軸 $x = 0$，而水平線 $y = 5$ 關於任意鉛垂線對稱",
+          "text": "剛好相反：水平線 $y = 5$ 關於任意鉛垂線對稱（無限多條對稱軸），而 $y = x^2 - 4$ 只有一條對稱軸 $x = 0$",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$y = x^2 - 4$ 有兩條對稱軸",
+          "text": "原說法正確，拋物線 $y = x^2 - 4$ 因為與 $x$ 軸交於兩點所以有兩條對稱軸",
           "isCorrect": false,
-          "trapTag": "CONFUSED_INTERCEPTS_WITH_AXES"
+          "trapTag": "TWO_INTERCEPTS_MEANS_TWO_AXES"
         }
       ]
     },

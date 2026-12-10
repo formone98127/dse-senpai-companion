@@ -66,33 +66,33 @@
       "unit": "MATH_ALG_INEQLP",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】化簡複合不等式「$x > 2$ **和** $x \\ge 5$」，結果是？",
-      "hint": "「和」取兩者同時成立的交集：比 $5$ 大或等於 $5$ 的數必然已經大於 $2$（口訣：大大取較大）。",
+      "stem": "【起手式拆解】化簡複合不等式「$x > 2$ **和** $x \\ge 5$」時，有同學答「$x > 2$」，理由是「$2$ 比 $5$ 細，範圍闊啲可以包晒」。這步起手規則錯在哪裏，正確結果是？",
+      "hint": "連詞「和」代表**交集**（兩個條件同時成立）：例如 $x = 3$ 滿足 $x > 2$ 但不滿足 $x \\ge 5$，故必須取較嚴格的 $x \\ge 5$（口訣：大大取較大）！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "無解",
+          "text": "兩個條件不能合併，因此原不等式無解",
           "isCorrect": false,
-          "trapTag": "MISREAD_OVERLAP"
+          "trapTag": "THOUGHT_NO_SOLUTION"
         },
         {
           "id": "B",
-          "text": "$x > 2$",
+          "text": "該同學正確，「和」應取較寬鬆的範圍 $x > 2$",
           "isCorrect": false,
-          "trapTag": "USED_OR_INSTEAD_OF_AND"
+          "trapTag": "CONFUSED_AND_WITH_OR"
         },
         {
           "id": "C",
-          "text": "$x \\ge 5$",
+          "text": "把「和」當成了「或」；「和」要求兩條件**同時**成立（取交集），故應取較嚴格的 $x \\ge 5$",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$2 < x \\le 5$",
+          "text": "應取兩數之間，正確結果是 $2 < x \\le 5$",
           "isCorrect": false,
-          "trapTag": "REVERSED_BOUND_DIRECTION"
+          "trapTag": "TOOK_DIFFERENCE_INTERVAL"
         }
       ]
     },
@@ -300,33 +300,33 @@
       "unit": "MATH_ALG_INEQLP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "根據三角不等式，以下哪一組三條線段的長度**無法**組成一個三角形？",
-      "hint": "三角形任意兩邊之和必須**嚴格大於**第三邊（檢查最短兩邊之和是否大於最長邊）；$2 + 3 = 5$ 只會重疊成一條直線！",
+      "stem": "要快速檢驗一組三條線段（例如 $2\\text{ cm}, 3\\text{ cm}, 5\\text{ cm}$）能否組成三角形，最省時且充份的**起手檢驗步驟**及對該組線段的判斷是？",
+      "hint": "只須檢查「最短兩邊之和是否**嚴格大於**最長邊」即可！這裏 $2 + 3 = 5$ 並不嚴格大於 $5$，會壓扁成一條直線，無法組成三角形。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$3\\text{ cm}, 4\\text{ cm}, 5\\text{ cm}$",
+          "text": "檢查最長邊是否小於三邊之和；因 $5 < 10$，故可組成三角形",
           "isCorrect": false,
-          "trapTag": "VALID_RIGHT_TRIANGLE"
+          "trapTag": "TRIVIAL_SUM_CHECK"
         },
         {
           "id": "B",
-          "text": "$5\\text{ cm}, 5\\text{ cm}, 8\\text{ cm}$",
+          "text": "檢查最短兩邊之和是否大於或等於最長邊；因 $2 + 3 = 5$，故可組成三角形",
           "isCorrect": false,
-          "trapTag": "VALID_ISOSCELES_TRIANGLE"
+          "trapTag": "ALLOWED_EQUALITY_IN_TRIANGLE_INEQ"
         },
         {
           "id": "C",
-          "text": "$2\\text{ cm}, 3\\text{ cm}, 5\\text{ cm}$",
+          "text": "檢查最短兩邊之和是否**嚴格大於**最長邊；因 $2 + 3 = 5$ 不大於 $5$，故無法組成三角形",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$4\\text{ cm}, 6\\text{ cm}, 7\\text{ cm}$",
+          "text": "必須用畢氏定理檢驗是否直角三角形，否則無法組成三角形",
           "isCorrect": false,
-          "trapTag": "VALID_SCALENE_TRIANGLE"
+          "trapTag": "CONFUSED_WITH_PYTHAGORAS"
         }
       ]
     },
@@ -419,33 +419,33 @@
       "unit": "MATH_ALG_INEQLP",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】已知拋物線 $y = -x^2 + 2x + 8$ 開口**向下**，與 $x$ 軸交於 $(-2, 0)$ 及 $(4, 0)$。滿足 $-x^2 + 2x + 8 \\ge 0$ 的區間應在兩根之間還是兩側？",
-      "hint": "開口向下時，拋物線在兩根之間拱起於 $x$ 軸上方（$y \\ge 0$）！千祈咪死背「大於就放兩邊」！",
+      "stem": "【起手式拆解】已知拋物線 $y = -x^2 + 2x + 8$ 與 $x$ 軸交於 $(-2, 0)$ 及 $(4, 0)$。某同學一看到「$-x^2 + 2x + 8 \\ge 0$」的大於等於號，便直接套口訣寫「兩根兩側：$x \\le -2$ 或 $x \\ge 4$」。這步起手忽略了甚麼，正確解應是？",
+      "hint": "「大於放兩側」口訣只適用於**開口向上（$a > 0$）**！這裏 $a = -1 < 0$ 開口向下，拋物線在兩根**之間**才拱起於 $x$ 軸上方！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "兩根兩側（$x \\le -2$ 或 $x \\ge 4$）",
+          "text": "沒有錯，凡是「$\\ge 0$」的二次不等式解集永遠在兩根兩側",
           "isCorrect": false,
-          "trapTag": "BLIND_RULE_IGNORED_NEG_A"
+          "trapTag": "BLIND_SLOGAN_GREATER_OUTSIDE"
         },
         {
           "id": "B",
-          "text": "兩根之間（$-2 \\le x \\le 4$）",
+          "text": "忽略了首項係數為負（開口**向下**），圖像在兩根**之間**才滿足 $y \\ge 0$，故正確解為 $-2 \\le x \\le 4$",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "兩根之間但不含端點（$-2 < x < 4$）",
+          "text": "應取兩根之間但必須排除端點，正確解為 $-2 < x < 4$",
           "isCorrect": false,
-          "trapTag": "STRICT_INEQUALITY_TRAP"
+          "trapTag": "DROPPED_EQUALITY_ENDPOINTS"
         },
         {
           "id": "D",
-          "text": "所有實數",
+          "text": "因為開口向下，該不等式的解為所有實數",
           "isCorrect": false,
-          "trapTag": "CONCEPT_MISUNDERSTANDING"
+          "trapTag": "CLAIMED_ALL_REALS"
         }
       ]
     },

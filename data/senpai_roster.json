@@ -589,6 +589,156 @@
       "diary": "夕陽落得一日得一次，你嘅 5** 都一樣，要爭取。"
      },
      "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1200,
+     "gallery": {
+      "id": "gal_lustify_yumi_01",
+      "title": "青春相簿・圖書館午後",
+      "image": "/assets/gallery2/yumi_sexy_01.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1240,
+     "gallery": {
+      "id": "gal_lustify_yumi_02",
+      "title": "青春相簿・沙灘青春",
+      "image": "/assets/gallery2/yumi_sexy_02.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1280,
+     "gallery": {
+      "id": "gal_lustify_yumi_03",
+      "title": "青春相簿・深夜霓虹",
+      "image": "/assets/gallery2/yumi_sexy_03.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1320,
+     "gallery": {
+      "id": "gal_lustify_yumi_04",
+      "title": "青春相簿・晨光窗台",
+      "image": "/assets/gallery2/yumi_sexy_04.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1360,
+     "gallery": {
+      "id": "gal_lustify_yumi_05",
+      "title": "青春相簿・小酌時光",
+      "image": "/assets/gallery2/yumi_sexy_05.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1400,
+     "gallery": {
+      "id": "gal_lustify_yumi_06",
+      "title": "青春相簿・盛夏清涼",
+      "image": "/assets/gallery2/yumi_sexy_06.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1440,
+     "gallery": {
+      "id": "gal_lustify_yumi_07",
+      "title": "青春相簿・運動系",
+      "image": "/assets/gallery2/yumi_sexy_07.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1480,
+     "gallery": {
+      "id": "gal_lustify_yumi_08",
+      "title": "青春相簿・窩居暖意",
+      "image": "/assets/gallery2/yumi_sexy_08.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1520,
+     "gallery": {
+      "id": "gal_lustify_yumi_09",
+      "title": "青春相簿・學園祭夜晚",
+      "image": "/assets/gallery2/yumi_sexy_09.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1560,
+     "gallery": {
+      "id": "gal_lustify_yumi_10",
+      "title": "青春相簿・夏日午後",
+      "image": "/assets/gallery2/yumi_sexy_10.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1600,
+     "gallery": {
+      "id": "gal_lustify_yumi_11",
+      "title": "青春相簿・Spa 鬆弛",
+      "image": "/assets/gallery2/yumi_sexy_11.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1640,
+     "gallery": {
+      "id": "gal_lustify_yumi_12",
+      "title": "青春相簿・夜街回眸",
+      "image": "/assets/gallery2/yumi_sexy_12.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1680,
+     "gallery": {
+      "id": "gal_lustify_yumi_13",
+      "title": "青春相簿・泳池畔",
+      "image": "/assets/gallery2/yumi_sexy_13.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1720,
+     "gallery": {
+      "id": "gal_lustify_yumi_14",
+      "title": "青春相簿・晨早日常",
+      "image": "/assets/gallery2/yumi_sexy_14.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1760,
+     "gallery": {
+      "id": "gal_lustify_yumi_15",
+      "title": "青春相簿・旅館私語",
+      "image": "/assets/gallery2/yumi_sexy_15.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
     }
    ]
   },
@@ -1179,6 +1329,156 @@
       "title": "夕陽水花嘅最後一舞",
       "image": "/assets/gallery2/chloe_L5_06.webp",
       "diary": "夕陽落得一日得一次，你嘅 5** 都一樣，要爭取。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1200,
+     "gallery": {
+      "id": "gal_lustify_chloe_01",
+      "title": "青春相簿・圖書館午後",
+      "image": "/assets/gallery2/chloe_sexy_01.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1240,
+     "gallery": {
+      "id": "gal_lustify_chloe_02",
+      "title": "青春相簿・沙灘青春",
+      "image": "/assets/gallery2/chloe_sexy_02.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1280,
+     "gallery": {
+      "id": "gal_lustify_chloe_03",
+      "title": "青春相簿・深夜霓虹",
+      "image": "/assets/gallery2/chloe_sexy_03.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1320,
+     "gallery": {
+      "id": "gal_lustify_chloe_04",
+      "title": "青春相簿・晨光窗台",
+      "image": "/assets/gallery2/chloe_sexy_04.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1360,
+     "gallery": {
+      "id": "gal_lustify_chloe_05",
+      "title": "青春相簿・小酌時光",
+      "image": "/assets/gallery2/chloe_sexy_05.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1400,
+     "gallery": {
+      "id": "gal_lustify_chloe_06",
+      "title": "青春相簿・盛夏清涼",
+      "image": "/assets/gallery2/chloe_sexy_06.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1440,
+     "gallery": {
+      "id": "gal_lustify_chloe_07",
+      "title": "青春相簿・運動系",
+      "image": "/assets/gallery2/chloe_sexy_07.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1480,
+     "gallery": {
+      "id": "gal_lustify_chloe_08",
+      "title": "青春相簿・窩居暖意",
+      "image": "/assets/gallery2/chloe_sexy_08.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1520,
+     "gallery": {
+      "id": "gal_lustify_chloe_09",
+      "title": "青春相簿・學園祭夜晚",
+      "image": "/assets/gallery2/chloe_sexy_09.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1560,
+     "gallery": {
+      "id": "gal_lustify_chloe_10",
+      "title": "青春相簿・夏日午後",
+      "image": "/assets/gallery2/chloe_sexy_10.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1600,
+     "gallery": {
+      "id": "gal_lustify_chloe_11",
+      "title": "青春相簿・Spa 鬆弛",
+      "image": "/assets/gallery2/chloe_sexy_11.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1640,
+     "gallery": {
+      "id": "gal_lustify_chloe_12",
+      "title": "青春相簿・夜街回眸",
+      "image": "/assets/gallery2/chloe_sexy_12.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1680,
+     "gallery": {
+      "id": "gal_lustify_chloe_13",
+      "title": "青春相簿・泳池畔",
+      "image": "/assets/gallery2/chloe_sexy_13.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1720,
+     "gallery": {
+      "id": "gal_lustify_chloe_14",
+      "title": "青春相簿・晨早日常",
+      "image": "/assets/gallery2/chloe_sexy_14.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1760,
+     "gallery": {
+      "id": "gal_lustify_chloe_15",
+      "title": "青春相簿・旅館私語",
+      "image": "/assets/gallery2/chloe_sexy_15.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
      },
      "cheatSheetId": ""
     }
@@ -1773,6 +2073,156 @@
       "diary": "夕陽落得一日得一次，你嘅 5** 都一樣，要爭取。"
      },
      "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1200,
+     "gallery": {
+      "id": "gal_lustify_kiki_01",
+      "title": "青春相簿・圖書館午後",
+      "image": "/assets/gallery2/kiki_sexy_01.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1240,
+     "gallery": {
+      "id": "gal_lustify_kiki_02",
+      "title": "青春相簿・沙灘青春",
+      "image": "/assets/gallery2/kiki_sexy_02.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1280,
+     "gallery": {
+      "id": "gal_lustify_kiki_03",
+      "title": "青春相簿・深夜霓虹",
+      "image": "/assets/gallery2/kiki_sexy_03.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1320,
+     "gallery": {
+      "id": "gal_lustify_kiki_04",
+      "title": "青春相簿・晨光窗台",
+      "image": "/assets/gallery2/kiki_sexy_04.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1360,
+     "gallery": {
+      "id": "gal_lustify_kiki_05",
+      "title": "青春相簿・小酌時光",
+      "image": "/assets/gallery2/kiki_sexy_05.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1400,
+     "gallery": {
+      "id": "gal_lustify_kiki_06",
+      "title": "青春相簿・盛夏清涼",
+      "image": "/assets/gallery2/kiki_sexy_06.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1440,
+     "gallery": {
+      "id": "gal_lustify_kiki_07",
+      "title": "青春相簿・運動系",
+      "image": "/assets/gallery2/kiki_sexy_07.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1480,
+     "gallery": {
+      "id": "gal_lustify_kiki_08",
+      "title": "青春相簿・窩居暖意",
+      "image": "/assets/gallery2/kiki_sexy_08.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1520,
+     "gallery": {
+      "id": "gal_lustify_kiki_09",
+      "title": "青春相簿・學園祭夜晚",
+      "image": "/assets/gallery2/kiki_sexy_09.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1560,
+     "gallery": {
+      "id": "gal_lustify_kiki_10",
+      "title": "青春相簿・夏日午後",
+      "image": "/assets/gallery2/kiki_sexy_10.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1600,
+     "gallery": {
+      "id": "gal_lustify_kiki_11",
+      "title": "青春相簿・Spa 鬆弛",
+      "image": "/assets/gallery2/kiki_sexy_11.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1640,
+     "gallery": {
+      "id": "gal_lustify_kiki_12",
+      "title": "青春相簿・夜街回眸",
+      "image": "/assets/gallery2/kiki_sexy_12.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1680,
+     "gallery": {
+      "id": "gal_lustify_kiki_13",
+      "title": "青春相簿・泳池畔",
+      "image": "/assets/gallery2/kiki_sexy_13.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1720,
+     "gallery": {
+      "id": "gal_lustify_kiki_14",
+      "title": "青春相簿・晨早日常",
+      "image": "/assets/gallery2/kiki_sexy_14.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1760,
+     "gallery": {
+      "id": "gal_lustify_kiki_15",
+      "title": "青春相簿・旅館私語",
+      "image": "/assets/gallery2/kiki_sexy_15.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
     }
    ]
   },
@@ -2211,6 +2661,156 @@
       "title": "夕陽水花",
       "image": "/assets/gallery2/mina_L5_02.webp",
       "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 660,
+     "gallery": {
+      "id": "gal_lustify_mina_01",
+      "title": "青春相簿・圖書館午後",
+      "image": "/assets/gallery2/mina_sexy_01.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 700,
+     "gallery": {
+      "id": "gal_lustify_mina_02",
+      "title": "青春相簿・沙灘青春",
+      "image": "/assets/gallery2/mina_sexy_02.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 740,
+     "gallery": {
+      "id": "gal_lustify_mina_03",
+      "title": "青春相簿・深夜霓虹",
+      "image": "/assets/gallery2/mina_sexy_03.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 780,
+     "gallery": {
+      "id": "gal_lustify_mina_04",
+      "title": "青春相簿・晨光窗台",
+      "image": "/assets/gallery2/mina_sexy_04.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 820,
+     "gallery": {
+      "id": "gal_lustify_mina_05",
+      "title": "青春相簿・小酌時光",
+      "image": "/assets/gallery2/mina_sexy_05.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 860,
+     "gallery": {
+      "id": "gal_lustify_mina_06",
+      "title": "青春相簿・盛夏清涼",
+      "image": "/assets/gallery2/mina_sexy_06.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 900,
+     "gallery": {
+      "id": "gal_lustify_mina_07",
+      "title": "青春相簿・運動系",
+      "image": "/assets/gallery2/mina_sexy_07.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 940,
+     "gallery": {
+      "id": "gal_lustify_mina_08",
+      "title": "青春相簿・窩居暖意",
+      "image": "/assets/gallery2/mina_sexy_08.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 980,
+     "gallery": {
+      "id": "gal_lustify_mina_09",
+      "title": "青春相簿・學園祭夜晚",
+      "image": "/assets/gallery2/mina_sexy_09.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1020,
+     "gallery": {
+      "id": "gal_lustify_mina_10",
+      "title": "青春相簿・夏日午後",
+      "image": "/assets/gallery2/mina_sexy_10.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1060,
+     "gallery": {
+      "id": "gal_lustify_mina_11",
+      "title": "青春相簿・Spa 鬆弛",
+      "image": "/assets/gallery2/mina_sexy_11.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1100,
+     "gallery": {
+      "id": "gal_lustify_mina_12",
+      "title": "青春相簿・夜街回眸",
+      "image": "/assets/gallery2/mina_sexy_12.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1140,
+     "gallery": {
+      "id": "gal_lustify_mina_13",
+      "title": "青春相簿・泳池畔",
+      "image": "/assets/gallery2/mina_sexy_13.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1180,
+     "gallery": {
+      "id": "gal_lustify_mina_14",
+      "title": "青春相簿・晨早日常",
+      "image": "/assets/gallery2/mina_sexy_14.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1220,
+     "gallery": {
+      "id": "gal_lustify_mina_15",
+      "title": "青春相簿・旅館私語",
+      "image": "/assets/gallery2/mina_sexy_15.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
      },
      "cheatSheetId": ""
     }
@@ -2653,6 +3253,156 @@
       "diary": "同你溫書嘅每一晚，我都記住晒。"
      },
      "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 660,
+     "gallery": {
+      "id": "gal_lustify_sora_01",
+      "title": "青春相簿・圖書館午後",
+      "image": "/assets/gallery2/sora_sexy_01.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 700,
+     "gallery": {
+      "id": "gal_lustify_sora_02",
+      "title": "青春相簿・沙灘青春",
+      "image": "/assets/gallery2/sora_sexy_02.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 740,
+     "gallery": {
+      "id": "gal_lustify_sora_03",
+      "title": "青春相簿・深夜霓虹",
+      "image": "/assets/gallery2/sora_sexy_03.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 780,
+     "gallery": {
+      "id": "gal_lustify_sora_04",
+      "title": "青春相簿・晨光窗台",
+      "image": "/assets/gallery2/sora_sexy_04.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 820,
+     "gallery": {
+      "id": "gal_lustify_sora_05",
+      "title": "青春相簿・小酌時光",
+      "image": "/assets/gallery2/sora_sexy_05.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 860,
+     "gallery": {
+      "id": "gal_lustify_sora_06",
+      "title": "青春相簿・盛夏清涼",
+      "image": "/assets/gallery2/sora_sexy_06.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 900,
+     "gallery": {
+      "id": "gal_lustify_sora_07",
+      "title": "青春相簿・運動系",
+      "image": "/assets/gallery2/sora_sexy_07.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 940,
+     "gallery": {
+      "id": "gal_lustify_sora_08",
+      "title": "青春相簿・窩居暖意",
+      "image": "/assets/gallery2/sora_sexy_08.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 980,
+     "gallery": {
+      "id": "gal_lustify_sora_09",
+      "title": "青春相簿・學園祭夜晚",
+      "image": "/assets/gallery2/sora_sexy_09.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1020,
+     "gallery": {
+      "id": "gal_lustify_sora_10",
+      "title": "青春相簿・夏日午後",
+      "image": "/assets/gallery2/sora_sexy_10.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1060,
+     "gallery": {
+      "id": "gal_lustify_sora_11",
+      "title": "青春相簿・Spa 鬆弛",
+      "image": "/assets/gallery2/sora_sexy_11.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1100,
+     "gallery": {
+      "id": "gal_lustify_sora_12",
+      "title": "青春相簿・夜街回眸",
+      "image": "/assets/gallery2/sora_sexy_12.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1140,
+     "gallery": {
+      "id": "gal_lustify_sora_13",
+      "title": "青春相簿・泳池畔",
+      "image": "/assets/gallery2/sora_sexy_13.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1180,
+     "gallery": {
+      "id": "gal_lustify_sora_14",
+      "title": "青春相簿・晨早日常",
+      "image": "/assets/gallery2/sora_sexy_14.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1220,
+     "gallery": {
+      "id": "gal_lustify_sora_15",
+      "title": "青春相簿・旅館私語",
+      "image": "/assets/gallery2/sora_sexy_15.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
     }
    ]
   },
@@ -3091,6 +3841,156 @@
       "title": "夕陽水花",
       "image": "/assets/gallery2/rachel_L5_02.webp",
       "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 660,
+     "gallery": {
+      "id": "gal_lustify_rachel_01",
+      "title": "青春相簿・圖書館午後",
+      "image": "/assets/gallery2/rachel_sexy_01.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 700,
+     "gallery": {
+      "id": "gal_lustify_rachel_02",
+      "title": "青春相簿・沙灘青春",
+      "image": "/assets/gallery2/rachel_sexy_02.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 740,
+     "gallery": {
+      "id": "gal_lustify_rachel_03",
+      "title": "青春相簿・深夜霓虹",
+      "image": "/assets/gallery2/rachel_sexy_03.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 780,
+     "gallery": {
+      "id": "gal_lustify_rachel_04",
+      "title": "青春相簿・晨光窗台",
+      "image": "/assets/gallery2/rachel_sexy_04.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 820,
+     "gallery": {
+      "id": "gal_lustify_rachel_05",
+      "title": "青春相簿・小酌時光",
+      "image": "/assets/gallery2/rachel_sexy_05.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 860,
+     "gallery": {
+      "id": "gal_lustify_rachel_06",
+      "title": "青春相簿・盛夏清涼",
+      "image": "/assets/gallery2/rachel_sexy_06.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 900,
+     "gallery": {
+      "id": "gal_lustify_rachel_07",
+      "title": "青春相簿・運動系",
+      "image": "/assets/gallery2/rachel_sexy_07.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 940,
+     "gallery": {
+      "id": "gal_lustify_rachel_08",
+      "title": "青春相簿・窩居暖意",
+      "image": "/assets/gallery2/rachel_sexy_08.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 980,
+     "gallery": {
+      "id": "gal_lustify_rachel_09",
+      "title": "青春相簿・學園祭夜晚",
+      "image": "/assets/gallery2/rachel_sexy_09.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1020,
+     "gallery": {
+      "id": "gal_lustify_rachel_10",
+      "title": "青春相簿・夏日午後",
+      "image": "/assets/gallery2/rachel_sexy_10.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1060,
+     "gallery": {
+      "id": "gal_lustify_rachel_11",
+      "title": "青春相簿・Spa 鬆弛",
+      "image": "/assets/gallery2/rachel_sexy_11.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1100,
+     "gallery": {
+      "id": "gal_lustify_rachel_12",
+      "title": "青春相簿・夜街回眸",
+      "image": "/assets/gallery2/rachel_sexy_12.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1140,
+     "gallery": {
+      "id": "gal_lustify_rachel_13",
+      "title": "青春相簿・泳池畔",
+      "image": "/assets/gallery2/rachel_sexy_13.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1180,
+     "gallery": {
+      "id": "gal_lustify_rachel_14",
+      "title": "青春相簿・晨早日常",
+      "image": "/assets/gallery2/rachel_sexy_14.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1220,
+     "gallery": {
+      "id": "gal_lustify_rachel_15",
+      "title": "青春相簿・旅館私語",
+      "image": "/assets/gallery2/rachel_sexy_15.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
      },
      "cheatSheetId": ""
     }
@@ -3533,6 +4433,156 @@
       "diary": "同你溫書嘅每一晚，我都記住晒。"
      },
      "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 660,
+     "gallery": {
+      "id": "gal_lustify_tasha_01",
+      "title": "青春相簿・圖書館午後",
+      "image": "/assets/gallery2/tasha_sexy_01.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 700,
+     "gallery": {
+      "id": "gal_lustify_tasha_02",
+      "title": "青春相簿・沙灘青春",
+      "image": "/assets/gallery2/tasha_sexy_02.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 740,
+     "gallery": {
+      "id": "gal_lustify_tasha_03",
+      "title": "青春相簿・深夜霓虹",
+      "image": "/assets/gallery2/tasha_sexy_03.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 780,
+     "gallery": {
+      "id": "gal_lustify_tasha_04",
+      "title": "青春相簿・晨光窗台",
+      "image": "/assets/gallery2/tasha_sexy_04.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 820,
+     "gallery": {
+      "id": "gal_lustify_tasha_05",
+      "title": "青春相簿・小酌時光",
+      "image": "/assets/gallery2/tasha_sexy_05.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 860,
+     "gallery": {
+      "id": "gal_lustify_tasha_06",
+      "title": "青春相簿・盛夏清涼",
+      "image": "/assets/gallery2/tasha_sexy_06.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 900,
+     "gallery": {
+      "id": "gal_lustify_tasha_07",
+      "title": "青春相簿・運動系",
+      "image": "/assets/gallery2/tasha_sexy_07.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 940,
+     "gallery": {
+      "id": "gal_lustify_tasha_08",
+      "title": "青春相簿・窩居暖意",
+      "image": "/assets/gallery2/tasha_sexy_08.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 980,
+     "gallery": {
+      "id": "gal_lustify_tasha_09",
+      "title": "青春相簿・學園祭夜晚",
+      "image": "/assets/gallery2/tasha_sexy_09.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1020,
+     "gallery": {
+      "id": "gal_lustify_tasha_10",
+      "title": "青春相簿・夏日午後",
+      "image": "/assets/gallery2/tasha_sexy_10.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1060,
+     "gallery": {
+      "id": "gal_lustify_tasha_11",
+      "title": "青春相簿・Spa 鬆弛",
+      "image": "/assets/gallery2/tasha_sexy_11.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1100,
+     "gallery": {
+      "id": "gal_lustify_tasha_12",
+      "title": "青春相簿・夜街回眸",
+      "image": "/assets/gallery2/tasha_sexy_12.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1140,
+     "gallery": {
+      "id": "gal_lustify_tasha_13",
+      "title": "青春相簿・泳池畔",
+      "image": "/assets/gallery2/tasha_sexy_13.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1180,
+     "gallery": {
+      "id": "gal_lustify_tasha_14",
+      "title": "青春相簿・晨早日常",
+      "image": "/assets/gallery2/tasha_sexy_14.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1220,
+     "gallery": {
+      "id": "gal_lustify_tasha_15",
+      "title": "青春相簿・旅館私語",
+      "image": "/assets/gallery2/tasha_sexy_15.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
     }
    ]
   },
@@ -3971,6 +5021,156 @@
       "title": "夕陽水花",
       "image": "/assets/gallery2/vivi_L5_02.webp",
       "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 660,
+     "gallery": {
+      "id": "gal_lustify_vivi_01",
+      "title": "青春相簿・圖書館午後",
+      "image": "/assets/gallery2/vivi_sexy_01.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 700,
+     "gallery": {
+      "id": "gal_lustify_vivi_02",
+      "title": "青春相簿・沙灘青春",
+      "image": "/assets/gallery2/vivi_sexy_02.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 740,
+     "gallery": {
+      "id": "gal_lustify_vivi_03",
+      "title": "青春相簿・深夜霓虹",
+      "image": "/assets/gallery2/vivi_sexy_03.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 780,
+     "gallery": {
+      "id": "gal_lustify_vivi_04",
+      "title": "青春相簿・晨光窗台",
+      "image": "/assets/gallery2/vivi_sexy_04.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 820,
+     "gallery": {
+      "id": "gal_lustify_vivi_05",
+      "title": "青春相簿・小酌時光",
+      "image": "/assets/gallery2/vivi_sexy_05.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 860,
+     "gallery": {
+      "id": "gal_lustify_vivi_06",
+      "title": "青春相簿・盛夏清涼",
+      "image": "/assets/gallery2/vivi_sexy_06.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 900,
+     "gallery": {
+      "id": "gal_lustify_vivi_07",
+      "title": "青春相簿・運動系",
+      "image": "/assets/gallery2/vivi_sexy_07.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 940,
+     "gallery": {
+      "id": "gal_lustify_vivi_08",
+      "title": "青春相簿・窩居暖意",
+      "image": "/assets/gallery2/vivi_sexy_08.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 980,
+     "gallery": {
+      "id": "gal_lustify_vivi_09",
+      "title": "青春相簿・學園祭夜晚",
+      "image": "/assets/gallery2/vivi_sexy_09.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1020,
+     "gallery": {
+      "id": "gal_lustify_vivi_10",
+      "title": "青春相簿・夏日午後",
+      "image": "/assets/gallery2/vivi_sexy_10.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1060,
+     "gallery": {
+      "id": "gal_lustify_vivi_11",
+      "title": "青春相簿・Spa 鬆弛",
+      "image": "/assets/gallery2/vivi_sexy_11.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1100,
+     "gallery": {
+      "id": "gal_lustify_vivi_12",
+      "title": "青春相簿・夜街回眸",
+      "image": "/assets/gallery2/vivi_sexy_12.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1140,
+     "gallery": {
+      "id": "gal_lustify_vivi_13",
+      "title": "青春相簿・泳池畔",
+      "image": "/assets/gallery2/vivi_sexy_13.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1180,
+     "gallery": {
+      "id": "gal_lustify_vivi_14",
+      "title": "青春相簿・晨早日常",
+      "image": "/assets/gallery2/vivi_sexy_14.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 1220,
+     "gallery": {
+      "id": "gal_lustify_vivi_15",
+      "title": "青春相簿・旅館私語",
+      "image": "/assets/gallery2/vivi_sexy_15.webp",
+      "diary": "呢輯相，只係俾你一個人睇。"
      },
      "cheatSheetId": ""
     }

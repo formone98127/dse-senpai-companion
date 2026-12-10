@@ -26,33 +26,33 @@
       ],
       "unit": "MATH_ALG_INEQLP",
       "tier": 3,
-      "expectedTimeSec": 45,
-      "stem": "深夜溫書時間，Mina 遞上一題複合不等式：解 $\\frac{2x - 3}{5} < 1$ **和** $4 - x \\le 2x + 7$，寫出所有同時滿足的整數解數目。",
-      "hint": "第一條：$2x - 3 < 5 \\Rightarrow x < 4$；第二條：$-3 \\le 3x \\Rightarrow x \\ge -1$。交集 $-1 \\le x < 4$，整數有 $-1, 0, 1, 2, 3$ 共 $5$ 個！",
+      "expectedTimeSec": 25,
+      "stem": "深夜溫書時間，Mina 指住數線上一段解集「$-1 \\le x < 3$」問你：喺數線上表達呢個「和」複合不等式，端點圓點應該點畫，而且包含邊啲整數？",
+      "hint": "$\\le$ 包含端點，用實心圓點（包含 $-1$）；$<$ 不包含端點，用空心圓點（不包含 $3$），故整數只有 $-1, 0, 1, 2$。",
       "funny": false,
       "senpaiId": "senpai_night_mina",
       "options": [
         {
           "id": "A",
-          "text": "$4$ 個（漏了 $-1$）",
+          "text": "$-1$ 同 $3$ 都用空心圓點，包含 $0, 1, 2$",
           "isCorrect": false,
-          "trapTag": "DROPPED_ENDPOINT_NEG1"
+          "trapTag": "DROPPED_CLOSED_ENDPOINT"
         },
         {
           "id": "B",
-          "text": "$6$ 個（包含 $4$）",
+          "text": "$-1$ 同 $3$ 都用實心圓點，包含 $-1, 0, 1, 2, 3$",
           "isCorrect": false,
           "trapTag": "STRICT_INEQUALITY_TRAP"
         },
         {
           "id": "C",
-          "text": "$3$ 個（只計正整數）",
+          "text": "$-1$ 用空心、$3$ 用實心，包含 $0, 1, 2, 3$",
           "isCorrect": false,
-          "trapTag": "ONLY_COUNTED_POS_INTEGERS"
+          "trapTag": "SWAPPED_OPEN_CLOSED"
         },
         {
           "id": "D",
-          "text": "$5$ 個（$-1, 0, 1, 2, 3$）",
+          "text": "$-1$ 用實心、$3$ 用空心，包含 $-1, 0, 1, 2$",
           "isCorrect": true
         }
       ]
@@ -65,7 +65,7 @@
       ],
       "unit": "MATH_ALG_INEQLP",
       "tier": 2,
-      "expectedTimeSec": 25,
+      "expectedTimeSec": 20,
       "stem": "【起手式拆解】化簡複合不等式「$x > 2$ **和** $x \\ge 5$」，結果是？",
       "hint": "「和」取兩者同時成立的交集：比 $5$ 大或等於 $5$ 的數必然已經大於 $2$（口訣：大大取較大）。",
       "funny": false,
@@ -143,9 +143,9 @@
       ],
       "unit": "MATH_ALG_INEQLP",
       "tier": 3,
-      "expectedTimeSec": 45,
-      "stem": "Chloe 話今日自修室冷氣壞咗，只要溫度滿足「$3x + 1 > 7$ **或** $5 - 2x \\ge 9$」佢就即刻收隊走人！化簡呢條複合不等式，唔好撈亂「或」同「和」呀！",
-      "hint": "第一條：$3x > 6 \\Rightarrow x > 2$；第二條：$-2x \\ge 4 \\Rightarrow x \\le -2$（除負數轉方向！）。連詞為「或」，取併集！",
+      "expectedTimeSec": 25,
+      "stem": "Chloe 話今日自修室冷氣壞咗，只要條件滿足「$-x \\ge 2$ **或** $x > 3$」佢就即刻收隊走人！化簡呢條複合不等式，千祈唔好漏轉號，亦唔好撈亂「或」同「和」呀！",
+      "hint": "$-x \\ge 2$ 兩邊乘以負數 $-1$ 必須轉方向，得 $x \\le -2$；連詞係「或」（併集），符合其中一邊就成立！",
       "funny": true,
       "senpaiId": "senpai_strict_chloe",
       "options": [
@@ -157,18 +157,18 @@
         },
         {
           "id": "B",
-          "text": "$x \\le -2$ 或 $x > 2$",
+          "text": "$x \\le -2$ 或 $x > 3$",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "$x \\ge -2$ 或 $x > 2$",
+          "text": "$x \\ge -2$ 或 $x > 3$",
           "isCorrect": false,
           "trapTag": "FORGOT_FLIP_SIGN"
         },
         {
           "id": "D",
-          "text": "$-2 \\le x < 2$",
+          "text": "$-2 \\le x < 3$",
           "isCorrect": false,
           "trapTag": "REVERSED_BOTH_SIGNS"
         }
@@ -182,33 +182,33 @@
       ],
       "unit": "MATH_ALG_INEQLP",
       "tier": 3,
-      "expectedTimeSec": 35,
-      "stem": "化簡複合不等式「$x \\le 6$ **或** $x < 2$」。",
-      "hint": "「或」取併集（符合其中一個就得）：凡是 $x < 2$ 都已包含在 $x \\le 6$ 內！",
+      "expectedTimeSec": 25,
+      "stem": "同學認為由不等式「$x^2 > 4$」可直接兩邊開方得出「$x > 2$」。以下哪一個 $x$ 值可作為反例，證明這個寫法漏掉了「$x < -2$ **或** $x > 2$」的另一半？",
+      "hint": "反例必須滿足原不等式 $x^2 > 4$，但不滿足 $x > 2$：代入 $x = -3$，$(-3)^2 = 9 > 4$ 成立，但 $-3$ 並不大於 $2$！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$x < 2$",
+          "text": "$x = 3$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_OR_WITH_AND"
+          "trapTag": "SATISFIES_BOTH"
         },
         {
           "id": "B",
-          "text": "所有實數",
+          "text": "$x = 1$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_OPPOSITE_DIRECTIONS"
+          "trapTag": "FAILS_ORIGINAL_INEQ"
         },
         {
           "id": "C",
-          "text": "$2 < x \\le 6$",
+          "text": "$x = -1$",
           "isCorrect": false,
-          "trapTag": "WRONG_INTERVAL_COMBINE"
+          "trapTag": "FAILS_ORIGINAL_INEQ"
         },
         {
           "id": "D",
-          "text": "$x \\le 6$",
+          "text": "$x = -3$",
           "isCorrect": true
         }
       ]
@@ -260,9 +260,9 @@
       ],
       "unit": "MATH_ALG_INEQLP",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "Sora 幫你砌幾何道具三角形，兩條木條長分別係 $5\\text{ cm}$ 同 $8\\text{ cm}$，第三條長 $x\\text{ cm}$。根據三角不等式，$x$ 嘅取值範圍係？",
-      "hint": "兩邊之和大於第三邊、兩邊之差小於第三邊：$|8 - 5| < x < 8 + 5$，注意必須係嚴格不等號 $<$！",
+      "expectedTimeSec": 25,
+      "stem": "Sora 幫你砌幾何道具三角形，兩條木條長分別係 $5\\text{ cm}$ 同 $8\\text{ cm}$，第三條長 $x\\text{ cm}$。根據三角不等式，$x$ 嘅取值範圍係？（留意兩條短邊拉平就會變直線！）",
+      "hint": "兩邊之和大於第三邊、兩邊之差小於第三邊：$8 - 5 < x < 8 + 5$；如果取等號就會壓扁成直線，所以必須用嚴格不等號 $<$！",
       "funny": false,
       "senpaiId": "senpai_visual_sora",
       "options": [
@@ -299,34 +299,34 @@
       ],
       "unit": "MATH_ALG_INEQLP",
       "tier": 3,
-      "expectedTimeSec": 45,
-      "stem": "一個等腰三角形的兩條邊長分別為 $4\\text{ cm}$ 及 $9\\text{ cm}$，求這個三角形的周界。",
-      "hint": "若第三邊為 $4$，則 $4 + 4 = 8 < 9$ 違反三角不等式！故第三邊必為 $9\\text{ cm}$，周界 $= 4 + 9 + 9$。",
+      "expectedTimeSec": 25,
+      "stem": "根據三角不等式，以下哪一組三條線段的長度**無法**組成一個三角形？",
+      "hint": "三角形任意兩邊之和必須**嚴格大於**第三邊（檢查最短兩邊之和是否大於最長邊）；$2 + 3 = 5$ 只會重疊成一條直線！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$26\\text{ cm}$",
+          "text": "$3\\text{ cm}, 4\\text{ cm}, 5\\text{ cm}$",
           "isCorrect": false,
-          "trapTag": "ARITHMETIC_ERROR"
+          "trapTag": "VALID_RIGHT_TRIANGLE"
         },
         {
           "id": "B",
-          "text": "$17\\text{ cm}$ 或 $22\\text{ cm}$",
+          "text": "$5\\text{ cm}, 5\\text{ cm}, 8\\text{ cm}$",
           "isCorrect": false,
-          "trapTag": "FORGOT_CHECK_TRIANGLE_INEQ"
+          "trapTag": "VALID_ISOSCELES_TRIANGLE"
         },
         {
           "id": "C",
-          "text": "$22\\text{ cm}$",
+          "text": "$2\\text{ cm}, 3\\text{ cm}, 5\\text{ cm}$",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$17\\text{ cm}$",
+          "text": "$4\\text{ cm}, 6\\text{ cm}, 7\\text{ cm}$",
           "isCorrect": false,
-          "trapTag": "VIOLATED_TRIANGLE_INEQ"
+          "trapTag": "VALID_SCALENE_TRIANGLE"
         }
       ]
     },
@@ -339,34 +339,34 @@
       ],
       "unit": "MATH_ALG_INEQLP",
       "tier": 3,
-      "expectedTimeSec": 45,
-      "stem": "Kiki 考你速度：若三角形三邊長為 $x$、$x + 2$ 及 $10$（均為正數），求 $x$ 嘅取值範圍！",
-      "hint": "需滿足 $x + (x + 2) > 10 \\Rightarrow 2x > 8 \\Rightarrow x > 4$，同時 $x + 10 > x + 2$ 恆成立。",
+      "expectedTimeSec": 25,
+      "stem": "Kiki 一秒考你三角不等式陷阱：一個等腰三角形其中兩條邊係 $3\\text{ cm}$ 同 $7\\text{ cm}$，唔使計周界，你點知第三條邊必定係 $7\\text{ cm}$？",
+      "hint": "第三邊同時要滿足「大於 $7 - 3 = 4$」**和**「小於 $7 + 3 = 10$」；若取 $3\\text{ cm}$，會出現 $3 + 3 = 6 < 7$，圍唔成三角形！",
       "funny": false,
       "senpaiId": "senpai_speed_kiki",
       "options": [
         {
           "id": "A",
-          "text": "$x > 8$",
+          "text": "因為等腰三角形一定要取較長嘅邊做腰",
           "isCorrect": false,
-          "trapTag": "FORGOT_DIVIDE_2"
+          "trapTag": "FALSE_ISOSCELES_RULE"
         },
         {
           "id": "B",
-          "text": "$x > 4$",
+          "text": "因為若第三邊係 $3\\text{ cm}$，兩邊之和 $3 + 3 = 6$ 小於 $7$，違反三角不等式",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "$x \\ge 4$",
+          "text": "其實 $3\\text{ cm}$ 同 $7\\text{ cm}$ 都可以，只係題目漏寫條件",
           "isCorrect": false,
-          "trapTag": "STRICT_INEQUALITY_TRAP"
+          "trapTag": "FORGOT_CHECK_TRIANGLE_INEQ"
         },
         {
           "id": "D",
-          "text": "$4 < x < 12$",
+          "text": "因為三角形三邊之和一定要係偶數",
           "isCorrect": false,
-          "trapTag": "MISCALCULATED_UPPER_BOUND"
+          "trapTag": "INVENTED_PARITY_RULE"
         }
       ]
     },
@@ -379,8 +379,8 @@
       ],
       "unit": "MATH_ALG_INEQLP",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "Rachel 畫出拋物線 $y = x^2 - 5x + 4$，其開口向上並與 $x$ 軸交於 $(1, 0)$ 與 $(4, 0)$。以圖解法解不等式 $x^2 - 5x + 4 < 0$。",
+      "expectedTimeSec": 25,
+      "stem": "Rachel 幫你畫出開口向上嘅拋物線 $y = x^2 - 5x + 4$，同 $x$ 軸交於 $(1, 0)$ 同 $(4, 0)$。用圖解法解不等式 $x^2 - 5x + 4 < 0$，解集應該係邊段？",
       "hint": "$y < 0$ 代表拋物線在 $x$ 軸**下方**的部分，即夾在兩個 $x$ 截距 $1$ 和 $4$ 之間。",
       "funny": false,
       "senpaiId": "senpai_system_rachel",
@@ -418,7 +418,7 @@
       ],
       "unit": "MATH_ALG_INEQLP",
       "tier": 2,
-      "expectedTimeSec": 25,
+      "expectedTimeSec": 20,
       "stem": "【起手式拆解】已知拋物線 $y = -x^2 + 2x + 8$ 開口**向下**，與 $x$ 軸交於 $(-2, 0)$ 及 $(4, 0)$。滿足 $-x^2 + 2x + 8 \\ge 0$ 的區間應在兩根之間還是兩側？",
       "hint": "開口向下時，拋物線在兩根之間拱起於 $x$ 軸上方（$y \\ge 0$）！千祈咪死背「大於就放兩邊」！",
       "funny": false,

@@ -23,9 +23,9 @@
       ],
       "unit": "MATH_ALG_GRAPH",
       "tier": 3,
-      "expectedTimeSec": 35,
-      "stem": "Yumi 同你一齊整理四大基本函數圖像表：比較線性函數 $y = 2x + 1$、二次函數 $y = x^2$ 及正弦函數 $y = \\sin x$，以下哪個函數具有**週期性**（在整個實數定義域上重複出現）？",
-      "hint": "三角函數 $y = \\sin x$ 每隔 $360^\\circ$ 重複一次，具有週期性；線性與二次函數都沒有週期性。",
+      "expectedTimeSec": 25,
+      "stem": "Yumi 溫柔咁攤開四大基本函數圖像表同你溫書：「比較線性函數 $y = 2x + 1$、二次函數 $y = x^2$ 同正弦函數 $y = \\sin x$，邊一個圖像喺整個實數定義域上具有**週期性**（會不斷重複同一段波浪形狀）呢？」",
+      "hint": "三角函數 $y = \\sin x$ 的圖像像波浪般周而復始地重複，具有週期性；線性函數與二次函數都不會重複。",
       "funny": false,
       "senpaiId": "senpai_gentle_yumi",
       "options": [
@@ -62,9 +62,9 @@
       ],
       "unit": "MATH_ALG_GRAPH",
       "tier": 3,
-      "expectedTimeSec": 35,
-      "stem": "在實數定義域上，比較以下四個函數，哪一個**同時沒有極大值也沒有極小值**？",
-      "hint": "非常數的線性函數 $y = mx + c$（$m \\ne 0$）兩端無限延伸，既沒有極大值也沒有極小值。",
+      "expectedTimeSec": 25,
+      "stem": "在實數定義域上，比較以下四個函數的圖像，哪一個**同時沒有極大值也沒有極小值**？",
+      "hint": "非水平的線性函數 $y = mx + c$（$m \\ne 0$）兩端無限向上及向下延伸，既沒有最高點也沒有最低點。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -78,13 +78,13 @@
           "id": "B",
           "text": "$y = \\cos x$",
           "isCorrect": false,
-          "trapTag": "BOUNDED_BETWEEN_NEG1_1"
+          "trapTag": "TRIG_FUNC_IS_BOUNDED"
         },
         {
           "id": "C",
           "text": "$y = 2x^2 - 1$",
           "isCorrect": false,
-          "trapTag": "HAS_MIN_VALUE"
+          "trapTag": "QUADRATIC_HAS_MIN_VALUE"
         },
         {
           "id": "D",
@@ -101,9 +101,9 @@
       ],
       "unit": "MATH_ALG_GRAPH",
       "tier": 2,
-      "expectedTimeSec": 25,
-      "stem": "【起手式拆解】以下哪一項正確比較了常值函數 $y = 5$ 與二次函數 $y = x^2 - 4$ 的圖像對稱性？",
-      "hint": "水平線 $y = 5$ 關於任意垂直線對稱；$y = x^2 - 4$ 則只關於 $y$ 軸（$x = 0$）對稱。",
+      "expectedTimeSec": 20,
+      "stem": "【起手式拆解】比較常值函數 $y = 5$ 與二次函數 $y = x^2 - 4$ 的圖像對稱性，以下哪一項描述正確？",
+      "hint": "常值函數 $y = 5$ 是一條水平線，沿任何一條鉛垂線對摺都能重合；$y = x^2 - 4$ 則是拋物線，只有一條對稱軸 $x = 0$。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -121,7 +121,7 @@
         },
         {
           "id": "C",
-          "text": "$y = x^2 - 4$ 只有一條對稱軸 $x = 0$，而水平線 $y = 5$ 關於任意垂直線對稱",
+          "text": "$y = x^2 - 4$ 只有一條對稱軸 $x = 0$，而水平線 $y = 5$ 關於任意鉛垂線對稱",
           "isCorrect": true
         },
         {
@@ -140,9 +140,9 @@
       ],
       "unit": "MATH_ALG_GRAPH",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "Vivi 望住函數 $y = f(x)$ 嘅波浪圖像，話：「我幫你畫條水平紅線 $y = 3$ 橫切過去，數下掂到幾多點就睇穿答案啦！」如果水平線 $y = 3$ 同 $y = f(x)$ 圖像剛好交於 $3$ 點，代表方程 $f(x) = 3$ 點樣？",
-      "hint": "方程 $f(x) = k$ 的實根數目，等於曲線 $y = f(x)$ 與水平線 $y = k$ 的交點數目。",
+      "expectedTimeSec": 25,
+      "stem": "Vivi 雙手合十望住 $y = f(x)$ 嘅波浪圖，神神秘秘咁話：「我已經睇穿你個腦諗緊乜啦！我畫條水平紅線 $y = 3$ 橫掃過去，佢同條曲線剛好撞到 $3$ 點——即係話方程 $f(x) = 3$ 點樣呢？」",
+      "hint": "方程 $f(x) = k$ 的實根數目，正正等於曲線 $y = f(x)$ 與水平線 $y = k$ 的交點數目。",
       "funny": true,
       "senpaiId": "senpai_mind_vivi",
       "options": [
@@ -153,13 +153,13 @@
         },
         {
           "id": "B",
-          "text": "只有 $1$ 個實根 $x = 3$",
+          "text": "只有 $1$ 個實根，而且一定是 $x = 3$",
           "isCorrect": false,
           "trapTag": "CONFUSED_K_WITH_ROOT"
         },
         {
           "id": "C",
-          "text": "實根總和必為 $3$",
+          "text": "所有實根加埋一定等於 $3$",
           "isCorrect": false,
           "trapTag": "CONFUSED_COUNT_WITH_SUM"
         },
@@ -179,9 +179,9 @@
       ],
       "unit": "MATH_ALG_GRAPH",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "已知已繪畫 $y = x^3 - 3x$ 的圖像。若要利用該圖像直接加畫一條**水平線**來解方程 $x^3 - 3x + 2 = 0$，應加畫哪一條直線？",
-      "hint": "把方程改寫成「原函數 $=$ 常數」：$x^3 - 3x = -2$，故加畫水平線 $y = -2$！",
+      "expectedTimeSec": 25,
+      "stem": "已有函數 $y = x^3 - 3x$ 的圖像。若要直接在圖上加畫一條**水平線**來讀出方程 $x^3 - 3x + 2 = 0$ 的實根，應該加畫哪一條直線？",
+      "hint": "把方程改寫成「原函數 $=$ 常數」：$x^3 - 3x = -2$，因此要加畫水平線 $y = -2$（記住移項要變號！）。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -218,9 +218,9 @@
       ],
       "unit": "MATH_ALG_GRAPH",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "已知二次函數 $y = f(x)$ 的頂點為 $(2, 5)$ 且開口向下。若方程 $f(x) = k$ 沒有實根，則水平線 $y = k$ 的常數 $k$ 必須滿足？",
-      "hint": "圖像最高點是 $y = 5$，若水平線高於最高點（$k > 5$），便與圖像沒有交點。",
+      "expectedTimeSec": 25,
+      "stem": "已知開口向下的二次函數 $y = f(x)$ 最高點（頂點）為 $(2, 5)$。若要令方程 $f(x) = k$ **沒有實根**，水平線 $y = k$ 中的 $k$ 必須滿足什麼條件？",
+      "hint": "圖像最高只去到 $y = 5$；當水平線 $y = k$ 嚴格高於最高點（即 $k > 5$）時，兩者便不會相交。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -257,9 +257,9 @@
       ],
       "unit": "MATH_ALG_GRAPH",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "Tasha 幫你睇住 $y = f(x)$ 嘅圖：曲線 $y = f(x)$ 與水平線 $y = 2$ 交於 $x = -1$ 與 $x = 5$，且只在 $-1 < x < 5$ 之間位於該水平線上方。由圖像寫出 $f(x) \\ge 2$ 的解！",
-      "hint": "$f(x) \\ge 2$ 即曲線位於水平線 $y = 2$ 上方或相交處，包含端點 $-1$ 及 $5$。",
+      "expectedTimeSec": 25,
+      "stem": "Tasha 活力滿滿幫你指住幅圖：「衝呀！曲線 $y = f(x)$ 同水平線 $y = 2$ 交於 $x = -1$ 同 $x = 5$，而且淨係喺 $-1 < x < 5$ 之間高過條水平線！快啲睇圖讀出 $f(x) \\ge 2$ 嘅解啦！」",
+      "hint": "$f(x) \\ge 2$ 表示曲線位於水平線 $y = 2$ 的**上方或線上**，所以連同兩個交點 $-1$ 及 $5$ 都要包括在內。",
       "funny": false,
       "senpaiId": "senpai_hype_tasha",
       "options": [
@@ -296,34 +296,34 @@
       ],
       "unit": "MATH_ALG_GRAPH",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "已知在 $0^\\circ \\le x \\le 180^\\circ$ 內，$y = \\sin x$ 與水平線 $y = 0.5$ 交於 $x = 30^\\circ$ 及 $x = 150^\\circ$，並在兩點之間拱起至最高點 $1$。由此解 $\\sin x < 0.5$（$0^\\circ \\le x \\le 180^\\circ$）。",
-      "hint": "$\\sin x < 0.5$ 對應曲線位於 $y = 0.5$ **下方**的部分，即 $0^\\circ \\le x < 30^\\circ$ 或 $150^\\circ < x \\le 180^\\circ$。",
+      "expectedTimeSec": 30,
+      "stem": "在 $0 \\le x \\le 10$ 內，曲線 $y = f(x)$ 與水平線 $y = 4$ 交於 $x = 2$ 及 $x = 8$，並在 $2 < x < 8$ 之間拱起於 $y = 4$ 上方。有同學把 $f(x) < 4$ 的解寫成「$x < 2$ 或 $x > 8$」，點解這個寫法有漏洞？",
+      "hint": "圖解法解不等式時，解集不可超出指定定義域 $0 \\le x \\le 10$；例如 $x = 12$ 根本不在範圍內，正確解應是 $0 \\le x < 2$ 或 $8 < x \\le 10$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$0^\\circ < x < 30^\\circ$ 或 $150^\\circ < x < 180^\\circ$",
+          "text": "因為漏了把 $x = 2$ 及 $x = 8$ 寫成實心點（$\\le$ 及 $\\ge$）",
           "isCorrect": false,
-          "trapTag": "DROPPED_BOUNDARY_0_180"
+          "trapTag": "STRICT_INEQUALITY_TRAP"
         },
         {
           "id": "B",
-          "text": "$x < 30^\\circ$ 或 $x > 150^\\circ$",
+          "text": "因為 $f(x) < 4$ 應該看水平線上方，正確解是 $2 < x < 8$",
           "isCorrect": false,
-          "trapTag": "IGNORED_DOMAIN_LIMIT"
+          "trapTag": "CONFUSED_ABOVE_BELOW"
         },
         {
           "id": "C",
-          "text": "$0^\\circ \\le x < 30^\\circ$ 或 $150^\\circ < x \\le 180^\\circ$",
+          "text": "因為超出了定義域 $0 \\le x \\le 10$（例如 $x = 12$ 不在範圍內），正確解應為 $0 \\le x < 2$ 或 $8 < x \\le 10$",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$30^\\circ < x < 150^\\circ$",
+          "text": "因為 $x = 0$ 與 $x = 10$ 必須排除，正確解應為 $0 < x < 2$ 或 $8 < x < 10$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_ABOVE_BELOW"
+          "trapTag": "DROPPED_DOMAIN_ENDPOINTS"
         }
       ]
     },
@@ -336,9 +336,9 @@
       ],
       "unit": "MATH_ALG_GRAPH",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "已知直線 $y = 2x - 4$ 與水平線 $y = 6$ 相交於點 $(5, 6)$。觀察其上升趨勢，不等式 $2x - 4 \\le 6$ 的解是？",
-      "hint": "直線斜率為正，在交點 $(5, 6)$ 左側（含交點）均位於 $y = 6$ 下方或線上。",
+      "expectedTimeSec": 25,
+      "stem": "已知一條向上傾斜（斜率為正）的直線 $y = f(x)$ 與水平線 $y = 6$ 相交於點 $(5, 6)$。不用代入計算，直接由圖像判斷不等式 $f(x) \\le 6$ 的解是？",
+      "hint": "解不等式要讀交點的 **$x$ 坐標**而非 $y$ 坐標！直線向右上升，因此在交點 $(5, 6)$ 左側及交點本身都滿足 $f(x) \\le 6$。",
       "funny": false,
       "senpaiId": null,
       "options": [

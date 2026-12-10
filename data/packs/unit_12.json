@@ -21,9 +21,9 @@
       ],
       "unit": "MATH_GEO_LOCUS",
       "tier": 3,
-      "expectedTimeSec": 35,
-      "stem": "Yumi 同你喺公園散步，見到隻掃地機械人喺平地上按固定規則移動，留低嘅所有可能位置合成一條清晰路徑。喺數學上，呢個由滿足特定幾何條件嘅所有點組成嘅集合叫做咩？",
-      "hint": "滿足給定幾何條件的動點所形成的所有點的集合，稱為「軌跡（locus）」。",
+      "expectedTimeSec": 25,
+      "stem": "Yumi 陪你喺公園行街，見到隻掃地機械人好似着咗魔咁跟住固定規則移動，行過嘅所有可能位置合成一條清晰路徑。Yumi 笑住溫柔問你：「喺數學入面，呢個由滿足指定幾何條件嘅所有點組成嘅集合叫做咩呀？」",
+      "hint": "滿足特定幾何條件的動點所形成的所有點的集合，稱為「軌跡（locus）」。",
       "funny": true,
       "senpaiId": "senpai_gentle_yumi",
       "options": [
@@ -60,21 +60,21 @@
       ],
       "unit": "MATH_GEO_LOCUS",
       "tier": 3,
-      "expectedTimeSec": 35,
-      "stem": "點 $P$ 滿足一個幾何條件，形成軌跡 $\\Gamma$。下列哪一項對「軌跡」的理解最準確？",
-      "hint": "軌跡必須「不遺漏、不超出」：每個在 $\\Gamma$ 上的點都滿足條件，且每個滿足條件的點都在 $\\Gamma$ 上。",
+      "expectedTimeSec": 25,
+      "stem": "動點 $P$ 滿足某幾何條件，形成軌跡 $\\Gamma$。關於「軌跡」的數學意義，下列哪一項說法最準確？",
+      "hint": "軌跡必須「不遺漏、不超出」：所有滿足條件的點都在 $\\Gamma$ 上，且 $\\Gamma$ 上每一點都滿足條件。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "軌跡必定是封閉圖形",
+          "text": "軌跡必定是一個封閉圖形",
           "isCorrect": false,
           "trapTag": "THINK_LOCUS_ALWAYS_CLOSED"
         },
         {
           "id": "B",
-          "text": "軌跡必然是一條直線",
+          "text": "軌跡必然是一條無限延伸的直線",
           "isCorrect": false,
           "trapTag": "THINK_LOCUS_ALWAYS_LINE"
         },
@@ -85,7 +85,7 @@
         },
         {
           "id": "D",
-          "text": "只需包含幾個滿足條件的代表點即可",
+          "text": "只要畫出數個滿足條件的代表點便已完整代表軌跡",
           "isCorrect": false,
           "trapTag": "INCOMPLETE_LOCUS_CONCEPT"
         }
@@ -99,15 +99,15 @@
       ],
       "unit": "MATH_GEO_LOCUS",
       "tier": 3,
-      "expectedTimeSec": 35,
-      "stem": "一個半徑為 $r$ 的圓輪沿水平地面無滑動滾動，輪軸中心所形成的軌跡是？",
-      "hint": "圓心與水平地面的垂直距離恆等於半徑 $r$，且只在地面上方移動。",
+      "expectedTimeSec": 25,
+      "stem": "一個半徑為 $r$ 的單車輪沿平直的水平地面無滑動滾動，輪軸中心所形成的軌跡是？",
+      "hint": "圓心與水平地面的垂直距離恆等於半徑 $r$，且只會在地面上方水平移動。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "一條波浪形拋物線",
+          "text": "一條波浪形曲線",
           "isCorrect": false,
           "trapTag": "CONFUSED_CYCLOID_RIM"
         },
@@ -119,7 +119,7 @@
         },
         {
           "id": "C",
-          "text": "一個固定點",
+          "text": "一個固定不動的點",
           "isCorrect": false,
           "trapTag": "IGNORED_MOTION"
         },
@@ -138,9 +138,9 @@
       ],
       "unit": "MATH_GEO_LOCUS",
       "tier": 3,
-      "expectedTimeSec": 35,
-      "stem": "Sora 企喺影樓正中間定點 $A$，攝影師 $P$ 要時刻同 Sora 保持剛好 $5\\text{ m}$ 嘅完美距離圍住影相。請問攝影師 $P$ 嘅軌跡係咩幾何圖形？",
-      "hint": "與一個定點保持固定距離 $5\\text{ m}$ 的所有點，組成一個圓！描述時要講齊圓心同半徑。",
+      "expectedTimeSec": 25,
+      "stem": "Sora 擺好打卡 Pose 企實喺影樓正中間定點 $A$，仲霸氣指定攝影師 $P$ 一定要同佢保持剛好 $5\\text{ m}$ 嘅「黃金出片距離」圍住影相。喺腦入面畫幅圖，攝影師 $P$ 嘅軌跡係咩？",
+      "hint": "與一個定點保持固定距離 $5\\text{ m}$ 的所有點組成一個圓，描述時要講齊圓心及半徑。",
       "funny": true,
       "senpaiId": "senpai_visual_sora",
       "options": [
@@ -177,7 +177,7 @@
       ],
       "unit": "MATH_GEO_LOCUS",
       "tier": 2,
-      "expectedTimeSec": 25,
+      "expectedTimeSec": 20,
       "stem": "【起手式拆解】在平面上，動點 $P$ 與兩個定點 $A$ 及 $B$ 保持相等距離（即 $PA = PB$），則 $P$ 的軌跡是？",
       "hint": "到兩定點等距的所有點，形成線段 $AB$ 的垂直平分線！",
       "funny": false,
@@ -217,8 +217,8 @@
       "unit": "MATH_GEO_LOCUS",
       "tier": 1,
       "expectedTimeSec": 15,
-      "stem": "【概念確認】在 DSE 數學中，要完整幾何描述「以某點為圓心的圓」這個軌跡，必須寫出哪兩項要素？",
-      "hint": "缺少圓心或半徑都會被扣分！",
+      "stem": "【概念確認】在 DSE 數學考試中，要完整描述一個圓形軌跡而不被扣分，答案必須指明哪兩項幾何要素？",
+      "hint": "只寫「一個圓」會欠缺關鍵資料，必須寫齊圓心的位置及半徑的長度！",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -230,13 +230,13 @@
         },
         {
           "id": "B",
-          "text": "只需要寫出斜率與截距",
+          "text": "只需寫出斜率與截距",
           "isCorrect": false,
           "trapTag": "CONFUSED_WITH_LINE"
         },
         {
           "id": "C",
-          "text": "只需要寫出圓的面積",
+          "text": "只需寫出圓的面積",
           "isCorrect": false,
           "trapTag": "WRONG_ELEMENTS"
         },
@@ -255,9 +255,9 @@
       ],
       "unit": "MATH_GEO_LOCUS",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "Chloe 拎住紅筆等捉你伏位：在平面上，動點 $P$ 與一條定直線 $L$ 保持固定距離 $3\\text{ cm}$，完整描述 $P$ 嘅軌跡！漏咗一半就準備扣分！",
-      "hint": "直線 $L$ 有左右（或上下）**兩側**！兩邊各有一條平行線，千祈咪只寫一條！",
+      "expectedTimeSec": 25,
+      "stem": "Chloe 拎住支紅筆盯實你份卷：「平面上面，動點 $P$ 同定直線 $L$ 保持固定距離 $3\\text{ cm}$，唔該完整描述 $P$ 嘅軌跡！邊個漏咗另一邊就準備收紅交叉！」",
+      "hint": "直線 $L$ 有兩側，每側各有一條與 $L$ 平行且相距 $3\\text{ cm}$ 的直線，切勿漏寫其中一條！",
       "funny": false,
       "senpaiId": "senpai_strict_chloe",
       "options": [
@@ -269,7 +269,7 @@
         },
         {
           "id": "B",
-          "text": "位於 $L$ 兩側、與 $L$ 平行且相距 $3\\text{ cm}$ 的**兩條**平行線",
+          "text": "位於 $L$ 兩側、與 $L$ 平行且相距 $3\\text{ cm}$ 的一對（兩條）平行線",
           "isCorrect": true
         },
         {
@@ -294,9 +294,9 @@
       ],
       "unit": "MATH_GEO_LOCUS",
       "tier": 3,
-      "expectedTimeSec": 40,
+      "expectedTimeSec": 25,
       "stem": "在平面上，動點 $P$ 與兩條**相交**直線 $L_1$ 及 $L_2$ 保持相等距離，則 $P$ 的軌跡是？",
-      "hint": "兩條相交直線形成兩對對頂角，因此有**一對互相垂直的角平分線**（兩條直線）！",
+      "hint": "兩條相交直線形成兩對對頂角，因此軌跡必為兩條互相垂直的角平分線，而非只有一條！",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -334,14 +334,14 @@
       "unit": "MATH_GEO_LOCUS",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】動點 $P$ 與兩條相距 $8\\text{ cm}$ 的**平行**直線 $L_1$、$L_2$ 保持相等距離，則 $P$ 的軌跡是？",
-      "hint": "夾在兩條平行線正中央的一條平行線，距離兩線各 $4\\text{ cm}$。",
+      "stem": "【起手式拆解】在平面上，動點 $P$ 與兩條**平行**直線 $L_1$、$L_2$ 保持相等距離，則 $P$ 的軌跡是？",
+      "hint": "與兩條平行線等距的所有點，形成夾在兩線正中央的一條平行線。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "位於 $L_1$ 與 $L_2$ 正中央、與兩者平行（各距 $4\\text{ cm}$）的一條直線",
+          "text": "位於 $L_1$ 與 $L_2$ 正中央、且與兩者平行的一條直線",
           "isCorrect": true
         },
         {
@@ -352,9 +352,9 @@
         },
         {
           "id": "C",
-          "text": "線段的垂直平分線",
+          "text": "一條與 $L_1$ 及 $L_2$ 均垂直的直線",
           "isCorrect": false,
-          "trapTag": "CONFUSED_WITH_TWO_POINTS"
+          "trapTag": "CONFUSED_PARALLEL_PERP"
         },
         {
           "id": "D",
@@ -373,33 +373,33 @@
       ],
       "unit": "MATH_GEO_LOCUS",
       "tier": 3,
-      "expectedTimeSec": 45,
-      "stem": "Rachel 教你用代數法求軌跡方程：已知定點 $A(1, 0)$ 及 $B(5, 2)$，動點 $P(x, y)$ 滿足 $PA = PB$。求 $P$ 的軌跡方程。",
-      "hint": "列 $(x - 1)^2 + y^2 = (x - 5)^2 + (y - 2)^2$，兩邊展開消去 $x^2, y^2$：$-2x + 1 = -10x + 25 - 4y + 4 \\Rightarrow 8x + 4y - 28 = 0 \\Rightarrow 2x + y - 7 = 0$。",
+      "expectedTimeSec": 25,
+      "stem": "Rachel 幫你系統整理軌跡方程嘅核心性質：喺坐標平面上，已知兩個相異定點 $A$ 同 $B$（且 $AB$ 既非水平亦非鉛垂），動點 $P(x, y)$ 滿足 $PA = PB$。唔使展開括號，我哋已經可以確定 $P$ 嘅軌跡具備邊項特徵？",
+      "hint": "條件 $PA = PB$ 代表線段 $AB$ 的垂直平分線，因此軌跡是一條直線，必經 $AB$ 中點且與 $AB$ 垂直（斜率積為 $-1$）。",
       "funny": false,
       "senpaiId": "senpai_system_rachel",
       "options": [
         {
           "id": "A",
-          "text": "$2x + y + 7 = 0$",
-          "isCorrect": false,
-          "trapTag": "CONST_SIGN_ERROR"
-        },
-        {
-          "id": "B",
-          "text": "$2x - y - 5 = 0$",
-          "isCorrect": false,
-          "trapTag": "SIGN_ERROR_EXPAND"
-        },
-        {
-          "id": "C",
-          "text": "$x - 2y - 1 = 0$",
+          "text": "軌跡是一條通過 $A$ 與 $B$、且斜率等於直線 $AB$ 斜率的直線",
           "isCorrect": false,
           "trapTag": "USED_LINE_AB_NOT_PERP_BISECTOR"
         },
         {
+          "id": "B",
+          "text": "軌跡是一個以 $AB$ 為直徑的圓，方程必含 $x^2 + y^2$ 項",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_WITH_CIRCLE_EQ"
+        },
+        {
+          "id": "C",
+          "text": "軌跡是一條與 $AB$ 平行且通過原點的直線",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_PARALLEL_PERP"
+        },
+        {
           "id": "D",
-          "text": "$2x + y - 7 = 0$",
+          "text": "軌跡是一條通過 $AB$ 中點、且與直線 $AB$ 垂直（斜率積為 $-1$）的直線",
           "isCorrect": true
         }
       ]
@@ -412,34 +412,34 @@
       ],
       "unit": "MATH_GEO_LOCUS",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "已知 $A(0, 0)$ 及 $B(6, 0)$，動點 $P(x, y)$ 移動使 $\\triangle PAB$ 的面積恆等於 $12$。求 $P$ 的軌跡方程。",
-      "hint": "底 $AB = 6$，由 $\\frac{1}{2} \\times 6 \\times |y| = 12$ 得 $|y| = 4$，即 $y = 4$ 或 $y = -4$（切勿漏咗負數那一條！）。",
+      "expectedTimeSec": 25,
+      "stem": "已知定點 $A$ 及 $B$ 位於 $x$ 軸上，動點 $P(x, y)$ 移動使 $\\triangle PAB$ 的面積保持為一個正數常數。某同學寫出 $P$ 的軌跡方程為「只有 $y = k$（$k > 0$）」，這答案犯了甚麼概念錯誤？",
+      "hint": "底邊 $AB$ 固定在 $x$ 軸上，面積固定即高 $|y|$ 固定，動點在 $x$ 軸上方或下方均可，故必有兩條平行線 $y = k$ 與 $y = -k$！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$y = 2$ 或 $y = -2$",
-          "isCorrect": false,
-          "trapTag": "FORGOT_HALF_IN_AREA"
-        },
-        {
-          "id": "B",
-          "text": "$y = 4$ 或 $y = -4$",
-          "isCorrect": true
-        },
-        {
-          "id": "C",
-          "text": "$x = 4$ 或 $x = -4$",
+          "text": "方程應改寫為鉛垂線 $x = k$，因為底邊位於 $x$ 軸上",
           "isCorrect": false,
           "trapTag": "SWAPPED_X_Y"
         },
         {
-          "id": "D",
-          "text": "只為 $y = 4$",
+          "id": "B",
+          "text": "遺漏了位於 $x$ 軸下方的另一條平行線 $y = -k$",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "面積固定的軌跡應該是一個圓，不可能是直線",
           "isCorrect": false,
-          "trapTag": "MISSED_NEGATIVE_SIDE_LINE"
+          "trapTag": "CONFUSED_AREA_LOCUS_WITH_CIRCLE"
+        },
+        {
+          "id": "D",
+          "text": "應該還包括 $x$ 軸本身（$y = 0$）",
+          "isCorrect": false,
+          "trapTag": "INCLUDED_DEGENERATE_ZERO_AREA"
         }
       ]
     },
@@ -451,32 +451,32 @@
       ],
       "unit": "MATH_GEO_LOCUS",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "動點 $P(x, y)$ 與水平線 $y = 1$ 及水平線 $y = 9$ 保持相等距離，求 $P$ 的軌跡方程。",
-      "hint": "正中間的水平線 $y = \\frac{1 + 9}{2} = 5$。",
+      "expectedTimeSec": 25,
+      "stem": "在直角坐標平面上，動點 $P(x, y)$ 與兩條水平線 $y = a$ 及 $y = b$（$a \\ne b$）保持相等距離，則 $P$ 的軌跡方程必定是？",
+      "hint": "與兩條水平線等距的軌跡是夾在正中央的水平線，其 $y$ 坐標為兩者平均值 $\\frac{a + b}{2}$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$y = 5$",
+          "text": "$y = \\frac{a + b}{2}$",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$x = 5$",
+          "text": "$x = \\frac{a + b}{2}$",
           "isCorrect": false,
           "trapTag": "SWAPPED_X_Y"
         },
         {
           "id": "C",
-          "text": "$y = 4$",
+          "text": "$y = \\frac{a - b}{2}$",
           "isCorrect": false,
           "trapTag": "USED_HALF_DIFF"
         },
         {
           "id": "D",
-          "text": "$y = 10$",
+          "text": "$y = a + b$",
           "isCorrect": false,
           "trapTag": "FORGOT_DIVIDE_BY_2"
         }
@@ -490,34 +490,34 @@
       ],
       "unit": "MATH_GEO_LOCUS",
       "tier": 3,
-      "expectedTimeSec": 50,
-      "stem": "Vivi 睇穿呢條經典拋物線軌跡題：動點 $P(x, y)$ 與定點 $F(0, 2)$ 的距離，等於它與水平線 $y = -2$ 的垂直距離。求 $P$ 的軌跡方程。",
-      "hint": "列 $\\sqrt{x^2 + (y - 2)^2} = |y + 2|$，兩邊平方：$x^2 + y^2 - 4y + 4 = y^2 + 4y + 4 \\Rightarrow x^2 = 8y$，即 $y = \\frac{1}{8}x^2$！",
+      "expectedTimeSec": 25,
+      "stem": "Vivi 瞇起眼睇穿你最怕展開成堆括號：「放心，今次唔使展開計數！若動點 $P(x, y)$ 到定點 $F(0, 2)$ 嘅距離，等於佢到水平線 $y = -2$ 嘅垂直距離，第一步列出嘅距離等式同埋化簡後嘅軌跡形狀係邊個？」",
+      "hint": "點 $P(x, y)$ 到水平線 $y = -2$ 的垂直距離為 $|y - (-2)| = |y + 2|$；與定點及定直線等距的軌跡正是一條拋物線！",
       "funny": false,
       "senpaiId": "senpai_mind_vivi",
       "options": [
         {
           "id": "A",
-          "text": "$y = \\frac{1}{8}x^2$",
+          "text": "$\\sqrt{x^2 + (y - 2)^2} = |y + 2|$，化簡後是一條拋物線",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$x^2 + y^2 = 4$",
+          "text": "$\\sqrt{x^2 + (y - 2)^2} = 2$，化簡後是一個圓",
           "isCorrect": false,
           "trapTag": "CONFUSED_WITH_CIRCLE"
         },
         {
           "id": "C",
-          "text": "$y = \\frac{1}{4}x^2$",
+          "text": "$\\sqrt{x^2 + (y - 2)^2} = |x + 2|$，化簡後是一條直線",
           "isCorrect": false,
-          "trapTag": "FORGOT_CROSS_TERM_DOUBLE"
+          "trapTag": "WRONG_DIST_TO_HORIZONTAL_LINE"
         },
         {
           "id": "D",
-          "text": "$y = 8x^2$",
+          "text": "$x^2 + (y - 2)^2 = (y - 2)^2$，化簡後是兩條平行線",
           "isCorrect": false,
-          "trapTag": "INVERTED_COEFF"
+          "trapTag": "SIGN_ERROR_IN_LINE_DISTANCE"
         }
       ]
     },
@@ -530,34 +530,34 @@
       ],
       "unit": "MATH_GEO_LOCUS",
       "tier": 2,
-      "expectedTimeSec": 25,
-      "stem": "【起手式拆解】已知 $A(-3, 0)$ 及 $B(3, 0)$，動點 $P(x, y)$ 滿足 $AP \\perp BP$（$P$ 不與 $A, B$ 重合），則 $P$ 的軌跡是一個圓（不含 $A, B$），其方程為？",
-      "hint": "由半圓上的圓周角逆定理，$AB$ 為直徑，圓心為原點 $(0, 0)$，半徑為 $3$！",
+      "expectedTimeSec": 20,
+      "stem": "【起手式拆解】已知定點 $A$ 及 $B$，動點 $P$ 滿足 $\\angle APB$ 為直角（即 $AP \\perp BP$），則 $P$ 的軌跡是？",
+      "hint": "由半圓上的圓周角逆定理，滿足 $\\angle APB$ 為直角的點構成以 $AB$ 為直徑的圓，但必須排除 $A, B$ 兩點（否則無法構成直角）！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$x = 0$",
+          "text": "線段 $AB$ 的垂直平分線",
           "isCorrect": false,
           "trapTag": "CONFUSED_WITH_PERP_BISECTOR"
         },
         {
           "id": "B",
-          "text": "$x^2 + y^2 = 36$（$A, B$ 兩點除外）",
+          "text": "以 $AB$ 為半徑的圓（不包括 $A, B$ 兩點）",
           "isCorrect": false,
           "trapTag": "USED_DIAMETER_AS_RADIUS"
         },
         {
           "id": "C",
-          "text": "$x^2 + y^2 = 9$（$A, B$ 兩點除外）",
+          "text": "以 $AB$ 為直徑的圓（不包括 $A, B$ 兩點）",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$x^2 + y^2 = 3$（$A, B$ 兩點除外）",
+          "text": "以 $AB$ 為直徑的整個圓（包括 $A, B$ 兩點）",
           "isCorrect": false,
-          "trapTag": "FORGOT_SQUARE_RADIUS"
+          "trapTag": "FORGOT_EXCLUDE_ENDPOINTS"
         }
       ]
     },
@@ -570,32 +570,32 @@
       "unit": "MATH_GEO_LOCUS",
       "tier": 1,
       "expectedTimeSec": 15,
-      "stem": "【概念確認】動點 $P(x, y)$ 與原點 $(0, 0)$ 的距離恆為 $4$，則 $P$ 的軌跡方程為？",
-      "hint": "距離公式 $\\sqrt{x^2 + y^2} = 4$，兩邊平方得 $x^2 + y^2 = 16$。",
+      "stem": "【概念確認】動點 $P(x, y)$ 與原點 $(0, 0)$ 的距離恆為正數 $r$，將距離條件兩邊平方後，$P$ 的軌跡方程為？",
+      "hint": "由距離公式 $\\sqrt{x^2 + y^2} = r$，兩邊平方得 $x^2 + y^2 = r^2$，切勿忘記將半徑平方！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$x^2 + y^2 = 8$",
+          "text": "$x^2 + y^2 = 2r$",
           "isCorrect": false,
           "trapTag": "DOUBLED_INSTEAD_SQUARED"
         },
         {
           "id": "B",
-          "text": "$x^2 + y^2 = 4$",
+          "text": "$x^2 + y^2 = r$",
           "isCorrect": false,
           "trapTag": "FORGOT_SQUARE_RADIUS"
         },
         {
           "id": "C",
-          "text": "$x + y = 4$",
+          "text": "$x + y = r$",
           "isCorrect": false,
           "trapTag": "FORGOT_SQUARES"
         },
         {
           "id": "D",
-          "text": "$x^2 + y^2 = 16$",
+          "text": "$x^2 + y^2 = r^2$",
           "isCorrect": true
         }
       ]

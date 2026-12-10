@@ -32,32 +32,32 @@
       ],
       "unit": "MATH_GEO_TRIG",
       "tier": 3,
-      "expectedTimeSec": 45,
-      "stem": "Sora 幫你喺坐標平面畫出 CAST 四象限：已知 $\\sin \\theta = -\\frac{5}{13}$ 且 $\\theta$ 位於第三象限，求 $\\cos \\theta$ 與 $\\tan \\theta$ 的值。",
-      "hint": "第三象限只有 $\\tan \\theta > 0$，$\\cos \\theta < 0$！由 $5-12-13$ 畢氏三元數得 $\\cos \\theta = -\\frac{12}{13}$，$\\tan \\theta = \\frac{5}{12}$。",
+      "expectedTimeSec": 25,
+      "stem": "Sora 自信咁喺坐標平面畫出 CAST 四象限圖：「唔使計任何數字，靠圖像直覺答我：當標準位置角 $\\theta$ 嘅終邊落喺**第三象限**時，$\\sin \\theta$、$\\cos \\theta$ 同 $\\tan \\theta$ 嘅正負號分別係點？」",
+      "hint": "第三象限中 $x < 0$ 且 $y < 0$，按 CAST 法則只有 $\\tan \\theta = \\frac{y}{x} > 0$，而 $\\sin \\theta$ 與 $\\cos \\theta$ 均為負數！",
       "funny": false,
       "senpaiId": "senpai_visual_sora",
       "options": [
         {
           "id": "A",
-          "text": "$\\cos \\theta = -\\frac{12}{13},\\; \\tan \\theta = \\frac{5}{12}$",
+          "text": "$\\sin \\theta < 0$、$\\cos \\theta < 0$、$\\tan \\theta > 0$",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$\\cos \\theta = \\frac{12}{13},\\; \\tan \\theta = -\\frac{5}{12}$",
+          "text": "$\\sin \\theta < 0$、$\\cos \\theta > 0$、$\\tan \\theta < 0$",
           "isCorrect": false,
-          "trapTag": "CAST_QUADRANT_SIGN_ERROR"
+          "trapTag": "CONFUSED_Q3_WITH_Q4"
         },
         {
           "id": "C",
-          "text": "$\\cos \\theta = -\\frac{12}{5},\\; \\tan \\theta = \\frac{12}{5}$",
+          "text": "$\\sin \\theta > 0$、$\\cos \\theta < 0$、$\\tan \\theta < 0$",
           "isCorrect": false,
-          "trapTag": "SWAPPED_TRIG_RATIOS"
+          "trapTag": "CONFUSED_Q3_WITH_Q2"
         },
         {
           "id": "D",
-          "text": "$\\cos \\theta = -\\frac{12}{13},\\; \\tan \\theta = -\\frac{5}{12}$",
+          "text": "$\\sin \\theta < 0$、$\\cos \\theta < 0$、$\\tan \\theta < 0$",
           "isCorrect": false,
           "trapTag": "FORGOT_TAN_POS_IN_Q3"
         }
@@ -71,34 +71,34 @@
       ],
       "unit": "MATH_GEO_TRIG",
       "tier": 2,
-      "expectedTimeSec": 25,
-      "stem": "【起手式拆解】已知標準位置角 $\\theta$ 的終邊經過點 $(-3, 4)$，則 $r = \\sqrt{(-3)^2 + 4^2} = 5$，由此 $\\cos \\theta$ 等於？",
-      "hint": "$\\cos \\theta = \\frac{x}{r}$，代入 $x = -3, r = 5$。",
+      "expectedTimeSec": 20,
+      "stem": "【起手式拆解】在直角坐標平面上，若標準位置角 $\\theta$ 的終邊經過點 $P(x, y)$，且點 $P$ 與原點的距離為 $r$（$r > 0$），則 $\\cos \\theta$ 的定義是？",
+      "hint": "任意角定義為 $\\sin \\theta = \\frac{y}{r}$、$\\cos \\theta = \\frac{x}{r}$、$\\tan \\theta = \\frac{y}{x}$，其中 $r$ 恆為正，而 $x, y$ 必須保留原本的正負號！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$\\frac{4}{5}$",
+          "text": "$\\frac{y}{r}$",
           "isCorrect": false,
           "trapTag": "USED_Y_INSTEAD_X"
         },
         {
           "id": "B",
-          "text": "$-\\frac{4}{3}$",
+          "text": "$\\frac{y}{x}$",
           "isCorrect": false,
           "trapTag": "USED_TAN_INSTEAD_COS"
         },
         {
           "id": "C",
-          "text": "$-\\frac{3}{5}$",
+          "text": "$\\frac{x}{r}$",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$\\frac{3}{5}$",
+          "text": "$\\frac{|x|}{r}$",
           "isCorrect": false,
-          "trapTag": "DROPPED_NEGATIVE_SIGN"
+          "trapTag": "DROPPED_SIGN_OF_X"
         }
       ]
     },
@@ -112,7 +112,7 @@
       "tier": 1,
       "expectedTimeSec": 15,
       "stem": "【概念確認】根據 CAST 象限法則，若 $\\cos \\theta < 0$ 且 $\\tan \\theta > 0$，則角 $\\theta$ 位於第幾象限？",
-      "hint": "$\\tan > 0$ 在第一、三象限；再配合 $\\cos < 0$，只剩第三象限！",
+      "hint": "$\\tan \\theta > 0$ 在第一、三象限；再配合 $\\cos \\theta < 0$，只剩第三象限！",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -149,33 +149,33 @@
       ],
       "unit": "MATH_GEO_TRIG",
       "tier": 3,
-      "expectedTimeSec": 45,
-      "stem": "Kiki 邊拍手邊唸口訣「奇變偶不變，符號看象限」：極速化簡 $\\frac{\\sin(180^\\circ + \\theta)\\cos(90^\\circ - \\theta)}{\\tan(360^\\circ - \\theta)}$！唔好俾幾個負號呃到暈呀！",
-      "hint": "逐項拆：$\\sin(180^\\circ + \\theta) = -\\sin \\theta$，$\\cos(90^\\circ - \\theta) = \\sin \\theta$，$\\tan(360^\\circ - \\theta) = -\\tan \\theta = -\\frac{\\sin \\theta}{\\cos \\theta}$。相除負負得正，得 $\\sin \\theta \\cos \\theta$！",
+      "expectedTimeSec": 25,
+      "stem": "Kiki 拍住枱好似唱 Rap 咁唸口訣：「奇變偶不變，符號看象限！」跟住突然停低問你：「唔好淨係死背呀！喺化簡三角比嗰陣，『符號看象限』係睇**邊個函數**嘅正負號？」",
+      "hint": "先將 $\\theta$ 視為銳角，判斷**原函數**在該象限的正負號，再按直角的奇偶倍決定是否變名！",
       "funny": true,
       "senpaiId": "senpai_speed_kiki",
       "options": [
         {
           "id": "A",
-          "text": "$-\\sin \\theta \\cos \\theta$",
+          "text": "看化簡並變名之後的新三角函數在該象限的正負號",
           "isCorrect": false,
-          "trapTag": "QUADRANT_SIGN_ERROR"
+          "trapTag": "CHECKED_NEW_FUNC_SIGN_TRAP"
         },
         {
           "id": "B",
-          "text": "$-\\sin^2 \\theta$",
+          "text": "永遠只看 $\\sin \\theta$ 的正負號",
           "isCorrect": false,
-          "trapTag": "TAN_EXPANSION_ERROR"
+          "trapTag": "ONLY_CHECKED_SIN"
         },
         {
           "id": "C",
-          "text": "$\\cos^2 \\theta$",
+          "text": "只看角 $\\theta$ 本身的正負號，與象限無關",
           "isCorrect": false,
-          "trapTag": "FORGOT_CHANGE_COS_90_MINUS"
+          "trapTag": "IGNORED_QUADRANT_SIGN"
         },
         {
           "id": "D",
-          "text": "$\\sin \\theta \\cos \\theta$",
+          "text": "將 $\\theta$ 視為銳角，看**原本的三角函數**在該象限的正負號",
           "isCorrect": true
         }
       ]
@@ -188,34 +188,34 @@
       ],
       "unit": "MATH_GEO_TRIG",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "化簡 $\\cos(180^\\circ - \\theta) + \\sin(270^\\circ + \\theta)$。",
-      "hint": "$\\cos(180^\\circ - \\theta) = -\\cos \\theta$；$270^\\circ + \\theta$ 在第四象限 $\\sin$ 為負且 $270^\\circ$ 為奇倍 $90^\\circ$，故 $\\sin(270^\\circ + \\theta) = -\\cos \\theta$，相加得 $-2\\cos \\theta$！",
+      "expectedTimeSec": 25,
+      "stem": "設 $\\theta$ 為一個銳角，而 $\\phi$ 是與 $\\theta$ 互補的鈍角（即 $\\phi$ 位於第二象限，且與 $\\theta$ 之和為平角）。關於 $\\phi$ 與 $\\theta$ 的三角比關係，下列哪一項正確？",
+      "hint": "互補角（平角減 $\\theta$）位於第二象限：函數名稱不變，按 CAST 第二象限只有 $\\sin$ 為正、$\\cos$ 為負！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$2\\cos \\theta$",
+          "text": "$\\sin \\phi = -\\sin \\theta$，且 $\\cos \\phi = \\cos \\theta$",
           "isCorrect": false,
-          "trapTag": "DROPPED_BOTH_MINUS"
+          "trapTag": "SWAPPED_SIN_COS_SUPP_SIGN"
         },
         {
           "id": "B",
-          "text": "$-2\\cos \\theta$",
+          "text": "$\\sin \\phi = \\sin \\theta$，且 $\\cos \\phi = -\\cos \\theta$",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "$-\\cos \\theta - \\sin \\theta$",
+          "text": "$\\sin \\phi = \\cos \\theta$，且 $\\cos \\phi = \\sin \\theta$",
           "isCorrect": false,
-          "trapTag": "FORGOT_COFUNC_AT_270"
+          "trapTag": "CONFUSED_SUPP_WITH_COMP"
         },
         {
           "id": "D",
-          "text": "$0$",
+          "text": "$\\sin \\phi = -\\sin \\theta$，且 $\\cos \\phi = -\\cos \\theta$",
           "isCorrect": false,
-          "trapTag": "SIGN_ERROR_270_PLUS"
+          "trapTag": "FLIPPED_BOTH_SIGNS"
         }
       ]
     },
@@ -228,8 +228,8 @@
       "unit": "MATH_GEO_TRIG",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】化簡 $\\cos(-\\theta)$ 及 $\\sin(-\\theta)$，下列哪一項正確？",
-      "hint": "把 $-\\theta$ 看作第四象限角（$360^\\circ - \\theta$）：$\\cos$ 係正，而 $\\sin$ 係負！",
+      "stem": "【起手式拆解】化簡負角三角比 $\\cos(-\\theta)$ 及 $\\sin(-\\theta)$，下列哪一項正確？",
+      "hint": "把 $-\\theta$ 看作由正 $x$ 軸順時針轉入第四象限：按 CAST 第四象限 $\\cos$ 為正，而 $\\sin$ 為負！",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -266,34 +266,34 @@
       ],
       "unit": "MATH_GEO_TRIG",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "Yumi 同你睇實正負號：對於函數 $y = 3 - 2\\cos x$，求 $y$ 嘅極大值同極小值！",
-      "hint": "因為 $-1 \\le \\cos x \\le 1$，當 $\\cos x = -1$ 時 $y$ 最大 $= 3 - 2(-1) = 5$；當 $\\cos x = 1$ 時 $y$ 最小 $= 3 - 2(1) = 1$。",
+      "expectedTimeSec": 25,
+      "stem": "Yumi 溫柔提你睇實個負號：「對於函數 $y = 3 - 2\\cos x$，我哋唔使急住計數值，先清個概念：當 $\\cos x$ 等於幾多嗰陣，$y$ 先會達到**極大值**呀？」",
+      "hint": "因為 $-1 \\le \\cos x \\le 1$，加上題目是「減去 $2\\cos x$」，要令整體 $y$ 最大，反而要令 $\\cos x$ 取最小值 $-1$！",
       "funny": false,
       "senpaiId": "senpai_gentle_yumi",
       "options": [
         {
           "id": "A",
-          "text": "極大值 $3$，極小值 $1$",
+          "text": "$\\cos x = 0$",
           "isCorrect": false,
-          "trapTag": "USED_0_AS_MIN_COS"
+          "trapTag": "USED_ZERO_AS_EXTREMUM"
         },
         {
           "id": "B",
-          "text": "極大值 $5$，極小值 $1$",
+          "text": "$\\cos x = -1$",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "極大值 $5$，極小值 $-1$",
+          "text": "$\\cos x = 1$",
           "isCorrect": false,
-          "trapTag": "ARITHMETIC_ERROR"
+          "trapTag": "IGNORED_NEGATIVE_COEFF"
         },
         {
           "id": "D",
-          "text": "極大值 $1$，極小值 $-5$",
+          "text": "沒有極大值，因為 $\\cos x$ 可無限增大",
           "isCorrect": false,
-          "trapTag": "SIGN_ERROR_MINUS_2COS"
+          "trapTag": "CONFUSED_COS_WITH_TAN"
         }
       ]
     },
@@ -305,33 +305,33 @@
       ],
       "unit": "MATH_GEO_TRIG",
       "tier": 3,
-      "expectedTimeSec": 45,
-      "stem": "求函數 $y = \\frac{12}{5 - \\sin^2 \\theta}$ 的極大值與極小值。",
-      "hint": "注意 $\\sin^2 \\theta$ 係平方，範圍係 $0 \\le \\sin^2 \\theta \\le 1$（唔係 $-1$ 到 $1$！）。分母最小為 $4$ 得極大值 $3$；分母最大為 $5$ 得極小值 $\\frac{12}{5}$！",
+      "expectedTimeSec": 25,
+      "stem": "某同學求函數 $y = \\frac{1}{5 - \\sin^2 \\theta}$ 的極小值時，代入 $\\sin^2 \\theta = -1$ 令分母達到最大。這步驟犯了甚麼概念錯誤？",
+      "hint": "任何實數的平方絕不會小於 $0$！因此 $0 \\le \\sin^2 \\theta \\le 1$，最小值是 $0$ 而非 $-1$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "極大值 $12$，極小值 $2$",
+          "text": "分母應盡量取最小，才能令分數取得極小值",
           "isCorrect": false,
-          "trapTag": "ARITHMETIC_ERROR"
+          "trapTag": "CONFUSED_DENOM_MIN_MAX"
         },
         {
           "id": "B",
-          "text": "極大值 $3$，極小值 $2$",
+          "text": "$\\sin^2 \\theta$ 的最大值其實是 $2$，而非 $1$",
           "isCorrect": false,
-          "trapTag": "USED_NEG1_FOR_SIN_SQUARED_TRAP"
+          "trapTag": "DOUBLED_SIN_MAX"
         },
         {
           "id": "C",
-          "text": "極大值 $\\frac{12}{5}$，極小值 $3$",
+          "text": "$\\sin^2 \\theta$ 可以取任何實數，因此此函數無極小值",
           "isCorrect": false,
-          "trapTag": "SWAPPED_MAX_MIN_FRACTION"
+          "trapTag": "CONFUSED_SIN_WITH_TAN"
         },
         {
           "id": "D",
-          "text": "極大值 $3$，極小值 $\\frac{12}{5}$",
+          "text": "任何實數的平方必非負，故 $0 \\le \\sin^2 \\theta \\le 1$，$\\sin^2 \\theta$ 不可能等於 $-1$",
           "isCorrect": true
         }
       ]
@@ -344,34 +344,34 @@
       ],
       "unit": "MATH_GEO_TRIG",
       "tier": 3,
-      "expectedTimeSec": 35,
-      "stem": "比較函數 $y = \\sin x$、$y = \\cos x$ 及 $y = \\tan x$ 的基本週期，下列哪一項正確？",
-      "hint": "$\\sin x$ 與 $\\cos x$ 週期均為 $360^\\circ$，而 $\\tan x$ 的週期為 $180^\\circ$！",
+      "expectedTimeSec": 25,
+      "stem": "比較函數 $y = \\sin x$、$y = \\cos x$ 及 $y = \\tan x$ 的圖像特徵與基本週期，下列哪一項正確？",
+      "hint": "$\\sin x$ 與 $\\cos x$ 每轉一周重複一次且值域為 $[-1, 1]$；$\\tan x$ 每轉半周重複一次，無極大或極小值，且在奇數倍直角處無定義！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$\\sin x$ 與 $\\cos x$ 的週期為 $360^\\circ$，$\\tan x$ 的週期為 $180^\\circ$",
+          "text": "$\\sin x$ 與 $\\cos x$ 的週期均為一周，而 $\\tan x$ 的週期為半周且沒有極大／極小值",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$\\sin x$ 週期為 $180^\\circ$，$\\cos x$ 週期為 $360^\\circ$",
+          "text": "$\\sin x$ 的週期為半周，而 $\\cos x$ 與 $\\tan x$ 的週期均為一周",
           "isCorrect": false,
           "trapTag": "WRONG_SIN_PERIOD"
         },
         {
           "id": "C",
-          "text": "三個函數的週期皆為 $360^\\circ$",
+          "text": "三個函數的週期完全相同，且值域均介乎 $-1$ 與 $1$ 之間",
           "isCorrect": false,
-          "trapTag": "FORGOT_TAN_PERIOD_180"
+          "trapTag": "FORGOT_TAN_PERIOD_AND_RANGE"
         },
         {
           "id": "D",
-          "text": "三個函數的週期皆為 $180^\\circ$",
+          "text": "$\\tan x$ 在所有角度下均有定義，其圖像是一條連續波浪曲線",
           "isCorrect": false,
-          "trapTag": "CONFUSED_PERIOD_180"
+          "trapTag": "IGNORED_TAN_ASYMPTOTES"
         }
       ]
     },
@@ -384,34 +384,34 @@
       ],
       "unit": "MATH_GEO_TRIG",
       "tier": 3,
-      "expectedTimeSec": 45,
-      "stem": "Vivi 提醒你唔好漏咗第二個象限解：解方程 $2\\sin \\theta = -\\sqrt{3}$（$0^\\circ \\le \\theta \\le 360^\\circ$）。",
-      "hint": "$\\sin \\theta = -\\frac{\\sqrt{3}}{2}$，參考角為 $60^\\circ$。$\\sin < 0$ 在第三、四象限，故 $\\theta = 180^\\circ + 60^\\circ = 240^\\circ$ 或 $360^\\circ - 60^\\circ = 300^\\circ$！",
+      "expectedTimeSec": 25,
+      "stem": "Vivi 睇穿你一解三角方程就心急漏解，於是先收起你部計數機：「如果方程化簡後係 $\\sin \\theta = -k$（其中 $0 < k < 1$），喺一個完整圓周範圍內，你應該去邊兩個象限搵出全部解？」",
+      "hint": "由於 $-k < 0$ 即 $\\sin \\theta < 0$，按 CAST 法則 $\\sin$ 在第三及第四象限為負，因此必須在這兩個象限各找一個解！",
       "funny": false,
       "senpaiId": "senpai_mind_vivi",
       "options": [
         {
           "id": "A",
-          "text": "$\\theta = 210^\\circ$ 或 $330^\\circ$",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_SIN_30_60"
-        },
-        {
-          "id": "B",
-          "text": "$\\theta = 240^\\circ$ 或 $300^\\circ$",
-          "isCorrect": true
-        },
-        {
-          "id": "C",
-          "text": "$\\theta = 60^\\circ$ 或 $120^\\circ$",
+          "text": "第一象限及第二象限",
           "isCorrect": false,
           "trapTag": "IGNORED_MINUS_SIGN"
         },
         {
-          "id": "D",
-          "text": "$\\theta = 120^\\circ$ 或 $240^\\circ$",
+          "id": "B",
+          "text": "第三象限及第四象限",
+          "isCorrect": true
+        },
+        {
+          "id": "C",
+          "text": "第二象限及第三象限",
           "isCorrect": false,
-          "trapTag": "USED_COS_QUADRANTS"
+          "trapTag": "USED_COS_NEG_QUADRANTS"
+        },
+        {
+          "id": "D",
+          "text": "第二象限及第四象限",
+          "isCorrect": false,
+          "trapTag": "USED_TAN_NEG_QUADRANTS"
         }
       ]
     },
@@ -423,32 +423,32 @@
       ],
       "unit": "MATH_GEO_TRIG",
       "tier": 2,
-      "expectedTimeSec": 25,
-      "stem": "【起手式拆解】解 $\\cos \\theta = \\frac{1}{2}$（$0^\\circ \\le \\theta \\le 360^\\circ$），除了第一象限的 $60^\\circ$ 外，另一象限解是？",
-      "hint": "$\\cos > 0$ 在第一、四象限，第四象限角為 $360^\\circ - 60^\\circ = 300^\\circ$。",
+      "expectedTimeSec": 20,
+      "stem": "【起手式拆解】在一個完整圓周範圍內解方程 $\\cos \\theta = \\frac{1}{2}$，除了第一象限的銳角解之外，另一個解必然位於哪一個象限？",
+      "hint": "按 CAST 法則，$\\cos \\theta > 0$ 發生在第一及第四象限，因此另一解必定位於第四象限！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$300^\\circ$",
+          "text": "第四象限",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$240^\\circ$",
+          "text": "第三象限",
           "isCorrect": false,
           "trapTag": "USED_TAN_QUADRANT_3"
         },
         {
           "id": "C",
-          "text": "$330^\\circ$",
+          "text": "只得第一象限一個解",
           "isCorrect": false,
-          "trapTag": "CONFUSED_COS_30_60"
+          "trapTag": "MISSED_SECOND_QUADRANT_SOLUTION"
         },
         {
           "id": "D",
-          "text": "$120^\\circ$",
+          "text": "第二象限",
           "isCorrect": false,
           "trapTag": "USED_SIN_QUADRANT_2"
         }
@@ -463,31 +463,31 @@
       "unit": "MATH_GEO_TRIG",
       "tier": 1,
       "expectedTimeSec": 15,
-      "stem": "【概念確認】在 $0^\\circ \\le \\theta \\le 360^\\circ$ 內，方程 $\\sin \\theta = 0$ 共有多少個解？",
-      "hint": "切勿漏掉邊界角！$\\theta = 0^\\circ, 180^\\circ, 360^\\circ$ 均在閉區間 $[0^\\circ, 360^\\circ]$ 內，共 $3$ 個解！",
+      "stem": "【概念確認】在包含起點與終點的閉區間（由零角至完整一周）內，方程 $\\sin \\theta = 0$ 共有多少個解？",
+      "hint": "切勿漏掉閉區間的終點邊界角！零角、平角及完整一周的 $\\sin$ 值皆為 $0$，合共 $3$ 個解。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$2$ 個（$0^\\circ, 180^\\circ$）",
+          "text": "$2$ 個（只計零角與平角）",
           "isCorrect": false,
-          "trapTag": "MISSED_BOUNDARY_360"
+          "trapTag": "MISSED_FULL_TURN_BOUNDARY"
         },
         {
           "id": "B",
-          "text": "$1$ 個（$0^\\circ$）",
+          "text": "$1$ 個（只有零角）",
           "isCorrect": false,
-          "trapTag": "MISSED_180_AND_360"
+          "trapTag": "MISSED_STRAIGHT_AND_FULL_ANGLE"
         },
         {
           "id": "C",
-          "text": "$3$ 個（$0^\\circ, 180^\\circ, 360^\\circ$）",
+          "text": "$3$ 個（包括零角、平角及完整一周）",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$2$ 個（$90^\\circ, 270^\\circ$）",
+          "text": "$2$ 個（只計直角及三個直角）",
           "isCorrect": false,
           "trapTag": "CONFUSED_SIN_WITH_COS_ZERO"
         }

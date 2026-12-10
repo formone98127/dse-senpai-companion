@@ -28,34 +28,34 @@
       ],
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "Yumi 同你分一個半徑 $10\\text{ cm}$ 嘅圓形大薄餅，一刀切出一條長 $16\\text{ cm}$ 嘅弦 $AB$。請問圓心 $O$ 到呢一刀（弦 $AB$）嘅垂直距離係幾多？",
-      "hint": "由圓心至弦嘅垂線會平分該弦，半弦長 $= 8\\text{ cm}$；用畢氏定理 $\\sqrt{10^2 - 8^2} = 6\\text{ cm}$！",
+      "expectedTimeSec": 25,
+      "stem": "Yumi 同你一齊分一個圓形大薄餅，佢一刀切出一條長 $10\\text{ cm}$ 嘅弦 $AB$，再由圓心 $O$ 畫一條**垂直線** $OM$ 落去弦 $AB$ 話：「咁樣就可以公平切半啦！」請問 $AM$ 嘅長度係幾多？",
+      "hint": "由圓心至弦的垂直線必**平分**該弦，所以 $AM = MB$，各佔整條弦的一半（$5\\text{ cm}$）。",
       "funny": true,
       "senpaiId": "senpai_gentle_yumi",
       "options": [
         {
           "id": "A",
-          "text": "$2\\text{ cm}$",
+          "text": "$10\\text{ cm}$",
           "isCorrect": false,
-          "trapTag": "SUBTRACTED_RADIUS_AND_HALF_CHORD"
+          "trapTag": "FORGOT_BISECT_CHORD"
         },
         {
           "id": "B",
-          "text": "$8\\text{ cm}$",
+          "text": "資料不足，要知道圓半徑先計到",
           "isCorrect": false,
-          "trapTag": "CONFUSED_HALF_CHORD_WITH_DIST"
+          "trapTag": "MISSED_PERP_FROM_CENTRE_BISECTS"
         },
         {
           "id": "C",
-          "text": "$6\\text{ cm}$",
+          "text": "$5\\text{ cm}$",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$\\sqrt{10^2 + 8^2}\\text{ cm}$",
+          "text": "$20\\text{ cm}$",
           "isCorrect": false,
-          "trapTag": "ADDED_INSTEAD_SUBTRACT_PYTHAG"
+          "trapTag": "DOUBLED_INSTEAD_HALVED"
         }
       ]
     },
@@ -67,34 +67,34 @@
       ],
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "深夜三點，Mina 望住枱頭圓形鬧鐘（半徑 $13\\text{ cm}$），發現指針連成一條距離圓心 $5\\text{ cm}$ 嘅弦，問你：「呢條弦總共有幾長？答唔出就繼續陪我熬多半個鐘。」",
-      "hint": "半弦長 $= \\sqrt{13^2 - 5^2} = 12\\text{ cm}$，全弦長要乘 $2$ 得 $24\\text{ cm}$！",
+      "expectedTimeSec": 25,
+      "stem": "深夜三點，Mina 望住圓形鬧鐘，指住呢句定理考你：「由圓心 $O$ 連去一條弦 $AB$ 嘅中點 $M$，條連線 $OM$ 一定垂直於 $AB$——但有一個特別情況連『連線 $OM$』都畫唔出！答唔出就陪我熬多半個鐘。」呢個例外係指 $AB$ 係咩？",
+      "hint": "當弦 $AB$ 本身是**直徑**時，它的中點 $M$ 正正就是圓心 $O$（兩點重合），所以逆定理必須註明「直徑除外」！",
       "funny": true,
       "senpaiId": "senpai_night_mina",
       "options": [
         {
           "id": "A",
-          "text": "$12\\text{ cm}$",
+          "text": "當 $AB$ 是一條很短的弦時",
           "isCorrect": false,
-          "trapTag": "FORGOT_DOUBLE_HALF_CHORD"
+          "trapTag": "CONFUSED_CHORD_LENGTH_EXCEPTION"
         },
         {
           "id": "B",
-          "text": "$24\\text{ cm}$",
+          "text": "當 $AB$ 是圓的直徑時（中點 $M$ 與圓心 $O$ 重合）",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "$16\\text{ cm}$",
+          "text": "當 $AB$ 與圓的切線平行時",
           "isCorrect": false,
-          "trapTag": "SUBTRACTED_THEN_DOUBLED"
+          "trapTag": "CONFUSED_PARALLEL_TANGENT"
         },
         {
           "id": "D",
-          "text": "$18\\text{ cm}$",
+          "text": "沒有例外，所有弦都必定成立",
           "isCorrect": false,
-          "trapTag": "ADDED_13_AND_5"
+          "trapTag": "MISSED_DIAMETER_EXCEPTION"
         }
       ]
     },
@@ -106,9 +106,9 @@
       ],
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 3,
-      "expectedTimeSec": 35,
+      "expectedTimeSec": 25,
       "stem": "在平面上任意給出三個**不共線**的點 $A$、$B$、$C$，能同時經過這三點的圓有多少個？其圓心如何確定？",
-      "hint": "弦的垂直平分線必經圓心，兩條垂直平分線交於唯一一點。",
+      "hint": "弦的垂直平分線必經圓心，因此弦 $AB$ 與弦 $BC$ 的兩條垂直平分線必交於唯一一點，即該圓的圓心。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -145,33 +145,33 @@
       ],
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "Vivi 指住圓內兩條弦 $AB$ 同 $CD$：「佢哋到圓心 $O$ 嘅垂直距離都係 $4\\text{ cm}$！」若 $AB = 2x + 4$、$CD = 3x - 2$，求 $x$ 的值。",
-      "hint": "與圓心等距的弦相等：$2x + 4 = 3x - 2 \\Rightarrow x = 6$。",
+      "expectedTimeSec": 25,
+      "stem": "Vivi 雙眼望穿圓內兩條並唔平行嘅弦 $AB$ 同 $CD$，輕聲話：「我感應到圓心 $O$ 到 $AB$ 同到 $CD$ 嘅垂直距離完全一樣！咁就算唔量度，你都一定推到邊個結論？」",
+      "hint": "「與圓心等距的弦相等」：只要兩弦的弦心距相等，不論方向是否平行，兩弦長度必定相等（$AB = CD$）。",
       "funny": false,
       "senpaiId": "senpai_mind_vivi",
       "options": [
         {
           "id": "A",
-          "text": "$x = 8$",
+          "text": "弦 $AB$ 與弦 $CD$ 必定互相平行",
           "isCorrect": false,
-          "trapTag": "ARITHMETIC_ERROR"
+          "trapTag": "ASSUMED_EQUIDISTANT_MEANS_PARALLEL"
         },
         {
           "id": "B",
-          "text": "$x = 2$",
+          "text": "弦 $AB$ 與弦 $CD$ 必定互相垂直",
           "isCorrect": false,
-          "trapTag": "SIGN_ERROR_TRANSPOSE"
+          "trapTag": "ASSUMED_EQUIDISTANT_MEANS_PERP"
         },
         {
           "id": "C",
-          "text": "$x = 4$",
+          "text": "弦 $AB$ 必為圓的直徑",
           "isCorrect": false,
-          "trapTag": "CONFUSED_CHORD_WITH_DIST"
+          "trapTag": "CONFUSED_CHORD_WITH_DIAMETER"
         },
         {
           "id": "D",
-          "text": "$x = 6$",
+          "text": "弦 $AB$ 與弦 $CD$ 的長度必定相等（$AB = CD$）",
           "isCorrect": true
         }
       ]
@@ -184,9 +184,9 @@
       ],
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 2,
-      "expectedTimeSec": 25,
-      "stem": "【起手式拆解】在同一個圓中，兩條等長弦 $PQ = RS = 10\\text{ cm}$。已知 $O$ 至 $PQ$ 的距離為 $3\\text{ cm}$，則 $O$ 至 $RS$ 的距離為？",
-      "hint": "等弦至圓心等距。",
+      "expectedTimeSec": 20,
+      "stem": "【起手式拆解】在同一個圓中，兩條等長弦 $PQ = RS = 10\\text{ cm}$。已知圓心 $O$ 至弦 $PQ$ 的垂直距離為 $3\\text{ cm}$，則 $O$ 至弦 $RS$ 的垂直距離是？",
+      "hint": "等弦至圓心等距，不需使用畢氏定理即可直接讀出距離同樣為 $3\\text{ cm}$。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -225,7 +225,7 @@
       "tier": 1,
       "expectedTimeSec": 15,
       "stem": "【概念確認】在同一個圓內，比較一條較長的弦與一條較短的弦，哪一條距離圓心較近？",
-      "hint": "想像直徑是最長的弦，距離圓心為 $0$；弦越長就越貼近圓心！",
+      "hint": "想像直徑是最長的弦，距離圓心為 $0$；弦越長就越貼近圓心，弦越短就越靠向圓邊！",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -262,9 +262,9 @@
       ],
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "Chloe 敲黑板捉概念伏位：在圓上，已知弧 $AB$ 的長度係弧 $CD$ 的 $2$ 倍。下列哪一項結論**必然正確**？",
-      "hint": "弧與圓心角成正比例，但**弦長與弧長並不成正比例**（因為兩倍弧對應嘅弦長細過兩倍原弦長，根據三角不等式）！",
+      "expectedTimeSec": 25,
+      "stem": "Chloe 敲敲黑板提醒你呢個超級大伏位：「喺同一個圓入面，已知弧 $AB$ 嘅長度係弧 $CD$ 嘅 $2$ 倍。咪亂咁將所有嘢都乘 $2$ 呀！以下邊個結論先至**必然正確**？」",
+      "hint": "弧長與所對的圓心角成正比例，但**弦長與弧長不成正比例**（把兩段弧接起來時，新弦長小於原本兩弦長之和）！",
       "funny": false,
       "senpaiId": "senpai_strict_chloe",
       "options": [
@@ -301,34 +301,34 @@
       ],
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "在圓周上順次有 $A$、$B$、$C$ 三點，已知 $\\widehat{AB} = \\widehat{BC}$ 且 $\\angle ABC = 110^\\circ$，求 $\\angle BAC$。",
-      "hint": "等弧對等弦，故 $AB = BC$，$\\triangle ABC$ 為等腰三角形：$\\angle BAC = \\frac{180^\\circ - 110^\\circ}{2} = 35^\\circ$。",
+      "expectedTimeSec": 25,
+      "stem": "在圓周上順次有 $A$、$B$、$C$ 三點，已知兩條劣弧相等（$\\widehat{AB} = \\widehat{BC}$）。由此可以直接推斷 $\\triangle ABC$ 必定具備哪一項性質？",
+      "hint": "等弧對等弦，因此由 $\\widehat{AB} = \\widehat{BC}$ 立即得 $AB = BC$，故 $\\triangle ABC$ 為等腰三角形（兩底角 $\\angle BAC = \\angle BCA$）。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$55^\\circ$",
+          "text": "$\\triangle ABC$ 必為等邊三角形",
           "isCorrect": false,
-          "trapTag": "DIVIDED_110_BY_2"
+          "trapTag": "OVERGENERALIZED_EQUILATERAL"
         },
         {
           "id": "B",
-          "text": "$45^\\circ$",
+          "text": "$\\triangle ABC$ 必為直角三角形",
           "isCorrect": false,
-          "trapTag": "ARITHMETIC_ERROR"
+          "trapTag": "ASSUMED_DIAMETER_WITHOUT_PROOF"
         },
         {
           "id": "C",
-          "text": "$35^\\circ$",
+          "text": "$AB = BC$，故 $\\triangle ABC$ 必為等腰三角形（$\\angle BAC = \\angle BCA$）",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$70^\\circ$",
+          "text": "弦 $AC$ 必等於弦 $AB$ 的 $2$ 倍",
           "isCorrect": false,
-          "trapTag": "FORGOT_DIVIDE_BY_2"
+          "trapTag": "CHORD_PROPORTIONAL_TO_ARC_TRAP"
         }
       ]
     },
@@ -341,8 +341,8 @@
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】在同一個圓中，若已知兩條弦等長（$AB = CD$），則對應的兩條劣弧有什麼關係？",
-      "hint": "等弦截取等弧。",
+      "stem": "【起手式拆解】在同一個圓中，若已知兩條弦等長（$AB = CD$），則它們所截取的兩條劣弧必定有什麼關係？",
+      "hint": "在同圓或等圓中，等弦截取等弧（$\\widehat{AB} = \\widehat{CD}$）。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -354,7 +354,7 @@
         },
         {
           "id": "B",
-          "text": "$\\widehat{AB} + \\widehat{CD} = 180^\\circ$",
+          "text": "兩條劣弧合起來必成一個半圓",
           "isCorrect": false,
           "trapTag": "CONFUSED_WITH_SEMICIRCLE"
         },
@@ -379,34 +379,34 @@
       ],
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "Tasha 喺圓形操場中心 $O$ 擺起大字型影相：若優弧 $AB$ 所對的**反角圓心角** $\\angle AOB = 250^\\circ$，企喺劣弧 $AB$ 上嘅 $C$ 點望過去，圓周角 $\\angle ACB$ 係幾多度？",
-      "hint": "優弧所對嘅反角圓心角係 $250^\\circ$，圓周角為其一半：$\\frac{250^\\circ}{2} = 125^\\circ$（千祈咪誤用 $110^\\circ \\div 2 = 55^\\circ$！）。",
+      "expectedTimeSec": 25,
+      "stem": "Tasha 喺圓形操場中心 $O$ 擺個超大字型影相，同你講：「望住優弧 $AB$ 呀！佢對住嘅係大過平角嘅**反角圓心角**，咁企喺劣弧 $AB$ 上嘅 $C$ 點望過去，圓周角 $\\angle ACB$ 應該係幾多，而且屬於咩角？」",
+      "hint": "圓周角等於**同一段弧**所對圓心角的一半！因為優弧所對的反角圓心角大於平角，它的一半便大於直角，所以 $\\angle ACB$ 必為**鈍角**。",
       "funny": true,
       "senpaiId": "senpai_hype_tasha",
       "options": [
         {
           "id": "A",
-          "text": "$125^\\circ$",
+          "text": "等於反角圓心角 $\\angle AOB$ 的一半，因此必為鈍角",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$110^\\circ$",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_SUPP_CENTRAL_ANGLE"
-        },
-        {
-          "id": "C",
-          "text": "$55^\\circ$",
+          "text": "等於劣弧所對圓心角 $\\angle AOB$ 的一半，因此必為銳角",
           "isCorrect": false,
           "trapTag": "USED_MINOR_ARC_ANGLE_INSTEAD_REFLEX"
         },
         {
-          "id": "D",
-          "text": "$250^\\circ$",
+          "id": "C",
+          "text": "等於反角圓心角 $\\angle AOB$ 的兩倍",
           "isCorrect": false,
-          "trapTag": "FORGOT_DIVIDE_BY_2"
+          "trapTag": "DOUBLED_INSTEAD_HALVED"
+        },
+        {
+          "id": "D",
+          "text": "與反角圓心角 $\\angle AOB$ 相等",
+          "isCorrect": false,
+          "trapTag": "FORGOT_HALF_RELATION"
         }
       ]
     },
@@ -418,34 +418,34 @@
       ],
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 3,
-      "expectedTimeSec": 35,
-      "stem": "$O$ 為圓心，$A$、$B$、$C$ 均在圓周上。若劣弧 $AB$ 所對的圓周角 $\\angle ACB = 42^\\circ$，求圓心角 $\\angle AOB$ 及等腰三角形 $\\triangle OAB$ 的底角 $\\angle OAB$。",
-      "hint": "圓心角 $= 2 \\times 42^\\circ = 84^\\circ$；又 $OA = OB$（半徑），故 $\\angle OAB = \\frac{180^\\circ - 84^\\circ}{2} = 48^\\circ$。",
+      "expectedTimeSec": 25,
+      "stem": "$O$ 為圓心，$A$、$B$、$C$ 均在圓周上。若劣弧 $AB$ 所對的圓周角 $\\angle ACB = 10^\\circ$，則同一段劣弧 $AB$ 所對的圓心角 $\\angle AOB$ 是多少？",
+      "hint": "同弧所對的圓心角是圓周角的**兩倍**：$2 \\times 10^\\circ = 20^\\circ$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$\\angle AOB = 84^\\circ$，$\\angle OAB = 96^\\circ$",
-          "isCorrect": false,
-          "trapTag": "FORGOT_DIVIDE_BASE_ANGLES"
-        },
-        {
-          "id": "B",
-          "text": "$\\angle AOB = 21^\\circ$，$\\angle OAB = 79.5^\\circ$",
+          "text": "$5^\\circ$",
           "isCorrect": false,
           "trapTag": "HALVED_INSTEAD_DOUBLED"
         },
         {
+          "id": "B",
+          "text": "$10^\\circ$",
+          "isCorrect": false,
+          "trapTag": "ASSUMED_EQUAL_TO_CIRCUMFERENCE_ANGLE"
+        },
+        {
           "id": "C",
-          "text": "$\\angle AOB = 84^\\circ$，$\\angle OAB = 48^\\circ$",
+          "text": "$20^\\circ$",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$\\angle AOB = 84^\\circ$，$\\angle OAB = 42^\\circ$",
+          "text": "無法確定，須知道半徑長度",
           "isCorrect": false,
-          "trapTag": "ASSUMED_OAB_EQUALS_ACB"
+          "trapTag": "ASSUMED_DEPENDS_ON_RADIUS"
         }
       ]
     },
@@ -457,33 +457,33 @@
       ],
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 3,
-      "expectedTimeSec": 35,
-      "stem": "在圓 $O$ 中，劣弧 $PQ$ 所對的圓心角為 $130^\\circ$，點 $R$ 位於優弧 $PQ$ 上。求 $\\angle PRQ$。",
-      "hint": "同弧所對的圓心角是圓周角的兩倍：$\\angle PRQ = \\frac{130^\\circ}{2} = 65^\\circ$。",
+      "expectedTimeSec": 25,
+      "stem": "在圓 $O$ 上有 $A$、$B$、$C$ 三點。若要使用「圓心角兩倍於圓周角」來斷定 $\\angle AOB = 2\\angle ACB$，以下哪一個條件是**必須滿足**的？",
+      "hint": "定理要求圓心角與圓周角必須對應**同一段弧**（同為劣弧 $AB$ 或同為優弧 $AB$）；若一個對劣弧、另一個對優弧，便不滿足兩倍關係！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$115^\\circ$",
+          "text": "弦 $AB$ 必須是圓的直徑",
           "isCorrect": false,
-          "trapTag": "USED_REFLEX_ANGLE_WRONGLY"
+          "trapTag": "OVER_RESTRICTED_TO_DIAMETER"
         },
         {
           "id": "B",
-          "text": "$260^\\circ$",
+          "text": "點 $C$ 必須位於 $AB$ 的垂直平分線上",
           "isCorrect": false,
-          "trapTag": "DOUBLED_INSTEAD_HALVED"
+          "trapTag": "ASSUMED_SYMMETRY_REQUIRED"
         },
         {
           "id": "C",
-          "text": "$50^\\circ$",
+          "text": "$\\triangle OAB$ 必須是等邊三角形",
           "isCorrect": false,
-          "trapTag": "SUBTRACTED_FROM_180"
+          "trapTag": "IRRELEVANT_EQUILATERAL_CONDITION"
         },
         {
           "id": "D",
-          "text": "$65^\\circ$",
+          "text": "$\\angle AOB$ 與 $\\angle ACB$ 必須對應同一段弧 $AB$",
           "isCorrect": true
         }
       ]
@@ -496,34 +496,34 @@
       ],
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 3,
-      "expectedTimeSec": 45,
-      "stem": "Sora 喺圓周標出 $A$、$B$、$C$ 三點，令三段弧長之比 $\\widehat{AB} : \\widehat{BC} : \\widehat{CA} = 2 : 3 : 4$。利用「弧與圓周角成正比例」，求 $\\triangle ABC$ 最大嘅內角！",
-      "hint": "三個內角總和係 $180^\\circ$，且與所對弧長成正比例：$2 : 3 : 4$，最大角佔 $\\frac{4}{9}$，即 $180^\\circ \\times \\frac{4}{9} = 80^\\circ$！",
+      "expectedTimeSec": 25,
+      "stem": "Sora 喺圓周標出 $A$、$B$、$C$ 三點，令三段弧長嘅比例係 $\\widehat{AB} : \\widehat{BC} : \\widehat{CA} = 2 : 3 : 4$。唔使計實際度數，直接用「弧與圓周角成正比例」睇圖判斷：$\\triangle ABC$ 三個內角入面，邊一個角最大，同埋三隻角嘅比例係幾多？",
+      "hint": "每個內角都是它「對面那段弧」所對的圓周角！最大弧 $\\widehat{CA}$ 對住的頂點是 $B$，而三隻角之比與三段弧長之比相同。",
       "funny": false,
       "senpaiId": "senpai_visual_sora",
       "options": [
         {
           "id": "A",
-          "text": "$80^\\circ$",
+          "text": "$\\angle ABC$ 最大，且 $\\angle ACB : \\angle BAC : \\angle ABC = 2 : 3 : 4$",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$60^\\circ$",
+          "text": "$\\angle BAC$ 最大，且三隻角都相等",
           "isCorrect": false,
-          "trapTag": "COMPUTED_MIDDLE_ANGLE"
+          "trapTag": "CONFUSED_OPPOSITE_ARC_VERTEX"
         },
         {
           "id": "C",
-          "text": "$40^\\circ$",
+          "text": "$\\angle ACB$ 最大，因為弧越短角度越大",
           "isCorrect": false,
-          "trapTag": "COMPUTED_SMALLEST_ANGLE"
+          "trapTag": "REVERSED_ARC_ANGLE_PROPORTION"
         },
         {
           "id": "D",
-          "text": "$160^\\circ$",
+          "text": "無法比較，因為弧長只與圓心角成比例，與圓周角無關",
           "isCorrect": false,
-          "trapTag": "USED_360_INSTEAD_180"
+          "trapTag": "MISSED_ARC_CIRCUMFERENCE_PROPORTION"
         }
       ]
     },
@@ -535,34 +535,34 @@
       ],
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "在圓中，兩條弦 $AC$ 與 $BD$ 相交於圓內一點 $E$。若 $\\angle ABD = 38^\\circ$ 及 $\\angle BDC = 27^\\circ$，求 $\\angle ACD$ 及 $\\angle AEB$。",
-      "hint": "同弓形內的圓周角相等：$\\angle ACD = \\angle ABD = 38^\\circ$；又由 $\\triangle CDE$ 外角或對頂角，先看 $\\angle BAC = \\angle BDC = 27^\\circ$，故 $\\angle AEB = 180^\\circ - 38^\\circ - 27^\\circ = 115^\\circ$！",
+      "expectedTimeSec": 25,
+      "stem": "在圓中，點 $A$、$B$、$C$、$D$ 順次位於圓周上，兩條弦 $AC$ 與 $BD$ 相交於圓內一點 $E$。根據「同弓形內的圓周角相等」，哪一對角必定相等？",
+      "hint": "找「同一個底邊（同一段弧）」的兩個頂點！弧 $AD$ 同時對住 $\\angle ABD$ 與 $\\angle ACD$，故 $\\angle ABD = \\angle ACD$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$\\angle ACD = 38^\\circ$，$\\angle AEB = 65^\\circ$",
-          "isCorrect": false,
-          "trapTag": "USED_EXTERIOR_ANGLE_AS_INTERIOR"
-        },
-        {
-          "id": "B",
-          "text": "$\\angle ACD = 27^\\circ$，$\\angle AEB = 115^\\circ$",
+          "text": "$\\angle ABD = \\angle BDC$",
           "isCorrect": false,
           "trapTag": "MATCHED_WRONG_ARC"
         },
         {
+          "id": "B",
+          "text": "$\\angle BAC = \\angle ACD$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_ALTERNATE_ANGLES_WITHOUT_PARALLEL"
+        },
+        {
           "id": "C",
-          "text": "$\\angle ACD = 38^\\circ$，$\\angle AEB = 115^\\circ$",
+          "text": "$\\angle ABD = \\angle ACD$",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$\\angle ACD = 52^\\circ$，$\\angle AEB = 115^\\circ$",
+          "text": "$\\angle AEB = \\angle ABD$",
           "isCorrect": false,
-          "trapTag": "SUBTRACTED_FROM_90"
+          "trapTag": "CONFUSED_INTERSECTION_ANGLE_WITH_INSCRIBED"
         }
       ]
     },
@@ -574,33 +574,33 @@
       ],
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 3,
-      "expectedTimeSec": 35,
-      "stem": "已知在同一個圓中，弧 $PQ$ 所對的圓周角為 $28^\\circ$，弧 $RS$ 的長度是弧 $PQ$ 的 $2.5$ 倍。求弧 $RS$ 所對的圓周角。",
-      "hint": "弧與所對圓周角成正比例：$28^\\circ \\times 2.5 = 70^\\circ$。",
+      "expectedTimeSec": 25,
+      "stem": "在同一個圓中，弧 $PQ$ 所對的圓周角為 $6^\\circ$。若弧 $RS$ 的長度是弧 $PQ$ 的 $3$ 倍，則弧 $RS$ 所對的圓周角是多少？",
+      "hint": "弧長與所對圓周角成正比例：弧長變為 $3$ 倍，圓周角也直接變為 $3$ 倍（$6^\\circ \\times 3 = 18^\\circ$）。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$56^\\circ$",
+          "text": "$2^\\circ$",
+          "isCorrect": false,
+          "trapTag": "DIVIDED_INSTEAD_MULTIPLIED"
+        },
+        {
+          "id": "B",
+          "text": "$9^\\circ$",
+          "isCorrect": false,
+          "trapTag": "ADDED_INSTEAD_MULTIPLIED"
+        },
+        {
+          "id": "C",
+          "text": "$12^\\circ$",
           "isCorrect": false,
           "trapTag": "MULTIPLIED_BY_2_ONLY"
         },
         {
-          "id": "B",
-          "text": "$35^\\circ$",
-          "isCorrect": false,
-          "trapTag": "HALVED_BY_MISTAKE"
-        },
-        {
-          "id": "C",
-          "text": "$140^\\circ$",
-          "isCorrect": false,
-          "trapTag": "MULTIPLIED_BY_2_EXTRA"
-        },
-        {
           "id": "D",
-          "text": "$70^\\circ$",
+          "text": "$18^\\circ$",
           "isCorrect": true
         }
       ]
@@ -613,34 +613,34 @@
       ],
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "Kiki 話見到「直徑」兩個字即刻畫直角符號！已知 $AB$ 為圓的直徑，$C$ 在圓周上，$AC = 6\\text{ cm}$，$BC = 8\\text{ cm}$，求該圓嘅**半徑**！",
-      "hint": "半圓上的圓周角 $\\angle ACB = 90^\\circ$，由畢氏定理直徑 $AB = \\sqrt{6^2 + 8^2} = 10\\text{ cm}$，記得題目問**半徑**要除 $2$ 得 $5\\text{ cm}$！",
+      "expectedTimeSec": 25,
+      "stem": "Kiki 拍拍枱面講秒殺條件反射：「一睇到『$AB$ 係直徑』四隻字，即刻條件反射搵圓周上嘅點 $C$！如果點 $C$ 沿住上半圓周左右滑動（唔同 $A$、$B$ 重合），$\\angle ACB$ 嘅大細會點變？」",
+      "hint": "根據「半圓上的圓周角」，只要 $AB$ 是直徑，無論點 $C$ 在圓周上哪個位置（$A$、$B$ 除外），$\\angle ACB$ 恆為**直角**！",
       "funny": false,
       "senpaiId": "senpai_speed_kiki",
       "options": [
         {
           "id": "A",
-          "text": "$10\\text{ cm}$",
+          "text": "越靠近弧的中點越大，越靠近 $A$ 或 $B$ 越小",
           "isCorrect": false,
-          "trapTag": "ANSWERED_DIAMETER_NOT_RADIUS"
+          "trapTag": "ASSUMED_ANGLE_CHANGES_WITH_POSITION"
         },
         {
           "id": "B",
-          "text": "$5\\text{ cm}$",
+          "text": "保持不變，恆為直角",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "$14\\text{ cm}$",
+          "text": "必定隨半徑變大而變大",
           "isCorrect": false,
-          "trapTag": "ADDED_6_AND_8"
+          "trapTag": "ASSUMED_DEPENDS_ON_RADIUS"
         },
         {
           "id": "D",
-          "text": "$7\\text{ cm}$",
+          "text": "只有在 $AC = BC$ 時才是直角",
           "isCorrect": false,
-          "trapTag": "AVERAGED_6_AND_8"
+          "trapTag": "ASSUMED_ISOSCELES_REQUIRED"
         }
       ]
     },
@@ -652,34 +652,34 @@
       ],
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 2,
-      "expectedTimeSec": 25,
-      "stem": "【起手式拆解】已知 $AB$ 是圓的直徑，$C$ 在圓周上，且 $\\angle CAB = 34^\\circ$，求 $\\angle CBA$。",
-      "hint": "先用「半圓上的圓周角為直角」得 $\\angle ACB = 90^\\circ$，再用三角形內角和求 $\\angle CBA = 90^\\circ - 34^\\circ$。",
+      "expectedTimeSec": 20,
+      "stem": "【起手式拆解】已知 $AB$ 是圓的直徑，$C$ 是圓周上異於 $A$、$B$ 的一點。不給任何角度數值，以下哪一項關於 $\\triangle ABC$ 內角的結論必定成立？",
+      "hint": "先用「半圓上的圓周角」得 $\\angle ACB$ 為直角；再由三角形內角和，其餘兩角 $\\angle CAB$ 與 $\\angle CBA$ 必互餘（兩角之和等於一個直角）。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$56^\\circ$",
+          "text": "$\\angle ACB$ 為直角，且 $\\angle CAB$ 與 $\\angle CBA$ 之和等於一個直角",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$68^\\circ$",
-          "isCorrect": false,
-          "trapTag": "DOUBLED_ANGLE"
-        },
-        {
-          "id": "C",
-          "text": "$34^\\circ$",
+          "text": "$\\angle CAB$ 必定等於 $\\angle CBA$",
           "isCorrect": false,
           "trapTag": "ASSUMED_ISOSCELES"
         },
         {
-          "id": "D",
-          "text": "$146^\\circ$",
+          "id": "C",
+          "text": "$\\angle ACB$ 必為鈍角",
           "isCorrect": false,
-          "trapTag": "SUBTRACTED_FROM_180"
+          "trapTag": "CONFUSED_RIGHT_WITH_OBTUSE"
+        },
+        {
+          "id": "D",
+          "text": "$\\angle CAB$ 與 $\\angle CBA$ 互補（兩角之和等於平角）",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_COMPLEMENTARY_SUPPLEMENTARY"
         }
       ]
     },
@@ -692,8 +692,8 @@
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 1,
       "expectedTimeSec": 15,
-      "stem": "【概念確認】若圓周上三點 $P$、$Q$、$R$ 滿足 $\\angle PRQ = 90^\\circ$，則關於弦 $PQ$ 以下哪項必為正確？",
-      "hint": "半圓上的圓周角逆定理：圓周角為直角，所對的弦必為直徑！",
+      "stem": "【概念確認】若圓周上三點 $P$、$Q$、$R$ 滿足 $\\angle PRQ$ 為直角，則關於弦 $PQ$ 以下哪一項必為正確？",
+      "hint": "半圓上的圓周角逆定理：只要圓周角是直角，它所對的弦必定是直徑（必經過圓心）！",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -716,7 +716,7 @@
         },
         {
           "id": "D",
-          "text": "$P$ 必為圓心",
+          "text": "點 $P$ 必為圓心",
           "isCorrect": false,
           "trapTag": "CONCEPT_MISUNDERSTANDING"
         }
@@ -730,33 +730,33 @@
       ],
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "Rachel 幫你畫清四個頂點：圓內接四邊形 $ABCD$ 中，延長 $BC$ 至 $E$。已知 $\\angle BAD = 76^\\circ$，求外角 $\\angle DCE$ 及內角 $\\angle BCD$。",
-      "hint": "圓內接四邊形對角互補：$\\angle BCD = 180^\\circ - 76^\\circ = 104^\\circ$；外角等於內對角：$\\angle DCE = \\angle BAD = 76^\\circ$。",
+      "expectedTimeSec": 25,
+      "stem": "Rachel 幫你標好四個圓周頂點：「喺圓內接四邊形 $ABCD$ 入面，延長邊 $BC$ 到 $E$ 形成外角 $\\angle DCE$。用系統化嘅角度對照，外角 $\\angle DCE$ 同內角 $\\angle BCD$ 分別同 $\\angle BAD$ 有咩關係？」",
+      "hint": "記實兩條姊妹性質：圓內接四邊形**對角互補**（$\\angle BCD + \\angle BAD =$ 平角），而**外角等於內對角**（$\\angle DCE = \\angle BAD$）。",
       "funny": false,
       "senpaiId": "senpai_system_rachel",
       "options": [
         {
           "id": "A",
-          "text": "$\\angle DCE = 104^\\circ$，$\\angle BCD = 76^\\circ$",
+          "text": "$\\angle DCE$ 與 $\\angle BAD$ 互補，而 $\\angle BCD = \\angle BAD$",
           "isCorrect": false,
           "trapTag": "SWAPPED_INTERIOR_EXTERIOR"
         },
         {
           "id": "B",
-          "text": "$\\angle DCE = 76^\\circ$，$\\angle BCD = 76^\\circ$",
+          "text": "$\\angle DCE$ 與 $\\angle BCD$ 都等於 $\\angle BAD$",
           "isCorrect": false,
           "trapTag": "ASSUMED_OPPOSITE_ANGLES_EQUAL"
         },
         {
           "id": "C",
-          "text": "$\\angle DCE = 14^\\circ$，$\\angle BCD = 104^\\circ$",
+          "text": "$\\angle DCE$ 與 $\\angle BAD$ 互餘（兩角之和等於直角）",
           "isCorrect": false,
-          "trapTag": "SUBTRACTED_FROM_90"
+          "trapTag": "CONFUSED_COMPLEMENTARY_SUPPLEMENTARY"
         },
         {
           "id": "D",
-          "text": "$\\angle DCE = 76^\\circ$，$\\angle BCD = 104^\\circ$",
+          "text": "$\\angle DCE = \\angle BAD$，且 $\\angle BCD$ 與 $\\angle BAD$ 互補（兩角之和等於平角）",
           "isCorrect": true
         }
       ]
@@ -770,34 +770,34 @@
       ],
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 3,
-      "expectedTimeSec": 45,
-      "stem": "深夜兩點半，Mina 見你想對四邊形 $OABC$（其中 $O$ 係圓心，$A, B, C$ 喺圓周上）用「圓內接四邊形對角互補」，即刻拍醒你：「$O$ 喺圓心唔係圓周上呀！」若劣弧 $AC$ 對應圓心角 $\\angle AOC = 100^\\circ$，$B$ 在劣弧 $AC$ 上，正確求 $\\angle ABC$ 應為？",
-      "hint": "先求優弧 $AC$ 對應反角圓心角 $= 360^\\circ - 100^\\circ = 260^\\circ$，故 $\\angle ABC = \\frac{260^\\circ}{2} = 130^\\circ$（切勿寫 $180^\\circ - 100^\\circ = 80^\\circ$！）。",
+      "expectedTimeSec": 25,
+      "stem": "深夜兩點半，Mina 見你對住四邊形 $OABC$（其中 $O$ 係圓心，$A$、$B$、$C$ 喺圓周上）想直接寫「$\\angle AOC$ 同 $\\angle ABC$ 互補」，即刻伸手拍醒你：「等陣！點解 $OABC$ **唔可以**直接套用圓內接四邊形對角互補？」",
+      "hint": "圓內接四邊形要求**全部四個頂點都位於圓周上**；這裏 $O$ 是圓心而非圓周上的點，求 $\\angle ABC$ 應改用優弧 $AC$ 的反角圓心角與圓周角關係！",
       "funny": true,
       "senpaiId": "senpai_night_mina",
       "options": [
         {
           "id": "A",
-          "text": "$130^\\circ$",
+          "text": "因為圓心 $O$ 並不在圓周上，$OABC$ 不是圓內接四邊形",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$80^\\circ$",
+          "text": "因為圓內接四邊形必須是長方形才能用對角互補",
           "isCorrect": false,
-          "trapTag": "FALSE_CYCLIC_QUAD_WITH_CENTER_TRAP"
+          "trapTag": "OVER_RESTRICTED_TO_RECTANGLE"
         },
         {
           "id": "C",
-          "text": "$100^\\circ$",
+          "text": "因為四邊形 $OABC$ 的對角應該相等而非互補",
           "isCorrect": false,
-          "trapTag": "ASSUMED_EQUAL_TO_CENTRAL"
+          "trapTag": "ASSUMED_OPPOSITE_ANGLES_EQUAL"
         },
         {
           "id": "D",
-          "text": "$50^\\circ$",
+          "text": "其實可以用，只是要把兩角之和改為直角",
           "isCorrect": false,
-          "trapTag": "USED_MINOR_CENTRAL_ANGLE"
+          "trapTag": "FALSE_CYCLIC_QUAD_WITH_CENTER_TRAP"
         }
       ]
     },
@@ -810,33 +810,33 @@
       "unit": "MATH_GEO_CIRCPROP",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】在圓內接四邊形 $PQRS$ 中，若 $\\angle P = 3x$、$\\angle R = 2x + 30^\\circ$，應列哪條方程求 $x$？",
-      "hint": "$P$ 與 $R$ 是對角，圓內接四邊形對角互補（和為 $180^\\circ$）。",
+      "stem": "【起手式拆解】已知 $PQRS$ 是一個圓內接四邊形（頂點按 $P \\to Q \\to R \\to S$ 順次排列在圓周上）。若題目給出 $\\angle P$ 與 $\\angle R$ 的代數式，起手應建立哪一種關係？",
+      "hint": "按順次排列時，$P$ 與 $R$ 隔著一個頂點相對，是對角關係；圓內接四邊形對角互補，即兩角之和等於一個平角。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$3x = 2x + 30^\\circ$",
+          "text": "$\\angle P = \\angle R$（誤以為對角相等）",
           "isCorrect": false,
           "trapTag": "ASSUMED_OPPOSITE_EQUAL"
         },
         {
           "id": "B",
-          "text": "$3x + (2x + 30^\\circ) = 90^\\circ$",
+          "text": "$\\angle P + \\angle R$ 等於一個直角",
           "isCorrect": false,
           "trapTag": "CONFUSED_COMPLEMENTARY"
         },
         {
           "id": "C",
-          "text": "$3x + (2x + 30^\\circ) = 180^\\circ$",
+          "text": "$\\angle P + \\angle R$ 等於一個平角（對角互補）",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$3x + (2x + 30^\\circ) = 360^\\circ$",
+          "text": "$\\angle P + \\angle R$ 等於一個周角",
           "isCorrect": false,
-          "trapTag": "USED_360_INSTEAD_180"
+          "trapTag": "USED_FULL_TURN_INSTEAD_STRAIGHT_ANGLE"
         }
       ]
     }

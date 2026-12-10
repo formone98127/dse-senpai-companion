@@ -19,34 +19,34 @@
       ],
       "unit": "MATH_ADV_INQ",
       "tier": 3,
-      "expectedTimeSec": 45,
-      "stem": "Tasha 幫學校小賣部做數學建模，想估算午息排隊時間！目前排隊有 $30$ 人，平均每分鐘有 $4$ 名新同學加入隊尾，收銀員每分鐘可服務 $7$ 人（假設速率恆定）。幾多分鐘後條隊可以完全清零？",
-      "hint": "淨清隊速率 $= 7 - 4 = 3$ 人／分鐘！列方程 $30 + 4t - 7t = 0 \\Rightarrow 3t = 30 \\Rightarrow t = 10$ 分鐘！",
+      "expectedTimeSec": 25,
+      "stem": "Tasha 幫學校小賣部做數學建模，估算午息條人龍幾時可以清零！假設目前有排隊人潮，每分鐘有 $4$ 名新同學加入隊尾，而收銀員每分鐘最多服務 $3$ 人（速率恆定）。Tasha 睇完呢兩個數即刻大叫——根據呢個模型，條隊會點樣變化？",
+      "hint": "建模第一時間要比較「流入」同「流出」速率：每分鐘入 $4$ 人、出 $3$ 人，淨變化係每分鐘多 $1$ 人，所以隊伍只會越排越長！",
       "funny": true,
       "senpaiId": "senpai_hype_tasha",
       "options": [
         {
           "id": "A",
-          "text": "$\\frac{30}{11}$ 分鐘（約 $2.7$ 分鐘）",
+          "text": "條隊每分鐘淨減 $1$ 人，很快就會清零",
+          "isCorrect": false,
+          "trapTag": "REVERSED_NET_RATE"
+        },
+        {
+          "id": "B",
+          "text": "條隊每分鐘淨減 $7$ 人，收銀效率極高",
           "isCorrect": false,
           "trapTag": "ADDED_RATES_INSTEAD_SUBTRACT"
         },
         {
-          "id": "B",
-          "text": "$\\frac{30}{7}$ 分鐘（約 $4.3$ 分鐘）",
-          "isCorrect": false,
-          "trapTag": "IGNORED_NEW_ARRIVALS"
-        },
-        {
           "id": "C",
-          "text": "$10$ 分鐘",
+          "text": "加入速率高於服務速率，條隊只會越排越長，在該模型下無法清零",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$7.5$ 分鐘",
+          "text": "只要一開始排隊人數夠少，條隊就一定會自動清零",
           "isCorrect": false,
-          "trapTag": "USED_ARRIVAL_RATE_ONLY"
+          "trapTag": "IGNORED_GROWTH_RATE"
         }
       ]
     },
@@ -58,15 +58,15 @@
       ],
       "unit": "MATH_ADV_INQ",
       "tier": 3,
-      "expectedTimeSec": 40,
+      "expectedTimeSec": 25,
       "stem": "在建立一個估算「香港某商場停車場所需車位數目」的數學模型時，**第一步**最合理的做法是？",
-      "hint": "數學建模的起點是明確界定問題目標、識別關鍵變量，並作出合理簡化假設（而非一開波就亂套複雜公式）。",
+      "hint": "數學建模的起點是明確界定問題、辨識關鍵變量並作出合理簡化假設，而非盲目套公式或先設立場。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "只套用二次公式求解而不用理解現實情境",
+          "text": "不理會現實情境，直接隨便套用二次公式求解",
           "isCorrect": false,
           "trapTag": "BLIND_FORMULA_USE"
         },
@@ -77,13 +77,13 @@
         },
         {
           "id": "C",
-          "text": "無須任何假設，直接量度商場地板的圓周率",
+          "text": "無須任何假設，先量度商場地板的圓周率",
           "isCorrect": false,
           "trapTag": "IRRELEVANT_STEP"
         },
         {
           "id": "D",
-          "text": "先認定答案必然是 $1000$ 個車位再倒推公式",
+          "text": "先主觀認定一個固定答案再倒推公式",
           "isCorrect": false,
           "trapTag": "CONFIRMATION_BIAS"
         }
@@ -97,32 +97,32 @@
       ],
       "unit": "MATH_ADV_INQ",
       "tier": 2,
-      "expectedTimeSec": 25,
-      "stem": "【起手式拆解】某月費電話計劃基本月費 $88$ 港元（包 $5\\text{ GB}$ 數據），超過 $5\\text{ GB}$ 後每額外 $1\\text{ GB}$ 收 $20$ 港元。為數據用量 $x\\text{ GB}$（$x > 5$）建立月費 $C$（港元）的數學模型應為？",
-      "hint": "超過 $5\\text{ GB}$ 的額外用量是 $(x - 5)\\text{ GB}$，千祈唔好寫成 $88 + 20x$！",
+      "expectedTimeSec": 20,
+      "stem": "【起手式拆解】某校園列印計劃基本月費為 $18$ 元（已包含首 $5$ 份彩色列印），超過 $5$ 份後每額外 $1$ 份收 $4$ 元。若學生本月列印 $x$ 份（$x > 5$），建立月費 $C$（元）的數學模型應為？",
+      "hint": "基本月費 $18$ 元已包首 $5$ 份，所以只須為超出的 $(x - 5)$ 份額外付費，切忌誤寫成 $18 + 4x$！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$C = 88 + 20(x - 5)$",
+          "text": "$C = 18 + 4(x - 5)$",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$C = 88 + 20x$",
+          "text": "$C = 18 + 4x$",
           "isCorrect": false,
-          "trapTag": "FORGOT_SUBTRACT_INCLUDED_5GB_TRAP"
+          "trapTag": "FORGOT_SUBTRACT_INCLUDED_QUOTA_TRAP"
         },
         {
           "id": "C",
-          "text": "$C = 20(x - 5)$",
+          "text": "$C = 4(x - 5)$",
           "isCorrect": false,
           "trapTag": "FORGOT_BASE_FEE"
         },
         {
           "id": "D",
-          "text": "$C = 88x + 20$",
+          "text": "$C = 18x + 4$",
           "isCorrect": false,
           "trapTag": "SWAPPED_BASE_AND_RATE"
         }
@@ -136,32 +136,32 @@
       ],
       "unit": "MATH_ADV_INQ",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "Rachel 檢驗你寫嘅「杯麵冷卻線性模型」：$T = 95 - 4t$（$T$ 為水溫 $^\\circ\\text{C}$，$t$ 為放置分鐘數）。當你代入 $t = 30$ 分鐘，模型竟然計出杯麵得 $-25^\\circ\\text{C}$ 結晒冰！呢個檢驗結果說明咩？",
-      "hint": "線性模型在短期近似合理，但忽略了「水溫不會低於室溫（如 $25^\\circ\\text{C}$）」嘅現實限制，超出適用範圍後需要修正模型！",
+      "expectedTimeSec": 25,
+      "stem": "Rachel 檢驗你寫嘅「杯麵冷卻線性模型」：你假設熱湯每分鐘固定降溫幾度，結果當你代入放咗半個鐘之後，模型竟然預測碗杯麵跌到低過零度、結晒冰！呢個檢驗結果說明咩？",
+      "hint": "檢驗模型合理性時，一旦推論出現違背常識的結果（熱湯在室溫自動結冰），就反映線性假設超出適用範圍，必須修訂模型！",
       "funny": true,
       "senpaiId": "senpai_system_rachel",
       "options": [
         {
           "id": "A",
-          "text": "只要把 $-25$ 改寫成 $+25$ 就代表模型完全精準",
+          "text": "只要把負溫度強行改寫成正數，模型就完全精準",
           "isCorrect": false,
           "trapTag": "ARBITRARY_FIX"
         },
         {
           "id": "B",
-          "text": "杯麵放半小時真的會自動結冰至 $-25^\\circ\\text{C}$",
+          "text": "杯麵放在室溫下半小時真的會自動結冰",
           "isCorrect": false,
           "trapTag": "BLIND_TRUST_MODEL_OUTPUT"
         },
         {
           "id": "C",
-          "text": "該線性模型有適用時間範圍限制，未能反映溫度趨近室溫的現實，須修訂假設",
+          "text": "該線性模型超出適用時間範圍，未能反映溫度最終趨近室溫的現實，須修訂假設",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "數學本身出錯，以後不應使用任何方程",
+          "text": "數學本身出錯，以後不應使用任何函數建模",
           "isCorrect": false,
           "trapTag": "OVERGENERALIZATION"
         }
@@ -175,32 +175,32 @@
       ],
       "unit": "MATH_ADV_INQ",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "某數學模型預測「若每日多溫習 $1$ 小時，考試分數增加 $8$ 分」（$S = 40 + 8h$）。當代入 $h = 10$ 時得 $S = 120$（滿分為 $100$ 分）。這反映模型欠缺哪項檢驗與修正？",
-      "hint": "現實分數存在上界（滿分 $100$ 分）及邊際效益遞減，需要檢驗邊界條件並調整模型結構。",
+      "expectedTimeSec": 25,
+      "stem": "某線性模型預測「每多溫習 $1$ 小時，小測分數增加 $2$ 分」（$S = 6 + 2h$，而該小測滿分為 $10$ 分）。當代入 $h = 5$ 時竟得出 $S = 16$ 分。這反映模型欠缺哪項檢驗與修正？",
+      "hint": "現實小測分數有滿分上限（$10$ 分），且溫習效果不會無限線性暴升；檢驗出不合理輸出後應加上定義域限制或修正模型。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "未考慮分數上界（$100$ 分）與邊際效益遞減，須設定定義域或改用非線性飽和模型",
+          "text": "未考慮分數上界（滿分 $10$ 分）與邊際效益遞減，須設定適用範圍或改用非線性飽和模型",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "應把考試滿分改成 $200$ 分以配合模型",
+          "text": "應把小測滿分改成 $20$ 分以配合模型",
           "isCorrect": false,
           "trapTag": "ALTER_REALITY_FOR_MODEL"
         },
         {
           "id": "C",
-          "text": "模型完全沒有問題，只需禁止學生溫習超過 $7$ 小時",
+          "text": "模型完全沒有問題，只需禁止學生溫習超過 $2$ 小時",
           "isCorrect": false,
           "trapTag": "MISSED_MODEL_LIMITATION"
         },
         {
           "id": "D",
-          "text": "應把斜率 $8$ 改為 $-8$",
+          "text": "應把斜率 $2$ 改為 $-2$",
           "isCorrect": false,
           "trapTag": "WRONG_REVISION"
         }
@@ -214,9 +214,9 @@
       ],
       "unit": "MATH_ADV_INQ",
       "tier": 3,
-      "expectedTimeSec": 35,
+      "expectedTimeSec": 25,
       "stem": "完成數學建模求解後，下列哪一項是「檢驗與修正」階段的必要步驟？",
-      "hint": "把數學解代回現實情境核對合理性、與實測數據比對誤差，並視需要放寬或修正原本假設。",
+      "hint": "建模是循環優化的過程：必須把數學解帶回現實檢查合理性與誤差，並在必要時修訂原本假設。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -253,26 +253,26 @@
       ],
       "unit": "MATH_ADV_INQ",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "Vivi 神秘一笑問你：「有位同學測試咗 $n = 1, 2, 3$，發現 $n^2 + n + 11$ 分別得出 $13, 17, 23$ 全部係質數，就拍心口猜想『對所有正整數 $n$，$n^2 + n + 11$ 必定係質數』！」點樣用一個最簡潔嘅**反例**即刻推翻佢？",
-      "hint": "試下令 $n = 11$（甚至 $n = 10$）：當 $n = 10$，$10^2 + 10 + 11 = 121 = 11^2$，唔係質數！一個反例已經足夠推翻全稱猜想！",
+      "expectedTimeSec": 25,
+      "stem": "Vivi 神秘一笑問你：「有位同學測試咗 $n = 1, 2, 3$，發現 $2n + 1$ 分別得出 $3, 5, 7$ 全部係質數，就拍心口猜想『對所有正整數 $n$，$2n + 1$ 必定係質數』！」點樣用一個最簡潔嘅**反例**即刻推翻佢？",
+      "hint": "舉幾多個例子都**唔足以證明**全稱命題，但只要搵到**一個反例**（如 $n = 4$ 得 $9$ 非質數），就已經可以徹底推翻佢！",
       "funny": true,
       "senpaiId": "senpai_mind_vivi",
       "options": [
         {
           "id": "A",
-          "text": "舉反例 $n = 10$（得 $121 = 11 \\times 11$ 非質數），一個反例即足以推翻全稱命題",
+          "text": "舉反例 $n = 4$（得 $9 = 3 \\times 3$ 非質數），一個反例即足以推翻全稱猜想",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "既然首 $3$ 個數都成立，根據歸納該猜想必然永久成立",
+          "text": "既然首 $3$ 個數都成立，這個猜想就必然永久成立",
           "isCorrect": false,
           "trapTag": "HASTY_GENERALIZATION_TRAP"
         },
         {
           "id": "C",
-          "text": "代 $n = 4$ 得 $31$ 是質數，所以證明了猜想正確",
+          "text": "再代 $n = 5$ 得 $11$ 也是質數，所以已經證明猜想正確",
           "isCorrect": false,
           "trapTag": "EXAMPLES_CANNOT_PROVE_UNIVERSAL"
         },
@@ -292,9 +292,9 @@
       ],
       "unit": "MATH_ADV_INQ",
       "tier": 3,
-      "expectedTimeSec": 40,
+      "expectedTimeSec": 25,
       "stem": "觀察以下規律：$1 = 1^2$；$1 + 3 = 2^2$；$1 + 3 + 5 = 3^2$；$1 + 3 + 5 + 7 = 4^2$。根據此規律提出猜想，首 $n$ 個正奇數之和 $1 + 3 + 5 + \\dots + (2n - 1)$ 等於？",
-      "hint": "首 $1, 2, 3, 4$ 個正奇數之和分別為 $1^2, 2^2, 3^2, 4^2$，推廣至首 $n$ 個正奇數之和為 $n^2$。",
+      "hint": "首 $1, 2, 3, 4$ 個正奇數之和正好對應 $1^2, 2^2, 3^2, 4^2$，因此自然歸納出首 $n$ 個正奇數之和為 $n^2$ 的猜想。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -331,33 +331,33 @@
       ],
       "unit": "MATH_ADV_INQ",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "Kiki 叫你試下用代數論證一個猜想：「任意兩個連續奇數嘅平方差，必定係 $8$ 嘅倍數！」設兩個連續奇數為 $2k - 1$ 同 $2k + 1$（$k$ 為整數），計算 $(2k + 1)^2 - (2k - 1)^2$ 證明佢！",
-      "hint": "用平方差展開：$(4k^2 + 4k + 1) - (4k^2 - 4k + 1) = 8k$，對任意整數 $k$ 必為 $8$ 的倍數！",
+      "expectedTimeSec": 25,
+      "stem": "Kiki 見到同學測試咗 $1 + 3 = 4$、$3 + 5 = 8$、$5 + 7 = 12$ 三個例子，就大叫「我證明咗任意兩個連續奇數之和都係 $4$ 嘅倍數！」點解 Kiki 話佢未算完成**嚴謹證明**，而且應該點做先算真證明？",
+      "hint": "記住數學論證金律：試幾多個特例都只係「歸納猜想」，要用代數符號（如 $2k - 1$ 與 $2k + 1$）涵蓋**全部**整數，先算嚴謹證明！",
       "funny": false,
       "senpaiId": "senpai_speed_kiki",
       "options": [
         {
           "id": "A",
-          "text": "展開化簡得 $8k + 2$，所以不是 $8$ 的倍數",
+          "text": "只要多試 $5$ 組數字都成立，就已經構成嚴謹數學證明",
           "isCorrect": false,
-          "trapTag": "BRACKET_SIGN_ERROR"
+          "trapTag": "MORE_EXAMPLES_NOT_PROOF"
         },
         {
           "id": "B",
-          "text": "展開化簡得 $4k$，所以只是 $4$ 的倍數",
+          "text": "因為這個猜想根本不成立，只要找一個大奇數就會出錯",
           "isCorrect": false,
-          "trapTag": "DROPPED_CROSS_TERM_DOUBLE"
+          "trapTag": "FALSELY_REJECTED_TRUE_CLAIM"
         },
         {
           "id": "C",
-          "text": "試 $3^2 - 1^2 = 8$ 一個例子就已構成嚴謹數學證明",
+          "text": "因為沒有畫出統計圖像，所以不能算是證明",
           "isCorrect": false,
-          "trapTag": "SINGLE_EXAMPLE_NOT_PROOF"
+          "trapTag": "CONFUSED_GRAPH_WITH_PROOF"
         },
         {
           "id": "D",
-          "text": "展開化簡得 $8k$，因 $k$ 為整數故必為 $8$ 的倍數",
+          "text": "有限個例子只能提出猜想而不能涵蓋所有情況；應設任意兩連續奇數為 $2k - 1$ 與 $2k + 1$（$k$ 為整數），得和為 $4k$ 以證明對所有整數皆成立",
           "isCorrect": true
         }
       ]

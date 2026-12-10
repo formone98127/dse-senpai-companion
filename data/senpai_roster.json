@@ -1792,7 +1792,429 @@
     "ANNOYED_SPAM": "/assets/sprites/mina_teasing.webp",
     "ENCOURAGING_VID": "/assets/sprites/mina_worried.webp",
     "RELIEVED_SMILE": "/assets/sprites/mina_happy.webp"
-   }
+   },
+   "unlockables": [
+    {
+     "requiredAffection": 50,
+     "gallery": {
+      "id": "gal_mina_L1_01",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/mina_L1_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 300,
+     "gallery": {
+      "id": "gal_mina_L1_02",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/mina_L1_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 10,
+     "gallery": {
+      "id": "gal_mina_L1_03",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/mina_L1_03.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 15,
+     "gallery": {
+      "id": "gal_mina_L1_04",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/mina_L1_04.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 20,
+     "gallery": {
+      "id": "gal_mina_L1_05",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/mina_L1_05.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 25,
+     "gallery": {
+      "id": "gal_mina_L1_06",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/mina_L1_06.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 35,
+     "gallery": {
+      "id": "gal_mina_L1_07",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/mina_L1_07.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 45,
+     "gallery": {
+      "id": "gal_mina_L1_08",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/mina_L1_08.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 55,
+     "gallery": {
+      "id": "gal_mina_L1_09",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/mina_L1_09.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 65,
+     "gallery": {
+      "id": "gal_mina_L1_10",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/mina_L1_10.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 75,
+     "gallery": {
+      "id": "gal_mina_L1_11",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/mina_L1_11.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 85,
+     "gallery": {
+      "id": "gal_mina_L1_12",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/mina_L1_12.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 95,
+     "gallery": {
+      "id": "gal_mina_L1_13",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/mina_L1_13.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 105,
+     "gallery": {
+      "id": "gal_mina_L1_14",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/mina_L1_14.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 115,
+     "gallery": {
+      "id": "gal_mina_L1_15",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/mina_L1_15.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 125,
+     "gallery": {
+      "id": "gal_mina_L1_16",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/mina_L1_16.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 135,
+     "gallery": {
+      "id": "gal_mina_L1_17",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/mina_L1_17.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 150,
+     "gallery": {
+      "id": "gal_mina_L1_18",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/mina_L1_18.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 165,
+     "gallery": {
+      "id": "gal_mina_L1_19",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/mina_L1_19.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 180,
+     "gallery": {
+      "id": "gal_mina_L1_20",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/mina_L1_20.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 195,
+     "gallery": {
+      "id": "gal_mina_L2_01",
+      "title": "暖笑瞬間",
+      "image": "/assets/gallery2/mina_L2_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 210,
+     "gallery": {
+      "id": "gal_mina_L2_02",
+      "title": "便利店補給",
+      "image": "/assets/gallery2/mina_L2_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 225,
+     "gallery": {
+      "id": "gal_mina_L2_03",
+      "title": "窩居衝刺",
+      "image": "/assets/gallery2/mina_L2_03.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 240,
+     "gallery": {
+      "id": "gal_mina_L2_04",
+      "title": "鼓勵手勢",
+      "image": "/assets/gallery2/mina_L2_04.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 255,
+     "gallery": {
+      "id": "gal_mina_L2_05",
+      "title": "暖笑瞬間",
+      "image": "/assets/gallery2/mina_L2_05.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 270,
+     "gallery": {
+      "id": "gal_mina_L2_06",
+      "title": "便利店補給",
+      "image": "/assets/gallery2/mina_L2_06.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 285,
+     "gallery": {
+      "id": "gal_mina_L2_07",
+      "title": "窩居衝刺",
+      "image": "/assets/gallery2/mina_L2_07.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 300,
+     "gallery": {
+      "id": "gal_mina_L2_08",
+      "title": "鼓勵手勢",
+      "image": "/assets/gallery2/mina_L2_08.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 320,
+     "gallery": {
+      "id": "gal_mina_L2_09",
+      "title": "暖笑瞬間",
+      "image": "/assets/gallery2/mina_L2_09.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 340,
+     "gallery": {
+      "id": "gal_mina_L2_10",
+      "title": "便利店補給",
+      "image": "/assets/gallery2/mina_L2_10.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 360,
+     "gallery": {
+      "id": "gal_mina_L2_11",
+      "title": "窩居衝刺",
+      "image": "/assets/gallery2/mina_L2_11.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 380,
+     "gallery": {
+      "id": "gal_mina_L2_12",
+      "title": "鼓勵手勢",
+      "image": "/assets/gallery2/mina_L2_12.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 400,
+     "gallery": {
+      "id": "gal_mina_L3_01",
+      "title": "公園耳機",
+      "image": "/assets/gallery2/mina_L3_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 420,
+     "gallery": {
+      "id": "gal_mina_L3_02",
+      "title": "伸展小劇場",
+      "image": "/assets/gallery2/mina_L3_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 440,
+     "gallery": {
+      "id": "gal_mina_L3_03",
+      "title": " revisions 玩心",
+      "image": "/assets/gallery2/mina_L3_03.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 460,
+     "gallery": {
+      "id": "gal_mina_L3_04",
+      "title": "公園耳機",
+      "image": "/assets/gallery2/mina_L3_04.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 480,
+     "gallery": {
+      "id": "gal_mina_L4_01",
+      "title": "扣殺瞬間",
+      "image": "/assets/gallery2/mina_L4_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 500,
+     "gallery": {
+      "id": "gal_mina_L4_02",
+      "title": "跑道追逐",
+      "image": "/assets/gallery2/mina_L4_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 525,
+     "gallery": {
+      "id": "gal_mina_L4_03",
+      "title": "親身指導",
+      "image": "/assets/gallery2/mina_L4_03.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 550,
+     "gallery": {
+      "id": "gal_mina_L4_04",
+      "title": "黃昏衝線",
+      "image": "/assets/gallery2/mina_L4_04.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 575,
+     "gallery": {
+      "id": "gal_mina_L5_01",
+      "title": "窗台晨光",
+      "image": "/assets/gallery2/mina_L5_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 600,
+     "gallery": {
+      "id": "gal_mina_L5_02",
+      "title": "夕陽水花",
+      "image": "/assets/gallery2/mina_L5_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    }
+   ]
   },
   {
    "id": "senpai_visual_sora",
@@ -1810,7 +2232,429 @@
     "ANNOYED_SPAM": "/assets/sprites/sora_teasing.webp",
     "ENCOURAGING_VID": "/assets/sprites/sora_worried.webp",
     "RELIEVED_SMILE": "/assets/sprites/sora_happy.webp"
-   }
+   },
+   "unlockables": [
+    {
+     "requiredAffection": 50,
+     "gallery": {
+      "id": "gal_sora_L1_01",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/sora_L1_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 300,
+     "gallery": {
+      "id": "gal_sora_L1_02",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/sora_L1_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 10,
+     "gallery": {
+      "id": "gal_sora_L1_03",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/sora_L1_03.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 15,
+     "gallery": {
+      "id": "gal_sora_L1_04",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/sora_L1_04.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 20,
+     "gallery": {
+      "id": "gal_sora_L1_05",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/sora_L1_05.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 25,
+     "gallery": {
+      "id": "gal_sora_L1_06",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/sora_L1_06.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 35,
+     "gallery": {
+      "id": "gal_sora_L1_07",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/sora_L1_07.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 45,
+     "gallery": {
+      "id": "gal_sora_L1_08",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/sora_L1_08.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 55,
+     "gallery": {
+      "id": "gal_sora_L1_09",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/sora_L1_09.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 65,
+     "gallery": {
+      "id": "gal_sora_L1_10",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/sora_L1_10.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 75,
+     "gallery": {
+      "id": "gal_sora_L1_11",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/sora_L1_11.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 85,
+     "gallery": {
+      "id": "gal_sora_L1_12",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/sora_L1_12.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 95,
+     "gallery": {
+      "id": "gal_sora_L1_13",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/sora_L1_13.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 105,
+     "gallery": {
+      "id": "gal_sora_L1_14",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/sora_L1_14.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 115,
+     "gallery": {
+      "id": "gal_sora_L1_15",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/sora_L1_15.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 125,
+     "gallery": {
+      "id": "gal_sora_L1_16",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/sora_L1_16.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 135,
+     "gallery": {
+      "id": "gal_sora_L1_17",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/sora_L1_17.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 150,
+     "gallery": {
+      "id": "gal_sora_L1_18",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/sora_L1_18.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 165,
+     "gallery": {
+      "id": "gal_sora_L1_19",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/sora_L1_19.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 180,
+     "gallery": {
+      "id": "gal_sora_L1_20",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/sora_L1_20.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 195,
+     "gallery": {
+      "id": "gal_sora_L2_01",
+      "title": "暖笑瞬間",
+      "image": "/assets/gallery2/sora_L2_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 210,
+     "gallery": {
+      "id": "gal_sora_L2_02",
+      "title": "便利店補給",
+      "image": "/assets/gallery2/sora_L2_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 225,
+     "gallery": {
+      "id": "gal_sora_L2_03",
+      "title": "窩居衝刺",
+      "image": "/assets/gallery2/sora_L2_03.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 240,
+     "gallery": {
+      "id": "gal_sora_L2_04",
+      "title": "鼓勵手勢",
+      "image": "/assets/gallery2/sora_L2_04.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 255,
+     "gallery": {
+      "id": "gal_sora_L2_05",
+      "title": "暖笑瞬間",
+      "image": "/assets/gallery2/sora_L2_05.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 270,
+     "gallery": {
+      "id": "gal_sora_L2_06",
+      "title": "便利店補給",
+      "image": "/assets/gallery2/sora_L2_06.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 285,
+     "gallery": {
+      "id": "gal_sora_L2_07",
+      "title": "窩居衝刺",
+      "image": "/assets/gallery2/sora_L2_07.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 300,
+     "gallery": {
+      "id": "gal_sora_L2_08",
+      "title": "鼓勵手勢",
+      "image": "/assets/gallery2/sora_L2_08.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 320,
+     "gallery": {
+      "id": "gal_sora_L2_09",
+      "title": "暖笑瞬間",
+      "image": "/assets/gallery2/sora_L2_09.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 340,
+     "gallery": {
+      "id": "gal_sora_L2_10",
+      "title": "便利店補給",
+      "image": "/assets/gallery2/sora_L2_10.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 360,
+     "gallery": {
+      "id": "gal_sora_L2_11",
+      "title": "窩居衝刺",
+      "image": "/assets/gallery2/sora_L2_11.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 380,
+     "gallery": {
+      "id": "gal_sora_L2_12",
+      "title": "鼓勵手勢",
+      "image": "/assets/gallery2/sora_L2_12.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 400,
+     "gallery": {
+      "id": "gal_sora_L3_01",
+      "title": "公園耳機",
+      "image": "/assets/gallery2/sora_L3_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 420,
+     "gallery": {
+      "id": "gal_sora_L3_02",
+      "title": "伸展小劇場",
+      "image": "/assets/gallery2/sora_L3_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 440,
+     "gallery": {
+      "id": "gal_sora_L3_03",
+      "title": " revisions 玩心",
+      "image": "/assets/gallery2/sora_L3_03.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 460,
+     "gallery": {
+      "id": "gal_sora_L3_04",
+      "title": "公園耳機",
+      "image": "/assets/gallery2/sora_L3_04.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 480,
+     "gallery": {
+      "id": "gal_sora_L4_01",
+      "title": "扣殺瞬間",
+      "image": "/assets/gallery2/sora_L4_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 500,
+     "gallery": {
+      "id": "gal_sora_L4_02",
+      "title": "跑道追逐",
+      "image": "/assets/gallery2/sora_L4_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 525,
+     "gallery": {
+      "id": "gal_sora_L4_03",
+      "title": "親身指導",
+      "image": "/assets/gallery2/sora_L4_03.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 550,
+     "gallery": {
+      "id": "gal_sora_L4_04",
+      "title": "黃昏衝線",
+      "image": "/assets/gallery2/sora_L4_04.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 575,
+     "gallery": {
+      "id": "gal_sora_L5_01",
+      "title": "窗台晨光",
+      "image": "/assets/gallery2/sora_L5_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 600,
+     "gallery": {
+      "id": "gal_sora_L5_02",
+      "title": "夕陽水花",
+      "image": "/assets/gallery2/sora_L5_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    }
+   ]
   },
   {
    "id": "senpai_system_rachel",
@@ -1828,7 +2672,429 @@
     "ANNOYED_SPAM": "/assets/sprites/rachel_teasing.webp",
     "ENCOURAGING_VID": "/assets/sprites/rachel_worried.webp",
     "RELIEVED_SMILE": "/assets/sprites/rachel_happy.webp"
-   }
+   },
+   "unlockables": [
+    {
+     "requiredAffection": 50,
+     "gallery": {
+      "id": "gal_rachel_L1_01",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/rachel_L1_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 300,
+     "gallery": {
+      "id": "gal_rachel_L1_02",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/rachel_L1_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 10,
+     "gallery": {
+      "id": "gal_rachel_L1_03",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/rachel_L1_03.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 15,
+     "gallery": {
+      "id": "gal_rachel_L1_04",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/rachel_L1_04.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 20,
+     "gallery": {
+      "id": "gal_rachel_L1_05",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/rachel_L1_05.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 25,
+     "gallery": {
+      "id": "gal_rachel_L1_06",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/rachel_L1_06.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 35,
+     "gallery": {
+      "id": "gal_rachel_L1_07",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/rachel_L1_07.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 45,
+     "gallery": {
+      "id": "gal_rachel_L1_08",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/rachel_L1_08.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 55,
+     "gallery": {
+      "id": "gal_rachel_L1_09",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/rachel_L1_09.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 65,
+     "gallery": {
+      "id": "gal_rachel_L1_10",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/rachel_L1_10.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 75,
+     "gallery": {
+      "id": "gal_rachel_L1_11",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/rachel_L1_11.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 85,
+     "gallery": {
+      "id": "gal_rachel_L1_12",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/rachel_L1_12.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 95,
+     "gallery": {
+      "id": "gal_rachel_L1_13",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/rachel_L1_13.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 105,
+     "gallery": {
+      "id": "gal_rachel_L1_14",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/rachel_L1_14.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 115,
+     "gallery": {
+      "id": "gal_rachel_L1_15",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/rachel_L1_15.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 125,
+     "gallery": {
+      "id": "gal_rachel_L1_16",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/rachel_L1_16.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 135,
+     "gallery": {
+      "id": "gal_rachel_L1_17",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/rachel_L1_17.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 150,
+     "gallery": {
+      "id": "gal_rachel_L1_18",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/rachel_L1_18.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 165,
+     "gallery": {
+      "id": "gal_rachel_L1_19",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/rachel_L1_19.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 180,
+     "gallery": {
+      "id": "gal_rachel_L1_20",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/rachel_L1_20.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 195,
+     "gallery": {
+      "id": "gal_rachel_L2_01",
+      "title": "暖笑瞬間",
+      "image": "/assets/gallery2/rachel_L2_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 210,
+     "gallery": {
+      "id": "gal_rachel_L2_02",
+      "title": "便利店補給",
+      "image": "/assets/gallery2/rachel_L2_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 225,
+     "gallery": {
+      "id": "gal_rachel_L2_03",
+      "title": "窩居衝刺",
+      "image": "/assets/gallery2/rachel_L2_03.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 240,
+     "gallery": {
+      "id": "gal_rachel_L2_04",
+      "title": "鼓勵手勢",
+      "image": "/assets/gallery2/rachel_L2_04.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 255,
+     "gallery": {
+      "id": "gal_rachel_L2_05",
+      "title": "暖笑瞬間",
+      "image": "/assets/gallery2/rachel_L2_05.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 270,
+     "gallery": {
+      "id": "gal_rachel_L2_06",
+      "title": "便利店補給",
+      "image": "/assets/gallery2/rachel_L2_06.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 285,
+     "gallery": {
+      "id": "gal_rachel_L2_07",
+      "title": "窩居衝刺",
+      "image": "/assets/gallery2/rachel_L2_07.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 300,
+     "gallery": {
+      "id": "gal_rachel_L2_08",
+      "title": "鼓勵手勢",
+      "image": "/assets/gallery2/rachel_L2_08.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 320,
+     "gallery": {
+      "id": "gal_rachel_L2_09",
+      "title": "暖笑瞬間",
+      "image": "/assets/gallery2/rachel_L2_09.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 340,
+     "gallery": {
+      "id": "gal_rachel_L2_10",
+      "title": "便利店補給",
+      "image": "/assets/gallery2/rachel_L2_10.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 360,
+     "gallery": {
+      "id": "gal_rachel_L2_11",
+      "title": "窩居衝刺",
+      "image": "/assets/gallery2/rachel_L2_11.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 380,
+     "gallery": {
+      "id": "gal_rachel_L2_12",
+      "title": "鼓勵手勢",
+      "image": "/assets/gallery2/rachel_L2_12.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 400,
+     "gallery": {
+      "id": "gal_rachel_L3_01",
+      "title": "公園耳機",
+      "image": "/assets/gallery2/rachel_L3_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 420,
+     "gallery": {
+      "id": "gal_rachel_L3_02",
+      "title": "伸展小劇場",
+      "image": "/assets/gallery2/rachel_L3_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 440,
+     "gallery": {
+      "id": "gal_rachel_L3_03",
+      "title": " revisions 玩心",
+      "image": "/assets/gallery2/rachel_L3_03.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 460,
+     "gallery": {
+      "id": "gal_rachel_L3_04",
+      "title": "公園耳機",
+      "image": "/assets/gallery2/rachel_L3_04.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 480,
+     "gallery": {
+      "id": "gal_rachel_L4_01",
+      "title": "扣殺瞬間",
+      "image": "/assets/gallery2/rachel_L4_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 500,
+     "gallery": {
+      "id": "gal_rachel_L4_02",
+      "title": "跑道追逐",
+      "image": "/assets/gallery2/rachel_L4_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 525,
+     "gallery": {
+      "id": "gal_rachel_L4_03",
+      "title": "親身指導",
+      "image": "/assets/gallery2/rachel_L4_03.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 550,
+     "gallery": {
+      "id": "gal_rachel_L4_04",
+      "title": "黃昏衝線",
+      "image": "/assets/gallery2/rachel_L4_04.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 575,
+     "gallery": {
+      "id": "gal_rachel_L5_01",
+      "title": "窗台晨光",
+      "image": "/assets/gallery2/rachel_L5_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 600,
+     "gallery": {
+      "id": "gal_rachel_L5_02",
+      "title": "夕陽水花",
+      "image": "/assets/gallery2/rachel_L5_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    }
+   ]
   },
   {
    "id": "senpai_hype_tasha",
@@ -1846,7 +3112,429 @@
     "ANNOYED_SPAM": "/assets/sprites/tasha_teasing.webp",
     "ENCOURAGING_VID": "/assets/sprites/tasha_worried.webp",
     "RELIEVED_SMILE": "/assets/sprites/tasha_happy.webp"
-   }
+   },
+   "unlockables": [
+    {
+     "requiredAffection": 50,
+     "gallery": {
+      "id": "gal_tasha_L1_01",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/tasha_L1_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 300,
+     "gallery": {
+      "id": "gal_tasha_L1_02",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/tasha_L1_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 10,
+     "gallery": {
+      "id": "gal_tasha_L1_03",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/tasha_L1_03.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 15,
+     "gallery": {
+      "id": "gal_tasha_L1_04",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/tasha_L1_04.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 20,
+     "gallery": {
+      "id": "gal_tasha_L1_05",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/tasha_L1_05.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 25,
+     "gallery": {
+      "id": "gal_tasha_L1_06",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/tasha_L1_06.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 35,
+     "gallery": {
+      "id": "gal_tasha_L1_07",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/tasha_L1_07.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 45,
+     "gallery": {
+      "id": "gal_tasha_L1_08",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/tasha_L1_08.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 55,
+     "gallery": {
+      "id": "gal_tasha_L1_09",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/tasha_L1_09.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 65,
+     "gallery": {
+      "id": "gal_tasha_L1_10",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/tasha_L1_10.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 75,
+     "gallery": {
+      "id": "gal_tasha_L1_11",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/tasha_L1_11.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 85,
+     "gallery": {
+      "id": "gal_tasha_L1_12",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/tasha_L1_12.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 95,
+     "gallery": {
+      "id": "gal_tasha_L1_13",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/tasha_L1_13.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 105,
+     "gallery": {
+      "id": "gal_tasha_L1_14",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/tasha_L1_14.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 115,
+     "gallery": {
+      "id": "gal_tasha_L1_15",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/tasha_L1_15.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 125,
+     "gallery": {
+      "id": "gal_tasha_L1_16",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/tasha_L1_16.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 135,
+     "gallery": {
+      "id": "gal_tasha_L1_17",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/tasha_L1_17.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 150,
+     "gallery": {
+      "id": "gal_tasha_L1_18",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/tasha_L1_18.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 165,
+     "gallery": {
+      "id": "gal_tasha_L1_19",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/tasha_L1_19.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 180,
+     "gallery": {
+      "id": "gal_tasha_L1_20",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/tasha_L1_20.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 195,
+     "gallery": {
+      "id": "gal_tasha_L2_01",
+      "title": "暖笑瞬間",
+      "image": "/assets/gallery2/tasha_L2_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 210,
+     "gallery": {
+      "id": "gal_tasha_L2_02",
+      "title": "便利店補給",
+      "image": "/assets/gallery2/tasha_L2_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 225,
+     "gallery": {
+      "id": "gal_tasha_L2_03",
+      "title": "窩居衝刺",
+      "image": "/assets/gallery2/tasha_L2_03.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 240,
+     "gallery": {
+      "id": "gal_tasha_L2_04",
+      "title": "鼓勵手勢",
+      "image": "/assets/gallery2/tasha_L2_04.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 255,
+     "gallery": {
+      "id": "gal_tasha_L2_05",
+      "title": "暖笑瞬間",
+      "image": "/assets/gallery2/tasha_L2_05.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 270,
+     "gallery": {
+      "id": "gal_tasha_L2_06",
+      "title": "便利店補給",
+      "image": "/assets/gallery2/tasha_L2_06.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 285,
+     "gallery": {
+      "id": "gal_tasha_L2_07",
+      "title": "窩居衝刺",
+      "image": "/assets/gallery2/tasha_L2_07.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 300,
+     "gallery": {
+      "id": "gal_tasha_L2_08",
+      "title": "鼓勵手勢",
+      "image": "/assets/gallery2/tasha_L2_08.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 320,
+     "gallery": {
+      "id": "gal_tasha_L2_09",
+      "title": "暖笑瞬間",
+      "image": "/assets/gallery2/tasha_L2_09.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 340,
+     "gallery": {
+      "id": "gal_tasha_L2_10",
+      "title": "便利店補給",
+      "image": "/assets/gallery2/tasha_L2_10.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 360,
+     "gallery": {
+      "id": "gal_tasha_L2_11",
+      "title": "窩居衝刺",
+      "image": "/assets/gallery2/tasha_L2_11.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 380,
+     "gallery": {
+      "id": "gal_tasha_L2_12",
+      "title": "鼓勵手勢",
+      "image": "/assets/gallery2/tasha_L2_12.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 400,
+     "gallery": {
+      "id": "gal_tasha_L3_01",
+      "title": "公園耳機",
+      "image": "/assets/gallery2/tasha_L3_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 420,
+     "gallery": {
+      "id": "gal_tasha_L3_02",
+      "title": "伸展小劇場",
+      "image": "/assets/gallery2/tasha_L3_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 440,
+     "gallery": {
+      "id": "gal_tasha_L3_03",
+      "title": " revisions 玩心",
+      "image": "/assets/gallery2/tasha_L3_03.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 460,
+     "gallery": {
+      "id": "gal_tasha_L3_04",
+      "title": "公園耳機",
+      "image": "/assets/gallery2/tasha_L3_04.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 480,
+     "gallery": {
+      "id": "gal_tasha_L4_01",
+      "title": "扣殺瞬間",
+      "image": "/assets/gallery2/tasha_L4_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 500,
+     "gallery": {
+      "id": "gal_tasha_L4_02",
+      "title": "跑道追逐",
+      "image": "/assets/gallery2/tasha_L4_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 525,
+     "gallery": {
+      "id": "gal_tasha_L4_03",
+      "title": "親身指導",
+      "image": "/assets/gallery2/tasha_L4_03.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 550,
+     "gallery": {
+      "id": "gal_tasha_L4_04",
+      "title": "黃昏衝線",
+      "image": "/assets/gallery2/tasha_L4_04.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 575,
+     "gallery": {
+      "id": "gal_tasha_L5_01",
+      "title": "窗台晨光",
+      "image": "/assets/gallery2/tasha_L5_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 600,
+     "gallery": {
+      "id": "gal_tasha_L5_02",
+      "title": "夕陽水花",
+      "image": "/assets/gallery2/tasha_L5_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    }
+   ]
   },
   {
    "id": "senpai_mind_vivi",
@@ -1864,7 +3552,429 @@
     "ANNOYED_SPAM": "/assets/sprites/vivi_teasing.webp",
     "ENCOURAGING_VID": "/assets/sprites/vivi_worried.webp",
     "RELIEVED_SMILE": "/assets/sprites/vivi_happy.webp"
-   }
+   },
+   "unlockables": [
+    {
+     "requiredAffection": 50,
+     "gallery": {
+      "id": "gal_vivi_L1_01",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/vivi_L1_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 300,
+     "gallery": {
+      "id": "gal_vivi_L1_02",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/vivi_L1_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 10,
+     "gallery": {
+      "id": "gal_vivi_L1_03",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/vivi_L1_03.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 15,
+     "gallery": {
+      "id": "gal_vivi_L1_04",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/vivi_L1_04.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 20,
+     "gallery": {
+      "id": "gal_vivi_L1_05",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/vivi_L1_05.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 25,
+     "gallery": {
+      "id": "gal_vivi_L1_06",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/vivi_L1_06.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 35,
+     "gallery": {
+      "id": "gal_vivi_L1_07",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/vivi_L1_07.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 45,
+     "gallery": {
+      "id": "gal_vivi_L1_08",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/vivi_L1_08.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 55,
+     "gallery": {
+      "id": "gal_vivi_L1_09",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/vivi_L1_09.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 65,
+     "gallery": {
+      "id": "gal_vivi_L1_10",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/vivi_L1_10.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 75,
+     "gallery": {
+      "id": "gal_vivi_L1_11",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/vivi_L1_11.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 85,
+     "gallery": {
+      "id": "gal_vivi_L1_12",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/vivi_L1_12.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 95,
+     "gallery": {
+      "id": "gal_vivi_L1_13",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/vivi_L1_13.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 105,
+     "gallery": {
+      "id": "gal_vivi_L1_14",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/vivi_L1_14.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 115,
+     "gallery": {
+      "id": "gal_vivi_L1_15",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/vivi_L1_15.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 125,
+     "gallery": {
+      "id": "gal_vivi_L1_16",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/vivi_L1_16.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 135,
+     "gallery": {
+      "id": "gal_vivi_L1_17",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/vivi_L1_17.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 150,
+     "gallery": {
+      "id": "gal_vivi_L1_18",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/vivi_L1_18.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 165,
+     "gallery": {
+      "id": "gal_vivi_L1_19",
+      "title": "筆記整理夜",
+      "image": "/assets/gallery2/vivi_L1_19.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 180,
+     "gallery": {
+      "id": "gal_vivi_L1_20",
+      "title": "茶點小休",
+      "image": "/assets/gallery2/vivi_L1_20.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 195,
+     "gallery": {
+      "id": "gal_vivi_L2_01",
+      "title": "暖笑瞬間",
+      "image": "/assets/gallery2/vivi_L2_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 210,
+     "gallery": {
+      "id": "gal_vivi_L2_02",
+      "title": "便利店補給",
+      "image": "/assets/gallery2/vivi_L2_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 225,
+     "gallery": {
+      "id": "gal_vivi_L2_03",
+      "title": "窩居衝刺",
+      "image": "/assets/gallery2/vivi_L2_03.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 240,
+     "gallery": {
+      "id": "gal_vivi_L2_04",
+      "title": "鼓勵手勢",
+      "image": "/assets/gallery2/vivi_L2_04.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 255,
+     "gallery": {
+      "id": "gal_vivi_L2_05",
+      "title": "暖笑瞬間",
+      "image": "/assets/gallery2/vivi_L2_05.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 270,
+     "gallery": {
+      "id": "gal_vivi_L2_06",
+      "title": "便利店補給",
+      "image": "/assets/gallery2/vivi_L2_06.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 285,
+     "gallery": {
+      "id": "gal_vivi_L2_07",
+      "title": "窩居衝刺",
+      "image": "/assets/gallery2/vivi_L2_07.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 300,
+     "gallery": {
+      "id": "gal_vivi_L2_08",
+      "title": "鼓勵手勢",
+      "image": "/assets/gallery2/vivi_L2_08.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 320,
+     "gallery": {
+      "id": "gal_vivi_L2_09",
+      "title": "暖笑瞬間",
+      "image": "/assets/gallery2/vivi_L2_09.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 340,
+     "gallery": {
+      "id": "gal_vivi_L2_10",
+      "title": "便利店補給",
+      "image": "/assets/gallery2/vivi_L2_10.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 360,
+     "gallery": {
+      "id": "gal_vivi_L2_11",
+      "title": "窩居衝刺",
+      "image": "/assets/gallery2/vivi_L2_11.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 380,
+     "gallery": {
+      "id": "gal_vivi_L2_12",
+      "title": "鼓勵手勢",
+      "image": "/assets/gallery2/vivi_L2_12.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 400,
+     "gallery": {
+      "id": "gal_vivi_L3_01",
+      "title": "公園耳機",
+      "image": "/assets/gallery2/vivi_L3_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 420,
+     "gallery": {
+      "id": "gal_vivi_L3_02",
+      "title": "伸展小劇場",
+      "image": "/assets/gallery2/vivi_L3_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 440,
+     "gallery": {
+      "id": "gal_vivi_L3_03",
+      "title": " revisions 玩心",
+      "image": "/assets/gallery2/vivi_L3_03.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 460,
+     "gallery": {
+      "id": "gal_vivi_L3_04",
+      "title": "公園耳機",
+      "image": "/assets/gallery2/vivi_L3_04.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 480,
+     "gallery": {
+      "id": "gal_vivi_L4_01",
+      "title": "扣殺瞬間",
+      "image": "/assets/gallery2/vivi_L4_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 500,
+     "gallery": {
+      "id": "gal_vivi_L4_02",
+      "title": "跑道追逐",
+      "image": "/assets/gallery2/vivi_L4_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 525,
+     "gallery": {
+      "id": "gal_vivi_L4_03",
+      "title": "親身指導",
+      "image": "/assets/gallery2/vivi_L4_03.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 550,
+     "gallery": {
+      "id": "gal_vivi_L4_04",
+      "title": "黃昏衝線",
+      "image": "/assets/gallery2/vivi_L4_04.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 575,
+     "gallery": {
+      "id": "gal_vivi_L5_01",
+      "title": "窗台晨光",
+      "image": "/assets/gallery2/vivi_L5_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 600,
+     "gallery": {
+      "id": "gal_vivi_L5_02",
+      "title": "夕陽水花",
+      "image": "/assets/gallery2/vivi_L5_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    }
+   ]
   }
  ]
 }

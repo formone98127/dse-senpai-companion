@@ -21,34 +21,34 @@
       ],
       "unit": "MATH_ALG_VAR",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "Kiki 話佢買手搖珍珠奶茶嘅滿足感 $y$ 隨杯徑 $x$ 嘅平方正變！當 $x = 3$ 時 $y = 18$；咁當 $x = 5$ 時，$y$ 係幾多？",
-      "hint": "設 $y = kx^2$，代入 $(3, 18)$ 得 $18 = 9k \\Rightarrow k = 2$，再代入 $x = 5$ 得 $y = 2(25) = 50$。",
+      "expectedTimeSec": 25,
+      "stem": "Kiki 話佢飲珍珠奶茶嘅滿足感 $y$ 隨杯徑 $x$ 嘅平方正變（即 $y = kx^2$）！如果今日店員幫佢將杯徑升級做原本嘅 $2$ 倍，Kiki 嘅滿足感會變成原本嘅幾多倍？",
+      "hint": "新杯徑為 $2x$，代入得新滿足感 $y' = k(2x)^2 = 4kx^2 = 4y$，平方正變會令倍數再平方！",
       "funny": true,
       "senpaiId": "senpai_speed_kiki",
       "options": [
         {
           "id": "A",
-          "text": "$50$",
+          "text": "$4$ 倍",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$45$",
-          "isCorrect": false,
-          "trapTag": "ARITHMETIC_ERROR"
-        },
-        {
-          "id": "C",
-          "text": "$30$",
+          "text": "$2$ 倍",
           "isCorrect": false,
           "trapTag": "FORGOT_SQUARE_X"
         },
         {
-          "id": "D",
-          "text": "$100$",
+          "id": "C",
+          "text": "$8$ 倍",
           "isCorrect": false,
-          "trapTag": "DOUBLED_K_ERROR"
+          "trapTag": "CUBED_INSTEAD_OF_SQUARED"
+        },
+        {
+          "id": "D",
+          "text": "不變（因為變分常數 $k$ 唔會變）",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_K_WITH_Y"
         }
       ]
     },
@@ -60,32 +60,32 @@
       ],
       "unit": "MATH_ALG_VAR",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "已知 $y$ 隨 $x^3$ 正變。若 $x$ 增加 $10\\%$，求 $y$ 的百分數變化。",
-      "hint": "新 $y = k(1.1x)^3 = 1.331 kx^3$，故增加了 $(1.331 - 1) \\times 100\\% = 33.1\\%$。",
+      "expectedTimeSec": 25,
+      "stem": "已知 $y$ 隨 $x^3$ 正變。若 $x$ 變為原來的 $2$ 倍，則 $y$ 會變為原來的多少倍？",
+      "hint": "設 $y = kx^3$，當 $x$ 變為 $2x$ 時，新 $y' = k(2x)^3 = 8kx^3 = 8y$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "增加 $10\\%$",
+          "text": "$2$ 倍",
           "isCorrect": false,
           "trapTag": "FORGOT_CUBE_FACTOR"
         },
         {
           "id": "B",
-          "text": "增加 $30\\%$",
+          "text": "$6$ 倍",
           "isCorrect": false,
-          "trapTag": "LINEAR_PCT_APPROX_TRAP"
+          "trapTag": "MULTIPLIED_FACTOR_BY_EXPONENT"
         },
         {
           "id": "C",
-          "text": "增加 $33.1\\%$",
+          "text": "$8$ 倍",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "增加 $21\\%$",
+          "text": "$4$ 倍",
           "isCorrect": false,
           "trapTag": "SQUARED_INSTEAD_OF_CUBED"
         }
@@ -99,34 +99,34 @@
       ],
       "unit": "MATH_ALG_VAR",
       "tier": 3,
-      "expectedTimeSec": 35,
-      "stem": "若 $p$ 隨 $q$ 正變，且當 $q = 4$ 時 $p = 14$，則當 $p = 35$ 時 $q$ 的值是？",
-      "hint": "$\\frac{p_1}{q_1} = \\frac{p_2}{q_2} \\Rightarrow \\frac{14}{4} = \\frac{35}{q} \\Rightarrow q = 10$。",
+      "expectedTimeSec": 25,
+      "stem": "若正數 $p$ 隨 $q$ 正變，則當 $p$ 與 $q$ 同時改變時，下列哪一個數值必定保持不變（為常數）？",
+      "hint": "正變定義為 $p = kq$（$k \\ne 0$），移項即得比值 $\\frac{p}{q} = k$ 恆為常數。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$8$",
+          "text": "$p - q$",
           "isCorrect": false,
-          "trapTag": "ARITHMETIC_ERROR"
+          "trapTag": "CONFUSED_RATIO_WITH_DIFF"
         },
         {
           "id": "B",
-          "text": "$10$",
+          "text": "$\\frac{p}{q}$",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "$25$",
+          "text": "$pq$",
           "isCorrect": false,
-          "trapTag": "ADDED_DIFFERENCE_INSTEAD_RATIO"
+          "trapTag": "CONFUSED_DIRECT_WITH_INVERSE"
         },
         {
           "id": "D",
-          "text": "$12.25$",
+          "text": "$p + q$",
           "isCorrect": false,
-          "trapTag": "INVERTED_RATIO"
+          "trapTag": "CONFUSED_RATIO_WITH_SUM"
         }
       ]
     },
@@ -138,34 +138,34 @@
       ],
       "unit": "MATH_ALG_VAR",
       "tier": 3,
-      "expectedTimeSec": 45,
-      "stem": "Chloe 挑眉問你：已知 $y$ 隨 $\\sqrt{x}$ 反變。若 $x$ 減少 $36\\%$，求 $y$ 嘅百分數變化。咪同我答增加 $36\\%$ 呀！",
-      "hint": "新 $x = 0.64x$，故 $\\sqrt{0.64x} = 0.8\\sqrt{x}$。新 $y = \\frac{k}{0.8\\sqrt{x}} = 1.25 y$，增加 $25\\%$！",
+      "expectedTimeSec": 25,
+      "stem": "Chloe 挑眉考你概念：已知 $y$ 隨 $\\sqrt{x}$ 反變（$x > 0$）。如果 $x$ 變成原本嘅 $4$ 倍，咁 $y$ 會點變？咪同我答變原本嘅 $\\frac{1}{4}$ 呀！",
+      "hint": "當 $x$ 變為 $4x$ 時，$\\sqrt{4x} = 2\\sqrt{x}$ 變為 $2$ 倍；因為係反變，$y$ 反而變為原本嘅 $\\frac{1}{2}$！",
       "funny": false,
       "senpaiId": "senpai_strict_chloe",
       "options": [
         {
           "id": "A",
-          "text": "增加 $25\\%$",
+          "text": "變為原本的 $\\frac{1}{2}$",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "增加 $20\\%$",
+          "text": "變為原本的 $\\frac{1}{4}$",
           "isCorrect": false,
-          "trapTag": "USED_1_MINUS_0_8_DIRECTLY"
+          "trapTag": "IGNORED_SQRT_FACTOR"
         },
         {
           "id": "C",
-          "text": "減少 $20\\%$",
+          "text": "變為原本的 $2$ 倍",
           "isCorrect": false,
           "trapTag": "CONFUSED_DIRECT_INVERSE"
         },
         {
           "id": "D",
-          "text": "增加 $36\\%$",
+          "text": "變為原本的 $\\frac{1}{16}$",
           "isCorrect": false,
-          "trapTag": "IGNORED_SQRT_AND_RECIP"
+          "trapTag": "SQUARED_INSTEAD_OF_SQRT"
         }
       ]
     },
@@ -177,34 +177,34 @@
       ],
       "unit": "MATH_ALG_VAR",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "已知 $y$ 隨 $x$ 反變。當 $x = 6$ 時 $y = 10$，則當 $x = 15$ 時 $y$ 為？",
-      "hint": "反變即 $xy = k$（常數）：$6 \\times 10 = 15y \\Rightarrow y = 4$。",
+      "expectedTimeSec": 25,
+      "stem": "同學認為「只要 $x$ 增加時 $y$ 減少，就代表 $y$ 隨 $x$ 反變」。下列哪一條方程可以作為反例，證明這個說法是錯誤的？",
+      "hint": "反變必須滿足 $xy = k$（乘積為非零常數）；$y = 10 - x$ 雖然 $x$ 增大時 $y$ 減小，但 $xy$ 並非定值，所以不是反變！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$25$",
+          "text": "$y = \\frac{6}{x}$",
           "isCorrect": false,
-          "trapTag": "USED_DIRECT_VARIATION"
+          "trapTag": "ACTUALLY_INVERSE_VARIATION"
         },
         {
           "id": "B",
-          "text": "$9$",
+          "text": "$xy = 8$",
           "isCorrect": false,
-          "trapTag": "ARITHMETIC_ERROR"
+          "trapTag": "ACTUALLY_INVERSE_VARIATION"
         },
         {
           "id": "C",
-          "text": "$4$",
+          "text": "$y = 10 - x$",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$1$",
+          "text": "$y = 3x$",
           "isCorrect": false,
-          "trapTag": "SUBTRACTED_INSTEAD_MULT"
+          "trapTag": "INCREASING_NOT_DECREASING"
         }
       ]
     },
@@ -216,34 +216,34 @@
       ],
       "unit": "MATH_ALG_VAR",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "Tasha 話去操場跑定距離 $1200\\text{ m}$，所需時間 $t$ 隨平均速率 $v$ 反變。如果佢今日發力令平均速率變成原本嘅 $1.25$ 倍，所需時間會點變？",
-      "hint": "新時間 $t' = \\frac{k}{1.25v} = 0.8t$，即減少了 $(1 - 0.8) \\times 100\\% = 20\\%$。",
+      "expectedTimeSec": 25,
+      "stem": "Tasha 帶隊去運動場練跑：如果大家都要跑完同一段固定賽道，所需時間 $t$ 同平均速率 $v$ 之間有咩變分關係？如果今日佢發力跑快一倍（速率變 $2$ 倍），時間會點變？",
+      "hint": "距離 $= vt$ 為常數，即 $t = \\frac{\\text{距離}}{v}$ 屬於反變；速率變為 $2$ 倍，所需時間便減半（變為原本的 $\\frac{1}{2}$）。",
       "funny": true,
       "senpaiId": "senpai_hype_tasha",
       "options": [
         {
           "id": "A",
-          "text": "減少 $25\\%$",
+          "text": "正變；時間變成原本的 $2$ 倍",
           "isCorrect": false,
-          "trapTag": "CONFUSE_RECIPROCAL_PCT"
+          "trapTag": "CONFUSED_DIRECT_INVERSE"
         },
         {
           "id": "B",
-          "text": "減少 $20\\%$",
+          "text": "反變；時間變成原本的 $\\frac{1}{2}$",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "減少 $80\\%$",
+          "text": "部分變；時間減少 $2$ 秒",
           "isCorrect": false,
-          "trapTag": "READ_FACTOR_AS_CHANGE"
+          "trapTag": "CONFUSED_RATIO_WITH_DIFF"
         },
         {
           "id": "D",
-          "text": "增加 $25\\%$",
+          "text": "反變；時間變成原本的 $\\frac{1}{4}$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_DIRECT_INVERSE"
+          "trapTag": "SQUARED_INVERSE_ERROR"
         }
       ]
     },
@@ -255,7 +255,7 @@
       ],
       "unit": "MATH_ALG_VAR",
       "tier": 3,
-      "expectedTimeSec": 35,
+      "expectedTimeSec": 25,
       "stem": "Sora 喺鏡頭前舉起四張圖像卡問你：若 $y$ 隨 $x$ 正變（$k > 0$），佢嘅 $y$ 對 $x$ 圖像必具備邊個特徵？",
       "hint": "正變方程係 $y = kx$（沒有常數項 $c$），必為**通過原點 $(0, 0)$** 且斜率為正的直線！",
       "funny": false,
@@ -294,7 +294,7 @@
       ],
       "unit": "MATH_ALG_VAR",
       "tier": 2,
-      "expectedTimeSec": 25,
+      "expectedTimeSec": 20,
       "stem": "【起手式拆解】已知 $y$ 隨 $x$ 反變（$x > 0, k > 0$）。若改畫 $y$ 對 $\\frac{1}{x}$ 的圖像，會得到什麼形狀？",
       "hint": "把 $y = \\frac{k}{x}$ 寫成 $y = k\\left(\\frac{1}{x}\\right)$，以 $\\frac{1}{x}$ 為橫軸就是一條斜率為 $k$、趨近原點的直線！",
       "funny": false,
@@ -372,34 +372,34 @@
       ],
       "unit": "MATH_ALG_VAR",
       "tier": 3,
-      "expectedTimeSec": 45,
-      "stem": "Rachel 寫下聯變公式：已知 $z$ 隨 $x$ 正變且隨 $y^2$ 反變。當 $x$ 增加 $25\\%$ 而 $y$ 減少 $50\\%$ 時，求 $z$ 的百分數變化。",
-      "hint": "設 $z = \\frac{kx}{y^2}$，新 $z' = \\frac{k(1.25x)}{(0.5y)^2} = \\frac{1.25}{0.25}z = 5z$，增加了 $(5 - 1) \\times 100\\% = 400\\%$！",
+      "expectedTimeSec": 25,
+      "stem": "Rachel 寫低聯變結構 $z = \\frac{kx}{y^2}$ 考你直覺：如果 $x$ 變成原本嘅 $2$ 倍，而 $y$ 變成原本嘅一半（$\\frac{1}{2}$），咁 $z$ 會變成原本嘅幾多倍？",
+      "hint": "分子 $x$ 變 $2$ 倍；分母 $y^2$ 變 $\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$ 倍；所以 $z$ 變成 $\\frac{2}{\\frac{1}{4}} = 8$ 倍！",
       "funny": false,
       "senpaiId": "senpai_system_rachel",
       "options": [
         {
           "id": "A",
-          "text": "增加 $400\\%$",
+          "text": "$8$ 倍",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "減少 $25\\%$",
+          "text": "$4$ 倍",
           "isCorrect": false,
-          "trapTag": "SUBTRACTED_PCTS_DIRECTLY"
+          "trapTag": "FORGOT_SQUARE_Y"
         },
         {
           "id": "C",
-          "text": "增加 $500\\%$",
+          "text": "$1$ 倍（不變）",
           "isCorrect": false,
-          "trapTag": "FORGOT_SUBTRACT_ORIGINAL_100PCT"
+          "trapTag": "TREATED_Y_AS_DIRECT"
         },
         {
           "id": "D",
-          "text": "增加 $150\\%$",
+          "text": "$\\frac{1}{2}$ 倍",
           "isCorrect": false,
-          "trapTag": "FORGOT_SQUARE_Y"
+          "trapTag": "INVERTED_SCALING_RATIO"
         }
       ]
     },
@@ -411,34 +411,34 @@
       ],
       "unit": "MATH_ALG_VAR",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "Tasha 幫社際接力隊買水：已知總水費 $w$（港元）隨隊數 $u$ 同人數 $v$ 聯變。當 $u = 3, v = 4$ 時 $w = 24$；咁當 $u = 5, v = 6$ 時，總水費 $w$ 係幾多？",
-      "hint": "設 $w = kuv$，代入得 $24 = k(3)(4) \\Rightarrow k = 2$，故 $w = 2(5)(6) = 60$。",
+      "expectedTimeSec": 25,
+      "stem": "Tasha 幫社際接力隊買運動飲品：總水費 $w$ 隨隊數 $u$ 同每隊人數 $v$ 聯變（$w = kuv$）。如果今年參賽隊數變原本 $2$ 倍、每隊人數變原本 $3$ 倍，總水費會變成原本幾多倍？",
+      "hint": "代入 $2u$ 及 $3v$：新費用 $w' = k(2u)(3v) = 6kuv = 6w$，聯變倍數直接相乘！",
       "funny": true,
       "senpaiId": "senpai_hype_tasha",
       "options": [
         {
           "id": "A",
-          "text": "$40$",
+          "text": "$5$ 倍（$2 + 3$）",
           "isCorrect": false,
-          "trapTag": "ARITHMETIC_ERROR"
+          "trapTag": "ADDED_FACTORS_INSTEAD_MULT"
         },
         {
           "id": "B",
-          "text": "$30$",
+          "text": "$3$ 倍（只計每隊人數）",
           "isCorrect": false,
-          "trapTag": "FORGOT_MULTIPLY_K"
+          "trapTag": "IGNORED_ONE_VARIABLE"
         },
         {
           "id": "C",
-          "text": "$60$",
+          "text": "$6$ 倍（$2 \\times 3$）",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$120$",
+          "text": "$12$ 倍（仲要乘多一次 $2$）",
           "isCorrect": false,
-          "trapTag": "WRONG_K_CALC"
+          "trapTag": "DOUBLED_K_ERROR"
         }
       ]
     },
@@ -489,34 +489,34 @@
       ],
       "unit": "MATH_ALG_VAR",
       "tier": 3,
-      "expectedTimeSec": 50,
-      "stem": "Yumi 同你印溫書筆記本，每本成本 $C$（港元）一部分為常數，另一部分隨頁數 $n$ 正變。印 $20$ 頁要 $35$ 港元，印 $50$ 頁要 $65$ 港元。印 $80$ 頁要幾多港元？",
-      "hint": "設 $C = k_1 + k_2 n$。兩式相減得 $30k_2 = 30 \\Rightarrow k_2 = 1$，代回得 $k_1 = 15$，故 $C(80) = 15 + 80 = 95$。",
+      "expectedTimeSec": 25,
+      "stem": "Yumi 同你去影印舖印溫書筆記本，老闆話每本要收「固定釘裝費」再加「按頁數計嘅影印費」。咁總成本 $C$ 同頁數 $n$ 之間屬於邊一種變分？",
+      "hint": "固定釘裝費係常數 $k_1$，按頁數計費係 $k_2 n$，總成本 $C = k_1 + k_2 n$，正是部分變！",
       "funny": true,
       "senpaiId": "senpai_gentle_yumi",
       "options": [
         {
           "id": "A",
-          "text": "$140$ 港元",
+          "text": "正變（$C = kn$）",
           "isCorrect": false,
-          "trapTag": "USED_DIRECT_RATIO_FROM_20"
+          "trapTag": "IGNORED_FIXED_FEE"
         },
         {
           "id": "B",
-          "text": "$80$ 港元",
+          "text": "反變（$C = \\frac{k}{n}$）",
           "isCorrect": false,
-          "trapTag": "FORGOT_CONSTANT_PART"
+          "trapTag": "CONFUSED_PARTIAL_WITH_INVERSE"
         },
         {
           "id": "C",
-          "text": "$95$ 港元",
+          "text": "部分變（$C = k_1 + k_2 n$，$k_1, k_2$ 為非零常數）",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$104$ 港元",
+          "text": "聯變（$C = k_1 k_2 n$）",
           "isCorrect": false,
-          "trapTag": "USED_DIRECT_RATIO_FROM_50"
+          "trapTag": "CONFUSED_PARTIAL_WITH_JOINT"
         }
       ]
     },
@@ -528,33 +528,33 @@
       ],
       "unit": "MATH_ALG_VAR",
       "tier": 3,
-      "expectedTimeSec": 50,
-      "stem": "已知 $f(x)$ 一部分為常數，另一部分隨 $x^2$ 正變。若 $f(1) = 7$ 及 $f(3) = 31$，求 $f(2)$。",
-      "hint": "設 $f(x) = a + bx^2$。由 $a + b = 7$ 及 $a + 9b = 31$，相減得 $8b = 24 \\Rightarrow b = 3, a = 4$，故 $f(2) = 4 + 3(4) = 16$。",
+      "expectedTimeSec": 30,
+      "stem": "已知 $y$ 一部分為正數常數，另一部分隨 $x$ 正變（即 $y = k_1 + k_2 x$，其中 $k_1, k_2 > 0$）。當正數 $x$ 變為原來的 $2$ 倍時，下列哪一項描述正確？",
+      "hint": "新 $y' = k_1 + 2k_2 x$，由於常數項 $k_1$ 不會變為 $2k_1$，所以 $y'$ 會小於原來的 $2$ 倍（$2k_1 + 2k_2 x$）！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$19$",
+          "text": "$y$ 必定剛好變為原來的 $2$ 倍",
           "isCorrect": false,
-          "trapTag": "USED_LINEAR_MIDPOINT"
+          "trapTag": "TREATED_PARTIAL_AS_DIRECT"
         },
         {
           "id": "B",
-          "text": "$28$",
+          "text": "$y$ 必定變為原來的 $4$ 倍",
           "isCorrect": false,
-          "trapTag": "USED_DIRECT_SQUARE_RATIO"
+          "trapTag": "SQUARED_FACTOR_ERROR"
         },
         {
           "id": "C",
-          "text": "$12$",
+          "text": "$y$ 會比原來的 $2$ 倍更大",
           "isCorrect": false,
-          "trapTag": "FORGOT_CONST_A"
+          "trapTag": "REVERSED_INEQUALITY_INTUITION"
         },
         {
           "id": "D",
-          "text": "$16$",
+          "text": "$y$ 會增加，但小於原來的 $2$ 倍（因為常數部分不變）",
           "isCorrect": true
         }
       ]
@@ -567,8 +567,8 @@
       ],
       "unit": "MATH_ALG_VAR",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "Vivi 提醒你切忌少寫一個常數：若 $y$ 一部分隨 $x$ 正變，另一部分隨 $x^2$ 正變，設方程時必須點寫？",
+      "expectedTimeSec": 25,
+      "stem": "Vivi 輕聲提醒你千祈唔好少寫一個常數：如果 $y$ 一部分隨 $x$ 正變，另一部分隨 $x^2$ 正變，設方程嗰陣必須點寫？",
       "hint": "部分變兩部分各自獨立，必須設兩個不同常數 $k_1, k_2$，千祈唔好用同一個 $k$！",
       "funny": false,
       "senpaiId": "senpai_mind_vivi",

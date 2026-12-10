@@ -24,34 +24,34 @@
       ],
       "unit": "MATH_ALG_POLY",
       "tier": 3,
-      "expectedTimeSec": 50,
-      "stem": "Rachel 提醒你缺項一定要補 $0$！計算 $(2x^3 - 5x + 1) \\div (x - 2)$，所得的商式及餘數分別為？",
-      "hint": "將被除式寫成 $2x^3 + 0x^2 - 5x + 1$，長除法得商式 $2x^2 + 4x + 3$，餘數 $7$（亦可用 $f(2) = 16 - 10 + 1 = 7$ 驗算）。",
+      "expectedTimeSec": 25,
+      "stem": "Rachel 幫你整理多項式除法核對清單：同學計 $(2x^3 - 5x + 1) \\div (x - 2)$，寫出「商式 $2x^2 + 4x + 3$、餘式 $x - 1$」。唔使重新長除，Rachel 一眼就話一定錯，原因係咩？",
+      "hint": "除法算式規定：餘式次數必須嚴格小於除式次數。除式 $x - 2$ 係 $1$ 次，餘式只可以係常數（$0$ 次或零）。",
       "funny": false,
       "senpaiId": "senpai_system_rachel",
       "options": [
         {
           "id": "A",
-          "text": "商式 $2x^2 + 4x + 3$，餘數 $-5$",
+          "text": "被除式缺咗 $x^2$ 項，所以商式唔可以有 $x$ 項",
           "isCorrect": false,
-          "trapTag": "SUBTRACTION_SIGN_ERROR"
+          "trapTag": "MISCONCEPTION_MISSING_TERM"
         },
         {
           "id": "B",
-          "text": "商式 $2x^2 - x - 7$，餘數 $-13$",
+          "text": "三次多項式除以一次式，商式應該係三次",
           "isCorrect": false,
-          "trapTag": "FORGOT_ZERO_PLACEHOLDER"
+          "trapTag": "WRONG_QUOTIENT_DEGREE"
         },
         {
           "id": "C",
-          "text": "商式 $2x^2 + 4x + 3$，餘數 $7$",
+          "text": "除式係一次式，餘式次數必須嚴格小於 $1$（只能係常數），唔可以仲有 $x$",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "商式 $2x^2 - 4x + 3$，餘數 $7$",
+          "text": "被除式最高係奇數次方，除以一次式餘數一定係 $0$",
           "isCorrect": false,
-          "trapTag": "LONG_DIV_SIGN_ERROR"
+          "trapTag": "FALSE_DIVISIBILITY_RULE"
         }
       ]
     },
@@ -63,7 +63,7 @@
       ],
       "unit": "MATH_ALG_POLY",
       "tier": 2,
-      "expectedTimeSec": 25,
+      "expectedTimeSec": 20,
       "stem": "【起手式拆解】已知多項式 $P(x)$ 除以 $x + 3$ 時，商式為 $2x - 1$，餘數為 $5$。運用除法算式，如何表示 $P(x)$？",
       "hint": "除法算式：被除式 $=$ 除式 $\\times$ 商式 $+$ 餘式。",
       "funny": false,
@@ -141,34 +141,34 @@
       ],
       "unit": "MATH_ALG_POLY",
       "tier": 3,
-      "expectedTimeSec": 45,
-      "stem": "Kiki 話用長除法太慢啦，直接用餘式定理秒殺：求 $f(x) = 4x^3 - 2x^2 + 3x - 5$ 除以 $2x - 1$ 時的餘數！",
-      "hint": "令 $2x - 1 = 0 \\Rightarrow x = \\frac{1}{2}$，代入 $f\\left(\\frac{1}{2}\\right) = 4\\left(\\frac{1}{8}\\right) - 2\\left(\\frac{1}{4}\\right) + \\frac{3}{2} - 5$。",
+      "expectedTimeSec": 25,
+      "stem": "Kiki 教你一秒睇穿 DSE 經典陷阱：已知多項式 $f(x)$ 除以 $x - 2$ 嘅餘數係 $5$。咁 $f(x)$ 除以 $2x - 4$ 時嘅餘數係幾多？唔使計長除呀！",
+      "hint": "令除式 $2x - 4 = 0$，同樣解得 $x = 2$！由餘式定理，餘數依然係 $f(2) = 5$（變嘅只係商式減半）。",
       "funny": false,
       "senpaiId": "senpai_speed_kiki",
       "options": [
         {
           "id": "A",
-          "text": "$-\\frac{15}{2}$",
+          "text": "$10$（除式變兩倍，餘數都變兩倍）",
           "isCorrect": false,
-          "trapTag": "PLUGGED_NEG_HALF"
+          "trapTag": "SCALED_REMAINDER_UP"
         },
         {
           "id": "B",
-          "text": "$-\\frac{5}{2}$",
+          "text": "$\\frac{5}{2}$（除式變兩倍，餘數減半）",
           "isCorrect": false,
-          "trapTag": "FRACTION_ARITH_ERROR"
+          "trapTag": "SCALED_REMAINDER_DOWN"
         },
         {
           "id": "C",
-          "text": "$-\\frac{7}{2}$",
+          "text": "$5$（令 $2x - 4 = 0$ 同樣代入 $x = 2$）",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$0$",
+          "text": "資料不足，必須知道 $f(x)$ 嘅算式",
           "isCorrect": false,
-          "trapTag": "PLUGGED_X_1_INSTEAD_HALF"
+          "trapTag": "MISSED_REMAINDER_THM"
         }
       ]
     },
@@ -180,33 +180,33 @@
       ],
       "unit": "MATH_ALG_POLY",
       "tier": 3,
-      "expectedTimeSec": 45,
-      "stem": "已知 $f(x) = x^3 + kx^2 - 4x + 7$ 除以 $x - 1$ 與除以 $x + 2$ 所得的餘數相同，求常數 $k$ 的值。",
-      "hint": "列 $f(1) = f(-2)$：$1 + k - 4 + 7 = -8 + 4k + 8 + 7 \\Rightarrow k + 4 = 4k + 7$。",
+      "expectedTimeSec": 25,
+      "stem": "在坐標平面上，多項式函數 $y = f(x)$ 的圖像通過點 $(2, 5)$。根據餘式定理，由此可直接判斷下列哪一項必定正確？",
+      "hint": "圖像通過 $(2, 5)$ 即代表 $f(2) = 5$；由餘式定理，$f(2)$ 正好是 $f(x)$ 除以 $x - 2$ 的餘數。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$k = 3$",
+          "text": "$f(x)$ 除以 $x + 2$ 的餘數為 $5$",
           "isCorrect": false,
-          "trapTag": "NEGATIVE_CUBE_ERROR"
+          "trapTag": "SIGN_ERROR_DIVISOR"
         },
         {
           "id": "B",
-          "text": "$k = -\\frac{11}{3}$",
+          "text": "$f(x)$ 除以 $x - 5$ 的餘數為 $2$",
           "isCorrect": false,
-          "trapTag": "USED_F_NEG1_AND_F_2"
+          "trapTag": "SWAPPED_X_AND_Y"
         },
         {
           "id": "C",
-          "text": "$k = 1$",
+          "text": "$x - 2$ 是 $f(x)$ 的因式",
           "isCorrect": false,
-          "trapTag": "SIGN_ERROR_TRANSPOSE"
+          "trapTag": "NONZERO_REM_NOT_FACTOR"
         },
         {
           "id": "D",
-          "text": "$k = -1$",
+          "text": "$f(x)$ 除以 $x - 2$ 的餘數為 $5$",
           "isCorrect": true
         }
       ]
@@ -259,34 +259,34 @@
       ],
       "unit": "MATH_ALG_POLY",
       "tier": 3,
-      "expectedTimeSec": 55,
-      "stem": "Chloe 拎起紅筆圈住呢條 DSE 必考題：已知多項式 $f(x)$ 除以 $x - 1$ 餘 $3$，除以 $x + 2$ 餘 $-6$。求 $f(x)$ 除以 $(x - 1)(x + 2)$ 時的餘式。",
-      "hint": "除式係二次，故設餘式為 $ax + b$。代入 $x = 1$ 得 $a + b = 3$；代入 $x = -2$ 得 $-2a + b = -6$，聯立解出 $a, b$！",
+      "expectedTimeSec": 25,
+      "stem": "Chloe 拎起紅筆喺你份卷劃個大交叉：「已知 $f(x)$ 除以 $x - 1$ 餘 $2$，除以 $x + 2$ 餘 $5$，你竟然答除以 $(x - 1)(x + 2)$ 嘅餘式係 $2 \\times 5 = 10$？」點解唔可以直接將兩個餘數相乘？",
+      "hint": "寫出 $f(x) = (x - 1)(x + 2)Q(x) + R(x)$：代入 $x = 1$ 得 $R(1) = 2$，代入 $x = -2$ 得 $R(-2) = 5$，餘式一般係一次式 $ax + b$，唔係兩餘數相乘！",
       "funny": false,
       "senpaiId": "senpai_strict_chloe",
       "options": [
         {
           "id": "A",
-          "text": "$3x$",
+          "text": "若設餘式為 $R(x) = ax + b$，必須同時滿足 $R(1) = 2$ 及 $R(-2) = 5$，常數 $10$ 根本唔滿足",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$-3x + 6$",
+          "text": "因為兩個餘數應該相加（$2 + 5 = 7$），唔係相乘",
           "isCorrect": false,
-          "trapTag": "SWAPPED_REMAINDERS"
+          "trapTag": "ADDED_REMAINDERS_TRAP"
         },
         {
           "id": "C",
-          "text": "$3x - 3$",
+          "text": "因為除式係二次，餘式必須係二次多項式 $ax^2 + bx + c$",
           "isCorrect": false,
-          "trapTag": "SIMULTANEOUS_SOLVE_ERROR"
+          "trapTag": "REM_SAME_DEGREE_AS_DIV"
         },
         {
           "id": "D",
-          "text": "$-18$",
+          "text": "因為兩個一次除式正負號相反，餘數要變 $-10$",
           "isCorrect": false,
-          "trapTag": "MULTIPLIED_REMAINDERS"
+          "trapTag": "SIGN_MULTIPLY_TRAP"
         }
       ]
     },
@@ -298,34 +298,34 @@
       ],
       "unit": "MATH_ALG_POLY",
       "tier": 3,
-      "expectedTimeSec": 50,
-      "stem": "多項式 $P(x)$ 除以 $x$ 餘 $4$，除以 $x - 2$ 餘 $10$。求 $P(x)$ 除以 $x(x - 2)$ 的餘式。",
-      "hint": "設 $P(x) = x(x - 2)Q(x) + ax + b$。由 $P(0) = 4$ 得 $b = 4$；由 $P(2) = 10$ 得 $2a + 4 = 10 \\Rightarrow a = 3$。",
+      "expectedTimeSec": 25,
+      "stem": "已知多項式 $P(x)$ 除以 $x(x - 2)$ 時，所得的餘式為 $3x + 4$。問 $P(x)$ 除以 $x$ 時的餘數是多少？",
+      "hint": "寫出 $P(x) = x(x - 2)Q(x) + 3x + 4$，除以 $x$ 的餘數即 $P(0) = 0 + 3(0) + 4 = 4$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$7x + 4$",
+          "text": "$3$",
           "isCorrect": false,
-          "trapTag": "FORGOT_SUBTRACT_B"
+          "trapTag": "READ_SLOPE_AS_REMAINDER"
         },
         {
           "id": "B",
-          "text": "$3x + 4$",
+          "text": "$4$",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "$4x + 3$",
+          "text": "$7$",
           "isCorrect": false,
-          "trapTag": "SWAPPED_A_AND_B"
+          "trapTag": "PLUGGED_X_1_INSTEAD_0"
         },
         {
           "id": "D",
-          "text": "$3x - 4$",
+          "text": "$10$",
           "isCorrect": false,
-          "trapTag": "SIGN_ERROR"
+          "trapTag": "PLUGGED_X_2_INSTEAD_0"
         }
       ]
     },
@@ -337,7 +337,7 @@
       ],
       "unit": "MATH_ALG_POLY",
       "tier": 3,
-      "expectedTimeSec": 45,
+      "expectedTimeSec": 25,
       "stem": "凌晨一點，Mina 望住你喺草稿紙寫「設除以 $(x - 1)(x + 3)$ 嘅餘式為常數 $r$」，即刻冷靜按停你支筆：「除式係二次，你當餘式得常數，係咪想瞓着覺送分？」除以二次多項式時，餘式嘅一般形式應該點設？",
       "hint": "餘式次數必須小於除式次數（$< 2$），即最高可以是 $1$ 次多項式。",
       "funny": true,
@@ -376,33 +376,33 @@
       ],
       "unit": "MATH_ALG_POLY",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "Vivi 輕聲提醒你睇實正負號：已知 $2x + 1$ 是 $p(x) = 4x^3 + kx^2 - 5x - 2$ 的因式，求常數 $k$ 的值。",
-      "hint": "由因式定理，$p\\left(-\\frac{1}{2}\\right) = 0$：$4\\left(-\\frac{1}{8}\\right) + k\\left(\\frac{1}{4}\\right) - 5\\left(-\\frac{1}{2}\\right) - 2 = 0 \\Rightarrow -\\frac{1}{2} + \\frac{k}{4} + \\frac{5}{2} - 2 = 0$。",
+      "expectedTimeSec": 25,
+      "stem": "Vivi 輕輕一笑，好似睇穿你個腦：「好多同學見到 $2x + 1$ 係多項式 $p(x)$ 嘅因式，就會直覺寫 $p(1) = 0$ 或者 $p(-1) = 0$。」根據因式定理，邊個條件先係同「$2x + 1$ 係 $p(x)$ 嘅因式」完全等價？",
+      "hint": "令因式 $2x + 1 = 0$，解得 $x = -\\frac{1}{2}$，故等價條件為 $p\\left(-\\frac{1}{2}\\right) = 0$。",
       "funny": false,
       "senpaiId": "senpai_mind_vivi",
       "options": [
         {
           "id": "A",
-          "text": "$k = 4$",
+          "text": "$p(-1) = 0$",
           "isCorrect": false,
-          "trapTag": "NEGATIVE_CUBE_ERROR"
+          "trapTag": "IGNORED_LEADING_COEFF"
         },
         {
           "id": "B",
-          "text": "$k = -16$",
+          "text": "$p\\left(\\frac{1}{2}\\right) = 0$",
           "isCorrect": false,
-          "trapTag": "SIGN_ERROR_5X"
+          "trapTag": "FACTOR_SIGN_FLIP"
         },
         {
           "id": "C",
-          "text": "$k = 2$",
+          "text": "$p(-2) = 0$",
           "isCorrect": false,
-          "trapTag": "PLUGGED_POS_HALF"
+          "trapTag": "RECIPROCAL_ERROR"
         },
         {
           "id": "D",
-          "text": "$k = 0$",
+          "text": "$p\\left(-\\frac{1}{2}\\right) = 0$",
           "isCorrect": true
         }
       ]
@@ -415,9 +415,9 @@
       ],
       "unit": "MATH_ALG_POLY",
       "tier": 2,
-      "expectedTimeSec": 25,
-      "stem": "【起手式拆解】要檢驗 $x - 3$ 是否為 $f(x) = x^3 - 2x^2 - 5x + 6$ 的因式，計算 $f(3)$ 的結果及結論是？",
-      "hint": "$f(3) = 27 - 18 - 15 + 6 = 0$，餘數為 $0$ 即代表可整除。",
+      "expectedTimeSec": 20,
+      "stem": "【起手式拆解】已知三次多項式函數 $y = f(x)$ 的圖像與 $x$ 軸相交於點 $(3, 0)$。根據因式定理，可直接得出什麼結論？",
+      "hint": "圖像與 $x$ 軸交於 $(3, 0)$ 代表 $f(3) = 0$；由因式定理，餘數為 $0$ 即表示 $x - 3$ 是 $f(x)$ 的因式。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -434,13 +434,13 @@
         },
         {
           "id": "C",
-          "text": "$f(3) = 12$，故 $x - 3$ 不是 $f(x)$ 的因式",
+          "text": "$f(0) = 3$，故 $x - 3$ 不是 $f(x)$ 的因式",
           "isCorrect": false,
-          "trapTag": "ARITHMETIC_ERROR"
+          "trapTag": "SWAPPED_X_AND_Y"
         },
         {
           "id": "D",
-          "text": "$f(-3) = -24$，故 $x - 3$ 不是 $f(x)$ 的因式",
+          "text": "$f(-3) = 0$，故 $x - 3$ 不是 $f(x)$ 的因式",
           "isCorrect": false,
           "trapTag": "PLUGGED_WRONG_SIGN"
         }
@@ -493,33 +493,33 @@
       ],
       "unit": "MATH_ALG_POLY",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "Yumi 遞上公式卡俾你熱身：運用立方差公式把 $8x^3 - 27$ 徹底因式分解，結果係？",
-      "hint": "睇成 $(2x)^3 - 3^3$，套用 $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$，留意後面括號中間項係 $+6x$ 唔係 $+12x$！",
+      "expectedTimeSec": 25,
+      "stem": "Yumi 溫柔咁遞上公式卡幫你清概念：「好多同學會將 $x^3 - 8$ 同 $(x - 2)^3$ 撈亂，或者將後面括號中間項寫錯。」運用立方差公式分解 $x^3 - 8$，正確結構應該係邊個？",
+      "hint": "睇成 $x^3 - 2^3$，套用 $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$：前減後加，而且中間項只係 $+ab$（即 $+2x$），唔係 $+2ab$！",
       "funny": false,
       "senpaiId": "senpai_gentle_yumi",
       "options": [
         {
           "id": "A",
-          "text": "$(2x - 3)(4x^2 - 6x + 9)$",
+          "text": "$(x - 2)(x^2 - 2x + 4)$",
           "isCorrect": false,
           "trapTag": "CUBE_FORMULA_SIGN_ERROR"
         },
         {
           "id": "B",
-          "text": "$(2x - 3)(4x^2 + 12x + 9)$",
+          "text": "$(x - 2)(x^2 + 4x + 4)$",
           "isCorrect": false,
           "trapTag": "USED_2AB_IN_CUBE_FORMULA"
         },
         {
           "id": "C",
-          "text": "$(2x - 3)^3$",
+          "text": "$(x - 2)^3$",
           "isCorrect": false,
           "trapTag": "CONFUSE_DIFF_CUBES_WITH_CUBE_DIFF"
         },
         {
           "id": "D",
-          "text": "$(2x - 3)(4x^2 + 6x + 9)$",
+          "text": "$(x - 2)(x^2 + 2x + 4)$",
           "isCorrect": true
         }
       ]
@@ -533,34 +533,34 @@
       ],
       "unit": "MATH_ALG_POLY",
       "tier": 3,
-      "expectedTimeSec": 50,
-      "stem": "已知 $x - 1$ 是 $f(x) = 2x^3 + 3x^2 - 8x + 3$ 的因式，把 $f(x)$ 徹底因式分解。",
-      "hint": "先長除得 $(x - 1)(2x^2 + 5x - 3)$，再把二次因式十字相乘為 $(2x - 1)(x + 3)$！",
+      "expectedTimeSec": 25,
+      "stem": "將某三次多項式分解為 $f(x) = (x - 1)(x^2 + 4)$ 後，關於 $f(x) = 0$ 的實根數目及能否在實數範圍內繼續分解，下列哪一項正確？",
+      "hint": "對任何實數 $x$，$x^2 + 4 \\ge 4 > 0$ 恆不為零，所以 $x^2 + 4$ 無實根亦不可在實數範圍內再分解；$f(x) = 0$ 只有唯一實根 $x = 1$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$(x - 1)(2x - 1)(x + 3)$",
+          "text": "只有 $1$ 個實根（$x = 1$），且 $x^2 + 4$ 在實數範圍內不可再分解",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$(x - 1)(2x + 1)(x - 3)$",
+          "text": "有 $3$ 個相異實根，因為 $x^2 + 4$ 可分解為 $(x + 2)(x - 2)$",
           "isCorrect": false,
-          "trapTag": "CROSS_SIGN_SWAP"
+          "trapTag": "SUM_OF_SQUARES_FACTOR_TRAP"
         },
         {
           "id": "C",
-          "text": "$(x - 1)(2x^2 + 5x - 3)$",
+          "text": "有 $2$ 個實根，分別為 $x = 1$ 及 $x = -2$",
           "isCorrect": false,
-          "trapTag": "NOT_COMPLETELY_FACTORED"
+          "trapTag": "SQUARED_EQUAL_NEG_TRAP"
         },
         {
           "id": "D",
-          "text": "$(x + 1)(2x - 1)(x + 3)$",
+          "text": "沒有實根，因為括號內出現了 $+4$",
           "isCorrect": false,
-          "trapTag": "FACTOR_SIGN_FLIP"
+          "trapTag": "IGNORED_LINEAR_FACTOR"
         }
       ]
     },
@@ -572,32 +572,32 @@
       ],
       "unit": "MATH_ALG_POLY",
       "tier": 2,
-      "expectedTimeSec": 25,
-      "stem": "【起手式拆解】Tasha 揮住毛巾幫你打氣：「記住立方和 $a^3 + b^3$ 口訣——前加後減尾加！」咁 $x^3 + 64$ 用立方和公式分解出嚟應該係？",
-      "hint": "$64 = 4^3$，套用 $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$。",
+      "expectedTimeSec": 20,
+      "stem": "【起手式拆解】Tasha 揮住毛巾喺操場邊同你喊口號打氣：「立方和 $a^3 + b^3$ 口訣——前加、後減、尾加，中間千祈唔好乘 $2$！」咁用立方和公式拆解 $x^3 + 1$，應該係邊個？",
+      "hint": "把 $1$ 看成 $1^3$，套用 $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$，中間項係 $-1 \\cdot x = -x$。",
       "funny": true,
       "senpaiId": "senpai_hype_tasha",
       "options": [
         {
           "id": "A",
-          "text": "$(x + 4)(x^2 - 8x + 16)$",
+          "text": "$(x + 1)(x^2 - 2x + 1)$",
           "isCorrect": false,
           "trapTag": "USED_2AB_IN_CUBE_FORMULA"
         },
         {
           "id": "B",
-          "text": "$(x - 4)(x^2 + 4x + 16)$",
+          "text": "$(x - 1)(x^2 + x + 1)$",
           "isCorrect": false,
           "trapTag": "CONFUSE_SUM_DIFF_CUBES"
         },
         {
           "id": "C",
-          "text": "$(x + 4)(x^2 - 4x + 16)$",
+          "text": "$(x + 1)(x^2 - x + 1)$",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$(x + 4)(x^2 + 4x + 16)$",
+          "text": "$(x + 1)(x^2 + x + 1)$",
           "isCorrect": false,
           "trapTag": "CUBE_FORMULA_SIGN_ERROR"
         }

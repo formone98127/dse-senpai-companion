@@ -23,9 +23,9 @@
       ],
       "unit": "MATH_ALG_FUNC",
       "tier": 3,
-      "expectedTimeSec": 35,
+      "expectedTimeSec": 25,
       "stem": "Sora 擺出名模姿勢話：「一個稱職嘅函數，每一個輸入 $x$ 只可以專一對應**唯一一個**輸出 $y$，唔准一腳踏兩船！」以下邊個對應關係**唔係** $y$ 作為 $x$ 嘅函數？",
-      "hint": "用垂直線測試概念：檢查有沒有同一個 $x$ 值同時對應兩個不同的 $y$ 值。",
+      "hint": "用垂直線測試概念：例如 $x = 4$ 時，$y^2 = 4$ 同時對應 $y = 2$ 同 $y = -2$（「一對多」唔係函數）；「多對一」如 $y = x^2$ 或常值函數則仍然係函數。",
       "funny": true,
       "senpaiId": "senpai_visual_sora",
       "options": [
@@ -62,9 +62,9 @@
       ],
       "unit": "MATH_ALG_FUNC",
       "tier": 3,
-      "expectedTimeSec": 35,
+      "expectedTimeSec": 25,
       "stem": "函數 $f(x) = \\frac{1}{x - 4}$ 的實數定義域（domain）是？",
-      "hint": "分母不能等於 $0$，即 $x - 4 \\ne 0$。",
+      "hint": "分母不能等於 $0$，即 $x - 4 \\ne 0$，所以只需排除 $x = 4$。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -101,9 +101,9 @@
       ],
       "unit": "MATH_ALG_FUNC",
       "tier": 3,
-      "expectedTimeSec": 35,
+      "expectedTimeSec": 25,
       "stem": "函數 $g(x) = \\sqrt{x - 3}$ 在實數系中的定義域是？",
-      "hint": "偶次根號內的數式必須大於或等於 $0$（注意可以等於 $0$，因為 $\\sqrt{0} = 0$）。",
+      "hint": "偶次根號內的數式必須大於或等於 $0$（可以等於 $0$，因為 $\\sqrt{0} = 0$）。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -140,34 +140,34 @@
       ],
       "unit": "MATH_ALG_FUNC",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "Rachel 幫你整理好代入模板：已知 $f(x) = 2x^2 - 3x + 1$，求 $f(-2)$ 的值。記得負數代入要加括號！",
-      "hint": "把 $x = -2$ 代入：$2(-2)^2 - 3(-2) + 1 = 2(4) + 6 + 1$。",
+      "expectedTimeSec": 25,
+      "stem": "Rachel 整理好筆記本提醒你：已知函數 $f(x) = 2x^2 - 3x + 1$，要把負數 $-2$ 代入求 $f(-2)$ 時，邊一個代入寫法先至無伏位？",
+      "hint": "記號 $f(-2)$ 係「將所有 $x$ 換成 $(-2)$」，唔係「$f$ 乘以 $-2$」；負數代入次方或係數旁都必須加括號。",
       "funny": false,
       "senpaiId": "senpai_system_rachel",
       "options": [
         {
           "id": "A",
-          "text": "$3$",
+          "text": "$2(-2)^2 - 3 - 2 + 1$",
           "isCorrect": false,
-          "trapTag": "SIGN_ERROR_MINUS_3X"
+          "trapTag": "FORGOT_MULT_ON_SUBST"
         },
         {
           "id": "B",
-          "text": "$15$",
+          "text": "$2(-2)^2 - 3(-2) + 1$",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "$-1$",
+          "text": "$2 \\times -2^2 - 3(-2) + 1$",
           "isCorrect": false,
-          "trapTag": "NEGATIVE_SQUARE_ERROR"
+          "trapTag": "MISSING_BRACKET_NEG_SQUARE"
         },
         {
           "id": "D",
-          "text": "$-13$",
+          "text": "$f \\times (-2) = -2(2x^2 - 3x + 1)$",
           "isCorrect": false,
-          "trapTag": "DOUBLE_SIGN_ERROR"
+          "trapTag": "TREATED_F_AS_MULTIPLICATION"
         }
       ]
     },
@@ -179,34 +179,34 @@
       ],
       "unit": "MATH_ALG_FUNC",
       "tier": 3,
-      "expectedTimeSec": 45,
-      "stem": "若 $f(x) = x^2 - 2x$，求 $f(k + 1) - f(k)$。",
-      "hint": "分別展開 $f(k + 1) = (k + 1)^2 - 2(k + 1) = k^2 - 1$，再減去 $k^2 - 2k$。",
+      "expectedTimeSec": 25,
+      "stem": "有同學以為對任何函數 $f$ 都可以直接「拆括號」，寫成 $f(x + 1) = f(x) + f(1)$。若取 $f(x) = x^2$ 並以 $x = 1$ 檢驗，下列哪項最能反駁此說法？",
+      "hint": "函數記號 $f(x)$ 不是乘法分配律！對非線性函數（如 $f(x) = x^2$），一般而言 $f(a + b) \\ne f(a) + f(b)$，代入簡單數字即可一眼反證。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$1$",
+          "text": "$f(1 + 1) = 2$，而 $f(1) + f(1) = 1$，兩者不等",
+          "isCorrect": false,
+          "trapTag": "WRONG_EVAL_SQUARE"
+        },
+        {
+          "id": "B",
+          "text": "$f(1 + 1) = 4$，而 $f(1) + f(1) = 4$，故拆括號成立",
           "isCorrect": false,
           "trapTag": "DISTRIBUTED_F_LINEARLY"
         },
         {
-          "id": "B",
-          "text": "$2k - 3$",
-          "isCorrect": false,
-          "trapTag": "EXPAND_ARITH_ERROR"
-        },
-        {
           "id": "C",
-          "text": "$2k - 1$",
+          "text": "$f(1 + 1) = 2^2 = 4$，但 $f(1) + f(1) = 1^2 + 1^2 = 2$，兩者不等",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$2k + 1$",
+          "text": "因為 $x$ 是未知數，不能代入 $x = 1$ 檢驗",
           "isCorrect": false,
-          "trapTag": "BRACKET_SIGN_ERROR"
+          "trapTag": "MISCONCEIVE_COUNTEREXAMPLE"
         }
       ]
     },
@@ -218,34 +218,34 @@
       ],
       "unit": "MATH_ALG_FUNC",
       "tier": 3,
-      "expectedTimeSec": 40,
-      "stem": "Kiki 考你代數替換速度：若 $g(x) = 3x - 5$，且 $g(2a) = 7$，則 $a$ 等於幾多？",
-      "hint": "$g(2a) = 3(2a) - 5 = 6a - 5 = 7 \\Rightarrow 6a = 12$。",
+      "expectedTimeSec": 25,
+      "stem": "Kiki 拍一拍枱面爽朗咁問：「唔使列方程死計，一眼秒殺！如果函數 $y = g(x)$ 嘅圖像穿過點 $(2, 7)$，咁即係邊一條函數等式一定成立？」",
+      "hint": "圖像上嘅點 $(x, y)$ 代表輸入 $x$ 時輸出為 $y$，即 $y = g(x)$；見到點 $(2, 7)$ 就直接對應 $g(2) = 7$！",
       "funny": false,
       "senpaiId": "senpai_speed_kiki",
       "options": [
         {
           "id": "A",
-          "text": "$2$",
+          "text": "$g(2) = 7$",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$\\frac{2}{3}$",
+          "text": "$g(7) = 2$",
           "isCorrect": false,
-          "trapTag": "SIGN_ERROR_TRANSPOSE"
+          "trapTag": "SWAPPED_INPUT_OUTPUT"
         },
         {
           "id": "C",
-          "text": "$1$",
+          "text": "$g(2) = 0$",
           "isCorrect": false,
-          "trapTag": "SUBSTITUTION_ERROR"
+          "trapTag": "CONFUSE_POINT_WITH_ROOT"
         },
         {
           "id": "D",
-          "text": "$4$",
+          "text": "$g(0) = 2$",
           "isCorrect": false,
-          "trapTag": "FORGOT_DIVIDE_2"
+          "trapTag": "CONFUSE_X_WITH_Y_INT"
         }
       ]
     },
@@ -257,7 +257,7 @@
       ],
       "unit": "MATH_ALG_FUNC",
       "tier": 3,
-      "expectedTimeSec": 40,
+      "expectedTimeSec": 25,
       "stem": "Vivi 閉眼感受圖像走勢：拋物線 $y = ax^2 + bx + c$ 開口**向下**，與 $y$ 軸交於原點上方，且與 $x$ 軸有兩個相異交點。下列哪項關於 $a$、$c$ 及 $\\Delta$ 的符號必為正確？",
       "hint": "開口向下 $\\Rightarrow a < 0$；$y$ 截距在正半軸 $\\Rightarrow c > 0$；與 $x$ 軸交兩點 $\\Rightarrow \\Delta > 0$。",
       "funny": false,
@@ -296,34 +296,34 @@
       ],
       "unit": "MATH_ALG_FUNC",
       "tier": 2,
-      "expectedTimeSec": 25,
-      "stem": "【起手式拆解】求二次函數 $y = -2(x - 3)^2 + 5$ 的圖像之 $y$ 截距，第一步應代入哪個值？結果是多少？",
-      "hint": "求 $y$ 截距永遠代入 $x = 0$：$y = -2(0 - 3)^2 + 5 = -18 + 5$，千祈唔好直接讀 $+5$！",
+      "expectedTimeSec": 20,
+      "stem": "【起手式拆解】求頂點式二次函數 $y = a(x - 3)^2 + 5$（$a \\ne 0$）的圖像之 $y$ 截距，第一步應該怎樣做？",
+      "hint": "只有一般式 $y = ax^2 + bx + c$ 的 $c$ 才可直接讀作 $y$ 截距；頂點式的 $+5$ 是頂點的 $y$ 坐標，求 $y$ 截距永遠要代入 $x = 0$！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "代入 $x = 0$，得 $y$ 截距為 $-13$",
+          "text": "代入 $x = 0$ 求對應的 $y$ 值（不可直接把 $+5$ 當作 $y$ 截距）",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "代入 $x = 0$，得 $y$ 截距為 $23$",
+          "text": "直接讀出最後的常數 $+5$ 作為 $y$ 截距",
           "isCorrect": false,
-          "trapTag": "NEGATIVE_SQUARE_ERROR"
+          "trapTag": "CONFUSE_VERTEX_K_WITH_YINT"
         },
         {
           "id": "C",
-          "text": "代入 $y = 0$，得 $y$ 截距為 $3$",
+          "text": "代入 $y = 0$ 解出 $x$ 的值",
           "isCorrect": false,
           "trapTag": "CONFUSE_X_Y_INTERCEPT"
         },
         {
           "id": "D",
-          "text": "直接讀常數項，得 $y$ 截距為 $5$",
+          "text": "直接讀出括號內的 $-3$ 作為 $y$ 截距",
           "isCorrect": false,
-          "trapTag": "CONFUSE_VERTEX_K_WITH_YINT"
+          "trapTag": "CONFUSE_VERTEX_H_WITH_YINT"
         }
       ]
     },
@@ -374,9 +374,9 @@
       ],
       "unit": "MATH_ALG_FUNC",
       "tier": 3,
-      "expectedTimeSec": 40,
+      "expectedTimeSec": 25,
       "stem": "Chloe 企喺拋物線 $y = 2(x - 3)^2 + 1$ 嘅圖像上，企位坐標係 $(1, 9)$。佢斜眼望住你話：「同我企去**對稱軸**另一邊嘅對稱位，企錯坐標今日唔准放學！」你應該企邊一點？",
-      "hint": "頂點式 $y = a(x - h)^2 + k$ 嘅對稱軸係 $x = 3$。$(1, 9)$ 喺 $x = 3$ 左邊 $2$ 格，對稱點喺右邊 $2$ 格，即 $x = 5$，$y$ 值一樣！",
+      "hint": "頂點式 $y = a(x - h)^2 + k$ 嘅對稱軸係 $x = 3$。$(1, 9)$ 喺 $x = 3$ 左邊 $2$ 格，對稱點喺右邊 $2$ 格，即 $x = 5$，且 $y$ 坐標不變。",
       "funny": true,
       "senpaiId": "senpai_strict_chloe",
       "options": [
@@ -413,9 +413,9 @@
       ],
       "unit": "MATH_ALG_FUNC",
       "tier": 3,
-      "expectedTimeSec": 40,
+      "expectedTimeSec": 25,
       "stem": "二次函數 $y = -3(x + 4)^2 - 7$ 的圖像之頂點坐標及對稱軸方程分別為？",
-      "hint": "把 $x + 4$ 寫成 $x - (-4)$，故 $h = -4$、$k = -7$，對稱軸為垂直線 $x = -4$。",
+      "hint": "把 $x + 4$ 視為 $x - (-4)$，故 $h = -4$、$k = -7$，對稱軸為垂直線 $x = -4$。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -452,9 +452,9 @@
       ],
       "unit": "MATH_ALG_FUNC",
       "tier": 2,
-      "expectedTimeSec": 25,
+      "expectedTimeSec": 20,
       "stem": "【起手式拆解】若拋物線 $y = ax^2 + bx + c$ 通過 $(1, 6)$ 與 $(7, 6)$ 兩點，則其對稱軸方程為？",
-      "hint": "兩個相同 $y$ 值的點關於對稱軸對稱，對稱軸位於兩點 $x$ 坐標的中點 $x = \\frac{1 + 7}{2}$。",
+      "hint": "兩個相同 $y$ 值的點關於對稱軸左右對稱，對稱軸必為兩點 $x$ 坐標的正中點。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -492,8 +492,8 @@
       ],
       "unit": "MATH_ALG_FUNC",
       "tier": 3,
-      "expectedTimeSec": 35,
-      "stem": "Tasha 幫籃球隊拍投籃弧線，發現波高 $h$（米）跟水平距離 $x$（米）滿足 $h = -0.5(x - 4)^2 + 3.2$。由圖像頂點一眼讀出：個波最高飛到幾多米？",
+      "expectedTimeSec": 25,
+      "stem": "Tasha 幫籃球隊拍投籃弧線，笑住話：「呢球唔使跳起摸籃板都一眼睇到最高點！」波高 $h$（米）跟水平距離 $x$（米）滿足 $h = -0.5(x - 4)^2 + 3.2$。由頂點式直接讀出：個波最高飛到幾多米？",
       "hint": "開口向下（$a = -0.5 < 0$），頂點 $(4, 3.2)$ 對應極大值（最高高度），即 $y$ 坐標 $3.2$。",
       "funny": true,
       "senpaiId": "senpai_hype_tasha",
@@ -531,32 +531,32 @@
       ],
       "unit": "MATH_ALG_FUNC",
       "tier": 3,
-      "expectedTimeSec": 35,
-      "stem": "已知二次函數 $y = 4(x - 2)^2 - 9$ 的圖像開口向上，頂點為 $(2, -9)$。下列哪項陳述正確？",
-      "hint": "開口向上代表頂點是最低點，函數有極小值 $-9$，沒有極大值。",
+      "expectedTimeSec": 25,
+      "stem": "已知二次函數 $y = 2(x - 3)^2 - 5$ 的圖像開口向上，頂點為 $(3, -5)$。下列哪項陳述正確？",
+      "hint": "開口向上代表頂點是最低點，函數只有極小值（即頂點 $y$ 坐標 $-5$），沒有極大值；外面的係數 $2$ 不會乘進 $-5$ 裡面。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "函數的極小值為 $-36$，對應 $x = 2$",
+          "text": "函數的極小值為 $-10$，對應 $x = 3$",
           "isCorrect": false,
           "trapTag": "MULTIPLIED_BY_A"
         },
         {
           "id": "B",
-          "text": "函數的極小值為 $-9$，對應 $x = 2$",
+          "text": "函數的極小值為 $-5$，對應 $x = 3$",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "函數的極小值為 $2$，對應 $y = -9$",
+          "text": "函數的極小值為 $3$，對應 $y = -5$",
           "isCorrect": false,
           "trapTag": "SWAPPED_X_AND_MIN"
         },
         {
           "id": "D",
-          "text": "函數的極大值為 $-9$，對應 $x = 2$",
+          "text": "函數的極大值為 $-5$，對應 $x = 3$",
           "isCorrect": false,
           "trapTag": "CONFUSED_MAX_MIN"
         }
@@ -570,9 +570,9 @@
       ],
       "unit": "MATH_ALG_FUNC",
       "tier": 3,
-      "expectedTimeSec": 35,
+      "expectedTimeSec": 25,
       "stem": "Yumi 畫出拋物線 $y = 10 - (x + 1)^2$ 嘅草圖問你：當 $x$ 等於幾多嗰陣，$y$ 會達到極大值，而該極大值係幾多？",
-      "hint": "因為 $-(x + 1)^2 \\le 0$，當 $x + 1 = 0$ 即 $x = -1$ 時，$(x+1)^2 = 0$，$y$ 達到極大值 $10$。",
+      "hint": "因為 $-(x + 1)^2 \\le 0$，當括號內 $x + 1 = 0$ 即 $x = -1$ 時，減去 $0$ 令 $y$ 達到極大值 $10$。",
       "funny": false,
       "senpaiId": "senpai_gentle_yumi",
       "options": [

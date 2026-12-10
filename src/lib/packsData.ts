@@ -1,5 +1,5 @@
 // 知識地圖與 20 單位題庫載入層（獨立於 gameData.ts 與 engine.ts）
-import type { EngineResult, Question, Tier } from './engine';
+import type { EngineResult, Question, QuestionOption, Tier } from './engine';
 import { getDialogue, roster, type Senpai } from './gameData';
 import coreMapJson from '../../data/math_core_map.json';
 import packsIndexJson from '../../data/packs/index.json';
@@ -30,11 +30,23 @@ export interface KnowledgeUnit {
   points: KnowledgePoint[];
 }
 
-export interface PointQuestion extends Question {
+export interface StemParts {
+  tone: string;
+  body: string;
+  ask: string;
+}
+
+export interface PointQuestionOption extends QuestionOption {
+  roast?: string;
+}
+
+export interface PointQuestion extends Omit<Question, 'options'> {
   pointIds: string[];
   unit: string;
   senpaiId?: string | null;
   conceptNote?: string;
+  stemParts?: StemParts;
+  options: PointQuestionOption[];
 }
 
 interface RawPackFile {

@@ -27,33 +27,41 @@
       "unit": "MATH_ALG_INEQLP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "深夜溫書時間，Mina 指住數線上一段解集「$-1 \\le x < 3$」問你：喺數線上表達呢個「和」複合不等式，端點圓點應該點畫，而且包含邊啲整數？",
-      "hint": "$\\le$ 包含端點，用實心圓點（包含 $-1$）；$<$ 不包含端點，用空心圓點（不包含 $3$），故整數只有 $-1, 0, 1, 2$。",
+      "stem": "Mina 提你：數線表達 $-1 \\le x < 3$，左右圓點點畫？",
+      "stemParts": {
+        "tone": "Mina 提你：",
+        "body": "數線表達 $-1 \\le x < 3$，",
+        "ask": "左右圓點點畫？"
+      },
+      "hint": "$\\le$ 用實心點包端點，$<$ 用空心點不包端點，整數為 $-1, 0, 1, 2$。",
       "funny": false,
       "senpaiId": "senpai_night_mina",
       "options": [
         {
           "id": "A",
-          "text": "$-1$ 同 $3$ 都用空心圓點，包含 $0, 1, 2$",
+          "text": "兩端都空心",
           "isCorrect": false,
-          "trapTag": "DROPPED_CLOSED_ENDPOINT"
+          "trapTag": "DROPPED_CLOSED_ENDPOINT",
+          "roast": "漏咗等號呀！有等號要填實心。"
         },
         {
           "id": "B",
-          "text": "$-1$ 同 $3$ 都用實心圓點，包含 $-1, 0, 1, 2, 3$",
+          "text": "兩端都實心",
           "isCorrect": false,
-          "trapTag": "STRICT_INEQUALITY_TRAP"
+          "trapTag": "STRICT_INEQUALITY_TRAP",
+          "roast": "嚴格細過冇等號，唔好亂填實心！"
         },
         {
           "id": "C",
-          "text": "$-1$ 用空心、$3$ 用實心，包含 $0, 1, 2, 3$",
-          "isCorrect": false,
-          "trapTag": "SWAPPED_OPEN_CLOSED"
+          "text": "左實右空心",
+          "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$-1$ 用實心、$3$ 用空心，包含 $-1, 0, 1, 2$",
-          "isCorrect": true
+          "text": "左空右實心",
+          "isCorrect": false,
+          "trapTag": "SWAPPED_OPEN_CLOSED",
+          "roast": "左右掉轉晒！睇清楚等號喺邊邊。"
         }
       ]
     },
@@ -66,33 +74,34 @@
       "unit": "MATH_ALG_INEQLP",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】化簡複合不等式「$x > 2$ **和** $x \\ge 5$」時，有同學答「$x > 2$」，理由是「$2$ 比 $5$ 細，範圍闊啲可以包晒」。這步起手規則錯在哪裏，正確結果是？",
-      "hint": "連詞「和」代表**交集**（兩個條件同時成立）：例如 $x = 3$ 滿足 $x > 2$ 但不滿足 $x \\ge 5$，故必須取較嚴格的 $x \\ge 5$（口訣：大大取較大）！",
+      "stem": "學姐捉蟲：化簡 $x > 2$ **和** $x \\ge 5$，同學答 $x > 2$。邊度錯咗？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "化簡 $x > 2$ **和** $x \\ge 5$，同學答 $x > 2$。",
+        "ask": "邊度錯咗？"
+      },
+      "hint": "「和」取交集須同時成立（大大取較大），故取 $x \\ge 5$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "兩個條件不能合併，因此原不等式無解",
+          "text": "無解至啱",
           "isCorrect": false,
-          "trapTag": "THOUGHT_NO_SOLUTION"
+          "trapTag": "THOUGHT_NO_SOLUTION",
+          "roast": "大過5同時大過2，點會無解呀？"
         },
         {
           "id": "B",
-          "text": "該同學正確，「和」應取較寬鬆的範圍 $x > 2$",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_AND_WITH_OR"
-        },
-        {
-          "id": "C",
-          "text": "把「和」當成了「或」；「和」要求兩條件**同時**成立（取交集），故應取較嚴格的 $x \\ge 5$",
+          "text": "當咗或，應$x\\ge 5$",
           "isCorrect": true
         },
         {
-          "id": "D",
-          "text": "應取兩數之間，正確結果是 $2 < x \\le 5$",
+          "id": "C",
+          "text": "冇錯，取較闊",
           "isCorrect": false,
-          "trapTag": "TOOK_DIFFERENCE_INTERVAL"
+          "trapTag": "CONFUSED_AND_WITH_OR",
+          "roast": "「和」係取交集，唔係當「或」取闊！"
         }
       ]
     },
@@ -105,33 +114,41 @@
       "unit": "MATH_ALG_INEQLP",
       "tier": 1,
       "expectedTimeSec": 15,
-      "stem": "【概念確認】複合不等式「$x < 1$ **和** $x > 4$」的解是？",
+      "stem": "概念確認：複合不等式 $x < 1$ **和** $x > 4$，解係咩？",
+      "stemParts": {
+        "tone": "概念確認：",
+        "body": "複合不等式 $x < 1$ **和** $x > 4$，",
+        "ask": "解係咩？"
+      },
       "hint": "沒有任何實數可以同時小於 $1$ 又大於 $4$！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "沒有實數解（無解）",
-          "isCorrect": true
+          "text": "$1 < x < 4$",
+          "isCorrect": false,
+          "trapTag": "REVERSED_BOTH_SIGNS",
+          "roast": "符號睇反晒！唔係夾喺1同4中間。"
         },
         {
           "id": "B",
           "text": "所有實數",
           "isCorrect": false,
-          "trapTag": "CONCEPT_MISUNDERSTANDING"
+          "trapTag": "CONCEPT_MISUNDERSTANDING",
+          "roast": "邊有數同時細過1又大過4㗎？"
         },
         {
           "id": "C",
-          "text": "$x < 1$ 或 $x > 4$",
+          "text": "$x<1$或$x>4$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_AND_WITH_OR"
+          "trapTag": "CONFUSED_AND_WITH_OR",
+          "roast": "題目係「和」唔係「或」，要同時成立！"
         },
         {
           "id": "D",
-          "text": "$1 < x < 4$",
-          "isCorrect": false,
-          "trapTag": "REVERSED_BOTH_SIGNS"
+          "text": "無解",
+          "isCorrect": true
         }
       ]
     },
@@ -144,33 +161,41 @@
       "unit": "MATH_ALG_INEQLP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Chloe 話今日自修室冷氣壞咗，只要條件滿足「$-x \\ge 2$ **或** $x > 3$」佢就即刻收隊走人！化簡呢條複合不等式，千祈唔好漏轉號，亦唔好撈亂「或」同「和」呀！",
-      "hint": "$-x \\ge 2$ 兩邊乘以負數 $-1$ 必須轉方向，得 $x \\le -2$；連詞係「或」（併集），符合其中一邊就成立！",
+      "stem": "Chloe挑眉：$-x \\ge 2$ **或** $x > 3$，化簡後點寫？",
+      "stemParts": {
+        "tone": "Chloe挑眉：",
+        "body": "$-x \\ge 2$ **或** $x > 3$，",
+        "ask": "化簡後點寫？"
+      },
+      "hint": "乘 $-1$ 要轉號得 $x \\le -2$，「或」取併集保留兩邊。",
       "funny": true,
       "senpaiId": "senpai_strict_chloe",
       "options": [
         {
           "id": "A",
-          "text": "無解",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_OR_WITH_AND"
-        },
-        {
-          "id": "B",
-          "text": "$x \\le -2$ 或 $x > 3$",
+          "text": "$x\\le-2$或$x>3$",
           "isCorrect": true
         },
         {
-          "id": "C",
-          "text": "$x \\ge -2$ 或 $x > 3$",
+          "id": "B",
+          "text": "無解",
           "isCorrect": false,
-          "trapTag": "FORGOT_FLIP_SIGN"
+          "trapTag": "CONFUSED_OR_WITH_AND",
+          "roast": "「或」係取併集，唔使同時成立呀！"
+        },
+        {
+          "id": "C",
+          "text": "$x\\ge-2$或$x>3$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_FLIP_SIGN",
+          "roast": "乘負數忘記轉號，大忌中嘅大忌！"
         },
         {
           "id": "D",
           "text": "$-2 \\le x < 3$",
           "isCorrect": false,
-          "trapTag": "REVERSED_BOTH_SIGNS"
+          "trapTag": "REVERSED_BOTH_SIGNS",
+          "roast": "左右兩邊反晒方向，畫條數線睇啦！"
         }
       ]
     },
@@ -183,8 +208,13 @@
       "unit": "MATH_ALG_INEQLP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "同學認為由不等式「$x^2 > 4$」可直接兩邊開方得出「$x > 2$」。以下哪一個 $x$ 值可作為反例，證明這個寫法漏掉了「$x < -2$ **或** $x > 2$」的另一半？",
-      "hint": "反例必須滿足原不等式 $x^2 > 4$，但不滿足 $x > 2$：代入 $x = -3$，$(-3)^2 = 9 > 4$ 成立，但 $-3$ 並不大於 $2$！",
+      "stem": "學姐捉蟲：同學由 $x^2 > 4$ 直接開方答 $x > 2$。邊個反例推翻佢？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "同學由 $x^2 > 4$ 直接開方答 $x > 2$。",
+        "ask": "邊個反例推翻佢？"
+      },
+      "hint": "反例須滿足 $x^2 > 4$ 卻非 $x > 2$：代入 $x = -3$ 即成立。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -192,22 +222,18 @@
           "id": "A",
           "text": "$x = 3$",
           "isCorrect": false,
-          "trapTag": "SATISFIES_BOTH"
+          "trapTag": "SATISFIES_BOTH",
+          "roast": "3兩邊都啱，點做反例捉佢蟲呀？"
         },
         {
           "id": "B",
-          "text": "$x = 1$",
+          "text": "$x = -1$",
           "isCorrect": false,
-          "trapTag": "FAILS_ORIGINAL_INEQ"
+          "trapTag": "FAILS_ORIGINAL_INEQ",
+          "roast": "(-1)²係1唔大過4，本身唔成立！"
         },
         {
           "id": "C",
-          "text": "$x = -1$",
-          "isCorrect": false,
-          "trapTag": "FAILS_ORIGINAL_INEQ"
-        },
-        {
-          "id": "D",
           "text": "$x = -3$",
           "isCorrect": true
         }
@@ -222,33 +248,41 @@
       "unit": "MATH_ALG_INEQLP",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】化簡複合不等式「$x > -1$ **或** $x < 3$」，下列哪一項正確？",
-      "hint": "試隨便找一個數：大於 $-1$ 或小於 $3$，整條數線每一點都至少滿足其中一個條件！",
+      "stem": "起手式：複合不等式 $x > -1$ **或** $x < 3$，化簡結果係？",
+      "stemParts": {
+        "tone": "起手式：",
+        "body": "複合不等式 $x > -1$ **或** $x < 3$，",
+        "ask": "化簡結果係？"
+      },
+      "hint": "數線上任何實數均至少滿足 $x > -1$ 或 $x < 3$ 之一。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "所有實數",
-          "isCorrect": true
+          "text": "$x > 3$",
+          "isCorrect": false,
+          "trapTag": "WRONG_UNION_RULE",
+          "roast": "「或」要拼埋兩邊，唔係切走一半！"
         },
         {
           "id": "B",
-          "text": "$x > 3$",
-          "isCorrect": false,
-          "trapTag": "WRONG_UNION_RULE"
+          "text": "所有實數",
+          "isCorrect": true
         },
         {
           "id": "C",
           "text": "無解",
           "isCorrect": false,
-          "trapTag": "MISREAD_UNION"
+          "trapTag": "MISREAD_UNION",
+          "roast": "成條數線鋪滿晒，點會係無解呀？"
         },
         {
           "id": "D",
           "text": "$-1 < x < 3$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_OR_WITH_AND"
+          "trapTag": "CONFUSED_OR_WITH_AND",
+          "roast": "你計咗「和」嘅交集，題目係「或」！"
         }
       ]
     },
@@ -261,8 +295,13 @@
       "unit": "MATH_ALG_INEQLP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Sora 幫你砌幾何道具三角形，兩條木條長分別係 $5\\text{ cm}$ 同 $8\\text{ cm}$，第三條長 $x\\text{ cm}$。根據三角不等式，$x$ 嘅取值範圍係？（留意兩條短邊拉平就會變直線！）",
-      "hint": "兩邊之和大於第三邊、兩邊之差小於第三邊：$8 - 5 < x < 8 + 5$；如果取等號就會壓扁成直線，所以必須用嚴格不等號 $<$！",
+      "stem": "Sora 畫圖：三角形邊長 $5, 8, x\\text{ cm}$，第三邊範圍係？",
+      "stemParts": {
+        "tone": "Sora 畫圖：",
+        "body": "三角形邊長 $5, 8, x\\text{ cm}$，",
+        "ask": "第三邊範圍係？"
+      },
+      "hint": "兩邊之和必大於第三邊，故 $8 - 5 < x < 8 + 5$，須用嚴格 $<$。",
       "funny": false,
       "senpaiId": "senpai_visual_sora",
       "options": [
@@ -270,24 +309,27 @@
           "id": "A",
           "text": "$5 < x < 8$",
           "isCorrect": false,
-          "trapTag": "USED_GIVEN_SIDES_AS_BOUNDS"
+          "trapTag": "USED_GIVEN_SIDES_AS_BOUNDS",
+          "roast": "唔係夾喺5同8中間，要相減同相加！"
         },
         {
           "id": "B",
           "text": "$x < 13$",
           "isCorrect": false,
-          "trapTag": "FORGOT_LOWER_BOUND"
+          "trapTag": "FORGOT_LOWER_BOUND",
+          "roast": "漏咗下限！太短兩邊合唔埋呀。"
         },
         {
           "id": "C",
-          "text": "$3 \\le x \\le 13$",
-          "isCorrect": false,
-          "trapTag": "STRICT_INEQUALITY_TRAP"
+          "text": "$3 < x < 13$",
+          "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$3 < x < 13$",
-          "isCorrect": true
+          "text": "$3 \\le x \\le 13$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP",
+          "roast": "等號會壓扁成直線，要用嚴格細過！"
         }
       ]
     },
@@ -300,33 +342,27 @@
       "unit": "MATH_ALG_INEQLP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "要快速檢驗一組三條線段（例如 $2\\text{ cm}, 3\\text{ cm}, 5\\text{ cm}$）能否組成三角形，最省時且充份的**起手檢驗步驟**及對該組線段的判斷是？",
-      "hint": "只須檢查「最短兩邊之和是否**嚴格大於**最長邊」即可！這裏 $2 + 3 = 5$ 並不嚴格大於 $5$，會壓扁成一條直線，無法組成三角形。",
+      "stem": "學姐快問：線段 $2, 3, 5\\text{ cm}$ 滿足 $2+3=5$，組唔組到三角形？",
+      "stemParts": {
+        "tone": "學姐快問：",
+        "body": "線段 $2, 3, 5\\text{ cm}$ 滿足 $2+3=5$，",
+        "ask": "組唔組到三角形？"
+      },
+      "hint": "檢驗最短兩邊之和須**嚴格大於**最長邊；$2+3=5$ 故不能。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "檢查最長邊是否小於三邊之和；因 $5 < 10$，故可組成三角形",
+          "text": "得，相等都圍到",
           "isCorrect": false,
-          "trapTag": "TRIVIAL_SUM_CHECK"
+          "trapTag": "ALLOWED_EQUALITY_IN_TRIANGLE_INEQ",
+          "roast": "兩邊和等於第三邊會變直線，圍唔到！"
         },
         {
           "id": "B",
-          "text": "檢查最短兩邊之和是否大於或等於最長邊；因 $2 + 3 = 5$，故可組成三角形",
-          "isCorrect": false,
-          "trapTag": "ALLOWED_EQUALITY_IN_TRIANGLE_INEQ"
-        },
-        {
-          "id": "C",
-          "text": "檢查最短兩邊之和是否**嚴格大於**最長邊；因 $2 + 3 = 5$ 不大於 $5$，故無法組成三角形",
+          "text": "唔得，須嚴格大過",
           "isCorrect": true
-        },
-        {
-          "id": "D",
-          "text": "必須用畢氏定理檢驗是否直角三角形，否則無法組成三角形",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_WITH_PYTHAGORAS"
         }
       ]
     },
@@ -340,33 +376,34 @@
       "unit": "MATH_ALG_INEQLP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Kiki 一秒考你三角不等式陷阱：一個等腰三角形其中兩條邊係 $3\\text{ cm}$ 同 $7\\text{ cm}$，唔使計周界，你點知第三條邊必定係 $7\\text{ cm}$？",
-      "hint": "第三邊同時要滿足「大於 $7 - 3 = 4$」**和**「小於 $7 + 3 = 10$」；若取 $3\\text{ cm}$，會出現 $3 + 3 = 6 < 7$，圍唔成三角形！",
+      "stem": "Kiki 考你：等腰三角形兩邊 $3, 7\\text{ cm}$，點解第三邊必係7？",
+      "stemParts": {
+        "tone": "Kiki 考你：",
+        "body": "等腰三角形兩邊 $3, 7\\text{ cm}$，",
+        "ask": "點解第三邊必係7？"
+      },
+      "hint": "若取 $3\\text{ cm}$，則 $3 + 3 = 6 < 7$，違反三角不等式。",
       "funny": false,
       "senpaiId": "senpai_speed_kiki",
       "options": [
         {
           "id": "A",
-          "text": "因為等腰三角形一定要取較長嘅邊做腰",
-          "isCorrect": false,
-          "trapTag": "FALSE_ISOSCELES_RULE"
-        },
-        {
-          "id": "B",
-          "text": "因為若第三邊係 $3\\text{ cm}$，兩邊之和 $3 + 3 = 6$ 小於 $7$，違反三角不等式",
+          "text": "因$3+3<7$違例",
           "isCorrect": true
         },
         {
-          "id": "C",
-          "text": "其實 $3\\text{ cm}$ 同 $7\\text{ cm}$ 都可以，只係題目漏寫條件",
+          "id": "B",
+          "text": "腰一定要揀最長",
           "isCorrect": false,
-          "trapTag": "FORGOT_CHECK_TRIANGLE_INEQ"
+          "trapTag": "FALSE_ISOSCELES_RULE",
+          "roast": "等腰唔一定要長邊做腰，睇三角不等式！"
         },
         {
-          "id": "D",
-          "text": "因為三角形三邊之和一定要係偶數",
+          "id": "C",
+          "text": "其實3同7都得",
           "isCorrect": false,
-          "trapTag": "INVENTED_PARITY_RULE"
+          "trapTag": "FORGOT_CHECK_TRIANGLE_INEQ",
+          "roast": "冇驗三角不等式！3+3=6唔夠7！"
         }
       ]
     },
@@ -380,28 +417,36 @@
       "unit": "MATH_ALG_INEQLP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Rachel 幫你畫出開口向上嘅拋物線 $y = x^2 - 5x + 4$，同 $x$ 軸交於 $(1, 0)$ 同 $(4, 0)$。用圖解法解不等式 $x^2 - 5x + 4 < 0$，解集應該係邊段？",
-      "hint": "$y < 0$ 代表拋物線在 $x$ 軸**下方**的部分，即夾在兩個 $x$ 截距 $1$ 和 $4$ 之間。",
+      "stem": "Rachel考：向上 $y=x^2-5x+4$ 截 $x$ 軸 $1, 4$，問 $y<0$ 解係？",
+      "stemParts": {
+        "tone": "Rachel考：",
+        "body": "向上 $y=x^2-5x+4$ 截 $x$ 軸 $1, 4$，",
+        "ask": "問 $y<0$ 解係？"
+      },
+      "hint": "$y < 0$ 對應 $x$ 軸**下方**部分，即夾在兩根 $1$ 與 $4$ 之間。",
       "funny": false,
       "senpaiId": "senpai_system_rachel",
       "options": [
         {
           "id": "A",
-          "text": "$x < 1$ 或 $x > 4$",
+          "text": "$x<1$或$x>4$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_ABOVE_BELOW_AXIS"
+          "trapTag": "CONFUSED_ABOVE_BELOW_AXIS",
+          "roast": "開口向上，x軸下面係夾喺兩根中間！"
         },
         {
           "id": "B",
           "text": "$-4 < x < -1$",
           "isCorrect": false,
-          "trapTag": "ROOT_SIGN_REVERSED"
+          "trapTag": "ROOT_SIGN_REVERSED",
+          "roast": "兩根已經係1同4，唔好再亂變負號！"
         },
         {
           "id": "C",
           "text": "$1 \\le x \\le 4$",
           "isCorrect": false,
-          "trapTag": "STRICT_INEQUALITY_TRAP"
+          "trapTag": "STRICT_INEQUALITY_TRAP",
+          "roast": "題目係嚴格細過0，唔包1同4呀！"
         },
         {
           "id": "D",
@@ -419,33 +464,34 @@
       "unit": "MATH_ALG_INEQLP",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】已知拋物線 $y = -x^2 + 2x + 8$ 與 $x$ 軸交於 $(-2, 0)$ 及 $(4, 0)$。某同學一看到「$-x^2 + 2x + 8 \\ge 0$」的大於等於號，便直接套口訣寫「兩根兩側：$x \\le -2$ 或 $x \\ge 4$」。這步起手忽略了甚麼，正確解應是？",
-      "hint": "「大於放兩側」口訣只適用於**開口向上（$a > 0$）**！這裏 $a = -1 < 0$ 開口向下，拋物線在兩根**之間**才拱起於 $x$ 軸上方！",
+      "stem": "學姐捉蟲：向下拋物線截 $x$ 軸 $-2, 4$，解 $y\\ge 0$ 寫兩側。錯喺邊同正解？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "向下拋物線截 $x$ 軸 $-2, 4$，解 $y\\ge 0$ 寫兩側。",
+        "ask": "錯喺邊同正解？"
+      },
+      "hint": "$a = -1 < 0$ 開口向下，兩根**之間**才在 $x$ 軸上方！",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "沒有錯，凡是「$\\ge 0$」的二次不等式解集永遠在兩根兩側",
+          "text": "冇錯，大過取兩側",
           "isCorrect": false,
-          "trapTag": "BLIND_SLOGAN_GREATER_OUTSIDE"
+          "trapTag": "BLIND_SLOGAN_GREATER_OUTSIDE",
+          "roast": "背口訣害死人！開口向下方向反轉呀！"
         },
         {
           "id": "B",
-          "text": "忽略了首項係數為負（開口**向下**），圖像在兩根**之間**才滿足 $y \\ge 0$，故正確解為 $-2 \\le x \\le 4$",
+          "text": "應$-2\\le x\\le 4$",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "應取兩根之間但必須排除端點，正確解為 $-2 < x < 4$",
+          "text": "應$-2<x<4$",
           "isCorrect": false,
-          "trapTag": "DROPPED_EQUALITY_ENDPOINTS"
-        },
-        {
-          "id": "D",
-          "text": "因為開口向下，該不等式的解為所有實數",
-          "isCorrect": false,
-          "trapTag": "CLAIMED_ALL_REALS"
+          "trapTag": "DROPPED_EQUALITY_ENDPOINTS",
+          "roast": "題目係大於或等於0，唔好漏咗端點！"
         }
       ]
     },
@@ -458,33 +504,41 @@
       "unit": "MATH_ALG_INEQLP",
       "tier": 1,
       "expectedTimeSec": 15,
-      "stem": "【概念確認】拋物線 $y = (x - 2)^2 + 1$ 整條位於 $x$ 軸上方，則不等式 $(x - 2)^2 + 1 > 0$ 的解是？",
+      "stem": "概念確認：$y=(x-2)^2+1$ 全線在 $x$ 軸上方，$y > 0$ 解係？",
+      "stemParts": {
+        "tone": "概念確認：",
+        "body": "$y=(x-2)^2+1$ 全線在 $x$ 軸上方，",
+        "ask": "$y > 0$ 解係？"
+      },
       "hint": "無論 $x$ 取任何實數，圖像都在 $x$ 軸上方，即 $y$ 恆大於 $0$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$x \\ne 2$",
-          "isCorrect": false,
-          "trapTag": "THINK_ZERO_AT_VERTEX"
+          "text": "所有實數",
+          "isCorrect": true
         },
         {
           "id": "B",
           "text": "無解",
           "isCorrect": false,
-          "trapTag": "CONFUSED_ALL_WITH_NONE"
+          "trapTag": "CONFUSED_ALL_WITH_NONE",
+          "roast": "成條線浮晒喺上面，全部實數都啱喎！"
         },
         {
           "id": "C",
-          "text": "所有實數",
-          "isCorrect": true
+          "text": "$x \\ne 2$",
+          "isCorrect": false,
+          "trapTag": "THINK_ZERO_AT_VERTEX",
+          "roast": "頂點y係1唔係0，連x=2都大過0！"
         },
         {
           "id": "D",
           "text": "$x > 2$",
           "isCorrect": false,
-          "trapTag": "SOLVED_LINEAR_MISTAKE"
+          "trapTag": "SOLVED_LINEAR_MISTAKE",
+          "roast": "平方加1永遠正數，唔係一次不等式！"
         }
       ]
     }

@@ -33,16 +33,9 @@ export default function DailyHomeScreen({
 
   const composeDetail = (() => {
     if (plan.mode === 'pure_review') {
-      return `全部基礎點已清 · ${plan.items.length} 題重溫混抽`;
+      return `全點已清 · ${plan.items.length} 題重溫混抽`;
     }
-    const newCount = plan.items.filter(i => i.role === 'new').length;
-    if (plan.dueReviewCount > 0) {
-      return `${newCount} 題新概念 ＋ ${plan.dueReviewCount} 題到期重溫`;
-    }
-    if (plan.randomReviewCount > 0) {
-      return `${newCount} 題新概念 ＋ ${plan.randomReviewCount} 題已學重溫`;
-    }
-    return `首個新概念 · ${newCount} 題輕鬆起手`;
+    return `固定 ${plan.items.length} 題 · 新點＋重溫雙倍♥`;
   })();
 
   const greetingLine =

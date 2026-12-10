@@ -1,0 +1,447 @@
+{
+  "schemaVersion": "1.0.0",
+  "debates": [
+    {
+      "id": "DEB_QUAD_01",
+      "pointId": "MATH_QUAD_SOLVE_FACTOR",
+      "topic": "兩邊約走 $(x-3)$？",
+      "senpaiA": {
+        "senpaiId": "senpai_strict_chloe",
+        "claim": "解 $(x-3)^2=2(x-3)$ 唔准直接約走 $(x-3)$，會漏根！",
+        "supportCorrectLine": "識貨！直接約會漏走 $x=3$，算你清醒。",
+        "supportWrongLine": "唓，連除以零都唔防？"
+      },
+      "senpaiB": {
+        "senpaiId": "senpai_speed_kiki",
+        "claim": "兩邊一齊約走 $(x-3)$ 最快手，即刻出 $x=5$ 啦！",
+        "supportCorrectLine": "Haha 俾你捉到我貪快！移項抽因式先最穩陣～",
+        "supportWrongLine": "喂我講笑咋，約走會漏根 $x=3$ 㗎！"
+      },
+      "winner": "A",
+      "wrongRoast": "貪快約因式，漏咗根 x=3 啦！",
+      "conceptNote": "兩邊同除 $(x-3)$ 時，當 $x=3$ 會變成除以零而漏根；必須移項 $(x-3)(x-5)=0$。"
+    },
+    {
+      "id": "DEB_QUAD_02",
+      "pointId": "MATH_QUAD_DISCRIMINANT_PARAM",
+      "topic": "「有實根」點寫 $\\Delta$？",
+      "senpaiA": {
+        "senpaiId": "senpai_gentle_yumi",
+        "claim": "題目講「有實根」，包埋重根，所以要寫 $\\Delta \\ge 0$！",
+        "supportCorrectLine": "啱呀！冇講「相異」就一定要包等號 $\\ge 0$～",
+        "supportWrongLine": "哎呀，漏咗等號會少咗重根情況㗎。"
+      },
+      "senpaiB": {
+        "senpaiId": "senpai_strict_chloe",
+        "claim": "有實根即係兩粒根，寫 $\\Delta > 0$ 咪得囉！",
+        "supportCorrectLine": "哼，今次算你贏，冇「相異」二字係要寫 $\\ge 0$。",
+        "supportWrongLine": "我專登試你咋，有實根要包等於零！"
+      },
+      "winner": "A",
+      "wrongRoast": "「有實根」包重根，要寫 Δ≥0！",
+      "conceptNote": "「兩相異實根」用 $\\Delta > 0$；「有實根」包含重根，必須用 $\\Delta \\ge 0$。"
+    },
+    {
+      "id": "DEB_FUNC_01",
+      "pointId": "MATH_FUNC_QUAD_VERTEX_AXIS",
+      "topic": "頂點式反唔反號？",
+      "senpaiA": {
+        "senpaiId": "senpai_speed_kiki",
+        "claim": "$y=(x+2)^2-5$ 嘅頂點係 $(2,-5)$，睇數字直讀！",
+        "supportCorrectLine": "好野！捉到我手快讀錯號，頂點係 $(-2,-5)$ 先啱！",
+        "supportWrongLine": "中伏啦！括號入面要反號先得㗎！"
+      },
+      "senpaiB": {
+        "senpaiId": "senpai_gentle_yumi",
+        "claim": "唔啱呀！$(x+2)=0$ 得 $x=-2$，頂點應該係 $(-2,-5)$！",
+        "supportCorrectLine": "答得好！記住 $h$ 反號、$k$ 唔反號就零失誤～",
+        "supportWrongLine": "下次記得令括號等於 $0$ 呀。"
+      },
+      "winner": "B",
+      "wrongRoast": "頂點括號反號，係 (-2,-5)！",
+      "conceptNote": "頂點式 $y=a(x-h)^2+k$ 頂點為 $(h,k)$；$(x+2)^2-5$ 即 $h=-2, k=-5$。"
+    },
+    {
+      "id": "DEB_POLY_01",
+      "pointId": "MATH_POLY_REM_THM",
+      "topic": "餘式定理代咩數？",
+      "senpaiA": {
+        "senpaiId": "senpai_strict_chloe",
+        "claim": "$f(x)$ 除以 $2x-1$，餘數係 $f\\left(\\frac{1}{2}\\right)$！",
+        "supportCorrectLine": "醒目！令除式 $2x-1=0$ 就係代入 $\\frac{1}{2}$。",
+        "supportWrongLine": "除式係 $2x-1$ 唔係 $x-1$ 呀！"
+      },
+      "senpaiB": {
+        "senpaiId": "senpai_hype_tasha",
+        "claim": "見到減 $1$ 就代 $1$ 啦，餘數一定係 $f(1)$！",
+        "supportCorrectLine": "Haha 俾你攔截成功！下次我會乖乖除以係數 $2$！",
+        "supportWrongLine": "哎呀我衝太快啦，忘記除返 $x$ 嘅係數 $2$！"
+      },
+      "winner": "A",
+      "wrongRoast": "令 2x-1=0，要代 1/2 呀！",
+      "conceptNote": "餘式定理：$f(x)$ 除以 $ax-b$ 的餘數為 $f\\left(\\frac{b}{a}\\right)$。"
+    },
+    {
+      "id": "DEB_VAR_01",
+      "pointId": "MATH_VAR_PARTIAL",
+      "topic": "部分變設幾個常數？",
+      "senpaiA": {
+        "senpaiId": "senpai_system_rachel",
+        "claim": "部分變要設兩個獨立非零常數：$y=k_1+k_2 x$。",
+        "supportCorrectLine": "邏輯滿分！兩個部分比例獨立，必設 $k_1, k_2$。",
+        "supportWrongLine": "只設一個 $k$ 會令兩部分強行掛鉤。"
+      },
+      "senpaiB": {
+        "senpaiId": "senpai_speed_kiki",
+        "claim": "寫少個字仲快，$y=k+kx$ 一個常數搞掂晒！",
+        "supportCorrectLine": "唔錯唔錯，冇俾我慳字數呃到～部分變要兩個 $k$！",
+        "supportWrongLine": "一個 $k$ 就變相寫死兩部分同比例啦！"
+      },
+      "winner": "A",
+      "wrongRoast": "部分變要設兩個常數 k1,k2！",
+      "conceptNote": "部分變由兩部分相加而成，必須設兩個獨立非零常數 $k_1, k_2$。"
+    },
+    {
+      "id": "DEB_LINE_01",
+      "pointId": "MATH_LINE_PAR_PERP",
+      "topic": "垂直線斜率點計？",
+      "senpaiA": {
+        "senpaiId": "senpai_gentle_yumi",
+        "claim": "兩線垂直，斜率相乘等於 $1$，即係互為倒數？",
+        "supportCorrectLine": "被你溫柔指正啦～係乘埋等於 $-1$，要加負號！",
+        "supportWrongLine": "哎呀我講漏咗個負號呀，要 $-1$ 先垂直！"
+      },
+      "senpaiB": {
+        "senpaiId": "senpai_strict_chloe",
+        "claim": "錯晒！垂直線斜率相乘要等於 $-1$，倒數再加負號！",
+        "supportCorrectLine": "算你冇俾佢溫柔語氣呃到，$m_1 m_2 = -1$ 先啱。",
+        "supportWrongLine": "乘埋係 $+1$ 點會成直角呀！"
+      },
+      "winner": "B",
+      "wrongRoast": "垂直線斜率積係 -1，漏負號！",
+      "conceptNote": "兩條非鉛垂線互相垂直，當且僅當 $m_1 m_2 = -1$（負倒數）。"
+    },
+    {
+      "id": "DEB_CIRC_01",
+      "pointId": "MATH_CIRCPROP_ARC_CHORD",
+      "topic": "弧長兩倍，弦長兩倍？",
+      "senpaiA": {
+        "senpaiId": "senpai_visual_sora",
+        "claim": "同圓內弧長變 $2$ 倍，圓心角變 $2$ 倍，但弦長**唔會**變 $2$ 倍！",
+        "supportCorrectLine": "視覺滿分！三角形兩邊和大於第三邊，弦長細過兩倍～",
+        "supportWrongLine": "畫個圖就睇到兩條短弦夾角大過直線㗎。"
+      },
+      "senpaiB": {
+        "senpaiId": "senpai_hype_tasha",
+        "claim": "弧長都變兩倍啦，對應條弦梗係一齊變兩倍！",
+        "supportCorrectLine": "嘩你真係清！弧長同圓心角成正比，弦唔成正比！",
+        "supportWrongLine": "中伏啦！弧係彎嘅、弦係直嘅，唔會同步倍增！"
+      },
+      "winner": "A",
+      "wrongRoast": "弧變兩倍弦唔會變兩倍，畫圖即明！",
+      "conceptNote": "同圓中弧長與圓心角、圓周角成正比，但弦長與弧長不成正比。"
+    },
+    {
+      "id": "DEB_DISP_01",
+      "pointId": "MATH_DISP_COMPARE_CHOICE",
+      "topic": "有極端值用邊個離差？",
+      "senpaiA": {
+        "senpaiId": "senpai_speed_kiki",
+        "claim": "數據有極端值，照用分佈域最直接一眼睇晒！",
+        "supportCorrectLine": "被你拆穿啦！分佈域淨睇最大最小，最怕極端值！",
+        "supportWrongLine": "極端值一拉，分佈域就失真晒啦！"
+      },
+      "senpaiB": {
+        "senpaiId": "senpai_night_mina",
+        "claim": "有極端值應該用四分位數間距（IQR），穩陣得多。",
+        "supportCorrectLine": "嗯，IQR 只睇中間 $50\\%$ 數據，唔受極端值影響。",
+        "supportWrongLine": "極端值會拉歪分佈域同標準差，要揀 IQR。"
+      },
+      "winner": "B",
+      "wrongRoast": "分佈域最怕極端值，應該用 IQR！",
+      "conceptNote": "IQR 只取中間 $50\\%$ 數據的跨度，最能抵抗極端值影響。"
+    },
+    {
+      "id": "DEB_TRIG_01",
+      "pointId": "MATH_TRIG_EQ_BASIC",
+      "topic": "$\\sin\\theta=0.5$ 得一個解？",
+      "senpaiA": {
+        "senpaiId": "senpai_mind_vivi",
+        "claim": "$0^\\circ\\le\\theta\\le 360^\\circ$ 解 $\\sin\\theta=0.5$，象限 I 同 II 都有解！",
+        "supportCorrectLine": "心有靈犀～$30^\\circ$ 同 $150^\\circ$ 兩個象限都唔可以漏。",
+        "supportWrongLine": "CAST 話你知 $\\sin$ 喺象限 I、II 都係正呀。"
+      },
+      "senpaiB": {
+        "senpaiId": "senpai_strict_chloe",
+        "claim": "撳機出 $30^\\circ$ 咪完囉，做咩多手寫多隻角？",
+        "supportCorrectLine": "算你記得 CAST，計數機淨係俾參考角咋。",
+        "supportWrongLine": "只抄計數機答案會漏走 $150^\\circ$ 㗎！"
+      },
+      "winner": "A",
+      "wrongRoast": "漏咗第二象限解，記得用 CAST！",
+      "conceptNote": "在 $0^\\circ$ 至 $360^\\circ$ 內，$\\sin\\theta>0$ 落在第 I 及第 II 象限，有兩個解。"
+    },
+    {
+      "id": "DEB_LOCUS_01",
+      "pointId": "MATH_LOCUS_DESC_LINE",
+      "topic": "距定直線等距係咩？",
+      "senpaiA": {
+        "senpaiId": "senpai_visual_sora",
+        "claim": "平面上距一直線 $L$ 固定距離 $3$ 嘅軌跡，係**兩條**平行線！",
+        "supportCorrectLine": "靚呀！直線左右兩邊各有一條平行線，無漏！",
+        "supportWrongLine": "直線有兩側㗎，點會得一條？"
+      },
+      "senpaiB": {
+        "senpaiId": "senpai_gentle_yumi",
+        "claim": "應該係一條同 $L$ 平行嘅直線啫，距離都固定係 $3$ 呀。",
+        "supportCorrectLine": "哎呀俾你捉到我漏咗另一邊～係兩條平行線！",
+        "supportWrongLine": "我都差啲漏咗另一側，其實有兩條平行線㗎！"
+      },
+      "winner": "A",
+      "wrongRoast": "直線兩邊都得，係兩條平行線！",
+      "conceptNote": "平面上與定直線保持固定距離的所有點，位於直線兩側，形成兩條平行線。"
+    }
+  ],
+  "spotErrors": [
+    {
+      "id": "SPOT_QUAD_01",
+      "pointId": "MATH_QUAD_SOLVE_FACTOR",
+      "senpaiId": "senpai_gentle_yumi",
+      "prompt": "Yumi 示範解 $(x-2)^2=9$，邊步悄悄寫錯？",
+      "steps": [
+        {
+          "id": "A",
+          "label": "第 1 步",
+          "expr": "兩邊開方得 $x-2 = 3$",
+          "isWrongStep": true,
+          "trapTag": "SPOT_MISSING_PM_ROOT",
+          "roast": "開方漏咗正負號 ±3 啦！"
+        },
+        {
+          "id": "B",
+          "label": "第 2 步",
+          "expr": "移項得 $x = 3 + 2$",
+          "isWrongStep": false,
+          "trapTag": "SPOT_MISSED_STEP1",
+          "roast": "移項冇錯，係第 1 步漏 ±！"
+        },
+        {
+          "id": "C",
+          "label": "第 3 步",
+          "expr": "計出 $x = 5$",
+          "isWrongStep": false,
+          "trapTag": "SPOT_MISSED_STEP1",
+          "roast": "呢步純加數，源頭錯喺第 1 步！"
+        }
+      ],
+      "correctReaction": "哎呀被你捉到漏咗 $\\pm 3$ 添！咁細心抵加分～",
+      "conceptNote": "兩邊開平方必須寫正負號：$x-2 = \\pm 3$，所以 $x=5$ 或 $x=-1$。"
+    },
+    {
+      "id": "SPOT_QUAD_02",
+      "pointId": "MATH_QUAD_SOLVE_FORMULA",
+      "senpaiId": "senpai_strict_chloe",
+      "prompt": "Chloe 示範求 $x^2-6x+5=0$ 嘅 $\\Delta$，邊步錯？",
+      "steps": [
+        {
+          "id": "A",
+          "label": "第 1 步",
+          "expr": "讀出 $a=1, b=-6, c=5$",
+          "isWrongStep": false,
+          "trapTag": "SPOT_COEFF_OK",
+          "roast": "係數讀啱晒，睇實第 2 步個平方！"
+        },
+        {
+          "id": "B",
+          "label": "第 2 步",
+          "expr": "$\\Delta = -6^2 - 4(1)(5) = -36 - 20$",
+          "isWrongStep": true,
+          "trapTag": "NEGATIVE_SQUARE_ERROR",
+          "roast": "負數平方加括號 (-6)²=36！"
+        },
+        {
+          "id": "C",
+          "label": "第 3 步",
+          "expr": "化簡 $-36 - 20 = -56$",
+          "isWrongStep": false,
+          "trapTag": "SPOT_ARITH_OK",
+          "roast": "減法冇錯，係第 2 步平方計錯負號！"
+        }
+      ],
+      "correctReaction": "哼，故意漏括號都即刻俾你睇穿，有啲料到。",
+      "conceptNote": "負係數代入 $b^2$ 必加括號：$(-6)^2 = +36$，故 $\\Delta = 36 - 20 = 16$。"
+    },
+    {
+      "id": "SPOT_INEQ_01",
+      "pointId": "MATH_INEQLP_COMP_AND",
+      "senpaiId": "senpai_speed_kiki",
+      "prompt": "Kiki 快解 $-2x > 6$，邊步暗中出事？",
+      "steps": [
+        {
+          "id": "A",
+          "label": "第 1 步",
+          "expr": "兩邊同除以 $-2$",
+          "isWrongStep": false,
+          "trapTag": "SPOT_DIV_OP_OK",
+          "roast": "除 -2 動作冇錯，睇方向！"
+        },
+        {
+          "id": "B",
+          "label": "第 2 步",
+          "expr": "得出 $x > -3$",
+          "isWrongStep": true,
+          "trapTag": "FORGOT_FLIP_SIGN",
+          "roast": "除以負數冇反轉不等號呀！"
+        }
+      ],
+      "correctReaction": "Whoa 被你捉到我除負數漏反號！應該係 $x < -3$！",
+      "conceptNote": "不等式兩邊同乘或同除負數，不等號方向必須反轉：$x < -3$。"
+    },
+    {
+      "id": "SPOT_POLY_01",
+      "pointId": "MATH_POLY_FACTOR_CUBIC",
+      "senpaiId": "senpai_night_mina",
+      "prompt": "Mina 示範分解 $x^3 - 8$，邊步寫錯咗？",
+      "steps": [
+        {
+          "id": "A",
+          "label": "第 1 步",
+          "expr": "寫成 $x^3 - 2^3$",
+          "isWrongStep": false,
+          "trapTag": "SPOT_REWRITE_OK",
+          "roast": "寫成 2³ 完全啱，睇下步公式！"
+        },
+        {
+          "id": "B",
+          "label": "第 2 步",
+          "expr": "展開成 $(x-2)(x^2+4x+4)$",
+          "isWrongStep": true,
+          "trapTag": "CUBIC_MIDDLE_2AB",
+          "roast": "立方差中間項係 +ab 唔係 2ab"
+        }
+      ],
+      "correctReaction": "好眼力…中間項係 $+2x$ 唔係 $+4x$，你真係冇眼瞓。",
+      "conceptNote": "立方差公式 $a^3-b^3=(a-b)(a^2+ab+b^2)$，中間項只有 $+2x$ 而非 $+4x$。"
+    },
+    {
+      "id": "SPOT_CIRCEQ_01",
+      "pointId": "MATH_CIRCEQ_FEATURES",
+      "senpaiId": "senpai_visual_sora",
+      "prompt": "Sora 讀圓 $2x^2+2y^2-8x+4y=0$ 圓心，邊步錯？",
+      "steps": [
+        {
+          "id": "A",
+          "label": "第 1 步",
+          "expr": "直接取 $D=-8, E=4$",
+          "isWrongStep": true,
+          "trapTag": "CIRCEQ_NOT_NORMALIZED",
+          "roast": "未先除 2 令 x² 係數變 1！"
+        },
+        {
+          "id": "B",
+          "label": "第 2 步",
+          "expr": "套公式 $\\left(-\\frac{D}{2},-\\frac{E}{2}\\right)$",
+          "isWrongStep": false,
+          "trapTag": "SPOT_FORMULA_OK",
+          "roast": "公式啱，錯喺第 1 步未先除 2！"
+        },
+        {
+          "id": "C",
+          "label": "第 3 步",
+          "expr": "寫圓心係 $(4,-2)$",
+          "isWrongStep": false,
+          "trapTag": "SPOT_CALC_OK",
+          "roast": "代數冇計錯，錯喺第 1 步未化簡！"
+        }
+      ],
+      "correctReaction": "靚！捉到我漏咗先除以 $2$，真圓心係 $(2,-1)$～",
+      "conceptNote": "用一般式讀圓心前，必先全式同除令 $x^2, y^2$ 係數等於 $1$。"
+    },
+    {
+      "id": "SPOT_LINE_01",
+      "pointId": "MATH_LINE_FEATURES",
+      "senpaiId": "senpai_system_rachel",
+      "prompt": "Rachel 求 $2x+4y-6=0$ 斜率，邊步出 bug？",
+      "steps": [
+        {
+          "id": "A",
+          "label": "第 1 步",
+          "expr": "移項得 $4y = 2x + 6$",
+          "isWrongStep": true,
+          "trapTag": "TRANSPOSE_SIGN_ERROR",
+          "roast": "2x 過對面忘記變 -2x 啦！"
+        },
+        {
+          "id": "B",
+          "label": "第 2 步",
+          "expr": "兩邊除以 $4$ 得 $y=\\frac{1}{2}x+\\frac{3}{2}$",
+          "isWrongStep": false,
+          "trapTag": "SPOT_DIV_OK",
+          "roast": "除 4 冇錯，錯喺第 1 步移項！"
+        }
+      ],
+      "correctReaction": "Patch 成功！$2x$ 移過去係 $-2x$，斜率應為 $-\\frac{1}{2}$。",
+      "conceptNote": "把 $2x$ 移到等號右邊時必須變號：$4y = -2x + 6$，斜率 $m = -\\frac{1}{2}$。"
+    },
+    {
+      "id": "SPOT_FUNC_01",
+      "pointId": "MATH_FUNC_NOTATION_EVAL",
+      "senpaiId": "senpai_hype_tasha",
+      "prompt": "Tasha 計 $f(x)=x^2-3x$ 嘅 $f(-2)$，邊步炒粉？",
+      "steps": [
+        {
+          "id": "A",
+          "label": "第 1 步",
+          "expr": "代入 $(-2)^2 - 3(-2)$",
+          "isWrongStep": false,
+          "trapTag": "SPOT_SUB_OK",
+          "roast": "代入括號寫得好靚，睇第 2 步！"
+        },
+        {
+          "id": "B",
+          "label": "第 2 步",
+          "expr": "化簡為 $4 - 6$",
+          "isWrongStep": true,
+          "trapTag": "BRACKET_SIGN_ERROR",
+          "roast": "-3×(-2) 係 +6 唔係 -6"
+        },
+        {
+          "id": "C",
+          "label": "第 3 步",
+          "expr": "得出 $-2$",
+          "isWrongStep": false,
+          "trapTag": "SPOT_ARITH_OK",
+          "roast": "減法啱，源頭係第 2 步負負得正！"
+        }
+      ],
+      "correctReaction": "Nice Catch！！$-3(-2)=+6$，正解係 $10$！",
+      "conceptNote": "負負得正：$-3(-2) = +6$，故 $f(-2) = 4 + 6 = 10$。"
+    },
+    {
+      "id": "SPOT_DISP_01",
+      "pointId": "MATH_DISP_RANGE_IQR_UNGRP",
+      "senpaiId": "senpai_mind_vivi",
+      "prompt": "Vivi 搵數據 $8, 2, 10, 4, 6$ 中位數，邊步設伏？",
+      "steps": [
+        {
+          "id": "A",
+          "label": "第 1 步",
+          "expr": "直接揀正中間第 3 個數 $10$",
+          "isWrongStep": true,
+          "trapTag": "FORGOT_SORT_DATA",
+          "roast": "未由小至大排序就揀中間啦！"
+        },
+        {
+          "id": "B",
+          "label": "第 2 步",
+          "expr": "寫中位數 $= 10$",
+          "isWrongStep": false,
+          "trapTag": "SPOT_CONCLUDE_OK",
+          "roast": "源頭係第 1 步冇先由小至大排序！"
+        }
+      ],
+      "correctReaction": "被你讀穿咗呢…排完 $2,4,6,8,10$ 中位數先係 $6$～",
+      "conceptNote": "求中位數或四分位數，第一步必須把數據由小至大排序。"
+    }
+  ]
+}

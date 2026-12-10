@@ -5,13 +5,14 @@ DSE 學姐伴讀（認真版）題庫機驗自檢腳本 (scripts/validate_packs.
 
 檢查項目：
 1. 檔案完整性：data/packs/index.json 及 unit_01.json..unit_20.json 與 data/points_schema.json 一致性
-2. 每題單一 isCorrect（4 選項 A/B/C/D、選項文字不重複、唯一正解）
+2. 每題單一 isCorrect（2/3/4 選項 A/B、A/B/C 或 A/B/C/D、選項文字不重複、唯一正解）
 3. pointIds 全部存在於 data/math_core_map.json，且 F 基礎 70 點每點皆有 3 題
-4. 正解分佈（全庫 A/B/C/D 均勻度、每點 3 題不重複集中於同一選項）
-5. Tier 分佈（目標 T3 70% / T2 20% / T1 10%）、funny 比例（>= 15%）
+4. 正解分佈（按 2/3/4 選各自均勻度、每點 3 題不重複集中於同一選項）
+5. Tier 分佈、funny 比例（>= 15%）
 6. 學姐題比例（每點至少 1 題 senpaiId、8 位學姐輪流覆蓋、ID 存在於 senpai_roster.json）
-7. KaTeX 語法檢查（配對 $、括號平衡、無意外控制字元，並呼叫本地 katex 實測 throwOnError）
-8. HKEAA 官方術語簡查（防誤用非香港用語如「機率」「座標」「常態分佈」「分布」）
+7. Neon 題目模板規格：stemParts (tone<=8, body<=20, ask<=12)、非純公式選項 <=10 字、答錯 roast <=18 字
+8. KaTeX 語法檢查（配對 $、括號平衡、無意外控制字元，並呼叫本地 katex 實測 throwOnError）
+9. HKEAA 官方術語簡查（防誤用非香港用語如「機率」「座標」「常態分佈」「分布」）
 """
 
 import json
@@ -36,15 +37,39 @@ BANNED_TERMS = [
 ]
 
 MATH_SPAN_RE = re.compile(r"\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$")
+EXPECTED_IDS_BY_LEN = {
+    2: ["A", "B"],
+    3: ["A", "B", "C"],
+    4: ["A", "B", "C", "D"],
+}
+
+
+def non_math_len(text: str) -> int:
+    cleaned = MATH_SPAN_RE.sub("", text).replace("**", "").strip()
+    return len(cleaned)
+
+
+def rendered_len(text: str) -> int:
+    def _math_vis(m: re.Match) -> str:
+        expr = m.group(1) if m.group(1) is not None else m.group(2)
+        expr = re.sub(r"\\(left|right|text|mathrm|displaystyle)", "", expr)
+        expr = re.sub(r"\\[a-zA-Z]+", "X", expr)
+        expr = re.sub(r"[{}\s^_]", "", expr)
+        return expr
+
+    vis = MATH_SPAN_RE.sub(_math_vis, text).replace("**", "").strip()
+    return len(vis)
+
+
+def is_pure_math(text: str) -> bool:
+    return bool(re.fullmatch(r"\$[^$\n]+\$", text.strip()))
 
 
 def check_katex_static(text: str, location: str, errors: list[str], math_exprs: list[tuple[str, str, bool]]):
-    # Check accidental Python escape control characters (e.g., \t from \tan, \f from \frac, \r from \right)
     for ch_name, ch in [("\\t", "\t"), ("\\r", "\r"), ("\\f", "\f"), ("\\b", "\b"), ("\\a", "\a")]:
         if ch in text:
             errors.append(f"[CTRL_CHAR] {location} contains control char {ch_name!r}")
 
-    # Check balanced unescaped $ signs (count $ outside $$)
     tmp = re.sub(r"\$\$[\s\S]+?\$\$", "", text)
     if tmp.count("$") % 2 != 0:
         errors.append(f"[KATEX_DELIM] {location} has unbalanced '$' delimiters: {text[:80]}")
@@ -56,7 +81,6 @@ def check_katex_static(text: str, location: str, errors: list[str], math_exprs: 
         if not expr.strip():
             errors.append(f"[KATEX_EMPTY] {location} has empty math span")
             continue
-        # Brace balance check (ignoring escaped \{ and \})
         depth = 0
         i = 0
         while i < len(expr):
@@ -77,7 +101,6 @@ def check_katex_static(text: str, location: str, errors: list[str], math_exprs: 
 
 
 def run_node_katex_check(math_exprs: list[tuple[str, str, bool]], errors: list[str]) -> tuple[int, bool]:
-    """Use project's installed katex via Node to strictly render every math expression."""
     node_script = (
         "const fs = require('fs');"
         "const katex = require('katex');"
@@ -111,7 +134,6 @@ def main() -> int:
     errors: list[str] = []
     warnings: list[str] = []
 
-    # 1. Load reference assets
     for path in (MAP_PATH, ROSTER_PATH, SCHEMA_PATH, INDEX_PATH):
         if not os.path.exists(path):
             print(f"FATAL: Missing required file: {path}")
@@ -127,25 +149,22 @@ def main() -> int:
     valid_unit_ids = {u["id"] for u in kmap["units"]}
     valid_point_ids = set()
     foundation_point_ids = set()
-    point_to_unit = {}
     for u in kmap["units"]:
         for p in u["points"]:
             pid = p["id"]
             valid_point_ids.add(pid)
-            point_to_unit[pid] = u["id"]
             if not p.get("nf"):
                 foundation_point_ids.add(pid)
 
     valid_senpai_ids = {s["id"] for s in roster["senpais"]}
     senpai_names = {s["id"]: s["name"] for s in roster["senpais"]}
 
-    # 2. Validate all 20 unit pack files
     seen_qids = set()
     all_questions = []
     primary_point_qs = defaultdict(list)
-    any_point_qs = defaultdict(list)
     multi_point_q_count = 0
-    answer_dist = Counter()
+    answer_dist_by_n: dict[int, Counter] = defaultdict(Counter)
+    opt_count_dist = Counter()
     tier_dist = Counter()
     senpai_dist = Counter()
     funny_count = 0
@@ -174,11 +193,9 @@ def main() -> int:
             seen_qids.add(qid)
             all_questions.append(q)
 
-            # Unit consistency
             if q.get("unit") != u_id:
                 errors.append(f"[UNIT_MISMATCH] {qid}: question.unit={q.get('unit')} != pack.unit={u_id}")
 
-            # pointIds & nodeId
             pids = q.get("pointIds")
             if not isinstance(pids, list) or len(pids) == 0:
                 errors.append(f"[POINT_IDS] {qid}: pointIds must be non-empty list")
@@ -190,24 +207,19 @@ def main() -> int:
                 for pid in pids:
                     if pid not in valid_point_ids:
                         errors.append(f"[POINT_IDS] {qid}: pointId '{pid}' not in math_core_map.json")
-                    else:
-                        any_point_qs[pid].append(q)
                 primary_point_qs[pids[0]].append(q)
                 if len(pids) > 1:
                     multi_point_q_count += 1
 
-            # Tier
             tier = q.get("tier")
             if tier not in (1, 2, 3):
                 errors.append(f"[TIER] {qid}: invalid tier {tier}")
             else:
                 tier_dist[tier] += 1
 
-            # Funny
             if q.get("funny") is True:
                 funny_count += 1
 
-            # Senpai
             sid = q.get("senpaiId")
             if sid is not None:
                 if sid not in valid_senpai_ids:
@@ -215,27 +227,58 @@ def main() -> int:
                 else:
                     senpai_dist[sid] += 1
 
-            # Options: exactly 4 (A/B/C/D) and single isCorrect
+            # Neon stemParts template check
+            sp = q.get("stemParts")
+            if not isinstance(sp, dict):
+                errors.append(f"[STEM_PARTS] {qid}: missing stemParts object")
+            else:
+                tone = sp.get("tone", "")
+                body = sp.get("body", "")
+                ask = sp.get("ask", "")
+                if len(tone) > 8:
+                    errors.append(f"[STEM_TONE] {qid}: tone len {len(tone)} > 8 ({tone})")
+                if non_math_len(body) > 20:
+                    errors.append(f"[STEM_BODY] {qid}: body non-math len {non_math_len(body)} > 20 ({body})")
+                if len(ask) > 12:
+                    errors.append(f"[STEM_ASK] {qid}: ask len {len(ask)} > 12 ({ask})")
+            if rendered_len(q.get("stem", "")) > 55:
+                errors.append(f"[STEM_LEN] {qid}: rendered stem len {rendered_len(q.get('stem', ''))} > 55")
+
+            # Options: 2, 3, or 4 options with single isCorrect
             opts = q.get("options", [])
-            if len(opts) != 4:
-                errors.append(f"[OPTIONS] {qid}: expected 4 options, got {len(opts)}")
-            opt_ids = [o.get("id") for o in opts]
-            if opt_ids != ["A", "B", "C", "D"]:
-                errors.append(f"[OPTIONS] {qid}: expected IDs A/B/C/D, got {opt_ids}")
+            n_opts = len(opts)
+            if n_opts not in EXPECTED_IDS_BY_LEN:
+                errors.append(f"[OPTIONS] {qid}: expected 2..4 options, got {n_opts}")
+            else:
+                opt_count_dist[n_opts] += 1
+                opt_ids = [o.get("id") for o in opts]
+                if opt_ids != EXPECTED_IDS_BY_LEN[n_opts]:
+                    errors.append(f"[OPTIONS] {qid}: expected IDs {EXPECTED_IDS_BY_LEN[n_opts]}, got {opt_ids}")
+
             correct_opts = [o for o in opts if o.get("isCorrect") is True]
             if len(correct_opts) != 1:
                 errors.append(f"[IS_CORRECT] {qid}: expected exactly 1 isCorrect, got {len(correct_opts)}")
-            else:
-                answer_dist[correct_opts[0]["id"]] += 1
+            elif n_opts in EXPECTED_IDS_BY_LEN:
+                answer_dist_by_n[n_opts][correct_opts[0]["id"]] += 1
 
             opt_texts = [o.get("text", "").strip() for o in opts]
             if len(set(opt_texts)) != len(opt_texts):
                 errors.append(f"[OPTIONS] {qid}: duplicate option text detected")
 
-            # KaTeX & HKEAA terminology checks
             fields_to_check = [("stem", q.get("stem", "")), ("hint", q.get("hint", ""))]
             for o in opts:
-                fields_to_check.append((f"option.{o.get('id')}", o.get("text", "")))
+                otext = o.get("text", "")
+                fields_to_check.append((f"option.{o.get('id')}", otext))
+                if not is_pure_math(otext) and rendered_len(otext) > 10:
+                    errors.append(f"[OPT_LEN] {qid}.{o.get('id')}: rendered len {rendered_len(otext)} > 10 ({otext})")
+                if not o.get("isCorrect"):
+                    roast = o.get("roast", "")
+                    if not roast or not isinstance(roast, str):
+                        errors.append(f"[ROAST_MISSING] {qid}.{o.get('id')}: missing roast on wrong option")
+                    elif len(roast) > 18:
+                        errors.append(f"[ROAST_LEN] {qid}.{o.get('id')}: roast len {len(roast)} > 18 ({roast})")
+                    else:
+                        fields_to_check.append((f"option.{o.get('id')}.roast", roast))
 
             for field_name, content in fields_to_check:
                 loc = f"{qid}.{field_name}"
@@ -244,7 +287,6 @@ def main() -> int:
                     if bad in content:
                         errors.append(f"[HKEAA_TERM] {loc}: found '{bad}', should use '{good}'")
 
-    # 3. Foundation 70 points coverage & per-point rules
     covered_f_points = set()
     points_with_senpai = 0
     bad_letter_diversity_points = []
@@ -258,14 +300,17 @@ def main() -> int:
             points_with_senpai += 1
         else:
             errors.append(f"[SENPAI_COV] Foundation point {fpid} has 0 senpai questions (need >=1)")
-        letters = [next(o["id"] for o in q["options"] if o.get("isCorrect")) for q in qs if sum(1 for o in q["options"] if o.get("isCorrect")) == 1]
+        letters = [
+            next(o["id"] for o in q["options"] if o.get("isCorrect"))
+            for q in qs
+            if sum(1 for o in q["options"] if o.get("isCorrect")) == 1
+        ]
         if len(set(letters)) < 2:
             bad_letter_diversity_points.append((fpid, letters))
 
     if bad_letter_diversity_points:
         errors.append(f"[ANS_DIVERSITY] Points with poor per-point answer diversity: {bad_letter_diversity_points}")
 
-    # 4. Aggregate ratio checks
     total_q = len(all_questions)
     funny_pct = (funny_count / total_q * 100) if total_q else 0.0
     if funny_pct < 15.0:
@@ -276,45 +321,55 @@ def main() -> int:
     if len(senpai_dist) < 8:
         errors.append(f"[SENPAI_ROTATION] Only {len(senpai_dist)}/8 senpais represented")
 
-    for letter in ("A", "B", "C", "D"):
-        ratio = answer_dist[letter] / total_q if total_q else 0
-        if not (0.18 <= ratio <= 0.32):
-            warnings.append(f"[ANS_BALANCE] Option {letter} ratio {ratio*100:.1f}% outside 18%-32%")
+    for n_opts, letters in EXPECTED_IDS_BY_LEN.items():
+        cnt = opt_count_dist[n_opts]
+        if cnt == 0:
+            continue
+        ideal = 1.0 / n_opts
+        for L in letters:
+            ratio = answer_dist_by_n[n_opts][L] / cnt
+            if abs(ratio - ideal) > 0.12:
+                warnings.append(
+                    f"[ANS_BALANCE_{n_opts}OPT] Option {L} ratio {ratio*100:.1f}% deviates from {ideal*100:.1f}%"
+                )
 
-    # 5. Strict Node+KaTeX parse verification
     katex_checked, katex_node_ok = run_node_katex_check(math_exprs, errors)
 
-    # 6. Print structured report
     print("=" * 68)
     print("DSE 學姐伴讀（認真版）題庫機驗自檢報告 — validate_packs.py")
     print("=" * 68)
     print(f"單位檔數          : 20/20 (data/packs/unit_01.json ~ unit_20.json)")
     print(f"總題數            : {total_q} 題（跨多知識點題目：{multi_point_q_count} 題）")
+    print(f"選項數分佈        : 2選={opt_count_dist[2]}, 3選={opt_count_dist[3]}, 4選={opt_count_dist[4]}")
     print(f"F 基礎知識點覆蓋  : {len(covered_f_points)}/{len(foundation_point_ids)} 點（每點 3 題）")
     print(f"每點至少 1 學姐題 : {points_with_senpai}/{len(foundation_point_ids)} 點")
     print(f"學姐題總數與比例  : {senpai_total}/{total_q} ({senpai_pct:.1f}%)")
-    print("  8 位學姐分佈    : " + ", ".join(
-        f"{senpai_names[sid]}={senpai_dist[sid]}" for sid in sorted(valid_senpai_ids)
-    ))
     print(f"搞笑題 (funny)    : {funny_count}/{total_q} ({funny_pct:.1f}%) [門檻 >= 15%]")
     print("Tier 難度分佈     : " + ", ".join(
         f"T{t}={tier_dist[t]} ({tier_dist[t]/total_q*100:.1f}%)" for t in (3, 2, 1)
     ))
-    print("正解選項分佈      : " + ", ".join(
-        f"{L}={answer_dist[L]} ({answer_dist[L]/total_q*100:.1f}%)" for L in ("A", "B", "C", "D")
-    ))
+    for n_opts, letters in EXPECTED_IDS_BY_LEN.items():
+        cnt = opt_count_dist[n_opts]
+        if cnt:
+            dist_str = ", ".join(
+                f"{L}={answer_dist_by_n[n_opts][L]} ({answer_dist_by_n[n_opts][L]/cnt*100:.1f}%)"
+                for L in letters
+            )
+            print(f"正解分佈 ({n_opts}選)    : {dist_str}")
     if katex_node_ok:
         print(f"KaTeX 實測渲染    : {katex_checked} 個數學公式全數通過 katex.renderToString(throwOnError=true)")
     else:
-        print(f"KaTeX 靜態檢查    : {len(math_exprs)} 個數學公式（Node katex 呼叫未啟用，已過靜態配對檢查）")
+        print(f"KaTeX 靜態檢查    : {len(math_exprs)} 個數學公式")
     print(f"警告數 (Warnings) : {len(warnings)}")
     print(f"錯誤數 (Errors)   : {len(errors)}")
     print("-" * 68)
 
-    for w in warnings:
+    for w in warnings[:20]:
         print("WARN :", w)
-    for e in errors:
+    for e in errors[:30]:
         print("ERROR:", e)
+    if len(errors) > 30:
+        print(f"... and {len(errors) - 30} more errors")
 
     if not errors:
         print("RESULT: ALL CHECKS PASSED (0 errors)")

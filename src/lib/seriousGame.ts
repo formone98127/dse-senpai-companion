@@ -1,19 +1,38 @@
-// 認真版 Phase 2：「今日抽問」排程、學姐解伏 conceptNote、獎券小賣部與 10% 神秘學姐現身邏輯
-// 獨立模組：完全唔改 engine.ts / gameData.ts / DemoApp.tsx
-import type { UserKnowledgeState, UserProfile } from './engine';
+// 認真版 Phase 2 + Neon 題目設計四步實作：
+// 固定 7 題節奏編排、3 款保鮮花款（8秒快閃 / 雙學姐爭拗 / 反轉捉錯）、
+// trapTag ≤18 字答錯吐槽、首局禮包、獎券小賣部、10% 神秘現身、留低鉤
+// 獨立模組：完全唔改 engine.ts / gameData.ts
+import type { SenpaiProgress, UserKnowledgeState, UserProfile } from './engine';
 import { activeSenpais, upcomingSenpais, roster, type Senpai } from './gameData';
 import {
+  allPackQuestions,
   getQuestionsForPoint,
   playablePoints,
+  pointById,
   type KnowledgePoint,
   type PointQuestion,
+  type PointQuestionOption,
 } from './packsData';
+import specialModesJson from '../../data/special_modes.json';
 
 // ============================================================================
 // 1. 認真版專屬遊戲進度存檔（獨立 key，與 /demo 互不干擾）
 // ============================================================================
 
+export const PROFILE_STORAGE_KEY = 'dse_senpai_companion_profile_v1';
 export const SERIOUS_META_STORAGE_KEY = 'dse_senpai_serious_meta_v1';
+export const FORCE_VARIANTS_STORAGE_KEY = 'dse_senpai_force_variants_v1';
+export const FORCE_Q3_SPARK_STORAGE_KEY = 'dse_senpai_force_q3_spark_v1';
+export const FORCE_MYSTERY_STORAGE_KEY = 'dse_senpai_force_mystery_v1';
+
+export const DAILY_SESSION_SIZE = 7;
+export const WARMUP_TARGET_SEC = 10;
+export const FLASH_DURATION_SEC = 8;
+export const FLASH_BONUS_AFFECTION = 2;
+export const DEBATE_BONUS_AFFECTION = 3;
+export const Q3_COMBO_BONUS_AFFECTION = 5;
+export const FIRST_PACK_MIN_PHOTOS = 2;
+export const FIRST_PACK_TICKETS = 2;
 
 export interface SeriousMetaState {
   raffleTickets: number;
@@ -21,6 +40,9 @@ export interface SeriousMetaState {
   revealedSenpais: Record<string, boolean>;
   dailySessionsCompleted: number;
   lastSessionDate?: string;
+  earlyCorrectCount: number;
+  firstPhotoCelebrated: boolean;
+  firstPackGranted: boolean;
 }
 
 export function createDefaultSeriousMeta(): SeriousMetaState {
@@ -29,7 +51,23 @@ export function createDefaultSeriousMeta(): SeriousMetaState {
     canteenSpent: 0,
     revealedSenpais: {},
     dailySessionsCompleted: 0,
+    earlyCorrectCount: 0,
+    firstPhotoCelebrated: false,
+    firstPackGranted: false,
   };
+}
+
+/** 判斷是否已有認真版存檔（全新玩家無 localStorage 時回傳 false → 首入直切夜書房第 1 題） */
+export function hasExistingSeriousSave(): boolean {
+  if (typeof window === 'undefined') return true;
+  try {
+    return (
+      window.localStorage.getItem(PROFILE_STORAGE_KEY) !== null ||
+      window.localStorage.getItem(SERIOUS_META_STORAGE_KEY) !== null
+    );
+  } catch {
+    return true;
+  }
 }
 
 export function loadSeriousMeta(): SeriousMetaState {
@@ -44,6 +82,10 @@ export function loadSeriousMeta(): SeriousMetaState {
         if (v === true) revealed[k] = true;
       }
     }
+    const dailySessionsCompleted =
+      typeof parsed.dailySessionsCompleted === 'number' && Number.isFinite(parsed.dailySessionsCompleted)
+        ? Math.max(0, Math.floor(parsed.dailySessionsCompleted))
+        : 0;
     return {
       raffleTickets:
         typeof parsed.raffleTickets === 'number' && Number.isFinite(parsed.raffleTickets)
@@ -54,11 +96,17 @@ export function loadSeriousMeta(): SeriousMetaState {
           ? Math.max(0, Math.floor(parsed.canteenSpent))
           : 0,
       revealedSenpais: revealed,
-      dailySessionsCompleted:
-        typeof parsed.dailySessionsCompleted === 'number' && Number.isFinite(parsed.dailySessionsCompleted)
-          ? Math.max(0, Math.floor(parsed.dailySessionsCompleted))
-          : 0,
+      dailySessionsCompleted,
       lastSessionDate: typeof parsed.lastSessionDate === 'string' ? parsed.lastSessionDate : undefined,
+      earlyCorrectCount:
+        typeof parsed.earlyCorrectCount === 'number' && Number.isFinite(parsed.earlyCorrectCount)
+          ? Math.max(0, Math.floor(parsed.earlyCorrectCount))
+          : 0,
+      firstPhotoCelebrated: parsed.firstPhotoCelebrated === true,
+      firstPackGranted:
+        typeof parsed.firstPackGranted === 'boolean'
+          ? parsed.firstPackGranted
+          : dailySessionsCompleted > 0,
     };
   } catch {
     return createDefaultSeriousMeta();
@@ -75,15 +123,88 @@ export function getSelectableSenpais(revealedSenpais: Record<string, boolean>): 
 }
 
 // ============================================================================
-// 2. 「今日抽問」組卷引擎（SM-2 遺忘曲線 + pointIds/prereq 依賴）
+// 2. 保鮮花款題庫（雙學姐爭拗站隊 / 反轉捉學姐錯）
+// ============================================================================
+
+export interface DebateSide {
+  senpaiId: string;
+  claim: string;
+  supportCorrectLine: string;
+  supportWrongLine: string;
+}
+
+export interface DebateChallenge {
+  id: string;
+  pointId: string;
+  topic: string;
+  senpaiA: DebateSide;
+  senpaiB: DebateSide;
+  winner: 'A' | 'B';
+  wrongRoast: string;
+  conceptNote: string;
+}
+
+export interface SpotErrorStep {
+  id: string;
+  label: string;
+  expr: string;
+  isWrongStep: boolean;
+  trapTag: string;
+  roast: string;
+}
+
+export interface SpotErrorChallenge {
+  id: string;
+  pointId: string;
+  senpaiId: string;
+  prompt: string;
+  steps: SpotErrorStep[];
+  correctReaction: string;
+  conceptNote: string;
+}
+
+const rawSpecialModes = specialModesJson as unknown as {
+  debates: DebateChallenge[];
+  spotErrors: SpotErrorChallenge[];
+};
+
+export const DEBATE_BANK: DebateChallenge[] = rawSpecialModes.debates ?? [];
+export const SPOT_ERROR_BANK: SpotErrorChallenge[] = rawSpecialModes.spotErrors ?? [];
+
+// ============================================================================
+// 3. 「今日抽問」固定 7 題節奏編排引擎
+//    Q1 暖機（必 T1-T2 易題，10 秒）
+//    Q2-3 新點（Q3 必落爆點：挑釁台詞或 Combo 加成）
+//    Q4-6 重溫（雙倍♥動畫提示＋隨機插入 ≤2 個保鮮花款，爭拗 ≤1 次）
+//    Q7 尾題爆點（私語台詞＋派券＋10% 神秘現身）
 // ============================================================================
 
 export type DailyItemRole = 'new' | 'due_review' | 'random_review';
+export type QuizSlotKind = 'warmup' | 'new' | 'new_spark' | 'review' | 'finale';
+export type SpecialVariantKind = 'normal' | 'flash' | 'debate' | 'spot_error';
+export type Q3SparkKind = 'taunt' | 'combo_boost';
+
+export interface Q3SparkData {
+  kind: Q3SparkKind;
+  badge: string;
+  line: string;
+  bonusAffection: number;
+}
 
 export interface DailyQuizItem {
   question: PointQuestion;
   point: KnowledgePoint;
   role: DailyItemRole;
+  slotKind: QuizSlotKind;
+  slotNumber: number;
+  variant: SpecialVariantKind;
+  warmupSec?: number;
+  doubleAffection?: boolean;
+  q3Spark?: Q3SparkData;
+  finaleWhisper?: string;
+  flashSec?: number;
+  debate?: DebateChallenge;
+  spotError?: SpotErrorChallenge;
 }
 
 export interface DailyQuizPlan {
@@ -97,6 +218,39 @@ export interface DailyQuizPlan {
 }
 
 const playableIdSet = new Set(playablePoints.map(p => p.id));
+
+const Q3_TAUNT_LINES: Record<string, readonly string[]> = {
+  senpai_gentle_yumi: ['呢題暗藏小伏位呀～答啱我即刻獎你心心！', '平時十個有七個中伏，你睇唔睇穿呀？'],
+  senpai_strict_chloe: ['唓，前兩題當送分，呢題過到先算你醒！', '呢題考評局最愛陰人，唔准同我手震！'],
+  senpai_speed_kiki: ['節奏加快啦！呢題一眼睇穿就封你做秒殺王！', '嚟料！敢唔敢唔用提示直接秒咗佢？'],
+  senpai_night_mina: ['夜靜最易睇漏字眼…試下捉唔捉到個伏位。', '前兩題穩陣，呢題睇你清唔清概念。'],
+  senpai_visual_sora: ['焦距校好未？呢題個角度陰好多人㗎～', '喺個腦畫返幅圖，睇你一唔一眼睇穿！'],
+  senpai_system_rachel: ['壓力測試開始：呢題係常見漏洞位，小心。', '偵測到高頻陷阱，證明你系統零 bug。'],
+  senpai_hype_tasha: ['爆點到！！呢球入樽即刻燃爆成個夜書房！', '熱晒身啦！呢題穩穩拿下佢！'],
+  senpai_mind_vivi: ['Marker 喺度設咗局…我賭你睇得穿～', '細味一下呢句字眼，敢唔敢接招？'],
+};
+
+const Q3_COMBO_LINES: Record<string, readonly string[]> = {
+  senpai_gentle_yumi: ['手感好順呀！呢題答啱額外 +5♥ 加成～'],
+  senpai_strict_chloe: ['哼，Combo 火喉啱啱好，答啱額外 +5♥ 俾你！'],
+  senpai_speed_kiki: ['連擊加速模式！呢題答啱即送 +5♥！'],
+  senpai_night_mina: ['狀態唔錯。呢題觸發 Combo 加成，額外 +5♥。'],
+  senpai_visual_sora: ['完美構圖連擊！呢題答啱加碼 +5♥～'],
+  senpai_system_rachel: ['連擊效率達標，本題啟動 +5♥ 額外獎勵。'],
+  senpai_hype_tasha: ['火熱 Combo！！呢題答啱狂加 +5♥！！'],
+  senpai_mind_vivi: ['直覺連線上線中…答啱呢題額外 +5♥～'],
+};
+
+const FINALE_WHISPER_LINES: Record<string, string> = {
+  senpai_gentle_yumi: '夜深啦…答埋呢最後一題，我有相片同獎券留俾你呀～',
+  senpai_strict_chloe: '靜靜雞話你知…呢最後一題過埋，今日份獎券同相我親手派。',
+  senpai_speed_kiki: '最後一球衝線！答完我哋即刻去小賣部開張～',
+  senpai_night_mina: '枱燈仲暖…清埋呢最後一題，今晚就安心收隊啦。',
+  senpai_visual_sora: '最後一張特寫定格！答埋呢題睇下今晩解到邊張相～',
+  senpai_system_rachel: '最終檢核點。完成即刻結算今日獎券同 SM-2 紀錄。',
+  senpai_hype_tasha: '終點線喺眼前！！轟埋呢最後一題攞齊獎券！',
+  senpai_mind_vivi: '感應到今晚有特別緣分…答埋最後一題睇下邊個現身？',
+};
 
 function isPointLearned(
   pointId: string,
@@ -117,12 +271,146 @@ function shuffleCopy<T>(arr: T[], rng: () => number): T[] {
   return out;
 }
 
+function readForcedVariants(): SpecialVariantKind[] | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(FORCE_VARIANTS_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return null;
+    const valid = parsed.filter(
+      (v): v is SpecialVariantKind => v === 'flash' || v === 'debate' || v === 'spot_error'
+    );
+    return valid.length > 0 ? valid.slice(0, 2) : null;
+  } catch {
+    return null;
+  }
+}
+
+function readForcedQ3Spark(): Q3SparkKind | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(FORCE_Q3_SPARK_STORAGE_KEY);
+    if (raw === 'taunt' || raw === 'combo_boost') return raw;
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function buildFlashQuestion(q: PointQuestion, rng: () => number): PointQuestion {
+  const correct = q.options.find(o => o.isCorrect);
+  const wrongs = q.options.filter(o => !o.isCorrect);
+  if (!correct || wrongs.length === 0) return q;
+  const distractor = wrongs[Math.floor(rng() * wrongs.length)];
+  const pair = rng() < 0.5 ? [correct, distractor] : [distractor, correct];
+  const relettered: PointQuestionOption[] = pair.map((opt, idx) => ({
+    ...opt,
+    id: idx === 0 ? 'A' : 'B',
+  }));
+  return {
+    ...q,
+    expectedTimeSec: FLASH_DURATION_SEC,
+    options: relettered,
+  };
+}
+
+function buildDebateQuestion(debate: DebateChallenge, fallbackPoint: KnowledgePoint): PointQuestion {
+  const senpaiA = roster.find(s => s.id === debate.senpaiA.senpaiId);
+  const senpaiB = roster.find(s => s.id === debate.senpaiB.senpaiId);
+  const nameA = senpaiA?.name ?? '學姐 A';
+  const nameB = senpaiB?.name ?? '學姐 B';
+  const pt = pointById[debate.pointId] ?? fallbackPoint;
+  return {
+    qId: `Q_${debate.id}`,
+    nodeId: pt.id,
+    pointIds: [pt.id],
+    unit: pt.unitId,
+    tier: 3,
+    expectedTimeSec: 18,
+    stem: `雙學姐爭拗：${debate.topic} 你撐邊個？`,
+    stemParts: {
+      tone: '雙學姐爭拗：',
+      body: debate.topic,
+      ask: '你撐邊個？',
+    },
+    hint: debate.conceptNote,
+    conceptNote: debate.conceptNote,
+    senpaiId: debate.senpaiA.senpaiId,
+    options: [
+      {
+        id: 'A',
+        text: `撐 ${nameA}`,
+        isCorrect: debate.winner === 'A',
+        trapTag: debate.winner === 'A' ? undefined : 'DEBATE_WRONG_SIDE',
+        roast: debate.winner === 'A' ? undefined : debate.wrongRoast,
+      },
+      {
+        id: 'B',
+        text: `撐 ${nameB}`,
+        isCorrect: debate.winner === 'B',
+        trapTag: debate.winner === 'B' ? undefined : 'DEBATE_WRONG_SIDE',
+        roast: debate.winner === 'B' ? undefined : debate.wrongRoast,
+      },
+    ],
+  };
+}
+
+function buildSpotErrorQuestion(spot: SpotErrorChallenge, fallbackPoint: KnowledgePoint): PointQuestion {
+  const pt = pointById[spot.pointId] ?? fallbackPoint;
+  return {
+    qId: `Q_${spot.id}`,
+    nodeId: pt.id,
+    pointIds: [pt.id],
+    unit: pt.unitId,
+    tier: 3,
+    expectedTimeSec: 20,
+    stem: spot.prompt,
+    hint: spot.conceptNote,
+    conceptNote: spot.conceptNote,
+    senpaiId: spot.senpaiId,
+    options: spot.steps.map(step => ({
+      id: step.id,
+      text: `${step.label}錯`,
+      isCorrect: step.isWrongStep,
+      trapTag: step.isWrongStep ? undefined : step.trapTag,
+      roast: step.isWrongStep ? undefined : step.roast,
+    })),
+  };
+}
+
+function makeQ3Spark(senpaiId: string, rng: () => number): Q3SparkData {
+  const forced = readForcedQ3Spark();
+  const kind: Q3SparkKind = forced ?? (rng() < 0.5 ? 'taunt' : 'combo_boost');
+  if (kind === 'taunt') {
+    const pool = Q3_TAUNT_LINES[senpaiId] ?? Q3_TAUNT_LINES.senpai_gentle_yumi;
+    const line = pool[Math.floor(rng() * pool.length)];
+    return {
+      kind: 'taunt',
+      badge: '⚡ 學姐挑釁爆點',
+      line,
+      bonusAffection: 0,
+    };
+  }
+  const pool = Q3_COMBO_LINES[senpaiId] ?? Q3_COMBO_LINES.senpai_gentle_yumi;
+  return {
+    kind: 'combo_boost',
+    badge: `🔥 Combo 加成 +${Q3_COMBO_BONUS_AFFECTION}♥`,
+    line: pool[0],
+    bonusAffection: Q3_COMBO_BONUS_AFFECTION,
+  };
+}
+
+export function getFinaleWhisper(senpaiId: string): string {
+  return FINALE_WHISPER_LINES[senpaiId] ?? FINALE_WHISPER_LINES.senpai_gentle_yumi;
+}
+
 /**
- * 計算「今日抽問」題單：
- * - 1 個新知識點（3 題，按 prereq 依賴挑最前可學點）＋ 2–3 題到期 SM-2 重溫題
- * - 無到期重溫時：新點 3 題 ＋ 2 題隨機已學點重溫（優先相關 pointIds / prereq）
- * - 新手未學任何點時：首個基礎新點 3 題
- * - 70 基礎點全部學晒時：純重溫混抽（6 題，到期優先）
+ * 計算「今日抽問」固定 7 題節奏題單：
+ * - Q1 暖機（必 T1–T2 易題，10 秒）
+ * - Q2–3 新點（Q3 必落爆點：挑釁台詞或 Combo 加成）
+ * - Q4–6 重溫（雙倍♥動畫提示＋隨機插入 ≤2 個保鮮花款，爭拗 ≤1 次）
+ * - Q7 尾題爆點（私語台詞＋派券＋10% 神秘現身）
  */
 export function buildDailyQuizSession(
   profile: UserProfile,
@@ -154,23 +442,48 @@ export function buildDailyQuizSession(
       }) ?? unlearnedPoints[0];
   }
 
-  // 收集新點的關聯依賴 pointIds（prereq + 新點題目的跨點 pointIds）
-  const relatedPointIds = new Set<string>();
-  const newItems: DailyQuizItem[] = [];
-  if (newPoint) {
-    for (const pid of newPoint.prereq ?? []) relatedPointIds.add(pid);
-    const newQs = getQuestionsForPoint(newPoint.id).slice(0, 3);
-    for (const q of newQs) {
-      for (const pid of q.pointIds) {
-        if (pid !== newPoint.id) relatedPointIds.add(pid);
-      }
-      newItems.push({ question: q, point: newPoint, role: 'new' });
+  const usedQIds = new Set<string>();
+  const newPointQs = newPoint ? getQuestionsForPoint(newPoint.id) : [];
+
+  // 2) Q1 暖機：必為 T1–T2 易題（優先從今日新點揀 T1/T2，否則從全庫易題池揀）
+  let warmupPick: { question: PointQuestion; point: KnowledgePoint; role: DailyItemRole } | null = null;
+  const newEasy = [...newPointQs].filter(q => q.tier <= 2).sort((a, b) => a.tier - b.tier);
+  if (newPoint && newEasy.length > 0) {
+    warmupPick = { question: newEasy[0], point: newPoint, role: 'new' };
+    usedQIds.add(newEasy[0].qId);
+  } else {
+    const easyPool = allPackQuestions.filter(q => q.tier <= 2 && !usedQIds.has(q.qId));
+    if (easyPool.length > 0) {
+      const q = easyPool[Math.floor(rng() * Math.min(12, easyPool.length))];
+      const pt = pointById[q.pointIds[0]] ?? newPoint ?? playablePoints[0];
+      warmupPick = { question: q, point: pt, role: learnedPoints.length > 0 ? 'random_review' : 'new' };
+      usedQIds.add(q.qId);
     }
   }
 
-  const usedQIds = new Set<string>(newItems.map(i => i.question.qId));
+  // 收集關聯依賴 pointIds
+  const relatedPointIds = new Set<string>();
+  if (newPoint) {
+    for (const pid of newPoint.prereq ?? []) relatedPointIds.add(pid);
+    for (const q of newPointQs) {
+      for (const pid of q.pointIds) {
+        if (pid !== newPoint.id) relatedPointIds.add(pid);
+      }
+    }
+  }
 
-  // 2) 找出所有 SM-2 到期重溫點（已學且 nextReviewAt <= nowMs）
+  // 3) Q2–Q3 新點題（2 題，優先取新點剩餘題目）
+  const newSlotPicks: { question: PointQuestion; point: KnowledgePoint; role: DailyItemRole }[] = [];
+  if (newPoint) {
+    for (const q of newPointQs) {
+      if (newSlotPicks.length >= 2) break;
+      if (usedQIds.has(q.qId)) continue;
+      usedQIds.add(q.qId);
+      newSlotPicks.push({ question: q, point: newPoint, role: 'new' });
+    }
+  }
+
+  // 4) 找出所有 SM-2 到期重溫點與已學點
   const duePoints = learnedPoints
     .filter(pt => {
       if (newPoint && pt.id === newPoint.id) return false;
@@ -178,7 +491,6 @@ export function buildDailyQuizSession(
       return Boolean(st && st.srs.nextReviewAt <= nowMs);
     })
     .sort((a, b) => {
-      // 與今日新點有依賴關聯嘅到期點優先，其次按到期最早、熟練度最低
       const relA = relatedPointIds.has(a.id) ? 0 : 1;
       const relB = relatedPointIds.has(b.id) ? 0 : 1;
       if (relA !== relB) return relA - relB;
@@ -189,15 +501,14 @@ export function buildDailyQuizSession(
       return (stA?.masteryScore ?? 0.3) - (stB?.masteryScore ?? 0.3);
     });
 
-  const pickReviewItemsFromPoints = (
+  const pickFromPoints = (
     points: KnowledgePoint[],
     targetCount: number,
-    role: 'due_review' | 'random_review'
-  ): DailyQuizItem[] => {
-    const picked: DailyQuizItem[] = [];
+    role: DailyItemRole
+  ): { question: PointQuestion; point: KnowledgePoint; role: DailyItemRole }[] => {
+    const picked: { question: PointQuestion; point: KnowledgePoint; role: DailyItemRole }[] = [];
     if (points.length === 0 || targetCount <= 0) return picked;
 
-    // 第一輪：每個點各抽 1 題（避免重溫全擠在同一點）
     for (const pt of points) {
       if (picked.length >= targetCount) break;
       const qs = getQuestionsForPoint(pt.id).filter(q => !usedQIds.has(q.qId));
@@ -207,7 +518,6 @@ export function buildDailyQuizSession(
       picked.push({ question: chosen, point: pt, role });
     }
 
-    // 若已學點數量少於目標題數（例如剛學完第 1 個點），再從同池補抽不重複題目
     if (picked.length < targetCount) {
       for (const pt of points) {
         if (picked.length >= targetCount) break;
@@ -222,135 +532,223 @@ export function buildDailyQuizSession(
         }
       }
     }
-
     return picked;
   };
 
-  // Case C：全部 70 基礎點已學晒 -> 純重溫混抽（6 題）
-  if (!newPoint) {
-    const pureTarget = 6;
-    const dueItems = pickReviewItemsFromPoints(duePoints, pureTarget, 'due_review');
-    const dueIdSet = new Set(duePoints.map(p => p.id));
-    const remainingLearned = shuffleCopy(
-      learnedPoints.filter(p => !dueIdSet.has(p.id)),
-      rng
-    ).sort((a, b) => (states[a.id]?.masteryScore ?? 0.5) - (states[b.id]?.masteryScore ?? 0.5));
-    const fillerItems = pickReviewItemsFromPoints(
-      remainingLearned.length > 0 ? remainingLearned : learnedPoints,
-      pureTarget - dueItems.length,
-      'random_review'
+  // 若為全基礎點已清（pure_review），Q2–Q3 亦從到期／已學點補齊
+  const reviewableLearned = learnedPoints.filter(p => !newPoint || p.id !== newPoint.id);
+  const relatedLearned = reviewableLearned.filter(p => relatedPointIds.has(p.id));
+  const otherLearned = shuffleCopy(
+    reviewableLearned.filter(p => !relatedPointIds.has(p.id)),
+    rng
+  );
+  const orderedLearnedPool = [...shuffleCopy(relatedLearned, rng), ...otherLearned];
+
+  // 新手未學滿其他點時，用相鄰基礎點補齊 Q4–Q7（保持固定 7 題）
+  const adjacentFoundationPool = unlearnedPoints.filter(p => !newPoint || p.id !== newPoint.id);
+
+  if (newSlotPicks.length < 2) {
+    const need = 2 - newSlotPicks.length;
+    const fill = pickFromPoints(
+      duePoints.length > 0 ? duePoints : orderedLearnedPool.length > 0 ? orderedLearnedPool : adjacentFoundationPool,
+      need,
+      duePoints.length > 0 ? 'due_review' : 'random_review'
     );
-    const items = [...dueItems, ...fillerItems];
-    return {
-      mode: 'pure_review',
-      newPoint: null,
-      items,
-      dueReviewCount: dueItems.length,
-      randomReviewCount: fillerItems.length,
-      learnedCount: learnedPoints.length,
-      totalPlayableCount: playablePoints.length,
-    };
+    newSlotPicks.push(...fill);
   }
 
-  // Case A：有新點 + 有 SM-2 到期重溫 -> 新點 3 題 + 2–3 題到期重溫（共 5–6 題）
+  // 5) Q4–Q6 重溫（3 題）+ Q7 尾題（1 題）= 共 4 題池
+  const tailPicks: { question: PointQuestion; point: KnowledgePoint; role: DailyItemRole }[] = [];
   if (duePoints.length > 0) {
-    const dueTarget = duePoints.length >= 2 ? 3 : 2;
-    const dueItems = pickReviewItemsFromPoints(duePoints, dueTarget, 'due_review');
-    return {
-      mode: 'new_plus_due',
-      newPoint,
-      items: [...newItems, ...dueItems],
-      dueReviewCount: dueItems.length,
-      randomReviewCount: 0,
-      learnedCount: learnedPoints.length,
-      totalPlayableCount: playablePoints.length,
-    };
+    tailPicks.push(...pickFromPoints(duePoints, 4, 'due_review'));
+  }
+  if (tailPicks.length < 4 && orderedLearnedPool.length > 0) {
+    tailPicks.push(...pickFromPoints(orderedLearnedPool, 4 - tailPicks.length, 'random_review'));
+  }
+  if (tailPicks.length < 4 && adjacentFoundationPool.length > 0) {
+    tailPicks.push(...pickFromPoints(adjacentFoundationPool, 4 - tailPicks.length, 'random_review'));
+  }
+  if (tailPicks.length < 4) {
+    tailPicks.push(...pickFromPoints(playablePoints, 4 - tailPicks.length, 'random_review'));
   }
 
-  // Case B：無到期重溫，但有已學點 -> 新點 3 題 + 2 題隨機已學點重溫（共 5 題）
-  const reviewableLearned = learnedPoints.filter(p => p.id !== newPoint.id);
-  if (reviewableLearned.length > 0) {
-    const relatedLearned = reviewableLearned.filter(p => relatedPointIds.has(p.id));
-    const otherLearned = shuffleCopy(
-      reviewableLearned.filter(p => !relatedPointIds.has(p.id)),
-      rng
-    );
-    const orderedPool = [...shuffleCopy(relatedLearned, rng), ...otherLearned];
-    const randomItems = pickReviewItemsFromPoints(orderedPool, 2, 'random_review');
-    return {
-      mode: 'new_plus_random',
-      newPoint,
-      items: [...newItems, ...randomItems],
-      dueReviewCount: 0,
-      randomReviewCount: randomItems.length,
-      learnedCount: learnedPoints.length,
-      totalPlayableCount: playablePoints.length,
-    };
+  // 6) 組裝 7 個基礎槽位
+  const rawSlots: {
+    pick: { question: PointQuestion; point: KnowledgePoint; role: DailyItemRole };
+    slotKind: QuizSlotKind;
+  }[] = [];
+
+  if (warmupPick) rawSlots.push({ pick: warmupPick, slotKind: 'warmup' });
+  if (newSlotPicks[0]) rawSlots.push({ pick: newSlotPicks[0], slotKind: 'new' });
+  if (newSlotPicks[1]) rawSlots.push({ pick: newSlotPicks[1], slotKind: 'new_spark' });
+  for (let i = 0; i < 3 && tailPicks[i]; i++) {
+    rawSlots.push({ pick: tailPicks[i], slotKind: 'review' });
+  }
+  if (tailPicks[3]) {
+    rawSlots.push({ pick: tailPicks[3], slotKind: 'finale' });
   }
 
-  // Case D：全新開始（0 已學點）-> 先清首個新知識點（3 題）
+  // 7) 決定 Q4–Q6（indices 3, 4, 5）嘅保鮮花款插入（每局 ≤2 個，爭拗 ≤1 次）
+  const reviewIndices = rawSlots
+    .map((s, idx) => (s.slotKind === 'review' ? idx : -1))
+    .filter(idx => idx >= 0);
+
+  const variantAssignments = new Map<number, SpecialVariantKind>();
+  const forcedVariants = readForcedVariants();
+
+  if (forcedVariants && reviewIndices.length > 0) {
+    let debateUsed = false;
+    let assigned = 0;
+    for (let i = 0; i < forcedVariants.length && assigned < 2 && i < reviewIndices.length; i++) {
+      const v = forcedVariants[i];
+      if (v === 'debate' && debateUsed) continue;
+      if (v === 'debate') debateUsed = true;
+      variantAssignments.set(reviewIndices[i], v);
+      assigned++;
+    }
+  } else if (reviewIndices.length >= 2) {
+    // 正常遊玩：從三款保鮮花款隨機抽 2 款唔同花款插入 Q4–Q6（自然保證總數 ≤2、爭拗 ≤1）
+    const chosenVariants = shuffleCopy<SpecialVariantKind>(['flash', 'debate', 'spot_error'], rng).slice(0, 2);
+    const chosenSlots = shuffleCopy(reviewIndices, rng).slice(0, chosenVariants.length);
+    chosenSlots.forEach((slotIdx, i) => {
+      variantAssignments.set(slotIdx, chosenVariants[i]);
+    });
+  }
+
+  // 預選不重複嘅 debate 與 spot_error 題目
+  const pickDebate = (pt: KnowledgePoint): DebateChallenge | undefined => {
+    if (DEBATE_BANK.length === 0) return undefined;
+    const samePoint = DEBATE_BANK.filter(d => d.pointId === pt.id);
+    if (samePoint.length > 0) return samePoint[Math.floor(rng() * samePoint.length)];
+    return DEBATE_BANK[Math.floor(rng() * DEBATE_BANK.length)];
+  };
+
+  const pickSpotError = (pt: KnowledgePoint): SpotErrorChallenge | undefined => {
+    if (SPOT_ERROR_BANK.length === 0) return undefined;
+    const samePoint = SPOT_ERROR_BANK.filter(s => s.pointId === pt.id);
+    if (samePoint.length > 0) return samePoint[Math.floor(rng() * samePoint.length)];
+    return SPOT_ERROR_BANK[Math.floor(rng() * SPOT_ERROR_BANK.length)];
+  };
+
+  const defaultSenpaiId = profile.selectedSenpaiId || activeSenpais[0].id;
+
+  const items: DailyQuizItem[] = rawSlots.map(({ pick, slotKind }, idx) => {
+    const slotNumber = idx + 1;
+    const assignedVariant = variantAssignments.get(idx) ?? 'normal';
+    const baseItem: DailyQuizItem = {
+      question: pick.question,
+      point: pick.point,
+      role: pick.role,
+      slotKind,
+      slotNumber,
+      variant: 'normal',
+    };
+
+    if (slotKind === 'warmup') {
+      baseItem.warmupSec = WARMUP_TARGET_SEC;
+    }
+
+    if (slotKind === 'new_spark') {
+      const sparkSenpaiId = pick.question.senpaiId ?? defaultSenpaiId;
+      baseItem.q3Spark = makeQ3Spark(sparkSenpaiId, rng);
+    }
+
+    if (slotKind === 'review') {
+      baseItem.doubleAffection = true;
+      if (assignedVariant === 'flash') {
+        baseItem.variant = 'flash';
+        baseItem.flashSec = FLASH_DURATION_SEC;
+        baseItem.question = buildFlashQuestion(pick.question, rng);
+      } else if (assignedVariant === 'debate') {
+        const debate = pickDebate(pick.point);
+        if (debate) {
+          baseItem.variant = 'debate';
+          baseItem.debate = debate;
+          baseItem.question = buildDebateQuestion(debate, pick.point);
+          baseItem.point = pointById[debate.pointId] ?? pick.point;
+        }
+      } else if (assignedVariant === 'spot_error') {
+        const spot = pickSpotError(pick.point);
+        if (spot) {
+          baseItem.variant = 'spot_error';
+          baseItem.spotError = spot;
+          baseItem.question = buildSpotErrorQuestion(spot, pick.point);
+          baseItem.point = pointById[spot.pointId] ?? pick.point;
+        }
+      }
+    }
+
+    if (slotKind === 'finale') {
+      baseItem.finaleWhisper = getFinaleWhisper(pick.question.senpaiId ?? defaultSenpaiId);
+    }
+
+    return baseItem;
+  });
+
+  const dueReviewCount = items.filter(i => i.role === 'due_review').length;
+  const randomReviewCount = items.filter(i => i.role === 'random_review').length;
+
+  let mode: DailyQuizPlan['mode'];
+  if (!newPoint) {
+    mode = 'pure_review';
+  } else if (dueReviewCount > 0) {
+    mode = 'new_plus_due';
+  } else if (learnedPoints.length > 0) {
+    mode = 'new_plus_random';
+  } else {
+    mode = 'first_new_only';
+  }
+
   return {
-    mode: 'first_new_only',
+    mode,
     newPoint,
-    items: newItems,
-    dueReviewCount: 0,
-    randomReviewCount: 0,
-    learnedCount: 0,
+    items,
+    dueReviewCount,
+    randomReviewCount,
+    learnedCount: learnedPoints.length,
     totalPlayableCount: playablePoints.length,
   };
 }
 
-/** 完局派發獎券數（1–2 張）：完成即派 1 張；答對率 ≥ 80% 派 2 張 */
-export function calcSessionTickets(correctCount: number, totalCount: number): 1 | 2 {
+/** 完局派發獎券數（1–2 張）：首局必派 2 張；其後答對率 ≥ 80% 派 2 張，否則 1 張 */
+export function calcSessionTickets(correctCount: number, totalCount: number, isFirstSession = false): 1 | 2 {
+  if (isFirstSession) return FIRST_PACK_TICKETS;
   if (totalCount <= 0) return 1;
   return correctCount / totalCount >= 0.8 ? 2 : 1;
 }
 
 // ============================================================================
-// 3. 8 位學姐答錯安慰台詞 + 解伏引導口吻（貼 persona）
+// 4. 答錯吐槽一句（嚴格 ≤18 字，照 trapTag 出）+ 解伏引導口吻
 // ============================================================================
 
-const PERSONA_COMFORT_LINES: Record<string, readonly string[]> = {
-  senpai_gentle_yumi: [
-    '唔緊要呀～呢個概念本來就好多同學會撈亂，我哋記低個伏位下次就實避到！',
-    '慢慢嚟唔使急～依家錯咗先知道邊度易中伏，好過入考場先發現㗎～',
-    '乖啦唔好灰心！我幫你用螢光筆劃低咗重點，睇完即刻清晒！',
-  ],
-  senpai_strict_chloe: [
-    '唓，中伏咪中伏囉！好彩係喺我面前錯唔係考評局面前錯——睇實下面句重點！',
-    '喂！呢個基本概念都俾條題目陰到？聽住我講一次，唔准再錯第二次！',
-    '唔好發呆啦，錯一題唔會死人，但唔記低個伏位就真係會失分。睇清楚！',
-  ],
-  senpai_speed_kiki: [
-    'Whoa 煞一煞掣！呢題唔係手慢，係中咗概念伏位——記低口訣下題即刻秒殺返！',
-    '唔緊要！當熱身踩一腳油門失手，捉住呢個關鍵字下次一眼睇穿！',
-    '差少少啫！呢類題最忌靠感覺撞，睇完呢句解伏即刻搵返個節奏！',
-  ],
-  senpai_night_mina: [
-    '靜一靜，唔使自責。深夜溫書最緊要清概念，睇實呢句定義就會好穩。',
-    '飲啖暖水停一秒。呢個位好易睇漏細節，我幫你記低咗核心要點。',
-    '錯一題反而記得更牢——開住盞枱燈，我哋將呢個概念靜靜理順佢。',
-  ],
-  senpai_visual_sora: [
-    '哎呀今次構圖差少少失焦～喺個腦換個角度睇一次，個重點即刻彈出嚟！',
-    '唔緊要呀！好多人一望文字就會暈，抓住下面個核心畫面就一眼通！',
-    '微調一下焦距就得～呢個概念其實超直覺，睇完呢句下次一定秒穿！',
-  ],
-  senpai_system_rachel: [
-    '偵測到概念斷點。無須擔心，依家即刻 patch 返呢條核心規則就零漏洞。',
-    '誤差已記錄。呢類錯誤通常源於忽略邊界條件，核對返下面句要點。',
-    '好，又捉到一個盲點。把呢句概念邏輯存入系統，下次準確率就會上升。',
-  ],
-  senpai_hype_tasha: [
-    '冇有怕！！跌低即刻彈返起身先係真戰士！食咗下面句秘笈下題一定掂！',
-    '唔緊要！呢球當熱身炒粉，記住呢個核心位下一球即刻入樽！',
-    '加油加油！捉到個伏位即係又升級啦，望一眼解伏我哋繼續衝！',
-  ],
-  senpai_mind_vivi: [
-    '呼…Marker 就係專登喺呢度設陷阱。既然睇穿咗佢個心思，下次陰你唔到啦～',
-    '差一點點就避過個伏呢…靜心睇清呢句關鍵，你嘅直覺會越嚟越準。',
-    '唔好被題幹字眼帶偏呀，記住下面呢條本質，所有變種題都一網打盡。',
-  ],
+const TRAP_TAG_KEYWORD_ROASTS: ReadonlyArray<readonly [RegExp, string]> = [
+  [/SIGN|FLIP|NEG|MINUS/i, '正負號又反轉漏睇啦！'],
+  [/ZERO|DIV|DENOM/i, '小心除以零會漏根呀！'],
+  [/BRACKET|EXPAND|MIDDLE/i, '拆括號漏咗中間項啦！'],
+  [/VERTEX|AXIS|SHIFT/i, '頂點式括號內要反號呀！'],
+  [/DELTA|DISC|ROOT/i, '判別式符號睇清楚啲！'],
+  [/FACTOR|REM/i, '令除式等於零先代數！'],
+  [/DIRECT|INVERSE|PARTIAL|JOINT|VAR/i, '變分常數同關係撈亂咗！'],
+  [/SLOPE|PERP|PAR|LINE|INCLIN/i, '斜率公式同符號記漏啦！'],
+  [/ARC|CHORD|CIRCLE|CYCLIC|SEMI|ANG/i, '圓定理對準同一段弧呀！'],
+  [/LOCUS|DIST/i, '畫幅草圖睇清軌跡兩邊！'],
+  [/TRIG|CAST|QUADRANT|SIN|COS|TAN/i, '用 CAST 睇齊兩個象限！'],
+  [/SORT|MEDIAN|IQR|RANGE|SD|VAR|BOX/i, '離差數據要先由細排到大！'],
+  [/SAMPLE|MISUSE|AXIS|SURVEY|BIAS/i, '睇穿統計圖截軸陷阱呀！'],
+  [/COUNTER|PROOF|MODEL|DOMAIN/i, '搵一個反例就推翻到啦！'],
+  [/DEBATE/i, '站錯隊啦！睇真邊邊講得啱！'],
+  [/SPOT/i, '呢步冇錯，再捕實邊步出事！'],
+];
+
+const SHORT_PERSONA_ROASTS: Record<string, readonly string[]> = {
+  senpai_gentle_yumi: ['差少少咋，呢個伏位要記低！', '唔緊要，睇真個定義即刻明！'],
+  senpai_strict_chloe: ['唓，又中考評局基本伏位？', '喂！呢步基本功唔准再錯！'],
+  senpai_speed_kiki: ['Whoa 手快中伏啦，煞一煞掣！', '捉實個關鍵字，下題秒返佢！'],
+  senpai_night_mina: ['停一秒睇清條件，唔好急。', '呢個細節好易漏，記低佢。'],
+  senpai_visual_sora: ['構圖偏咗少少，換個角度睇！', '畫多筆草圖就一眼睇穿啦！'],
+  senpai_system_rachel: ['偵測到概念漏洞，即刻補返！', '漏咗邊界條件，核對返規則。'],
+  senpai_hype_tasha: ['炒粉唔緊要，食招秘笈再衝！', '差一腳咋，記住伏位下球掂！'],
+  senpai_mind_vivi: ['中咗 Marker 設嘅陷阱呢～', '睇字眼唔好被帶偏呀！'],
 };
 
 const PERSONA_NOTE_LEAD: Record<string, string> = {
@@ -364,9 +762,33 @@ const PERSONA_NOTE_LEAD: Record<string, string> = {
   senpai_mind_vivi: 'Vivi 讀心拆招',
 };
 
+function clampRoast18(line: string): string {
+  const clean = line.trim();
+  if (clean.length <= 18) return clean;
+  return clean.slice(0, 17) + '！';
+}
+
+/** 照 trapTag（優先取選項專屬 roast）輸出答錯吐槽一句，嚴格 ≤18 字 */
+export function getTrapRoastLine(
+  trapTag: string | undefined,
+  senpaiId: string,
+  optionRoast?: string,
+  seed = 0
+): string {
+  if (optionRoast && optionRoast.trim().length > 0) {
+    return clampRoast18(optionRoast);
+  }
+  if (trapTag) {
+    for (const [re, roast] of TRAP_TAG_KEYWORD_ROASTS) {
+      if (re.test(trapTag)) return clampRoast18(roast);
+    }
+  }
+  const pool = SHORT_PERSONA_ROASTS[senpaiId] ?? SHORT_PERSONA_ROASTS.senpai_gentle_yumi;
+  return clampRoast18(pool[Math.abs(seed) % pool.length]);
+}
+
 export function getPersonaComfortLine(senpaiId: string, seed = 0): string {
-  const pool = PERSONA_COMFORT_LINES[senpaiId] ?? PERSONA_COMFORT_LINES.senpai_gentle_yumi;
-  return pool[Math.abs(seed) % pool.length];
+  return getTrapRoastLine(undefined, senpaiId, undefined, seed);
 }
 
 export function getConceptNoteLead(senpaiId: string): string {
@@ -374,7 +796,52 @@ export function getConceptNoteLead(senpaiId: string): string {
 }
 
 // ============================================================================
-// 4. 每知識點一條 conceptNote（70 基礎點完整覆蓋 + 通用保底）
+// 5. 留低鉤：「下一張相差 N♥」進度計算 + 變臉提示
+// ============================================================================
+
+export interface NextPhotoHook {
+  nextTitle: string;
+  neededAffection: number;
+  currentAffection: number;
+  targetAffection: number;
+  progressPct: number;
+  unlockedCount: number;
+  totalCount: number;
+}
+
+export function getNextPhotoHook(senpai: Senpai, progress: SenpaiProgress): NextPhotoHook | null {
+  const unlockables = [...(senpai.unlockables ?? [])].sort(
+    (a, b) => a.requiredAffection - b.requiredAffection
+  );
+  if (unlockables.length === 0) return null;
+  const unlockedSet = new Set(progress.unlockedGalleryIds);
+  const next = unlockables.find(u => !unlockedSet.has(u.gallery.id));
+  if (!next) return null;
+
+  const prevUnlocked = unlockables
+    .filter(u => unlockedSet.has(u.gallery.id) && u.requiredAffection <= next.requiredAffection)
+    .pop();
+  const floorAff = prevUnlocked?.requiredAffection ?? 0;
+  const span = Math.max(1, next.requiredAffection - floorAff);
+  const progressPct = Math.max(
+    4,
+    Math.min(99, Math.round(((progress.affection - floorAff) / span) * 100))
+  );
+  const neededAffection = Math.max(1, next.requiredAffection - progress.affection);
+
+  return {
+    nextTitle: next.gallery.title,
+    neededAffection,
+    currentAffection: progress.affection,
+    targetAffection: next.requiredAffection,
+    progressPct,
+    unlockedCount: unlockedSet.size,
+    totalCount: unlockables.length,
+  };
+}
+
+// ============================================================================
+// 6. 每知識點一條 conceptNote（70 基礎點完整覆蓋 + 通用保底）
 // ============================================================================
 
 export const DEFAULT_CONCEPT_NOTE =
@@ -468,7 +935,7 @@ export function getConceptNoteForQuestion(question: PointQuestion, pointId?: str
 }
 
 // ============================================================================
-// 5. 偶發神秘現身（未出現過嘅學姐 10% 機會喺完局後現身）
+// 7. 偶發神秘現身（未出現過嘅學姐 10% 機會喺完局後現身）
 // ============================================================================
 
 export interface MysterySenpaiMeta {
@@ -526,7 +993,15 @@ export function rollMysteryReveal(
 ): { senpai: Senpai; meta: MysterySenpaiMeta } | null {
   const unrevealed = upcomingSenpais.filter(s => !revealedSenpais[s.id]);
   if (unrevealed.length === 0) return null;
-  if (rng() >= MYSTERY_REVEAL_CHANCE) return null;
+  let forceMystery = false;
+  if (typeof window !== 'undefined') {
+    try {
+      forceMystery = window.localStorage.getItem(FORCE_MYSTERY_STORAGE_KEY) === '1';
+    } catch {
+      forceMystery = false;
+    }
+  }
+  if (!forceMystery && rng() >= MYSTERY_REVEAL_CHANCE) return null;
   const senpai = unrevealed[Math.floor(rng() * unrevealed.length)];
   const meta = MYSTERY_SENPAI_META[senpai.id] ?? {
     id: senpai.id,

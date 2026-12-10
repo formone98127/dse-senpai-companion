@@ -22,33 +22,41 @@
       "unit": "MATH_GEO_LOCUS",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Yumi 陪你喺公園行街，見到隻掃地機械人好似着咗魔咁跟住固定規則移動，行過嘅所有可能位置合成一條清晰路徑。Yumi 笑住溫柔問你：「喺數學入面，呢個由滿足指定幾何條件嘅所有點組成嘅集合叫做咩呀？」",
-      "hint": "滿足特定幾何條件的動點所形成的所有點的集合，稱為「軌跡（locus）」。",
+      "stem": "Yumi 笑問：滿足指定幾何條件嘅所有點集合，數學上叫咩名？",
+      "stemParts": {
+        "tone": "Yumi 笑問：",
+        "body": "滿足指定幾何條件嘅所有點集合，",
+        "ask": "數學上叫咩名？"
+      },
+      "hint": "滿足特定幾何條件的所有點集合稱為「軌跡（locus）」。",
       "funny": true,
       "senpaiId": "senpai_gentle_yumi",
       "options": [
         {
           "id": "A",
-          "text": "傾角（Inclination）",
-          "isCorrect": false,
-          "trapTag": "WRONG_TERM_LINE"
-        },
-        {
-          "id": "B",
-          "text": "軌跡（Locus）",
+          "text": "軌跡",
           "isCorrect": true
         },
         {
-          "id": "C",
-          "text": "判別式（Discriminant）",
+          "id": "B",
+          "text": "傾角",
           "isCorrect": false,
-          "trapTag": "WRONG_TERM_ALG"
+          "trapTag": "WRONG_TERM_LINE",
+          "roast": "傾角係直線同正x軸夾角，撈亂啦！"
+        },
+        {
+          "id": "C",
+          "text": "判別式",
+          "isCorrect": false,
+          "trapTag": "WRONG_TERM_ALG",
+          "roast": "判別式係二次方程Δ，唔係幾何點集！"
         },
         {
           "id": "D",
-          "text": "離差（Dispersion）",
+          "text": "離差",
           "isCorrect": false,
-          "trapTag": "WRONG_TERM_STATS"
+          "trapTag": "WRONG_TERM_STATS",
+          "roast": "離差係統計學名詞，去錯課室啦！"
         }
       ]
     },
@@ -61,33 +69,34 @@
       "unit": "MATH_GEO_LOCUS",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "某同學在紙上畫了 $5$ 個與定點 $A$ 相距 $3\\text{ cm}$ 的點，便宣稱「這 $5$ 個點就是動點 $P$ 的完整軌跡 $\\Gamma$」。這句說話違背了軌跡的哪一項核心定義？",
-      "hint": "軌跡必須「不遺漏、不超出」：所有滿足條件的點都要在 $\\Gamma$ 上，只畫 $5$ 個點遺漏了圓周上其餘無限多個點！",
+      "stem": "學姐捉蟲：只畫 $5$ 個距 $A$ 為 $3\\text{ cm}$ 嘅點就當軌跡。違背咗咩定義？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "只畫 $5$ 個距 $A$ 為 $3\\text{ cm}$ 嘅點就當軌跡。",
+        "ask": "違背咗咩定義？"
+      },
+      "hint": "軌跡必須「不遺漏、不超出」，只畫 $5$ 點遺漏了圓周其餘無限點。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "軌跡必須是一條無限延伸的直線，不可能是點集",
+          "text": "軌跡必係直線",
           "isCorrect": false,
-          "trapTag": "LOCUS_MUST_BE_LINE"
+          "trapTag": "LOCUS_MUST_BE_LINE",
+          "roast": "軌跡可以係圓或曲線，唔一定直線！"
         },
         {
           "id": "B",
-          "text": "沒有違背，只要畫出數個代表點便已完整代表軌跡",
+          "text": "冇違背已足夠",
           "isCorrect": false,
-          "trapTag": "SAMPLE_POINTS_ARE_ENOUGH"
+          "trapTag": "SAMPLE_POINTS_ARE_ENOUGH",
+          "roast": "軌跡要不遺漏，只畫5點漏咗無限點！"
         },
         {
           "id": "C",
-          "text": "軌跡必須包含**所有**滿足條件的點，且 $\\Gamma$ 上每一點都滿足條件；只畫 $5$ 個點嚴重遺漏了其餘滿足條件的點",
+          "text": "須包所有合條件點",
           "isCorrect": true
-        },
-        {
-          "id": "D",
-          "text": "因為這 $5$ 個點沒有連成封閉正方形，所以不算軌跡",
-          "isCorrect": false,
-          "trapTag": "LOCUS_MUST_BE_CLOSED_POLYGON"
         }
       ]
     },
@@ -100,33 +109,41 @@
       "unit": "MATH_GEO_LOCUS",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "一個半徑為 $r$ 的單車輪沿平直的水平地面無滑動滾動，輪軸中心所形成的軌跡是？",
-      "hint": "圓心與水平地面的垂直距離恆等於半徑 $r$，且只會在地面上方水平移動。",
+      "stem": "學姐快問：半徑 $r$ 單車輪沿平地滾動，輪心軌跡係咩？",
+      "stemParts": {
+        "tone": "學姐快問：",
+        "body": "半徑 $r$ 單車輪沿平地滾動，",
+        "ask": "輪心軌跡係咩？"
+      },
+      "hint": "輪心與水平地面垂直距離恆為 $r$，只在地面上方水平移動。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "一條波浪形曲線",
+          "text": "波浪形曲線",
           "isCorrect": false,
-          "trapTag": "CONFUSED_CYCLOID_RIM"
+          "trapTag": "CONFUSED_CYCLOID_RIM",
+          "roast": "波浪係車胎邊軌跡，輪心高度唔變！"
         },
         {
           "id": "B",
-          "text": "一個半徑為 $r$ 的圓",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_RIM_WITH_CENTER"
+          "text": "距地$r$平行線",
+          "isCorrect": true
         },
         {
           "id": "C",
-          "text": "一個固定不動的點",
+          "text": "固定不動一點",
           "isCorrect": false,
-          "trapTag": "IGNORED_MOTION"
+          "trapTag": "IGNORED_MOTION",
+          "roast": "架車行緊呀！輪心點會原地唔郁？"
         },
         {
           "id": "D",
-          "text": "一條與水平地面平行、且在地面上方距離為 $r$ 的直線",
-          "isCorrect": true
+          "text": "半徑$r$嘅圓",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_RIM_WITH_CENTER",
+          "roast": "輪心向橫平移，唔會兜圈變圓形！"
         }
       ]
     },
@@ -139,33 +156,41 @@
       "unit": "MATH_GEO_LOCUS",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Sora 擺好打卡 Pose 企實喺影樓正中間定點 $A$，仲霸氣指定攝影師 $P$ 一定要同佢保持剛好 $5\\text{ m}$ 嘅「黃金出片距離」圍住影相。喺腦入面畫幅圖，攝影師 $P$ 嘅軌跡係咩？",
-      "hint": "與一個定點保持固定距離 $5\\text{ m}$ 的所有點組成一個圓，描述時要講齊圓心及半徑。",
+      "stem": "Sora 畫圖：動點 $P$ 保持距定點 $A$ 為 $5\\text{ m}$，軌跡點描述？",
+      "stemParts": {
+        "tone": "Sora 畫圖：",
+        "body": "動點 $P$ 保持距定點 $A$ 為 $5\\text{ m}$，",
+        "ask": "軌跡點描述？"
+      },
+      "hint": "與定點保持定距 $5\\text{ m}$ 形成一個圓，須寫齊圓心和半徑。",
       "funny": true,
       "senpaiId": "senpai_visual_sora",
       "options": [
         {
           "id": "A",
-          "text": "經過 $A$ 點的垂直平分線",
+          "text": "過$A$垂直平分線",
           "isCorrect": false,
-          "trapTag": "CONFUSED_1_PT_AND_2_PTS"
+          "trapTag": "CONFUSED_1_PT_AND_2_PTS",
+          "roast": "一個定點成圓，兩個定點先垂直平分線！"
         },
         {
           "id": "B",
-          "text": "以 $A$ 為圓心、直徑為 $5\\text{ m}$ 的圓",
+          "text": "心$A$直徑$5$圓",
           "isCorrect": false,
-          "trapTag": "CONFUSED_RADIUS_DIAMETER"
+          "trapTag": "CONFUSED_RADIUS_DIAMETER",
+          "roast": "5米係半徑唔係直徑，睇清數值呀！"
         },
         {
           "id": "C",
-          "text": "以 $A$ 為圓心、半徑為 $5\\text{ m}$ 的圓",
+          "text": "心$A$半徑$5$圓",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "距離 $A$ 點 $5\\text{ m}$ 的兩條平行線",
+          "text": "距$A$兩平行線",
           "isCorrect": false,
-          "trapTag": "CONFUSED_POINT_AND_LINE"
+          "trapTag": "CONFUSED_POINT_AND_LINE",
+          "roast": "同定點等距係圓，同直線先係平行線！"
         }
       ]
     },
@@ -178,33 +203,34 @@
       "unit": "MATH_GEO_LOCUS",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】在平面上，動點 $P$ 與兩個定點 $A$ 及 $B$ 保持相等距離（$PA = PB$）。有同學答「$P$ 的軌跡只是線段 $AB$ 的中點（單一點）」。這個答案漏掉了甚麼，完整軌跡應是？",
-      "hint": "中點只是其中一個滿足 $PA = PB$ 的點！把中點上下垂直延伸出去，線上每一點都與 $A, B$ 等距，構成線段 $AB$ 的**垂直平分線**！",
+      "stem": "學姐捉蟲：$PA = PB$，某生只答「$AB$ 中點」。完整軌跡係咩？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "$PA = PB$，某生只答「$AB$ 中點」。",
+        "ask": "完整軌跡係咩？"
+      },
+      "hint": "中點外還有對稱等距點，合起來是線段 $AB$ 的**垂直平分線**。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "沒有遺漏，平面上只有線段 $AB$ 的中點才與 $A$、$B$ 等距",
-          "isCorrect": false,
-          "trapTag": "ONLY_MIDPOINT_TRAP"
-        },
-        {
-          "id": "B",
-          "text": "遺漏了中點以外所有對稱的等距點，完整軌跡應是線段 $AB$ 的整條**垂直平分線**",
+          "text": "$AB$垂直平分線",
           "isCorrect": true
         },
         {
-          "id": "C",
-          "text": "遺漏了整個圓周，完整軌跡應是以 $AB$ 為直徑的圓",
+          "id": "B",
+          "text": "冇漏，只係中點",
           "isCorrect": false,
-          "trapTag": "CONFUSED_WITH_DIAMETER_CIRCLE"
+          "trapTag": "ONLY_MIDPOINT_TRAP",
+          "roast": "垂直線上面點點都等距，漏晒啦！"
         },
         {
-          "id": "D",
-          "text": "遺漏了兩端的延長線，完整軌跡應是通過 $A$ 與 $B$ 的直線",
+          "id": "C",
+          "text": "$AB$為直徑嘅圓",
           "isCorrect": false,
-          "trapTag": "CONFUSED_WITH_LINE_AB"
+          "trapTag": "CONFUSED_WITH_DIAMETER_CIRCLE",
+          "roast": "直徑圓係直角，唔係PA=PB呀！"
         }
       ]
     },
@@ -217,32 +243,40 @@
       "unit": "MATH_GEO_LOCUS",
       "tier": 1,
       "expectedTimeSec": 15,
-      "stem": "【概念確認】在 DSE 數學考試中，要完整描述一個圓形軌跡而不被扣分，答案必須指明哪兩項幾何要素？",
-      "hint": "只寫「一個圓」會欠缺關鍵資料，必須寫齊圓心的位置及半徑的長度！",
+      "stem": "概念確認：DSE 完整描述圓形軌跡防扣分，必寫邊兩要素？",
+      "stemParts": {
+        "tone": "概念確認：",
+        "body": "DSE 完整描述圓形軌跡防扣分，",
+        "ask": "必寫邊兩要素？"
+      },
+      "hint": "只寫「一個圓」會扣分，須寫齊圓心位置及半徑長度。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "只需寫「一個圓」即可",
+          "text": "只寫「一個圓」",
           "isCorrect": false,
-          "trapTag": "INCOMPLETE_DESCRIPTION"
+          "trapTag": "INCOMPLETE_DESCRIPTION",
+          "roast": "只寫一個圓必定扣分，要寫齊資料！"
         },
         {
           "id": "B",
-          "text": "只需寫出斜率與截距",
+          "text": "斜率與截距",
           "isCorrect": false,
-          "trapTag": "CONFUSED_WITH_LINE"
+          "trapTag": "CONFUSED_WITH_LINE",
+          "roast": "斜率截距係講直線，圓形冇斜率呀！"
         },
         {
           "id": "C",
-          "text": "只需寫出圓的面積",
+          "text": "圓的面積",
           "isCorrect": false,
-          "trapTag": "WRONG_ELEMENTS"
+          "trapTag": "WRONG_ELEMENTS",
+          "roast": "唔係寫面積，要標明圓心同半徑！"
         },
         {
           "id": "D",
-          "text": "圓心的位置及半徑的長度",
+          "text": "圓心位置與半徑",
           "isCorrect": true
         }
       ]
@@ -256,33 +290,41 @@
       "unit": "MATH_GEO_LOCUS",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Chloe 拎住支紅筆盯實你份卷：「平面上面，動點 $P$ 同定直線 $L$ 保持固定距離 $3\\text{ cm}$，唔該完整描述 $P$ 嘅軌跡！邊個漏咗另一邊就準備收紅交叉！」",
-      "hint": "直線 $L$ 有兩側，每側各有一條與 $L$ 平行且相距 $3\\text{ cm}$ 的直線，切勿漏寫其中一條！",
+      "stem": "Chloe審卷：動點 $P$ 與定直線 $L$ 保持距 $3\\text{ cm}$，軌跡係咩圖形？",
+      "stemParts": {
+        "tone": "Chloe審卷：",
+        "body": "動點 $P$ 與定直線 $L$ 保持距 $3\\text{ cm}$，",
+        "ask": "軌跡係咩圖形？"
+      },
+      "hint": "直線 $L$ 兩側各有一條距其 $3\\text{ cm}$ 的平行線，切勿漏寫！",
       "funny": false,
       "senpaiId": "senpai_strict_chloe",
       "options": [
         {
           "id": "A",
-          "text": "與 $L$ 垂直且相距 $3\\text{ cm}$ 的兩條直線",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_PARALLEL_PERP"
-        },
-        {
-          "id": "B",
-          "text": "位於 $L$ 兩側、與 $L$ 平行且相距 $3\\text{ cm}$ 的一對（兩條）平行線",
+          "text": "兩側兩條平行線",
           "isCorrect": true
         },
         {
-          "id": "C",
-          "text": "半徑為 $3\\text{ cm}$ 的圓",
+          "id": "B",
+          "text": "兩條垂直線",
           "isCorrect": false,
-          "trapTag": "CONFUSED_LINE_WITH_POINT"
+          "trapTag": "CONFUSED_PARALLEL_PERP",
+          "roast": "保持定距要平行，垂直會越行越遠！"
+        },
+        {
+          "id": "C",
+          "text": "半徑$3$嘅圓",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_LINE_WITH_POINT",
+          "roast": "題目係定直線唔係定點，唔會變圓！"
         },
         {
           "id": "D",
-          "text": "與 $L$ 平行且相距 $3\\text{ cm}$ 的一條直線",
+          "text": "一條平行線",
           "isCorrect": false,
-          "trapTag": "MISSED_SECOND_PARALLEL_LINE_TRAP"
+          "trapTag": "MISSED_SECOND_PARALLEL_LINE_TRAP",
+          "roast": "漏咗另一邊！收Chloe紅交叉！"
         }
       ]
     },
@@ -295,33 +337,34 @@
       "unit": "MATH_GEO_LOCUS",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "在平面上，動點 $P$ 與兩條**相交**直線 $L_1$ 及 $L_2$ 保持相等距離。某同學在答卷只寫了「$L_1$ 與 $L_2$ 夾角的一條角平分線」結果被扣分，原因何在？",
-      "hint": "兩條相交直線形成兩對對頂角（一對銳角、一對鈍角），每一對角都有一條角平分線，因此完整軌跡必為**一對互相垂直的角平分線**！",
+      "stem": "學姐捉蟲：$P$ 與相交線 $L_1, L_2$ 等距，答一條角平分線。點解會被扣分？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "$P$ 與相交線 $L_1, L_2$ 等距，答一條角平分線。",
+        "ask": "點解會被扣分？"
+      },
+      "hint": "兩相交線有兩對對頂角，完整軌跡是**一對垂直角平分線**。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "因為兩相交直線只有一條角平分線，不應該被扣分",
+          "text": "其實只得一條",
           "isCorrect": false,
-          "trapTag": "ONLY_ONE_BISECTOR"
+          "trapTag": "ONLY_ONE_BISECTOR",
+          "roast": "十字相交有兩對角，漏咗另一條呀！"
         },
         {
           "id": "B",
-          "text": "因為軌跡其實是一個圓，並非角平分線",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_WITH_CIRCLE"
+          "text": "漏另一條角平分線",
+          "isCorrect": true
         },
         {
           "id": "C",
-          "text": "因為軌跡應該是一條與 $L_1$ 平行的直線",
+          "text": "軌跡應該係圓",
           "isCorrect": false,
-          "trapTag": "CONFUSED_WITH_PARALLEL_LINES"
-        },
-        {
-          "id": "D",
-          "text": "兩相交直線構成兩對對頂角，漏掉了另一對角的平分線；完整軌跡應是一對（兩條互相垂直的）角平分線",
-          "isCorrect": true
+          "trapTag": "CONFUSED_WITH_CIRCLE",
+          "roast": "同兩直線等距唔係圓，係角平分線！"
         }
       ]
     },
@@ -334,33 +377,41 @@
       "unit": "MATH_GEO_LOCUS",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】在平面上，動點 $P$ 與兩條**平行**直線 $L_1$、$L_2$ 保持相等距離，則 $P$ 的軌跡是？",
-      "hint": "與兩條平行線等距的所有點，形成夾在兩線正中央的一條平行線。",
+      "stem": "起手式：動點 $P$ 與兩平行線 $L_1, L_2$ 等距，軌跡係咩圖形？",
+      "stemParts": {
+        "tone": "起手式：",
+        "body": "動點 $P$ 與兩平行線 $L_1, L_2$ 等距，",
+        "ask": "軌跡係咩圖形？"
+      },
+      "hint": "與兩平行線等距的軌跡是夾在正中央的一條平行線。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "位於 $L_1$ 與 $L_2$ 正中央、且與兩者平行的一條直線",
-          "isCorrect": true
+          "text": "外側兩條平行線",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_WITH_SINGLE_LINE_LOCUS",
+          "roast": "喺外側點同兩條線等距？夾中間呀！"
         },
         {
           "id": "B",
-          "text": "兩條分別位於外側的平行線",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_WITH_SINGLE_LINE_LOCUS"
+          "text": "正中央一條平行線",
+          "isCorrect": true
         },
         {
           "id": "C",
-          "text": "一條與 $L_1$ 及 $L_2$ 均垂直的直線",
+          "text": "一條垂直線",
           "isCorrect": false,
-          "trapTag": "CONFUSED_PARALLEL_PERP"
+          "trapTag": "CONFUSED_PARALLEL_PERP",
+          "roast": "垂直線距離唔固定，要中間平行線！"
         },
         {
           "id": "D",
-          "text": "一對互相垂直的角平分線",
+          "text": "一對角平分線",
           "isCorrect": false,
-          "trapTag": "CONFUSED_PARALLEL_WITH_INTERSECT"
+          "trapTag": "CONFUSED_PARALLEL_WITH_INTERSECT",
+          "roast": "平行線唔相交，邊有角比你平分呀？"
         }
       ]
     },
@@ -374,33 +425,41 @@
       "unit": "MATH_GEO_LOCUS",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Rachel 幫你系統整理軌跡方程嘅核心性質：喺坐標平面上，已知兩個相異定點 $A$ 同 $B$（且 $AB$ 既非水平亦非鉛垂），動點 $P(x, y)$ 滿足 $PA = PB$。唔使展開括號，我哋已經可以確定 $P$ 嘅軌跡具備邊項特徵？",
-      "hint": "條件 $PA = PB$ 代表線段 $AB$ 的垂直平分線，因此軌跡是一條直線，必經 $AB$ 中點且與 $AB$ 垂直（斜率積為 $-1$）。",
+      "stem": "Rachel問：斜線段 $AB$，動點 $P$ 滿足 $PA = PB$，軌跡必具咩特徵？",
+      "stemParts": {
+        "tone": "Rachel問：",
+        "body": "斜線段 $AB$，動點 $P$ 滿足 $PA = PB$，",
+        "ask": "軌跡必具咩特徵？"
+      },
+      "hint": "$PA = PB$ 即 $AB$ 的垂直平分線：經 $AB$ 中點且與 $AB$ 垂直（斜率積 $-1$）。",
       "funny": false,
       "senpaiId": "senpai_system_rachel",
       "options": [
         {
           "id": "A",
-          "text": "軌跡是一條通過 $A$ 與 $B$、且斜率等於直線 $AB$ 斜率的直線",
+          "text": "過$A,B$嘅直線",
           "isCorrect": false,
-          "trapTag": "USED_LINE_AB_NOT_PERP_BISECTOR"
+          "trapTag": "USED_LINE_AB_NOT_PERP_BISECTOR",
+          "roast": "過AB嘅線唔同AB等距，要垂直平分！"
         },
         {
           "id": "B",
-          "text": "軌跡是一個以 $AB$ 為直徑的圓，方程必含 $x^2 + y^2$ 項",
+          "text": "以$AB$為直徑圓",
           "isCorrect": false,
-          "trapTag": "CONFUSED_WITH_CIRCLE_EQ"
+          "trapTag": "CONFUSED_WITH_CIRCLE_EQ",
+          "roast": "PA=PB會消走平方項，唔係圓！"
         },
         {
           "id": "C",
-          "text": "軌跡是一條與 $AB$ 平行且通過原點的直線",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_PARALLEL_PERP"
+          "text": "過中點且垂直$AB$",
+          "isCorrect": true
         },
         {
           "id": "D",
-          "text": "軌跡是一條通過 $AB$ 中點、且與直線 $AB$ 垂直（斜率積為 $-1$）的直線",
-          "isCorrect": true
+          "text": "平行$AB$過原點",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_PARALLEL_PERP",
+          "roast": "要同AB垂直並過中點，唔係平行呀！"
         }
       ]
     },
@@ -413,33 +472,34 @@
       "unit": "MATH_GEO_LOCUS",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "已知定點 $A$ 及 $B$ 位於 $x$ 軸上，動點 $P(x, y)$ 移動使 $\\triangle PAB$ 的面積保持為一個正數常數。某同學寫出 $P$ 的軌跡方程為「只有 $y = k$（$k > 0$）」，這答案犯了甚麼概念錯誤？",
-      "hint": "底邊 $AB$ 固定在 $x$ 軸上，面積固定即高 $|y|$ 固定，動點在 $x$ 軸上方或下方均可，故必有兩條平行線 $y = k$ 與 $y = -k$！",
+      "stem": "學姐捉蟲：$A, B$ 在 $x$ 軸，$\\triangle PAB$ 面積定，只寫 $y=k$。邊度漏咗？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "$A, B$ 在 $x$ 軸，$\\triangle PAB$ 面積定，只寫 $y=k$。",
+        "ask": "邊度漏咗？"
+      },
+      "hint": "面積固定即高 $|y|$ 固定，$x$ 軸上下均可，故有 $y = \\pm k$ 兩線。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "方程應改寫為鉛垂線 $x = k$，因為底邊位於 $x$ 軸上",
+          "text": "應寫鉛垂線$x=k$",
           "isCorrect": false,
-          "trapTag": "SWAPPED_X_Y"
+          "trapTag": "SWAPPED_X_Y",
+          "roast": "底喺x軸高係|y|，水平線唔係鉛垂！"
         },
         {
           "id": "B",
-          "text": "遺漏了位於 $x$ 軸下方的另一條平行線 $y = -k$",
-          "isCorrect": true
+          "text": "漏咗$x$軸$y=0$",
+          "isCorrect": false,
+          "trapTag": "INCLUDED_DEGENERATE_ZERO_AREA",
+          "roast": "y=0時高係0，面積變0邊係正常數！"
         },
         {
           "id": "C",
-          "text": "面積固定的軌跡應該是一個圓，不可能是直線",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_AREA_LOCUS_WITH_CIRCLE"
-        },
-        {
-          "id": "D",
-          "text": "應該還包括 $x$ 軸本身（$y = 0$）",
-          "isCorrect": false,
-          "trapTag": "INCLUDED_DEGENERATE_ZERO_AREA"
+          "text": "漏咗下方$y=-k$",
+          "isCorrect": true
         }
       ]
     },
@@ -452,33 +512,41 @@
       "unit": "MATH_GEO_LOCUS",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "在直角坐標平面上，動點 $P(x, y)$ 與兩條水平線 $y = a$ 及 $y = b$（$a \\ne b$）保持相等距離，則 $P$ 的軌跡方程必定是？",
-      "hint": "與兩條水平線等距的軌跡是夾在正中央的水平線，其 $y$ 坐標為兩者平均值 $\\frac{a + b}{2}$。",
+      "stem": "學姐快問：$P(x, y)$ 與 $y=a$、$y=b$（$a\\ne b$）等距，軌跡方程必係？",
+      "stemParts": {
+        "tone": "學姐快問：",
+        "body": "$P(x, y)$ 與 $y=a$、$y=b$（$a\\ne b$）等距，",
+        "ask": "軌跡方程必係？"
+      },
+      "hint": "軌跡為正中央水平線，$y$ 坐標為兩者平均 $\\frac{a + b}{2}$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$y = \\frac{a + b}{2}$",
-          "isCorrect": true
+          "text": "$y = a + b$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_DIVIDE_BY_2",
+          "roast": "取中點忘記除2，飛咗去老遠啦！"
         },
         {
           "id": "B",
           "text": "$x = \\frac{a + b}{2}$",
           "isCorrect": false,
-          "trapTag": "SWAPPED_X_Y"
+          "trapTag": "SWAPPED_X_Y",
+          "roast": "兩條都係水平線y，點會變鉛垂線x？"
         },
         {
           "id": "C",
           "text": "$y = \\frac{a - b}{2}$",
           "isCorrect": false,
-          "trapTag": "USED_HALF_DIFF"
+          "trapTag": "USED_HALF_DIFF",
+          "roast": "正中央要取平均值相加，唔係相減！"
         },
         {
           "id": "D",
-          "text": "$y = a + b$",
-          "isCorrect": false,
-          "trapTag": "FORGOT_DIVIDE_BY_2"
+          "text": "$y = \\frac{a + b}{2}$",
+          "isCorrect": true
         }
       ]
     },
@@ -491,33 +559,41 @@
       "unit": "MATH_GEO_LOCUS",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Vivi 瞇起眼睇穿你最怕展開成堆括號：「放心，今次唔使展開計數！若動點 $P(x, y)$ 到定點 $F(0, 2)$ 嘅距離，等於佢到水平線 $y = -2$ 嘅垂直距離，第一步列出嘅距離等式同埋化簡後嘅軌跡形狀係邊個？」",
-      "hint": "點 $P(x, y)$ 到水平線 $y = -2$ 的垂直距離為 $|y - (-2)| = |y + 2|$；與定點及定直線等距的軌跡正是一條拋物線！",
+      "stem": "Vivi 讀心：$P(x,y)$ 到 $F(0,2)$ 與 $y=-2$ 等距，起手等式係？",
+      "stemParts": {
+        "tone": "Vivi 讀心：",
+        "body": "$P(x,y)$ 到 $F(0,2)$ 與 $y=-2$ 等距，",
+        "ask": "起手等式係？"
+      },
+      "hint": "點到 $y = -2$ 距離為 $|y + 2|$；與定點、定直線等距為拋物線。",
       "funny": false,
       "senpaiId": "senpai_mind_vivi",
       "options": [
         {
           "id": "A",
-          "text": "$\\sqrt{x^2 + (y - 2)^2} = |y + 2|$，化簡後是一條拋物線",
+          "text": "$\\sqrt{x^2 + (y - 2)^2} = |y + 2|$",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$\\sqrt{x^2 + (y - 2)^2} = 2$，化簡後是一個圓",
+          "text": "$\\sqrt{x^2 + (y - 2)^2} = 2$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_WITH_CIRCLE"
+          "trapTag": "CONFUSED_WITH_CIRCLE",
+          "roast": "同直線y=-2等距，唔係定距成圓！"
         },
         {
           "id": "C",
-          "text": "$\\sqrt{x^2 + (y - 2)^2} = |x + 2|$，化簡後是一條直線",
+          "text": "$\\sqrt{x^2 + (y - 2)^2} = |x + 2|$",
           "isCorrect": false,
-          "trapTag": "WRONG_DIST_TO_HORIZONTAL_LINE"
+          "trapTag": "WRONG_DIST_TO_HORIZONTAL_LINE",
+          "roast": "到水平線y=-2距離用y計，唔係x！"
         },
         {
           "id": "D",
-          "text": "$x^2 + (y - 2)^2 = (y - 2)^2$，化簡後是兩條平行線",
+          "text": "$\\sqrt{x^2 + (y - 2)^2} = |y - 2|$",
           "isCorrect": false,
-          "trapTag": "SIGN_ERROR_IN_LINE_DISTANCE"
+          "trapTag": "SIGN_ERROR_IN_LINE_DISTANCE",
+          "roast": "減負2係加2！符號錯晒變唔到拋物線！"
         }
       ]
     },
@@ -531,33 +607,41 @@
       "unit": "MATH_GEO_LOCUS",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】已知定點 $A$ 及 $B$，動點 $P$ 滿足 $\\angle APB$ 為直角（即 $AP \\perp BP$），則 $P$ 的軌跡是？",
-      "hint": "由半圓上的圓周角逆定理，滿足 $\\angle APB$ 為直角的點構成以 $AB$ 為直徑的圓，但必須排除 $A, B$ 兩點（否則無法構成直角）！",
+      "stem": "起手式：定點 $A, B$，動點 $P$ 滿足 $\\angle APB = 90^\\circ$，軌跡係咩圖形？",
+      "stemParts": {
+        "tone": "起手式：",
+        "body": "定點 $A, B$，動點 $P$ 滿足 $\\angle APB = 90^\\circ$，",
+        "ask": "軌跡係咩圖形？"
+      },
+      "hint": "由半圓上的圓周角逆定理，為以 $AB$ 為直徑的圓，須排除 $A, B$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "線段 $AB$ 的垂直平分線",
+          "text": "$AB$垂直平分線",
           "isCorrect": false,
-          "trapTag": "CONFUSED_WITH_PERP_BISECTOR"
+          "trapTag": "CONFUSED_WITH_PERP_BISECTOR",
+          "roast": "垂直平分線係等距，唔係90°呀！"
         },
         {
           "id": "B",
-          "text": "以 $AB$ 為半徑的圓（不包括 $A, B$ 兩點）",
-          "isCorrect": false,
-          "trapTag": "USED_DIAMETER_AS_RADIUS"
-        },
-        {
-          "id": "C",
-          "text": "以 $AB$ 為直徑的圓（不包括 $A, B$ 兩點）",
+          "text": "直徑$AB$圓除$A,B$",
           "isCorrect": true
         },
         {
-          "id": "D",
-          "text": "以 $AB$ 為直徑的整個圓（包括 $A, B$ 兩點）",
+          "id": "C",
+          "text": "半徑$AB$圓除$A,B$",
           "isCorrect": false,
-          "trapTag": "FORGOT_EXCLUDE_ENDPOINTS"
+          "trapTag": "USED_DIAMETER_AS_RADIUS",
+          "roast": "AB係直徑唔係半徑，半徑大一倍啦！"
+        },
+        {
+          "id": "D",
+          "text": "直徑$AB$圓包$A,B$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_EXCLUDE_ENDPOINTS",
+          "roast": "P疊落A或B成唔到直角，要剔除端點！"
         }
       ]
     },
@@ -570,8 +654,13 @@
       "unit": "MATH_GEO_LOCUS",
       "tier": 1,
       "expectedTimeSec": 15,
-      "stem": "【概念確認】動點 $P(x, y)$ 與原點 $(0, 0)$ 的距離恆為正數 $r$，將距離條件兩邊平方後，$P$ 的軌跡方程為？",
-      "hint": "由距離公式 $\\sqrt{x^2 + y^2} = r$，兩邊平方得 $x^2 + y^2 = r^2$，切勿忘記將半徑平方！",
+      "stem": "概念確認：$P(x, y)$ 距原點恆為正數 $r$，平方後方程係？",
+      "stemParts": {
+        "tone": "概念確認：",
+        "body": "$P(x, y)$ 距原點恆為正數 $r$，",
+        "ask": "平方後方程係？"
+      },
+      "hint": "$\\sqrt{x^2 + y^2} = r$ 兩邊平方得 $x^2 + y^2 = r^2$，別漏平方半徑！",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -579,24 +668,27 @@
           "id": "A",
           "text": "$x^2 + y^2 = 2r$",
           "isCorrect": false,
-          "trapTag": "DOUBLED_INSTEAD_SQUARED"
+          "trapTag": "DOUBLED_INSTEAD_SQUARED",
+          "roast": "半徑要平方變r²，唔係乘2呀！"
         },
         {
           "id": "B",
           "text": "$x^2 + y^2 = r$",
           "isCorrect": false,
-          "trapTag": "FORGOT_SQUARE_RADIUS"
+          "trapTag": "FORGOT_SQUARE_RADIUS",
+          "roast": "右邊半徑漏咗平方，最常見失分位！"
         },
         {
           "id": "C",
-          "text": "$x + y = r$",
-          "isCorrect": false,
-          "trapTag": "FORGOT_SQUARES"
+          "text": "$x^2 + y^2 = r^2$",
+          "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$x^2 + y^2 = r^2$",
-          "isCorrect": true
+          "text": "$x + y = r$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_SQUARES",
+          "roast": "距離公式有平方，走晒平方變直線！"
         }
       ]
     }

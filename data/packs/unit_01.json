@@ -33,33 +33,34 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Chloe 撥一撥瀏海冷笑問你：見到方程 $(x - 3)^2 = 2(x - 3)$，如果你貪快兩邊直接約走 $(x - 3)$，我就罰你幫我買成個星期黑咖啡！點解呢一步係大忌？",
-      "hint": "兩邊同除未知數因式時，若該因式等於 $0$ 就變咗「除以零」，會直接漏走對應嘅根；正確做法係移項抽公因式。",
+      "stem": "Chloe捉蟲：解 $(x-3)^2=2(x-3)$ 直接約 $(x-3)$，點解係大忌？",
+      "stemParts": {
+        "tone": "Chloe捉蟲：",
+        "body": "解 $(x-3)^2=2(x-3)$ 直接約 $(x-3)$，",
+        "ask": "點解係大忌？"
+      },
+      "hint": "若因式為 $0$ 便成除以零並漏根，應移項抽公因式。",
       "funny": true,
       "senpaiId": "senpai_strict_chloe",
       "options": [
         {
           "id": "A",
-          "text": "因為必須先把 $(x - 3)^2$ 展開才能解方程",
-          "isCorrect": false,
-          "trapTag": "MUST_EXPAND_FIRST"
-        },
-        {
-          "id": "B",
-          "text": "因為當 $x = 3$ 時 $(x - 3) = 0$，兩邊除以零會令根 $x = 3$ 憑空消失",
+          "text": "除以零會漏根",
           "isCorrect": true
         },
         {
-          "id": "C",
-          "text": "因為方程右邊係 $2$ 唔係 $0$，所以原方程根本沒有實根",
+          "id": "B",
+          "text": "要先展開再解",
           "isCorrect": false,
-          "trapTag": "MISREAD_RHS_NONZERO"
+          "trapTag": "MUST_EXPAND_FIRST",
+          "roast": "移項抽因式就得，唔使硬展開！"
         },
         {
-          "id": "D",
-          "text": "因為約走因式後會無端端多出一個多餘的假根",
+          "id": "C",
+          "text": "會多出假根",
           "isCorrect": false,
-          "trapTag": "CONFUSED_LOST_VS_EXTRA_ROOT"
+          "trapTag": "CONFUSED_LOST_VS_EXTRA_ROOT",
+          "roast": "約因式係漏根唔係多假根喎！"
         }
       ]
     },
@@ -72,33 +73,34 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】解二次方程 $(x - 1)(x + 2) = 4$ 時，為何**不能**直接寫成「$x - 1 = 4$ 或 $x + 2 = 4$」？",
-      "hint": "零積性質「若 $AB = 0$，則 $A = 0$ 或 $B = 0$」只適用於右邊等於 $0$；若右邊是非零常數，必須先移項令右邊為 $0$。",
+      "stem": "起手式：解 $(x-1)(x+2)=4$ 拆成等於 $4$，點解唔得？",
+      "stemParts": {
+        "tone": "起手式：",
+        "body": "解 $(x-1)(x+2)=4$ 拆成等於 $4$，",
+        "ask": "點解唔得？"
+      },
+      "hint": "零積性質只適用於右邊為 $0$，非零須先移項。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "因為括號內含有負數，必須先化為正數",
+          "text": "括號唔可有負數",
           "isCorrect": false,
-          "trapTag": "NEGATIVE_BRACKET_MYTH"
+          "trapTag": "NEGATIVE_BRACKET_MYTH",
+          "roast": "負數完全冇問題，係右邊唔係零！"
         },
         {
           "id": "B",
-          "text": "因為兩個數相乘等於 $4$ 時，其中一個數必定等於 $2$",
-          "isCorrect": false,
-          "trapTag": "ASSUME_EQUAL_FACTORS"
+          "text": "右邊未等於 $0$",
+          "isCorrect": true
         },
         {
           "id": "C",
-          "text": "因為因式法只適用於 $x^2$ 係數大於 $1$ 的方程",
+          "text": "兩數必同為 $2$",
           "isCorrect": false,
-          "trapTag": "MISCONCEIVE_FACTOR_SCOPE"
-        },
-        {
-          "id": "D",
-          "text": "因為零積性質只對右邊為 $0$ 成立，乘積等於 $4$ 有無限多組可能",
-          "isCorrect": true
+          "trapTag": "ASSUME_EQUAL_FACTORS",
+          "roast": "1乘4都係4，乘積4有無限組合！"
         }
       ]
     },
@@ -111,33 +113,41 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 1,
       "expectedTimeSec": 15,
-      "stem": "【概念確認】Yumi 溫柔笑住提你：如果一條二次方程已經分解成 $(x - a)(x + b) = 0$（其中 $a$、$b$ 係常數），咁佢嘅兩個根直接係幾多呀？",
-      "hint": "令每個括號分別等於 $0$：$x - a = 0$ 得 $x = a$，$x + b = 0$ 得 $x = -b$，記住根嘅正負號同括號入面剛剛相反！",
+      "stem": "Yumi 輕問：若 $(x-a)(x+b)=0$，兩根係幾多？",
+      "stemParts": {
+        "tone": "Yumi 輕問：",
+        "body": "若 $(x-a)(x+b)=0$，",
+        "ask": "兩根係幾多？"
+      },
+      "hint": "令各括號等於 $0$，根與括號內符號相反。",
       "funny": false,
       "senpaiId": "senpai_gentle_yumi",
       "options": [
         {
           "id": "A",
-          "text": "$x = -a$ 或 $x = b$",
-          "isCorrect": false,
-          "trapTag": "FACTOR_SIGN_FLIP"
-        },
-        {
-          "id": "B",
-          "text": "$x = a$ 或 $x = b$",
-          "isCorrect": false,
-          "trapTag": "IGNORED_PLUS_SIGN"
-        },
-        {
-          "id": "C",
-          "text": "$x = a$ 或 $x = -b$",
+          "text": "$x=a$ 或 $-b$",
           "isCorrect": true
         },
         {
-          "id": "D",
-          "text": "$x = -a$ 或 $x = -b$",
+          "id": "B",
+          "text": "$x=-a$ 或 $b$",
           "isCorrect": false,
-          "trapTag": "DOUBLE_SIGN_FLIP"
+          "trapTag": "FACTOR_SIGN_FLIP",
+          "roast": "括號正負睇反晒啦！"
+        },
+        {
+          "id": "C",
+          "text": "$x=a$ 或 $b$",
+          "isCorrect": false,
+          "trapTag": "IGNORED_PLUS_SIGN",
+          "roast": "x+b=0 移項要變負 b 呀！"
+        },
+        {
+          "id": "D",
+          "text": "$x=-a$ 或 $-b$",
+          "isCorrect": false,
+          "trapTag": "DOUBLE_SIGN_FLIP",
+          "roast": "x-a=0 係正 a，唔係負 a！"
         }
       ]
     },
@@ -150,33 +160,41 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Kiki 啪一聲撳低碼錶笑住講：「唔使展開死計！已知以 $2$ 同 $-3$ 為根嘅二次方程可以寫成 $(x - 2)(x + 3) = 0$。」如果要寫出另一條**同樣以 $2$ 同 $-3$ 為根**嘅二次方程，以下邊個改動一定保持兩根不變？",
-      "hint": "方程兩邊同乘任意非零常數 $k$，即 $k(x - 2)(x + 3) = 0$，令括號為 $0$ 嘅 $x$ 值完全唔變。",
+      "stem": "Kiki 考你：$(x-2)(x+3)=0$ 改寫方程，邊項令兩根不變？",
+      "stemParts": {
+        "tone": "Kiki 考你：",
+        "body": "$(x-2)(x+3)=0$ 改寫方程，",
+        "ask": "邊項令兩根不變？"
+      },
+      "hint": "兩邊同乘非零常數 $k$，令括號為 $0$ 的根不變。",
       "funny": false,
       "senpaiId": "senpai_speed_kiki",
       "options": [
         {
           "id": "A",
-          "text": "將方程左邊整體加上 $1$",
+          "text": "左邊整體加 $1$",
           "isCorrect": false,
-          "trapTag": "ADD_CONST_CHANGES_ROOTS"
+          "trapTag": "ADD_CONST_CHANGES_ROOTS",
+          "roast": "加咗 1 就會令原本嘅根唔等於 0！"
         },
         {
           "id": "B",
-          "text": "將兩個括號內的減號與加號互換",
-          "isCorrect": false,
-          "trapTag": "SWAP_SIGNS_NEGATES_ROOTS"
+          "text": "同乘非零 $k$",
+          "isCorrect": true
         },
         {
           "id": "C",
-          "text": "只把展開後的常數項乘以 $2$",
+          "text": "只將常數項乘 $2$",
           "isCorrect": false,
-          "trapTag": "SCALE_CONST_ONLY"
+          "trapTag": "SCALE_CONST_ONLY",
+          "roast": "只乘一項等式會破壞晒，根必變！"
         },
         {
           "id": "D",
-          "text": "將整條方程左右兩邊同時乘以任意非零常數 $k$",
-          "isCorrect": true
+          "text": "兩括號加減互換",
+          "isCorrect": false,
+          "trapTag": "SWAP_SIGNS_NEGATES_ROOTS",
+          "roast": "換號會令兩根變相反數喎！"
         }
       ]
     },
@@ -189,33 +207,34 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "有同學聲稱：「既然二次方程只有一個二重實根 $x = -3$，寫成 $(x + 3)^2 = 0$ 即是 $x^2 + 9 = 0$。」以下哪一個理由最直接反駁該說法？",
-      "hint": "方程的根代入後必須令左邊等於 $0$！$x^2 + 9$ 恆大於 $0$ 根本沒有實根，展開 $(x + 3)^2$ 不可遺漏中間項 $6x$。",
+      "stem": "學姐捉蟲：話 $(x+3)^2=0$ 即 $x^2+9=0$，點解錯？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "話 $(x+3)^2=0$ 即 $x^2+9=0$，",
+        "ask": "點解錯？"
+      },
+      "hint": "代入 $x = -3$ 不為 $0$，且展開漏了中間項 $6x$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "因為二重實根 $x = -3$ 應該寫成 $(x - 3)^2 = 0$",
+          "text": "因式應寫減 $3$",
           "isCorrect": false,
-          "trapTag": "ROOT_SIGN_REVERSED"
+          "trapTag": "ROOT_SIGN_REVERSED",
+          "roast": "根係 -3，因式係 x+3 冇錯喎！"
         },
         {
           "id": "B",
-          "text": "把 $x = -3$ 代入 $x^2 + 9$ 得 $9 + 9 \\ne 0$，且 $(x + 3)^2$ 展開漏了中間一次項",
-          "isCorrect": true
+          "text": "後者有兩實根",
+          "isCorrect": false,
+          "trapTag": "CONFUSE_SUM_DIFF_SQUARES",
+          "roast": "x²+9 恆正，一個實根都冇呀！"
         },
         {
           "id": "C",
-          "text": "因為 $x^2 + 9 = 0$ 有兩個相異實根 $x = 3$ 及 $x = -3$",
-          "isCorrect": false,
-          "trapTag": "CONFUSE_SUM_DIFF_SQUARES"
-        },
-        {
-          "id": "D",
-          "text": "因為有二重實根的二次方程，常數項必定是負數",
-          "isCorrect": false,
-          "trapTag": "CONSTANT_SIGN_MYTH"
+          "text": "漏咗中間項",
+          "isCorrect": true
         }
       ]
     },
@@ -228,33 +247,41 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】要建立以 $x = 2$ 及 $x = -7$ 為根的二次方程，第一步寫成因式積應該是？",
-      "hint": "若 $r$ 是方程的根，則對應的線性因式為 $(x - r)$。",
+      "stem": "起手式：以 $2$ 及 $-7$ 為根建方程，因式積係邊條？",
+      "stemParts": {
+        "tone": "起手式：",
+        "body": "以 $2$ 及 $-7$ 為根建方程，",
+        "ask": "因式積係邊條？"
+      },
+      "hint": "若 $r$ 是方程的根，則對應線性因式為 $(x - r)$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$(x - 2)(x + 7) = 0$",
-          "isCorrect": true
+          "text": "$(x-2)(x-7)=0$",
+          "isCorrect": false,
+          "trapTag": "NEGATIVE_SIGN_DROP",
+          "roast": "負負得正，-7 要變 x+7 呀！"
         },
         {
           "id": "B",
-          "text": "$(x + 2)(x - 7) = 0$",
+          "text": "$(x+2)(x-7)=0$",
           "isCorrect": false,
-          "trapTag": "ROOT_SIGN_REVERSED"
+          "trapTag": "ROOT_SIGN_REVERSED",
+          "roast": "兩邊括號符號都調轉晒啦！"
         },
         {
           "id": "C",
-          "text": "$(x - 2)(x - 7) = 0$",
-          "isCorrect": false,
-          "trapTag": "NEGATIVE_SIGN_DROP"
+          "text": "$(x-2)(x+7)=0$",
+          "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$(x + 2)(x + 7) = 0$",
+          "text": "$(x+2)(x+7)=0$",
           "isCorrect": false,
-          "trapTag": "ROOT_SIGN_REVERSED"
+          "trapTag": "ROOT_SIGN_REVERSED",
+          "roast": "根係 2，括號要寫 x-2 先啱！"
         }
       ]
     },
@@ -268,8 +295,13 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Sora 自信揚起眉梢，喺白板一筆畫出拋物線 $y = ax^2 + bx + c$，見到條線穿過 $(-2, 0)$、$(4, 0)$ 同 $(0, -8)$ 三點。佢指住個圖問你：「一眼睇穿！方程 $ax^2 + bx + c = 0$ 嘅實根係邊兩個數？」",
-      "hint": "令 $y = 0$ 就係搵拋物線同 $x$ 軸相交嘅點，所以方程實根正正對應圖像嘅 $x$ 截距；$(0, -8)$ 只係 $y$ 截距。",
+      "stem": "Sora 畫圖：拋物線過 $(-2,0)$、$(4,0)$ 及 $(0,-8)$，實根係幾多？",
+      "stemParts": {
+        "tone": "Sora 畫圖：",
+        "body": "拋物線過 $(-2,0)$、$(4,0)$ 及 $(0,-8)$，",
+        "ask": "實根係幾多？"
+      },
+      "hint": "令 $y = 0$ 即看 $x$ 截距，$(0, -8)$ 只是 $y$ 截距。",
       "funny": false,
       "senpaiId": "senpai_visual_sora",
       "options": [
@@ -277,19 +309,22 @@
           "id": "A",
           "text": "$0$ 和 $-8$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_Y_INTERCEPT"
+          "trapTag": "CONFUSED_Y_INTERCEPT",
+          "roast": "(0,-8) 係 y 截距唔係根喎！"
         },
         {
           "id": "B",
           "text": "$2$ 和 $-4$",
           "isCorrect": false,
-          "trapTag": "FACTOR_SIGN_FLIP"
+          "trapTag": "FACTOR_SIGN_FLIP",
+          "roast": "圖上 x 截距直接讀，唔使變號！"
         },
         {
           "id": "C",
-          "text": "$-2$、$4$ 和 $-8$",
+          "text": "$-2$、$4$、$-8$",
           "isCorrect": false,
-          "trapTag": "INCLUDED_Y_INTERCEPT"
+          "trapTag": "INCLUDED_Y_INTERCEPT",
+          "roast": "-8 係 y 截距，咪計埋落實根！"
         },
         {
           "id": "D",
@@ -308,33 +343,34 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "拋物線 $y = -x^2 + 6x - 9$ 與 $y$ 軸交於 $(0, -9)$，頂點剛好落在 $x$ 軸的 $(3, 0)$ 上。有同學因此寫出「方程 $-x^2 + 6x - 9 = 0$ 的唯一實根是 $x = -9$」。這一步犯了甚麼錯誤？",
-      "hint": "方程 $= 0$ 對應 $y = 0$，即圖像的 **$x$ 截距**而非 $y$ 截距！頂點切於 $x$ 軸的 $(3, 0)$，代表方程有 $1$ 個二重實根 $x = 3$。",
+      "stem": "學姐捉蟲：頂點 $(3,0)$、$y$ 軸交 $(0,-9)$，答實根 $-9$，錯喺邊度？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "頂點 $(3,0)$、$y$ 軸交 $(0,-9)$，答實根 $-9$，",
+        "ask": "錯喺邊度？"
+      },
+      "hint": "實根看 $x$ 截距非 $y$ 截距，頂點切 $x$ 軸得二重實根 $x = 3$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "其實方程有 $2$ 個相異實根，分別是 $x = 3$ 與 $x = -9$",
-          "isCorrect": false,
-          "trapTag": "MIXED_X_AND_Y_INTERCEPTS"
-        },
-        {
-          "id": "B",
-          "text": "沒有錯，常數項 $-9$ 就是方程的實根",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_Y_INTERCEPT_WITH_ROOT"
-        },
-        {
-          "id": "C",
-          "text": "誤把 $y$ 截距 $-9$ 當成方程的根；實根應看 $x$ 截距，故正確答案是 $1$ 個二重實根 $x = 3$",
+          "text": "應睇 $x$ 截距 $3$",
           "isCorrect": true
         },
         {
-          "id": "D",
-          "text": "因為拋物線開口向下，所以方程沒有實根",
+          "id": "B",
+          "text": "開口向下無實根",
           "isCorrect": false,
-          "trapTag": "DOWNWARD_MEANS_NO_ROOTS"
+          "trapTag": "DOWNWARD_MEANS_NO_ROOTS",
+          "roast": "頂點掂到 x 軸就有二重實根啦！"
+        },
+        {
+          "id": "C",
+          "text": "無錯，常數即根",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_Y_INTERCEPT_WITH_ROOT",
+          "roast": "常數係 y 截距，實根睇 x 截距！"
         }
       ]
     },
@@ -347,33 +383,41 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "深夜兩點，Mina 喺枱燈下望住拋物線 $y = x^2 + 4x + 7$，淡淡咁講：「成條線浮晒喺 $x$ 軸上面，連 $x$ 軸邊都掂唔到，好似我同早睡嘅距離咁遠。」咁方程 $x^2 + 4x + 7 = 0$ 有幾多個實根？",
-      "hint": "拋物線完全位於 $x$ 軸上方，與 $x$ 軸沒有任何交點，因此對應方程沒有實根（$\\Delta < 0$）。",
+      "stem": "Mina 淡問：$y=x^2+4x+7$ 浮喺 $x$ 軸上掂唔到，方程有幾個實根？",
+      "stemParts": {
+        "tone": "Mina 淡問：",
+        "body": "$y=x^2+4x+7$ 浮喺 $x$ 軸上掂唔到，",
+        "ask": "方程有幾個實根？"
+      },
+      "hint": "圖像與 $x$ 軸無交點，故無實根（$\\Delta < 0$）。",
       "funny": true,
       "senpaiId": "senpai_night_mina",
       "options": [
         {
           "id": "A",
-          "text": "$1$ 個（$x = 7$）",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_Y_INTERCEPT"
+          "text": "$0$ 個（無實根）",
+          "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$0$ 個（方程沒有實根）",
-          "isCorrect": true
+          "text": "$1$ 個（$x=7$）",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_Y_INTERCEPT",
+          "roast": "7係y截距，同x軸零交點呀！"
         },
         {
           "id": "C",
           "text": "$2$ 個相異實根",
           "isCorrect": false,
-          "trapTag": "MISCOUNT_INTERCEPTS"
+          "trapTag": "MISCOUNT_INTERCEPTS",
+          "roast": "掂都掂唔到 x 軸，點會有兩根！"
         },
         {
           "id": "D",
           "text": "無限多個實根",
           "isCorrect": false,
-          "trapTag": "CONCEPT_MISUNDERSTANDING"
+          "trapTag": "CONCEPT_MISUNDERSTANDING",
+          "roast": "二次方程最多兩根，仲冇交點添！"
         }
       ]
     },
@@ -386,33 +430,34 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Rachel 推一推筆記本，有條不紊咁問：用二次公式 $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$ 解實係數二次方程時，若計到根號內嘅 $b^2 - 4ac = 0$，點解兩個根會合成同一個值？",
-      "hint": "公式中的 $\\pm \\sqrt{\\Delta}$ 決定兩根的左右分叉距離；當 $\\Delta = 0$，加減 $0$ 不再分叉，兩根重合為 $-\\frac{b}{2a}$。",
+      "stem": "Rachel查：用二次公式時若 $\\Delta=0$，點解兩根會重合？",
+      "stemParts": {
+        "tone": "Rachel查：",
+        "body": "用二次公式時若 $\\Delta=0$，",
+        "ask": "點解兩根會重合？"
+      },
+      "hint": "$\\Delta = 0$ 時加減 $0$ 不分叉，兩根重合為 $-\\frac{b}{2a}$。",
       "funny": false,
       "senpaiId": "senpai_system_rachel",
       "options": [
         {
           "id": "A",
-          "text": "因為整個分子變成 $0$，所以唯一的實根必然是 $x = 0$",
+          "text": "分子變零根為 $0$",
           "isCorrect": false,
-          "trapTag": "THINK_ROOT_IS_ZERO"
+          "trapTag": "THINK_ROOT_IS_ZERO",
+          "roast": "仲有 -b 喺分子，唔會變 0 㗎！"
         },
         {
           "id": "B",
-          "text": "因為分母 $2a$ 會同時變成 $0$，令方程失去意義",
-          "isCorrect": false,
-          "trapTag": "CONFUSE_DELTA_WITH_DENOM"
+          "text": "加減 $\\sqrt{0}$ 唔分叉",
+          "isCorrect": true
         },
         {
           "id": "C",
-          "text": "因為 $b$ 必然等於 $0$，正負號互相抵消",
+          "text": "分母 $2a$ 同為 $0$",
           "isCorrect": false,
-          "trapTag": "ASSUME_B_IS_ZERO"
-        },
-        {
-          "id": "D",
-          "text": "因為加減 $\\sqrt{0}$ 結果相同，兩根重合為 $-\\frac{b}{2a}$，形成一個二重實根",
-          "isCorrect": true
+          "trapTag": "CONFUSE_DELTA_WITH_DENOM",
+          "roast": "Δ=0 唔關分母事，a 係非零㗎！"
         }
       ]
     },
@@ -425,33 +470,41 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】用二次公式解 $2x^2 + 5x = 1$ 前，先把方程化為標準式 $ax^2 + bx + c = 0$，則 $(a, b, c)$ 應為？",
-      "hint": "必須先把右邊的 $1$ 移到左邊變成 $-1$，切勿直接取 $c = 1$！",
+      "stem": "起手式：$2x^2+5x=1$ 化標準式，係數組係邊個？",
+      "stemParts": {
+        "tone": "起手式：",
+        "body": "$2x^2+5x=1$ 化標準式，",
+        "ask": "係數組係邊個？"
+      },
+      "hint": "須先把右邊的 $1$ 移到左邊變 $-1$，切勿取 $c = 1$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$(2, 5, 1)$",
+          "text": "$(2,5,1)$",
           "isCorrect": false,
-          "trapTag": "FORGOT_STANDARD_FORM"
+          "trapTag": "FORGOT_STANDARD_FORM",
+          "roast": "右邊 1 未移去左邊變負數呀！"
         },
         {
           "id": "B",
-          "text": "$(2, -5, 1)$",
-          "isCorrect": false,
-          "trapTag": "SIGN_ERROR_TRANSPOSE"
-        },
-        {
-          "id": "C",
-          "text": "$(2, 5, -1)$",
+          "text": "$(2,5,-1)$",
           "isCorrect": true
         },
         {
-          "id": "D",
-          "text": "$(1, 5, -2)$",
+          "id": "C",
+          "text": "$(2,-5,1)$",
           "isCorrect": false,
-          "trapTag": "COEFF_ORDER_SWAP"
+          "trapTag": "SIGN_ERROR_TRANSPOSE",
+          "roast": "5x 冇過橋唔使變號，係 1 要變！"
+        },
+        {
+          "id": "D",
+          "text": "$(1,5,-2)$",
+          "isCorrect": false,
+          "trapTag": "COEFF_ORDER_SWAP",
+          "roast": "a係x²係數，同c撈亂咗啦！"
         }
       ]
     },
@@ -464,33 +517,41 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 1,
       "expectedTimeSec": 15,
-      "stem": "【概念確認】標準二次方程 $ax^2 + bx + c = 0$（$a \\ne 0$）的二次公式是什麼？",
+      "stem": "概念確認：標準式 $ax^2+bx+c=0$（$a\\ne0$），二次公式係邊條？",
+      "stemParts": {
+        "tone": "概念確認：",
+        "body": "標準式 $ax^2+bx+c=0$（$a\\ne0$），",
+        "ask": "二次公式係邊條？"
+      },
       "hint": "記口訣：「負 b 加減開方 b 平方減 4ac，成舊除 2a」。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$x = -b \\pm \\frac{\\sqrt{b^2 - 4ac}}{2a}$",
+          "text": "$x=-b\\pm\\frac{\\sqrt{b^2-4ac}}{2a}$",
           "isCorrect": false,
-          "trapTag": "FRACTION_BAR_SCOPE"
+          "trapTag": "FRACTION_BAR_SCOPE",
+          "roast": "成舊分子都要除 2a，唔好漏 -b！"
         },
         {
           "id": "B",
-          "text": "$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$",
-          "isCorrect": true
+          "text": "$x=\\frac{-b\\pm\\sqrt{b^2+4ac}}{2a}$",
+          "isCorrect": false,
+          "trapTag": "SIGN_ERROR_4AC",
+          "roast": "根號入面係減 4ac 唔係加呀！"
         },
         {
           "id": "C",
-          "text": "$x = \\frac{-b \\pm \\sqrt{b^2 + 4ac}}{2a}$",
-          "isCorrect": false,
-          "trapTag": "SIGN_ERROR_4AC"
+          "text": "$x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}$",
+          "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$x = \\frac{b \\pm \\sqrt{b^2 - 4ac}}{2a}$",
+          "text": "$x=\\frac{b\\pm\\sqrt{b^2-4ac}}{2a}$",
           "isCorrect": false,
-          "trapTag": "FORGOT_NEGATE_B"
+          "trapTag": "FORGOT_NEGATE_B",
+          "roast": "口訣係負 b 起頭，漏咗負號啦！"
         }
       ]
     },
@@ -503,33 +564,41 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Vivi 托住腮望住實係數二次方程 $ax^2 + bx + c = 0$（$a \\ne 0$），輕聲話：「我唔使計數都睇穿咗出題人嘅心思——只要 $a$ 同 $c$ 異號（即 $ac < 0$），條方程根嘅性質就已經鎖死咗。」該方程**必然**屬於哪種情況？",
-      "hint": "實數平方 $b^2 \\ge 0$；當 $ac < 0$ 時，$-4ac > 0$，故 $\\Delta = b^2 - 4ac$ 必然嚴格大於 $0$，無論 $b$ 係幾多都有兩個相異實根！",
+      "stem": "Vivi 讀心：實係數方程若 $ac<0$，根必係邊種？",
+      "stemParts": {
+        "tone": "Vivi 讀心：",
+        "body": "實係數方程若 $ac<0$，",
+        "ask": "根必係邊種？"
+      },
+      "hint": "$b^2 \\ge 0$ 且 $-4ac > 0$，故 $\\Delta > 0$ 必有兩相異實根。",
       "funny": false,
       "senpaiId": "senpai_mind_vivi",
       "options": [
         {
           "id": "A",
-          "text": "沒有實根（有兩個非實根）",
+          "text": "沒有實根",
           "isCorrect": false,
-          "trapTag": "CONFUSE_AC_SIGN_IN_DELTA"
+          "trapTag": "CONFUSE_AC_SIGN_IN_DELTA",
+          "roast": "負負得正，-4ac 係正數嚟㗎！"
         },
         {
           "id": "B",
-          "text": "有兩個相異實根",
-          "isCorrect": true
+          "text": "要知 $b$ 先判到",
+          "isCorrect": false,
+          "trapTag": "IGNORED_B_SQUARED_NONNEG",
+          "roast": "b²必大於等於0，唔使知b值！"
         },
         {
           "id": "C",
-          "text": "有一個二重實根",
+          "text": "一個二重實根",
           "isCorrect": false,
-          "trapTag": "ASSUME_ZERO_DELTA"
+          "trapTag": "ASSUME_ZERO_DELTA",
+          "roast": "b²≥0加正數-4ac，必大過0！"
         },
         {
           "id": "D",
-          "text": "無法判斷，必須先知道 $b$ 的數值",
-          "isCorrect": false,
-          "trapTag": "IGNORED_B_SQUARED_NONNEG"
+          "text": "兩相異實根",
+          "isCorrect": true
         }
       ]
     },
@@ -542,33 +611,41 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "若一個實係數二次方程的判別式滿足 $\\Delta < 0$，根據香港文憑試（DSE）標準用語，下列哪項描述最準確？",
-      "hint": "由於課程已引入複數概念，當 $\\Delta < 0$ 時應寫「沒有實根」或「有兩個非實根」，切勿誤說「兩個負實根」。",
+      "stem": "學姐快問：實係數二次方程 $\\Delta<0$，DSE 標準點寫？",
+      "stemParts": {
+        "tone": "學姐快問：",
+        "body": "實係數二次方程 $\\Delta<0$，",
+        "ask": "DSE 標準點寫？"
+      },
+      "hint": "$\\Delta < 0$ 應寫沒有實根（或兩非實根），非負實根。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "方程有一個二重實根",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_ZERO_NEG_DELTA"
+          "text": "沒有實根",
+          "isCorrect": true
         },
         {
           "id": "B",
-          "text": "方程有兩個相異實根",
+          "text": "兩個相異實根",
           "isCorrect": false,
-          "trapTag": "REVERSED_DELTA_MEANING"
+          "trapTag": "REVERSED_DELTA_MEANING",
+          "roast": "Δ>0 先係兩相異實根，調轉咗！"
         },
         {
           "id": "C",
-          "text": "方程有兩個負實根",
+          "text": "兩個負實根",
           "isCorrect": false,
-          "trapTag": "CONFUSED_NEGATIVE_DELTA"
+          "trapTag": "CONFUSED_NEGATIVE_DELTA",
+          "roast": "Δ 係負唔代表根係負，係冇實根！"
         },
         {
           "id": "D",
-          "text": "方程沒有實根（有兩個非實根）",
-          "isCorrect": true
+          "text": "一個二重實根",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_ZERO_NEG_DELTA",
+          "roast": "Δ=0 先係重根，細過 0 唔係！"
         }
       ]
     },
@@ -581,33 +658,41 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】為方程 $x^2 - 3x - 2 = 0$ 列出判別式 $\\Delta = b^2 - 4ac$ 時，以下哪一個代入寫法完全無伏位？",
-      "hint": "代入負數到 $b^2$ 必須加括號寫成 $(-3)^2$，而常數項 $c = -2$ 亦要連同負號一併代入 $-4ac$。",
+      "stem": "起手式：求 $x^2-3x-2=0$ 的 $\\Delta$，邊項代入啱？",
+      "stemParts": {
+        "tone": "起手式：",
+        "body": "求 $x^2-3x-2=0$ 的 $\\Delta$，",
+        "ask": "邊項代入啱？"
+      },
+      "hint": "負數平方須加括號 $(-3)^2$，且 $c = -2$ 連負號代入。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$(-3)^2 - 4(1)(-2)$",
-          "isCorrect": true
+          "text": "$-3^2-4(1)(-2)$",
+          "isCorrect": false,
+          "trapTag": "NEGATIVE_SQUARE_ERROR",
+          "roast": "負數平方唔加括號會變 -9 㗎！"
         },
         {
           "id": "B",
-          "text": "$-3^2 - 4(1)(-2)$",
-          "isCorrect": false,
-          "trapTag": "NEGATIVE_SQUARE_ERROR"
+          "text": "$(-3)^2-4(1)(-2)$",
+          "isCorrect": true
         },
         {
           "id": "C",
-          "text": "$(-3)^2 - 4(1)(2)$",
+          "text": "$(-3)^2-4(1)(2)$",
           "isCorrect": false,
-          "trapTag": "DROPPED_C_NEGATIVE"
+          "trapTag": "DROPPED_C_NEGATIVE",
+          "roast": "c 係 -2 呀，漏咗個負號啦！"
         },
         {
           "id": "D",
-          "text": "$(-3)^2 + 4(1)(-2)$",
+          "text": "$(-3)^2+4(1)(-2)$",
           "isCorrect": false,
-          "trapTag": "SIGN_ERROR_4AC"
+          "trapTag": "SIGN_ERROR_4AC",
+          "roast": "判別式係減 4ac，唔係加 4ac！"
         }
       ]
     },
@@ -620,33 +705,41 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Tasha 喺操場跑完兩圈活力十足咁問你：做未知數 $k$ 嘅判別式題目最容易喺邊個符號「踩空」？如果題目話二次方程 $x^2 + kx + 1 = 0$ **有實根**（冇講明係咪相異），起手條件應該點設？Let's go！",
-      "hint": "「有實根」包含「兩個相異實根（$\\Delta > 0$）」同「一個二重實根（$\\Delta = 0$）」，所以必須設 $\\Delta \\ge 0$！",
+      "stem": "Tasha 問：$x^2+kx+1=0$ **有實根**，判別式點設？",
+      "stemParts": {
+        "tone": "Tasha 問：",
+        "body": "$x^2+kx+1=0$ **有實根**，",
+        "ask": "判別式點設？"
+      },
+      "hint": "「有實根」包含相異及重根，故必設 $\\Delta \\ge 0$。",
       "funny": false,
       "senpaiId": "senpai_hype_tasha",
       "options": [
         {
           "id": "A",
-          "text": "$\\Delta > 0$",
+          "text": "$\\Delta>0$",
           "isCorrect": false,
-          "trapTag": "STRICT_INEQUALITY_TRAP"
+          "trapTag": "STRICT_INEQUALITY_TRAP",
+          "roast": "「有實根」包埋重根，漏咗等號！"
         },
         {
           "id": "B",
-          "text": "$\\Delta \\ge 0$",
-          "isCorrect": true
+          "text": "$\\Delta=0$",
+          "isCorrect": false,
+          "trapTag": "ONLY_EQUAL_ROOTS",
+          "roast": "仲包兩相異實根，唔止等於 0！"
         },
         {
           "id": "C",
-          "text": "$\\Delta = 0$",
-          "isCorrect": false,
-          "trapTag": "ONLY_EQUAL_ROOTS"
+          "text": "$\\Delta\\ge0$",
+          "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$\\Delta < 0$",
+          "text": "$\\Delta<0$",
           "isCorrect": false,
-          "trapTag": "REVERSED_DELTA_CONDITION"
+          "trapTag": "REVERSED_DELTA_CONDITION",
+          "roast": "Δ<0 係冇實根，反晒方向啦！"
         }
       ]
     },
@@ -659,33 +752,34 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Chloe 敲一敲白板警告你：題目寫明「**二次方程** $kx^2 + 4x + 1 = 0$ 有實根」，你計到 $\\Delta \\ge 0$ 得出 $k \\le 4$ 就想收工？Chloe 話你漏咗個致命隱藏條件，正確答案應該係？",
-      "hint": "二次方程定義要求二次項係數 $a \\ne 0$！若 $k = 0$，條式會降級變成一次方程 $4x + 1 = 0$，所以必加 $k \\ne 0$。",
+      "stem": "Chloe審卷：**二次方程** $kx^2+4x+1=0$ 有實根，計 $k\\le4$，仲漏咗咩？",
+      "stemParts": {
+        "tone": "Chloe審卷：",
+        "body": "**二次方程** $kx^2+4x+1=0$ 有實根，計 $k\\le4$，",
+        "ask": "仲漏咗咩？"
+      },
+      "hint": "二次方程要求 $a \\ne 0$，若 $k = 0$ 會變一次方程。",
       "funny": false,
       "senpaiId": "senpai_strict_chloe",
       "options": [
         {
           "id": "A",
-          "text": "$k \\le 4$ 且 $k \\ne 0$（避免 $k = 0$ 變成一次方程）",
-          "isCorrect": true
+          "text": "首項必正 $k>0$",
+          "isCorrect": false,
+          "trapTag": "THINK_LEADING_MUST_BE_POS",
+          "roast": "二次方程首項可以係負，只需非零！"
         },
         {
           "id": "B",
-          "text": "$k \\le 4$（$k = 0$ 已經滿足條件無須排除）",
+          "text": "冇漏，$k\\le4$ 就啱",
           "isCorrect": false,
-          "trapTag": "FORGOT_LEADING_NONZERO"
+          "trapTag": "FORGOT_LEADING_NONZERO",
+          "roast": "k=0 會變一次方程，中伏啦！"
         },
         {
           "id": "C",
-          "text": "$k < 4$ 且 $k \\ne 0$（有實根不包括重根）",
-          "isCorrect": false,
-          "trapTag": "STRICT_INEQUALITY_TRAP"
-        },
-        {
-          "id": "D",
-          "text": "$0 < k \\le 4$（二次方程首項係數必須為正數）",
-          "isCorrect": false,
-          "trapTag": "THINK_LEADING_MUST_BE_POS"
+          "text": "仲要 $k\\ne0$",
+          "isCorrect": true
         }
       ]
     },
@@ -698,33 +792,41 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "若二次方程 $x^2 + mx + c = 0$（其中 $c > 0$ 為正數常數）有一個二重實根，即滿足 $\\Delta = m^2 - 4c = 0$。關於 $m$ 的可能值，下列哪項判斷一定正確？",
-      "hint": "由 $m^2 = 4c > 0$ 可知，正數開平方必有一正一負兩個相反數的解（對應完全平方 $(x + r)^2 = 0$ 與 $(x - r)^2 = 0$）。",
+      "stem": "學姐快問：$x^2+mx+c=0$（$c>0$）有重根，$m$ 點樣取值？",
+      "stemParts": {
+        "tone": "學姐快問：",
+        "body": "$x^2+mx+c=0$（$c>0$）有重根，",
+        "ask": "$m$ 點樣取值？"
+      },
+      "hint": "$m^2 = 4c > 0$ 開方必有一正一負兩相反解。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$m$ 只得一個正數值，因為方程只有一個重根",
+          "text": "只得一個正值",
           "isCorrect": false,
-          "trapTag": "FORGOT_NEGATIVE_SQRT"
+          "trapTag": "FORGOT_NEGATIVE_SQRT",
+          "roast": "開方漏咗負數解，必有正負兩個！"
         },
         {
           "id": "B",
-          "text": "$m$ 必須等於 $0$",
+          "text": "必等於 $0$",
           "isCorrect": false,
-          "trapTag": "ASSUME_ZERO_MIDDLE_TERM"
+          "trapTag": "ASSUME_ZERO_MIDDLE_TERM",
+          "roast": "m²=4c>0，m 唔會係 0！"
         },
         {
           "id": "C",
-          "text": "$m$ 必然有一正一負兩個相反數的可能值",
-          "isCorrect": true
+          "text": "冇任何實數值",
+          "isCorrect": false,
+          "trapTag": "WRONG_SIGN_FOR_C",
+          "roast": "4c 係正數，一定開到實數平方根！"
         },
         {
           "id": "D",
-          "text": "$m$ 不存在任何實數值",
-          "isCorrect": false,
-          "trapTag": "WRONG_SIGN_FOR_C"
+          "text": "一正一負兩相反數",
+          "isCorrect": true
         }
       ]
     },
@@ -738,33 +840,34 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Yumi 喺一塊闊 $6\\text{ cm}$ 嘅留言板切出邊長 $x\\text{ cm}$ 嘅細格仔嚟貼貼紙（個格仔當然唔會大過塊板啦～），解方程計到兩個正數根：$x = 2$ 或 $x = 8$。佢溫柔提你：點解今次連正數根都要捨去？",
-      "hint": "應用題檢驗根唔係淨係睇「正定負」；仲要符合所有現實邊界條件（此題要求 $0 < x < 6$），超界嘅正數根一樣要捨去！",
+      "stem": "Yumi 笑問：闊 $6\\text{ cm}$ 板切邊長 $x$ 格，得 $2$ 或 $8$，點解要捨 $8$？",
+      "stemParts": {
+        "tone": "Yumi 笑問：",
+        "body": "闊 $6\\text{ cm}$ 板切邊長 $x$ 格，得 $2$ 或 $8$，",
+        "ask": "點解要捨 $8$？"
+      },
+      "hint": "應用題須符現實邊界（$0 < x < 6$），超界正根亦須捨去。",
       "funny": true,
       "senpaiId": "senpai_gentle_yumi",
       "options": [
         {
           "id": "A",
-          "text": "唔使捨去，只要計出嚟係正數就兩個答案都啱",
-          "isCorrect": false,
-          "trapTag": "THINK_ALL_POS_ROOTS_VALID"
+          "text": "超咗原板闊度",
+          "isCorrect": true
         },
         {
           "id": "B",
-          "text": "應用題永遠應該揀較大嘅正數根 $x = 8$",
+          "text": "兩正根代表列錯",
           "isCorrect": false,
-          "trapTag": "ALWAYS_PICK_LARGER_ROOT"
+          "trapTag": "THINK_TWO_POS_MEANS_WRONG_EQ",
+          "roast": "二次方程出兩正根好常見，冇列錯！"
         },
         {
           "id": "C",
-          "text": "因為出現兩個正根代表原方程列錯咗，要重頭再計",
+          "text": "正根全部都啱",
           "isCorrect": false,
-          "trapTag": "THINK_TWO_POS_MEANS_WRONG_EQ"
-        },
-        {
-          "id": "D",
-          "text": "因為格仔邊長唔可以大過原板闊度 $6\\text{ cm}$，故須捨去 $x = 8$，只取 $x = 2$",
-          "isCorrect": true
+          "trapTag": "THINK_ALL_POS_ROOTS_VALID",
+          "roast": "正數超咗塊板闊度一樣要捨去！"
         }
       ]
     },
@@ -777,33 +880,41 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】兩個連續正偶數的積是 $P$。若設較小的偶數為 $x$，則可列出哪一條二次方程？",
-      "hint": "相鄰兩個偶數相差 $2$（例如 $2$ 和 $4$），所以較大的一個偶數是 $x + 2$，而「積」代表相乘。",
+      "stem": "起手式：兩連續正偶數積為 $P$，較細設 $x$，應列邊條方程？",
+      "stemParts": {
+        "tone": "起手式：",
+        "body": "兩連續正偶數積為 $P$，較細設 $x$，",
+        "ask": "應列邊條方程？"
+      },
+      "hint": "相鄰偶數相差 $2$，較大者為 $x + 2$，「積」即相乘。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$x(x + 2) = P$",
+          "text": "$x(x+2)=P$",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$x + (x + 2) = P$",
+          "text": "$x+(x+2)=P$",
           "isCorrect": false,
-          "trapTag": "SUM_INSTEAD_OF_PRODUCT"
+          "trapTag": "SUM_INSTEAD_OF_PRODUCT",
+          "roast": "題目話係「積」，唔係「和」呀！"
         },
         {
           "id": "C",
-          "text": "$x(x + 1) = P$",
+          "text": "$x(x+1)=P$",
           "isCorrect": false,
-          "trapTag": "CONSECUTIVE_EVEN_STEP_1"
+          "trapTag": "CONSECUTIVE_EVEN_STEP_1",
+          "roast": "連續偶數相差 2，唔係相差 1！"
         },
         {
           "id": "D",
-          "text": "$2x(2x + 1) = P$",
+          "text": "$2x(2x+1)=P$",
           "isCorrect": false,
-          "trapTag": "WRONG_EVEN_EXPR"
+          "trapTag": "WRONG_EVEN_EXPR",
+          "roast": "2x+1係奇數，仲改咗設x！"
         }
       ]
     },
@@ -816,33 +927,41 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 1,
       "expectedTimeSec": 15,
-      "stem": "【概念確認】解一條關於花園邊長 $x\\text{ m}$ 的二次方程應用題，計出 $x = 6$ 或 $x = -9$，最後應如何作答？",
-      "hint": "邊長必須為正數，負數根不符合現實情境必須捨去。",
+      "stem": "概念確認：邊長 $x\\text{ m}$ 計出 $6$ 或 $-9$，應點樣作答？",
+      "stemParts": {
+        "tone": "概念確認：",
+        "body": "邊長 $x\\text{ m}$ 計出 $6$ 或 $-9$，",
+        "ask": "應點樣作答？"
+      },
+      "hint": "邊長必須為正數，負數根不符現實須捨去。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "保留兩個答案：$6\\text{ m}$ 或 $-9\\text{ m}$",
+          "text": "保留 $6$ 和 $-9$",
           "isCorrect": false,
-          "trapTag": "FORGOT_REJECT_NEGATIVE"
+          "trapTag": "FORGOT_REJECT_NEGATIVE",
+          "roast": "邊長邊有負數呀？要捨去 -9！"
         },
         {
           "id": "B",
-          "text": "把 $-9$ 改為 $+9$，答案為 $6\\text{ m}$ 或 $9\\text{ m}$",
-          "isCorrect": false,
-          "trapTag": "ABS_VALUE_MISCONCEPTION"
+          "text": "捨 $-9$，取 $6$",
+          "isCorrect": true
         },
         {
           "id": "C",
-          "text": "捨去 $x = -9$，邊長為 $6\\text{ m}$",
-          "isCorrect": true
+          "text": "改負為正取兩解",
+          "isCorrect": false,
+          "trapTag": "ABS_VALUE_MISCONCEPTION",
+          "roast": "負根要直接捨去，唔可以亂改正號！"
         },
         {
           "id": "D",
           "text": "方程無解",
           "isCorrect": false,
-          "trapTag": "CONCEPT_MISUNDERSTANDING"
+          "trapTag": "CONCEPT_MISUNDERSTANDING",
+          "roast": "仲有正根 x=6 合資格，點會無解！"
         }
       ]
     },
@@ -855,33 +974,41 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Mina 喺深夜筆記簿寫低循環小數 $0.\\dot{3}$ 同 $0.\\dot{1}\\dot{2}$，靜靜問你：「雖然佢哋小數點後有無窮多位，但喺數系分類入面，佢哋屬於邊一類數？」",
-      "hint": "無限小數分兩種：「無限循環小數」必可化成分數，屬於有理數；只有「無限不循環小數」（如 $\\pi$、$\\sqrt{2}$）先係無理數。",
+      "stem": "Mina 問：循環小數 $0.\\dot{3}$、$0.\\dot{1}\\dot{2}$ 無窮多位，佢哋屬邊類數？",
+      "stemParts": {
+        "tone": "Mina 問：",
+        "body": "循環小數 $0.\\dot{3}$、$0.\\dot{1}\\dot{2}$ 無窮多位，",
+        "ask": "佢哋屬邊類數？"
+      },
+      "hint": "無限循環小數可化分數屬有理數；不循環才屬無理數。",
       "funny": false,
       "senpaiId": "senpai_night_mina",
       "options": [
         {
           "id": "A",
-          "text": "有理數，因為任何循環小數都可以化為兩個整數之比（分數）",
-          "isCorrect": true
+          "text": "非實數",
+          "isCorrect": false,
+          "trapTag": "CONFUSE_INFINITE_WITH_NONREAL",
+          "roast": "循環小數喺數線上搵到，係實數！"
         },
         {
           "id": "B",
-          "text": "無理數，因為所有小數點後寫唔完的無限小數都是無理數",
+          "text": "無理數（無限小數）",
           "isCorrect": false,
-          "trapTag": "THINK_RECURRING_IRRATIONAL"
+          "trapTag": "THINK_RECURRING_IRRATIONAL",
+          "roast": "無限唔循環先無理，循環係有理！"
         },
         {
           "id": "C",
-          "text": "非實數，因為它們不能在數線上標出精確位置",
-          "isCorrect": false,
-          "trapTag": "CONFUSE_INFINITE_WITH_NONREAL"
+          "text": "有理數（可化分數）",
+          "isCorrect": true
         },
         {
           "id": "D",
-          "text": "整數，因為循環節內只包含整數數字",
+          "text": "整數",
           "isCorrect": false,
-          "trapTag": "CONFUSE_DIGITS_WITH_INTEGER"
+          "trapTag": "CONFUSE_DIGITS_WITH_INTEGER",
+          "roast": "小數點後面有位，點會係整數呀！"
         }
       ]
     },
@@ -894,33 +1021,27 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "某同學斷言：「凡是帶有根號的數（如 $\\sqrt{16}$）或小數點後無限長的數（如 $0.\\dot{3}$）都必定是無理數。」以下哪一項最準確捉出這個說法的漏洞？",
-      "hint": "$\\sqrt{16} = 4$ 是整數、$0.\\dot{3} = \\frac{1}{3}$ 是循環小數，兩者皆可寫成分數（有理數）；只有開不盡的根式（如 $\\sqrt{12}$）或無限不循環小數才是無理數！",
+      "stem": "學姐捉蟲：話 $\\sqrt{16}$ 同 $0.\\dot{3}$ 必為無理數，呢句真定假？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "話 $\\sqrt{16}$ 同 $0.\\dot{3}$ 必為無理數，",
+        "ask": "呢句真定假？"
+      },
+      "hint": "$\\sqrt{16} = 4$ 及 $0.\\dot{3} = \\frac{1}{3}$ 皆為有理數，開不盡根式才無理。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "說法完全正確，因為 $\\sqrt{16}$ 與 $0.\\dot{3}$ 都屬於無理數",
-          "isCorrect": false,
-          "trapTag": "ALL_RADICALS_AND_INFINITE_IRRATIONAL"
-        },
-        {
-          "id": "B",
-          "text": "兩者皆屬有理數（$\\sqrt{16} = 4$ 是整數、$0.\\dot{3}$ 可化成分數）；像開不盡的 $\\sqrt{12}$ 才是無理數",
+          "text": "假，兩者皆有理",
           "isCorrect": true
         },
         {
-          "id": "C",
-          "text": "只有 $\\sqrt{16}$ 是無理數，而 $0.\\dot{3}$ 因為是循環小數所以是有理數",
+          "id": "B",
+          "text": "真，兩者皆無理",
           "isCorrect": false,
-          "trapTag": "MISSED_PERFECT_SQUARE"
-        },
-        {
-          "id": "D",
-          "text": "只有 $0.\\dot{3}$ 是無理數，而 $\\sqrt{16}$ 是非實數",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_RATIONAL_AND_COMPLEX"
+          "trapTag": "ALL_RADICALS_AND_INFINITE_IRRATIONAL",
+          "roast": "√16=4同循環小數皆有理數！"
         }
       ]
     },
@@ -933,33 +1054,41 @@
       "unit": "MATH_ALG_QUADEQ",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】在複數系的數系分層中，下列哪一項包含關係是正確的？",
+      "stem": "起手式：在複數系數集分層中，邊句包含關係啱？",
+      "stemParts": {
+        "tone": "起手式：",
+        "body": "在複數系數集分層中，",
+        "ask": "邊句包含關係啱？"
+      },
       "hint": "由細到大：自然數 $\\subset$ 整數 $\\subset$ 有理數 $\\subset$ 實數 $\\subset$ 複數。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "所有無理數都不是實數",
+          "text": "無理數唔係實數",
           "isCorrect": false,
-          "trapTag": "CONFUSE_IRRATIONAL_IMAGINARY"
+          "trapTag": "CONFUSE_IRRATIONAL_IMAGINARY",
+          "roast": "無理數同有理數夾埋先係實數！"
         },
         {
           "id": "B",
-          "text": "所有實數都是有理數",
+          "text": "所有實數皆有理",
           "isCorrect": false,
-          "trapTag": "FORGOT_IRRATIONALS"
+          "trapTag": "FORGOT_IRRATIONALS",
+          "roast": "實數仲包埋 √2、π 呢啲無理數！"
         },
         {
           "id": "C",
-          "text": "所有有理數都是實數，所有實數都是複數",
-          "isCorrect": true
+          "text": "複數唔包整數",
+          "isCorrect": false,
+          "trapTag": "THINK_COMPLEX_ONLY_IMAG",
+          "roast": "整數係虛部為 0 嘅複數，包埋㗎！"
         },
         {
           "id": "D",
-          "text": "複數不包括整數",
-          "isCorrect": false,
-          "trapTag": "THINK_COMPLEX_ONLY_IMAG"
+          "text": "實數全都係複數",
+          "isCorrect": true
         }
       ]
     }

@@ -29,8 +29,13 @@
       "unit": "MATH_DATA_DISP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Tasha 同你比對兩隊接力隊近 $5$ 次滿分 $10$ 分嘅訓練評分：A 隊係 $6, 6, 6, 6, 6$；B 隊係 $2, 4, 6, 8, 10$（兩隊平均值都係 $6$ 分！）。Tasha 拍拍你膊頭問：「兩隊平均分一樣，但 B 隊表現大上大落、分佈咁鬆散，邊個統計概念先量度到呢種分散程度呀？」",
-      "hint": "平均值、中位數同眾數都量度「集中趨勢」；想睇數據有幾分散、係咪大起大落，就要睇**離差（dispersion）**！",
+      "stem": "Tasha 問：兩隊平均都 $6$ 分，但 B 隊大起大落，邊個概念度分散？",
+      "stemParts": {
+        "tone": "Tasha 問：",
+        "body": "兩隊平均都 $6$ 分，但 B 隊大起大落，",
+        "ask": "邊個概念度分散？"
+      },
+      "hint": "平均值等度集中趨勢；量度數據分散程度要睇**離差**。",
       "funny": true,
       "senpaiId": "senpai_hype_tasha",
       "options": [
@@ -38,24 +43,27 @@
           "id": "A",
           "text": "累積頻數",
           "isCorrect": false,
-          "trapTag": "WRONG_STAT_CONCEPT"
+          "trapTag": "WRONG_STAT_CONCEPT",
+          "roast": "累積頻數係計累計人數，唔度分散！"
         },
         {
           "id": "B",
-          "text": "離差（例如分佈域、四分位數間距及標準差）",
-          "isCorrect": true
+          "text": "抽樣誤差",
+          "isCorrect": false,
+          "trapTag": "WRONG_STAT_CONCEPT",
+          "roast": "抽樣誤差係樣本偏差，唔係分散度！"
         },
         {
           "id": "C",
-          "text": "集中趨勢（例如平均值及中位數）",
+          "text": "集中趨勢",
           "isCorrect": false,
-          "trapTag": "CONFUSED_CENTRAL_TENDENCY_WITH_DISP"
+          "trapTag": "CONFUSED_CENTRAL_TENDENCY_WITH_DISP",
+          "roast": "平均、中位數度集中，唔係度分散！"
         },
         {
           "id": "D",
-          "text": "抽樣誤差",
-          "isCorrect": false,
-          "trapTag": "WRONG_STAT_CONCEPT"
+          "text": "離差度量",
+          "isCorrect": true
         }
       ]
     },
@@ -68,33 +76,41 @@
       "unit": "MATH_DATA_DISP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "若一組數據中的所有數值都完全相等，均為 $8$，則這組數據的分佈域、四分位數間距（IQR）及標準差分別為？",
-      "hint": "所有數據完全相同，彼此之間毫無差異（零分散），因此所有離差度量都必然是 $0$！",
+      "stem": "學姐快問：一組數據全部係 $8$，毫無變化，分佈域、IQR同SD係？",
+      "stemParts": {
+        "tone": "學姐快問：",
+        "body": "一組數據全部係 $8$，毫無變化，",
+        "ask": "分佈域、IQR同SD係？"
+      },
+      "hint": "數據完全相同即毫無分散，所有離差度量必為 $0$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "無法界定",
-          "isCorrect": false,
-          "trapTag": "CONCEPT_MISUNDERSTANDING"
+          "text": "全為 $0$",
+          "isCorrect": true
         },
         {
           "id": "B",
           "text": "全為 $8$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_DISP_WITH_MEAN"
+          "trapTag": "CONFUSED_DISP_WITH_MEAN",
+          "roast": "8係平均值，離差唔等於平均呀！"
         },
         {
           "id": "C",
-          "text": "分佈域為 $0$，標準差為 $8$",
+          "text": "分佈域$0$、SD$8$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_SD_WITH_MEAN"
+          "trapTag": "CONFUSED_SD_WITH_MEAN",
+          "roast": "所有數都等於平均，偏差係0！"
         },
         {
           "id": "D",
-          "text": "全為 $0$",
-          "isCorrect": true
+          "text": "無法界定",
+          "isCorrect": false,
+          "trapTag": "CONCEPT_MISUNDERSTANDING",
+          "roast": "零分散就係0，完全有定義㗎！"
         }
       ]
     },
@@ -107,33 +123,34 @@
       "unit": "MATH_DATA_DISP",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】某同學想比較兩班測驗成績的「分散程度」，於是在報告中只計算了兩班的**中位數**便作比較。為甚麼這個做法方向出錯？",
-      "hint": "中位數用來量度「集中趨勢」（中間位置），根本不屬於離差度量！要比較分散程度必須選用分佈域、四分位數間距或標準差／方差。",
+      "stem": "學姐捉蟲：有人淨用**中位數**比較成績分散，點解呢個做法錯？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "有人淨用**中位數**比較成績分散，",
+        "ask": "點解呢個做法錯？"
+      },
+      "hint": "中位數只度集中趨勢；比較分散應用分佈域、IQR 或標準差。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "中位數屬於**集中趨勢**的度量而非離差度量，無法反映數據的分散程度（應改用分佈域、IQR 或標準差）",
-          "isCorrect": true
+          "text": "應該改用眾數度",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_MODE_AS_DISPERSION",
+          "roast": "眾數都係集中趨勢，一樣度唔到！"
         },
         {
           "id": "B",
-          "text": "其實分佈域才不屬於離差度量，中位數完全適合用來比較分散程度",
+          "text": "中位數啱，分佈域錯",
           "isCorrect": false,
-          "trapTag": "SWAPPED_RANGE_AND_MEDIAN"
+          "trapTag": "SWAPPED_RANGE_AND_MEDIAN",
+          "roast": "掉轉晒！分佈域先係離差度量。"
         },
         {
           "id": "C",
-          "text": "中位數沒有問題，只是應該改用眾數來量度離差",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_MODE_AS_DISPERSION"
-        },
-        {
-          "id": "D",
-          "text": "只要計算中位數加上平均值，就已經量度了離差",
-          "isCorrect": false,
-          "trapTag": "BOTH_CENTRAL_TENDENCY"
+          "text": "中位數只度集中",
+          "isCorrect": true
         }
       ]
     },
@@ -146,33 +163,41 @@
       "unit": "MATH_DATA_DISP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Rachel 整理好溫習筆記同你核對：「計不分組數據嘅**四分位數間距（IQR）**時，先將所有數據由小至大排好，再搵出 $Q_1$ 同 $Q_3$。」關於 $Q_1$、$Q_3$ 同 $\\text{IQR}$ 嘅關係，邊一項講法完全正確？",
-      "hint": "分佈域先係「最大 $-$ 最小」；四分位數間距係 $\\text{IQR} = Q_3 - Q_1$，專門量度排好次序後**中段一半**數據嘅分散程度！",
+      "stem": "Rachel查：數據排序搵出 $Q_1, Q_3$ 後，關於 IQR 邊項啱？",
+      "stemParts": {
+        "tone": "Rachel查：",
+        "body": "數據排序搵出 $Q_1, Q_3$ 後，",
+        "ask": "關於 IQR 邊項啱？"
+      },
+      "hint": "$\\text{IQR} = Q_3 - Q_1$，量度排序後**中段一半**數據的分散程度。",
       "funny": false,
       "senpaiId": "senpai_system_rachel",
       "options": [
         {
           "id": "A",
-          "text": "$\\text{IQR}$ 等於最大值減去最小值",
+          "text": "最大值減最小值",
           "isCorrect": false,
-          "trapTag": "CONFUSED_IQR_WITH_RANGE"
+          "trapTag": "CONFUSED_IQR_WITH_RANGE",
+          "roast": "嗰個係分佈域，唔係IQR呀！"
         },
         {
           "id": "B",
-          "text": "$\\text{IQR} = Q_3 - Q_1$，用來量度數據中段一半數值的分散程度",
+          "text": "$Q_3 - Q_1$",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "$\\text{IQR}$ 等於 $Q_1$ 與 $Q_3$ 的平均值",
+          "text": "兩四分位數平均",
           "isCorrect": false,
-          "trapTag": "CONFUSED_IQR_WITH_MIDQUARTILE"
+          "trapTag": "CONFUSED_IQR_WITH_MIDQUARTILE",
+          "roast": "IQR係相減唔係求平均，睇清定義！"
         },
         {
           "id": "D",
-          "text": "直接取原始序列最頭和最尾兩個數相減即可，毋須排序",
+          "text": "唔排序首尾相減",
           "isCorrect": false,
-          "trapTag": "FORGOT_SORT_AND_CONFUSED_RANGE"
+          "trapTag": "FORGOT_SORT_AND_CONFUSED_RANGE",
+          "roast": "唔排序又減首尾，連分佈域都計錯！"
         }
       ]
     },
@@ -185,33 +210,34 @@
       "unit": "MATH_DATA_DISP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "某同學斷言：「只要兩組不分組數據的**分佈域**相同，它們的**四分位數間距（IQR）**就必定相同。」以下哪一對數據集能作為**反例**推翻這個說法？",
-      "hint": "分佈域只看首尾兩個數！$\\{1, 2, 5, 5, 8, 9\\}$ 與 $\\{1, 5, 5, 5, 5, 9\\}$ 頭尾同樣是 $1$ 與 $9$（分佈域同為 $8$），但第二組中段全是 $5$（$Q_1 = Q_3 = 5$，$\\text{IQR} = 0$），即刻推翻斷言！",
+      "stem": "學姐捉蟲：有人話「分佈域相同，IQR 必同」，邊對反例推翻佢？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "有人話「分佈域相同，IQR 必同」，",
+        "ask": "邊對反例推翻佢？"
+      },
+      "hint": "分佈域只看首尾；兩組頭尾同為 $1, 9$，但後者中段全 $5$（$\\text{IQR}=0$）。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$\\{1, 2, 3, 4\\}$ 與 $\\{2, 3, 4, 5\\}$",
-          "isCorrect": false,
-          "trapTag": "SHIFTED_DATA_SAME_IQR"
+          "text": "$\\{1,2,5,5,8,9\\},\\ \\{1,5,5,5,5,9\\}$",
+          "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$\\{1, 3, 5, 7\\}$ 與 $\\{1, 3, 5, 9\\}$",
+          "text": "$\\{1,3,5,7\\},\\ \\{1,3,5,9\\}$",
           "isCorrect": false,
-          "trapTag": "DIFFERENT_RANGE_NOT_COUNTEREXAMPLE"
+          "trapTag": "DIFFERENT_RANGE_NOT_COUNTEREXAMPLE",
+          "roast": "兩組分佈域都唔同，唔合反例條件！"
         },
         {
           "id": "C",
-          "text": "$\\{2, 2, 2, 2\\}$ 與 $\\{6, 6, 6, 6\\}$",
+          "text": "$\\{1,2,3,4\\},\\ \\{2,3,4,5\\}$",
           "isCorrect": false,
-          "trapTag": "BOTH_ZERO_DISPERSION"
-        },
-        {
-          "id": "D",
-          "text": "$\\{1, 2, 5, 5, 8, 9\\}$ 與 $\\{1, 5, 5, 5, 5, 9\\}$",
-          "isCorrect": true
+          "trapTag": "SHIFTED_DATA_SAME_IQR",
+          "roast": "平移數據IQR不變，推翻唔到喎！"
         }
       ]
     },
@@ -224,33 +250,34 @@
       "unit": "MATH_DATA_DISP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Yumi 記低咗一星期飲珍奶嘅飲管咬痕次數（未排序）：$8, 2, 10, 4, 6$。有位同學冇排次序就直接用「最尾減最頭」計出分佈域 $= 6 - 8 = -2$，仲將中間個數 $10$ 當成中位數！Yumi 溫柔咁提醒你，搵分佈域同四分位數之前，最關鍵嘅第一步係乜？",
-      "hint": "無論係分佈域（最大 $-$ 最小）定四分位數（$Q_1, Q_3$），都以**大小次序**為準，一定要先排序，而且分佈域永遠唔會係負數呀～",
+      "stem": "Yumi 笑問：未排 $8,2,10,4,6$ 竟計出分佈域 $-2$，計之前第一步係？",
+      "stemParts": {
+        "tone": "Yumi 笑問：",
+        "body": "未排 $8,2,10,4,6$ 竟計出分佈域 $-2$，",
+        "ask": "計之前第一步係？"
+      },
+      "hint": "分佈域與四分位數均依大小定義，必先排序（分佈域非負）。",
       "funny": true,
       "senpaiId": "senpai_gentle_yumi",
       "options": [
         {
           "id": "A",
-          "text": "先將所有數據由小至大（或由大至小）排序，再辨認最大、最小值與四分位數位置",
-          "isCorrect": true
+          "text": "唔排直接取絕對值",
+          "isCorrect": false,
+          "trapTag": "IGNORED_SORTING_REQUIREMENT",
+          "roast": "唔排序會減錯首尾，絕對值都救唔到！"
         },
         {
           "id": "B",
-          "text": "直接取負數的絕對值即可，毋須重新排序",
-          "isCorrect": false,
-          "trapTag": "IGNORED_SORTING_REQUIREMENT"
+          "text": "先由小至大排",
+          "isCorrect": true
         },
         {
           "id": "C",
-          "text": "先求出所有數據的平均值，再計算分佈域",
+          "text": "先求平均值再計",
           "isCorrect": false,
-          "trapTag": "CONFUSED_MEAN_AS_PREREQ"
-        },
-        {
-          "id": "D",
-          "text": "先刪除最頭和最尾兩個數才可計算",
-          "isCorrect": false,
-          "trapTag": "WRONG_DATA_TRIMMING"
+          "trapTag": "CONFUSED_MEAN_AS_PREREQ",
+          "roast": "計分佈域同四分位數唔使求平均！"
         }
       ]
     },
@@ -263,32 +290,33 @@
       "unit": "MATH_DATA_DISP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "凌晨一點，Mina 見你望住一幅共 $20$ 名學生小測分數嘅累積頻數多邊形計 IQR：縱軸累積頻數 $5$ 同 $15$ 分別對應橫軸 $4$ 分同 $12$ 分，你竟喺草稿紙寫低「$\\text{IQR} = 15 - 5 = 10$」。Mina 輕輕點一點你個答案，冷靜咁問：「你計緊嘅係分數差定係人數差？」呢步錯喺邊？",
-      "hint": "累積頻數多邊形中，**縱軸（累積頻數）只負責定位**，真正的 $Q_1$ 與 $Q_3$ 數值必須由**橫軸（數據分數）**讀出再相減：$Q_3 - Q_1$！",
+      "stem": "Mina 捉蟲：縱軸 $5,15$ 對橫軸 $4,12$，寫 $\\text{IQR}=15-5$，呢步錯喺邊？",
+      "stemParts": {
+        "tone": "Mina 捉蟲：",
+        "body": "縱軸 $5,15$ 對橫軸 $4,12$，寫 $\\text{IQR}=15-5$，",
+        "ask": "呢步錯喺邊？"
+      },
+      "hint": "縱軸只用於定位，$Q_1$、$Q_3$ 須讀**橫軸**分數相減：$12 - 4$。",
       "funny": false,
       "senpaiId": "senpai_night_mina",
       "options": [
         {
           "id": "A",
-          "text": "錯在應該用縱軸總人數減去中位數位置，即計算 $20 - 10$",
+          "text": "冇錯，正係減縱軸",
           "isCorrect": false,
-          "trapTag": "SUBTRACT_TOTAL_AND_MEDIAN_POS"
+          "trapTag": "CONFUSE_VERTICAL_AXIS_WITH_IQR",
+          "roast": "縱軸係人數，IQR要減橫軸分數！"
         },
         {
           "id": "B",
-          "text": "沒有錯誤，因為四分位數間距正是縱軸兩個累積頻數刻度之差",
+          "text": "讀縱軸 $10$ 分數",
           "isCorrect": false,
-          "trapTag": "CONFUSE_VERTICAL_AXIS_WITH_IQR"
+          "trapTag": "CONFUSE_MEDIAN_WITH_IQR",
+          "roast": "嗰個係中位數，唔係IQR呀！"
         },
         {
           "id": "C",
-          "text": "錯在四分位數間距應直接讀出縱軸一半位置（$10$）對應的橫軸分數",
-          "isCorrect": false,
-          "trapTag": "CONFUSE_MEDIAN_WITH_IQR"
-        },
-        {
-          "id": "D",
-          "text": "縱軸的 $5$ 與 $15$ 只用來定位四分之一與四分之三位置，計算 $\\text{IQR}$ 必須相減橫軸對應分數（即 $Q_3 - Q_1 = 12 - 4$）",
+          "text": "應減橫軸 $12-4$",
           "isCorrect": true
         }
       ]
@@ -302,8 +330,13 @@
       "unit": "MATH_DATA_DISP",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】某累積頻數曲線共有 $16$ 個數據。要從圖中讀取下四分位數 $Q_1$ 及上四分位數 $Q_3$，應先在縱軸（累積頻數）找哪兩個刻度？",
-      "hint": "$Q_1$ 在總數的四分之一處（$16$ 的四分之一是 $4$），$Q_3$ 在總數的四分之三處（$16$ 的四分之三是 $12$）。",
+      "stem": "起手式：累積頻數曲線共 $16$ 個數據，縱軸讀邊兩刻度？",
+      "stemParts": {
+        "tone": "起手式：",
+        "body": "累積頻數曲線共 $16$ 個數據，",
+        "ask": "縱軸讀邊兩刻度？"
+      },
+      "hint": "$Q_1$ 在總數 $\\frac{1}{4}$ 處（$4$），$Q_3$ 在 $\\frac{3}{4}$ 處（$12$）。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -311,24 +344,27 @@
           "id": "A",
           "text": "$6$ 及 $10$",
           "isCorrect": false,
-          "trapTag": "WRONG_FRACTION_POSITION"
+          "trapTag": "WRONG_FRACTION_POSITION",
+          "roast": "係總數1/4同3/4，唔係加減2！"
         },
         {
           "id": "B",
-          "text": "$4$ 及 $12$",
-          "isCorrect": true
+          "text": "$8$ 及 $16$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_MEDIAN_AND_MAX",
+          "roast": "8係中位數、16係全數，睇錯位！"
         },
         {
           "id": "C",
-          "text": "$8$ 及 $16$",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_MEDIAN_AND_MAX"
+          "text": "$4$ 及 $12$",
+          "isCorrect": true
         },
         {
           "id": "D",
           "text": "$1$ 及 $3$",
           "isCorrect": false,
-          "trapTag": "USED_QUARTILE_INDEX_DIRECTLY"
+          "trapTag": "USED_QUARTILE_INDEX_DIRECTLY",
+          "roast": "1同3係編號，唔係累積頻數刻度！"
         }
       ]
     },
@@ -341,33 +377,41 @@
       "unit": "MATH_DATA_DISP",
       "tier": 1,
       "expectedTimeSec": 15,
-      "stem": "【概念確認】從累積頻數曲線估算分組數據的四分位數間距（IQR）時，$Q_1$ 和 $Q_3$ 分別對應總頻數的哪兩個比例位置？",
-      "hint": "四分位數將已排序的數據平均分成四等份，所以 $Q_1$ 位於四分之一處，$Q_3$ 位於四分之三處，兩者之間涵蓋中段一半數據。",
+      "stem": "概念確認：累積頻數曲線搵 $Q_1$ 同 $Q_3$，對應總頻數咩比例？",
+      "stemParts": {
+        "tone": "概念確認：",
+        "body": "累積頻數曲線搵 $Q_1$ 同 $Q_3$，",
+        "ask": "對應總頻數咩比例？"
+      },
+      "hint": "四分位數把數據四等分，$Q_1$ 在四分之一、$Q_3$ 在四分之三處。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "一半位置與全部位置",
+          "text": "一半與全部",
           "isCorrect": false,
-          "trapTag": "CONFUSED_MEDIAN_AND_MAX"
+          "trapTag": "CONFUSED_MEDIAN_AND_MAX",
+          "roast": "一半係中位數，全部係最大值喎！"
         },
         {
           "id": "B",
-          "text": "十分之一位置與十分之九位置",
+          "text": "一成與九成",
           "isCorrect": false,
-          "trapTag": "WRONG_PROPORTION_POSITIONS"
+          "trapTag": "WRONG_PROPORTION_POSITIONS",
+          "roast": "嗰個係十分位數，唔係四分位數！"
         },
         {
           "id": "C",
-          "text": "四分之一位置與四分之三位置",
-          "isCorrect": true
+          "text": "零與全部",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_WITH_RANGE",
+          "roast": "頭尾係搵分佈域，唔係Q1同Q3！"
         },
         {
           "id": "D",
-          "text": "零位置與全部位置",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_WITH_RANGE"
+          "text": "四分一與四分三",
+          "isCorrect": true
         }
       ]
     },
@@ -380,33 +424,41 @@
       "unit": "MATH_DATA_DISP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Sora 畫好一幅你同朋友打機連勝場數嘅**框線圖（箱形圖）**：由左至右五條刻度線分別喺 $2$、$5$、$8$、$13$ 同 $18$。佢指住中間個長方形「箱」問你：「一望就知，呢個箱嘅闊度代表邊個統計量，數值係幾多？」",
-      "hint": "框線圖中間矩形箱嘅左邊係 $Q_1 = 5$、右邊係 $Q_3 = 13$，所以箱嘅闊度正正係四分位數間距 $\\text{IQR} = 13 - 5 = 8$；成幅圖頭尾總長先係分佈域！",
+      "stem": "Sora 畫圖：框線圖五刻度 $2, 5, 8, 13, 18$，中間箱闊係咩同幾多？",
+      "stemParts": {
+        "tone": "Sora 畫圖：",
+        "body": "框線圖五刻度 $2, 5, 8, 13, 18$，",
+        "ask": "中間箱闊係咩同幾多？"
+      },
+      "hint": "箱的左右為 $Q_1 = 5$ 及 $Q_3 = 13$，故闊度為 $\\text{IQR} = 13 - 5 = 8$。",
       "funny": true,
       "senpaiId": "senpai_visual_sora",
       "options": [
         {
           "id": "A",
-          "text": "四分位數間距（IQR），數值為 $8$",
+          "text": "IQR，值為 $8$",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "平均值，數值為 $8$",
+          "text": "平均值，值為 $8$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_MEDIAN_WITH_MEAN"
+          "trapTag": "CONFUSED_MEDIAN_WITH_MEAN",
+          "roast": "框線圖冇平均值，8係中位數！"
         },
         {
           "id": "C",
-          "text": "分佈域，數值為 $16$",
+          "text": "分佈域，值為 $16$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_BOX_WIDTH_WITH_RANGE"
+          "trapTag": "CONFUSED_BOX_WIDTH_WITH_RANGE",
+          "roast": "16係全圖長，淨計個箱係IQR！"
         },
         {
           "id": "D",
-          "text": "標準差，數值為 $8$",
+          "text": "標準差，值為 $8$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_IQR_WITH_SD"
+          "trapTag": "CONFUSED_IQR_WITH_SD",
+          "roast": "框線圖讀唔出標準差，箱闊係IQR！"
         }
       ]
     },
@@ -419,32 +471,26 @@
       "unit": "MATH_DATA_DISP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "比較甲、乙兩班小測分數（滿分 $20$ 分）的框線圖：兩班中位數同為 $12$ 分，甲班箱子較窄（$\\text{IQR} = 3$），乙班箱子較闊（$\\text{IQR} = 8$）。有同學解讀說「乙班箱子較闊，代表乙班學生人數必定比甲班多」。這句解讀錯在哪裏，正確結論應是？",
-      "hint": "框線圖**無法讀出總人數或平均值**！箱子涵蓋中段一半數據，箱子較窄（IQR 較小）只表示該段分數較集中。",
+      "stem": "學姐捉蟲：乙班框線圖箱較闊，有人話「乙班人多」，呢句成唔成立？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "乙班框線圖箱較闊，有人話「乙班人多」，",
+        "ask": "呢句成唔成立？"
+      },
+      "hint": "框線圖無顯示人數；箱較窄只代表中段一半數據較集中。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "解讀正確，框線圖的箱子越闊代表該組數據人數越多",
+          "text": "成立，箱闊即人多",
           "isCorrect": false,
-          "trapTag": "WIDTH_MEANS_SAMPLE_SIZE"
+          "trapTag": "WIDTH_MEANS_SAMPLE_SIZE",
+          "roast": "箱闊係IQR分散度，唔關人數事！"
         },
         {
           "id": "B",
-          "text": "錯在甲班平均值必然等於 $12$ 分，與箱子闊度無關",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_MEDIAN_WITH_MEAN"
-        },
-        {
-          "id": "C",
-          "text": "錯在乙班箱子較闊代表乙班沒有學生低於 $12$ 分",
-          "isCorrect": false,
-          "trapTag": "MISREAD_BOXPLOT_LOWER_HALF"
-        },
-        {
-          "id": "D",
-          "text": "框線圖無法顯示總人數；箱子較窄只反映甲班中段一半學生的分數較乙班集中",
+          "text": "唔成立，無顯示人數",
           "isCorrect": true
         }
       ]
@@ -458,33 +504,41 @@
       "unit": "MATH_DATA_DISP",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】從一幅框線圖（箱形圖）中，可以**直接讀出**哪五個統計量（五數總結）？",
-      "hint": "由左至右五條垂直線分別對應：最小值、$Q_1$、中位數、$Q_3$、最大值（並不包括平均值、眾數、標準差或總人數）。",
+      "stem": "起手式：由一幅框線圖由左至右，可直接讀邊五個數？",
+      "stemParts": {
+        "tone": "起手式：",
+        "body": "由一幅框線圖由左至右，",
+        "ask": "可直接讀邊五個數？"
+      },
+      "hint": "由左至右五線對應：最小值、$Q_1$、中位數、$Q_3$、最大值。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "最小值、$Q_1$、平均值、$Q_3$、標準差",
+          "text": "極值、四分位、平均",
           "isCorrect": false,
-          "trapTag": "INCLUDED_MEAN_SD_TRAP"
+          "trapTag": "INCLUDED_MEAN_SD_TRAP",
+          "roast": "框線圖讀唔到平均值同標準差！"
         },
         {
           "id": "B",
-          "text": "最小值、下四分位數 $Q_1$、中位數、上四分位數 $Q_3$、最大值",
+          "text": "極值、四分位、中位",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "最小值、平均值、中位數、眾數、最大值",
+          "text": "極值、平均、中、眾",
           "isCorrect": false,
-          "trapTag": "INCLUDED_MEAN_MODE_TRAP"
+          "trapTag": "INCLUDED_MEAN_MODE_TRAP",
+          "roast": "平均同眾數都唔喺框線圖入面！"
         },
         {
           "id": "D",
-          "text": "分佈域、IQR、方差、標準差、總人數",
+          "text": "分佈域、方差、人數",
           "isCorrect": false,
-          "trapTag": "WRONG_FIVE_NUMBERS"
+          "trapTag": "WRONG_FIVE_NUMBERS",
+          "roast": "方差同總人數框線圖根本冇畫！"
         }
       ]
     },
@@ -497,33 +551,41 @@
       "unit": "MATH_DATA_DISP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Chloe 一把撳停你隻手毒舌警告：「咪亂撳計數機呀！DSE 數學必修部分定義嘅標準差 $\\sigma$ 係除以總數據個數 $N$（計數機嘅 $\\sigma_n$），邊個撳錯 $\\sigma_{n-1}$ 就準備送分！」關於標準差 $\\sigma$ 同方差 $\\sigma^2$ 嘅定義，下列邊項正確？",
-      "hint": "各數據與平均值之差直接相加必定等於 $0$，所以要先平方再除以 $N$ 得**方差** $\\sigma^2$，最後開平方根得**標準差** $\\sigma \\ge 0$！",
+      "stem": "Chloe警告：DSE 必修標準差 $\\sigma$ 同方差 $\\sigma^2$，邊項關係啱？",
+      "stemParts": {
+        "tone": "Chloe警告：",
+        "body": "DSE 必修標準差 $\\sigma$ 同方差 $\\sigma^2$，",
+        "ask": "邊項關係啱？"
+      },
+      "hint": "偏差平方除以 $N$ 得**方差** $\\sigma^2$，再開平方根得**標準差** $\\sigma \\ge 0$。",
       "funny": true,
       "senpaiId": "senpai_strict_chloe",
       "options": [
         {
           "id": "A",
-          "text": "方差等於各數據與平均值之差的平方的平均值（除以 $N$），而標準差是方差的平方根",
-          "isCorrect": true
+          "text": "方差一定細過 SD",
+          "isCorrect": false,
+          "trapTag": "ASSUMED_VAR_LESS_THAN_SD",
+          "roast": "SD大過1時，平方反而會變大㗎！"
         },
         {
           "id": "B",
-          "text": "計算離差時毋須平方，直接把各數據減去平均值再相加便可",
+          "text": "偏差唔平方直接加",
           "isCorrect": false,
-          "trapTag": "FORGOT_SQUARING_DEVIATIONS"
+          "trapTag": "FORGOT_SQUARING_DEVIATIONS",
+          "roast": "唔平方正負抵銷，加埋永遠係0！"
         },
         {
           "id": "C",
-          "text": "因為標準差帶有平方根，所以方差必定小於標準差",
-          "isCorrect": false,
-          "trapTag": "ASSUMED_VAR_LESS_THAN_SD"
+          "text": "方差開方即標準差",
+          "isCorrect": true
         },
         {
           "id": "D",
-          "text": "當數據包含負數時，標準差亦會變成負數",
+          "text": "有負數 SD 會變負",
           "isCorrect": false,
-          "trapTag": "THINK_SD_CAN_BE_NEGATIVE"
+          "trapTag": "THINK_SD_CAN_BE_NEGATIVE",
+          "roast": "平方再開方必非負，SD永不為負！"
         }
       ]
     },
@@ -536,8 +598,13 @@
       "unit": "MATH_DATA_DISP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "已知一組數據的標準差為 $3$，則該組數據的方差必定是？",
-      "hint": "記緊定義關係：**方差 $=$（標準差）$^2$**，因此方差 $= 3^2 = 9$（切勿誤把標準差乘以 $2$ 或再開方）。",
+      "stem": "學姐快問：一組數據嘅標準差係 $3$，佢嘅方差係幾多？",
+      "stemParts": {
+        "tone": "學姐快問：",
+        "body": "一組數據嘅標準差係 $3$，",
+        "ask": "佢嘅方差係幾多？"
+      },
+      "hint": "**方差 $=$（標準差）$^2$**，故為 $3^2 = 9$（勿乘 $2$ 或開方）。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -545,19 +612,22 @@
           "id": "A",
           "text": "$3$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_SD_AND_VAR"
+          "trapTag": "CONFUSED_SD_AND_VAR",
+          "roast": "方差係SD嘅平方，唔係同一個數！"
         },
         {
           "id": "B",
           "text": "$\\sqrt{3}$",
           "isCorrect": false,
-          "trapTag": "TOOK_SQRT_INSTEAD_SQUARE"
+          "trapTag": "TOOK_SQRT_INSTEAD_SQUARE",
+          "roast": "方差變SD先開方，SD變方差要平方！"
         },
         {
           "id": "C",
           "text": "$6$",
           "isCorrect": false,
-          "trapTag": "DOUBLED_INSTEAD_SQUARED"
+          "trapTag": "DOUBLED_INSTEAD_SQUARED",
+          "roast": "係平方3²唔係乘2，唔好計錯！"
         },
         {
           "id": "D",
@@ -575,33 +645,34 @@
       "unit": "MATH_DATA_DISP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "某同學斷言：「因為方差等於標準差的平方，所以任何數據集的方差都必定**大於**其標準差。」以下哪個反例能推翻這個說法？",
-      "hint": "當 $0 < \\sigma < 1$（例如 $\\sigma = 0.5$）時，平方會越乘越細，方差 $0.25$ 反而小於標準差 $0.5$；另外當 $\\sigma = 0$ 或 $1$ 時兩者亦相等！",
+      "stem": "學姐捉蟲：有人話「方差一定大過標準差」，邊個反例推翻佢？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "有人話「方差一定大過標準差」，",
+        "ask": "邊個反例推翻佢？"
+      },
+      "hint": "當 $0 < \\sigma < 1$（如 $0.5$）時，平方變小（$0.25 < 0.5$）。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "某組數據的標準差為 $2$，方差為 $4$",
-          "isCorrect": false,
-          "trapTag": "EXAMPLE_SUPPORTS_CLAIM"
-        },
-        {
-          "id": "B",
-          "text": "某組數據的標準差為 $0.5$，方差為 $0.25$（方差反而較小）",
+          "text": "$\\sigma = 0.5,\\ \\sigma^2 = 0.25$",
           "isCorrect": true
         },
         {
-          "id": "C",
-          "text": "某組數據的標準差為 $-2$，方差為 $4$",
+          "id": "B",
+          "text": "$\\sigma = 2,\\ \\sigma^2 = 4$",
           "isCorrect": false,
-          "trapTag": "IMPOSSIBLE_NEGATIVE_SD"
+          "trapTag": "EXAMPLE_SUPPORTS_CLAIM",
+          "roast": "4大過2係撐佢，點推翻呀？"
         },
         {
-          "id": "D",
-          "text": "某組數據的平均值為 $0$，標準差為 $3$",
+          "id": "C",
+          "text": "$\\sigma = -2,\\ \\sigma^2 = 4$",
           "isCorrect": false,
-          "trapTag": "IRRELEVANT_MEAN_VALUE"
+          "trapTag": "IMPOSSIBLE_NEGATIVE_SD",
+          "roast": "標準差唔可以係負數，假反例！"
         }
       ]
     },
@@ -614,33 +685,41 @@
       "unit": "MATH_DATA_DISP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Kiki 提醒你：「見到分組頻數分佈表要搵標準差，唔好望到一組組區間就慌！」由分組頻數表估算標準差時，每個組別應該用咩數值代表，而且點樣處理頻數？",
-      "hint": "分組表冇列明個別原始數據，所以一律用**組中點**做代表，再配返各組嘅**頻數**計加權離差，一秒鎖定正確思路！",
+      "stem": "Kiki 考你：分組頻數表估算標準差，點用組值同頻數？",
+      "stemParts": {
+        "tone": "Kiki 考你：",
+        "body": "分組頻數表估算標準差，",
+        "ask": "點用組值同頻數？"
+      },
+      "hint": "分組表一律用**組中點**代表數據，並以各組**頻數**作權重。",
       "funny": false,
       "senpaiId": "senpai_speed_kiki",
       "options": [
         {
           "id": "A",
-          "text": "以各組的「組中點」代表該組所有數據，並以各組「頻數」作為權重計算",
+          "text": "組中點配頻數權重",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "只取各組的「組上限」計算，而且毋須理會頻數",
+          "text": "用組上限忽略頻數",
           "isCorrect": false,
-          "trapTag": "USED_UPPER_LIMIT_IGNORED_FREQ"
+          "trapTag": "USED_UPPER_LIMIT_IGNORED_FREQ",
+          "roast": "要用組中點，唔用上限亦唔可漏頻數！"
         },
         {
           "id": "C",
-          "text": "以各組的「組距」代替數據值計算",
+          "text": "用組距代替數據值",
           "isCorrect": false,
-          "trapTag": "USED_CLASS_WIDTH_AS_DATA"
+          "trapTag": "USED_CLASS_WIDTH_AS_DATA",
+          "roast": "組距係組闊度，唔係數據代表值！"
         },
         {
           "id": "D",
-          "text": "把各組組中點直接當作各出現 $1$ 次，完全忽略頻數差異",
+          "text": "組中點唔理頻數",
           "isCorrect": false,
-          "trapTag": "IGNORED_FREQUENCY_WEIGHTS"
+          "trapTag": "IGNORED_FREQUENCY_WEIGHTS",
+          "roast": "唔入頻數即每組當1個，計出嚟錯晒！"
         }
       ]
     },
@@ -653,33 +732,41 @@
       "unit": "MATH_DATA_DISP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "甲、乙兩組數據各有 $10$ 個數，皆對稱分佈於組中點 $2, 5, 8$ 三組（平均值同為 $5$）：甲組大部分數據集中在中間（組中點 $5$ 的頻數為 $8$，兩端各 $1$）；乙組則大多落在兩端（組中點 $2$ 與 $8$ 的頻數各為 $4$，中間為 $2$）。毋須計算，比較兩組的標準差：",
-      "hint": "標準差量度數據偏離平均值的程度：乙組有較多數據推向兩端（$2$ 與 $8$），遠離平均值 $5$，因此離差必然比集中在中間的甲組大！",
+      "stem": "學姐快問：中點 $2,5,8$，甲頻 $1,8,1$，乙頻 $4,2,4$，邊組標準差大啲？",
+      "stemParts": {
+        "tone": "學姐快問：",
+        "body": "中點 $2,5,8$，甲頻 $1,8,1$，乙頻 $4,2,4$，",
+        "ask": "邊組標準差大啲？"
+      },
+      "hint": "乙組較多數據落在兩端（$2, 8$），較遠離平均值 $5$，故標準差較大。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "兩組標準差相等，因為平均值相同",
+          "text": "相等（平均相同）",
           "isCorrect": false,
-          "trapTag": "CONFUSED_SAME_MEAN_SAME_SD"
+          "trapTag": "CONFUSED_SAME_MEAN_SAME_SD",
+          "roast": "平均相同唔代表分散程度一樣！"
         },
         {
           "id": "B",
-          "text": "兩組標準差相等，因為最大與最小組中點相同",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_RANGE_WITH_SD"
+          "text": "乙較大（兩端多）",
+          "isCorrect": true
         },
         {
           "id": "C",
-          "text": "甲組標準差較大，因為中間一組的頻數最高",
+          "text": "甲較大（中間多）",
           "isCorrect": false,
-          "trapTag": "CONFUSED_HIGH_FREQ_WITH_HIGH_SD"
+          "trapTag": "CONFUSED_HIGH_FREQ_WITH_HIGH_SD",
+          "roast": "集中喺中間即離差細，甲SD細啲！"
         },
         {
           "id": "D",
-          "text": "乙組標準差較大，因為較多數據遠離平均值 $5$",
-          "isCorrect": true
+          "text": "相等（頭尾相同）",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_RANGE_WITH_SD",
+          "roast": "頭尾一樣只係分佈域同，SD唔同！"
         }
       ]
     },
@@ -692,33 +779,27 @@
       "unit": "MATH_DATA_DISP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "由分組頻數分佈表計算標準差時，用各組的組中點代表該組所有數據，所得結果屬於？",
-      "hint": "數據分組後失去了每個原始數值的精確資料，以組中點代替組內各數求出的只是標準差的**估計值**（近似值）。",
+      "stem": "概念確認：分組表用組中點計出嘅標準差，係準確值定估計值？",
+      "stemParts": {
+        "tone": "概念確認：",
+        "body": "分組表用組中點計出嘅標準差，",
+        "ask": "係準確值定估計值？"
+      },
+      "hint": "分組後失去了準確原始數據，用組中點所得僅為**估計值**。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "必定大於原始數據的最大值",
-          "isCorrect": false,
-          "trapTag": "CONCEPT_MISUNDERSTANDING"
-        },
-        {
-          "id": "B",
-          "text": "必定完全等於原始數據的準確標準差",
-          "isCorrect": false,
-          "trapTag": "THINK_GROUPED_SD_EXACT"
-        },
-        {
-          "id": "C",
-          "text": "該組數據標準差的估計值（近似值）",
+          "text": "估計值（近似值）",
           "isCorrect": true
         },
         {
-          "id": "D",
-          "text": "只取決於組距，與頻數無關",
+          "id": "B",
+          "text": "準確標準差",
           "isCorrect": false,
-          "trapTag": "IGNORED_FREQ"
+          "trapTag": "THINK_GROUPED_SD_EXACT",
+          "roast": "分組後冇原始數，用中點只係估算！"
         }
       ]
     },
@@ -731,33 +812,41 @@
       "unit": "MATH_DATA_DISP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Vivi 望住班會同學每日買零食嘅開支記錄：大部分同學都係幾蚊至十幾蚊，唯獨最後一位「神祕富豪同學」每日花費高到離晒譜！如果要合理量度呢組含極端值數據嘅離差，最合適揀邊個度量？",
-      "hint": "分佈域同標準差都會俾極端高值大幅拉大而失真；**四分位數間距（IQR）**只睇排好次序後中段一半數據，最能抵抗極端值！",
+      "stem": "Vivi 讀心：全班零食十幾蚊，唯獨一人離譜貴，最宜用邊個度離差？",
+      "stemParts": {
+        "tone": "Vivi 讀心：",
+        "body": "全班零食十幾蚊，唯獨一人離譜貴，",
+        "ask": "最宜用邊個度離差？"
+      },
+      "hint": "分佈域及標準差易受極端值影響；**IQR** 只看中段較合適。",
       "funny": true,
       "senpaiId": "senpai_mind_vivi",
       "options": [
         {
           "id": "A",
-          "text": "四分位數間距（IQR），因為它只看中段一半數據，不受極端值影響",
-          "isCorrect": true
+          "text": "標準差最唔受影響",
+          "isCorrect": false,
+          "trapTag": "SD_SENSITIVE_TO_OUTLIER",
+          "roast": "標準差用晒所有數，極端值會拉高佢！"
         },
         {
           "id": "B",
-          "text": "分佈域，因為它只看頭尾兩個數最準確",
+          "text": "分佈域睇頭尾",
           "isCorrect": false,
-          "trapTag": "RANGE_SENSITIVE_TO_OUTLIER"
+          "trapTag": "RANGE_SENSITIVE_TO_OUTLIER",
+          "roast": "富豪拉爆最大值，分佈域即時失真！"
         },
         {
           "id": "C",
-          "text": "標準差，因為它完全不受極端值影響",
-          "isCorrect": false,
-          "trapTag": "SD_SENSITIVE_TO_OUTLIER"
+          "text": "IQR 最抗極端值",
+          "isCorrect": true
         },
         {
           "id": "D",
-          "text": "平均值，因為它最容易計算",
+          "text": "平均值最易計",
           "isCorrect": false,
-          "trapTag": "MEAN_NOT_DISPERSION"
+          "trapTag": "MEAN_NOT_DISPERSION",
+          "roast": "平均值係集中趨勢，根本唔係離差！"
         }
       ]
     },
@@ -770,8 +859,13 @@
       "unit": "MATH_DATA_DISP",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】某數據集沒有極端值，需要選用一個**把所有數據值都納入考慮**的離差度量來全面比較兩組數據的穩定性，應選用？",
-      "hint": "分佈域只用首尾兩個極值，四分位數間距只反映中段一半數據；只有**標準差**（及方差）考慮每一個數據與平均值的偏差。",
+      "stem": "起手式：無極端值，要納入全部數據度離差，應該選用邊個？",
+      "stemParts": {
+        "tone": "起手式：",
+        "body": "無極端值，要納入全部數據度離差，",
+        "ask": "應該選用邊個？"
+      },
+      "hint": "分佈域只看首尾，IQR 只看中段；僅**標準差**考慮全部數據。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -779,19 +873,22 @@
           "id": "A",
           "text": "眾數",
           "isCorrect": false,
-          "trapTag": "NOT_DISPERSION"
+          "trapTag": "NOT_DISPERSION",
+          "roast": "眾數度集中趨勢，唔係離差度量！"
         },
         {
           "id": "B",
           "text": "四分位數間距",
           "isCorrect": false,
-          "trapTag": "ONLY_USES_MIDDLE_HALF"
+          "trapTag": "ONLY_USES_MIDDLE_HALF",
+          "roast": "IQR只計中段一半，唔包頭尾！"
         },
         {
           "id": "C",
           "text": "分佈域",
           "isCorrect": false,
-          "trapTag": "ONLY_USES_TWO_EXTREMES"
+          "trapTag": "ONLY_USES_TWO_EXTREMES",
+          "roast": "分佈域只睇首尾兩數，忽略中間！"
         },
         {
           "id": "D",
@@ -809,33 +906,41 @@
       "unit": "MATH_DATA_DISP",
       "tier": 1,
       "expectedTimeSec": 15,
-      "stem": "【概念確認】兩名射箭選手的平均環數相同，甲選手的標準差較乙選手小。這代表什麼？",
-      "hint": "標準差越小，數據越緊密集中在平均值附近，代表表現越穩定；但標準差細並不代表每一次成績都較高。",
+      "stem": "概念確認：兩射箭手平均同，甲標準差細過乙，代表咩意思？",
+      "stemParts": {
+        "tone": "概念確認：",
+        "body": "兩射箭手平均同，甲標準差細過乙，",
+        "ask": "代表咩意思？"
+      },
+      "hint": "標準差越小即表現越穩定，但不代表每箭分數都較高。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "乙選手的表現較穩定",
-          "isCorrect": false,
-          "trapTag": "REVERSED_SD_INTERPRETATION"
-        },
-        {
-          "id": "B",
-          "text": "甲選手的表現較穩定（較少大起大落）",
+          "text": "甲表現較穩定",
           "isCorrect": true
         },
         {
-          "id": "C",
-          "text": "兩人穩定性完全一樣",
+          "id": "B",
+          "text": "乙表現較穩定",
           "isCorrect": false,
-          "trapTag": "IGNORED_SD_DIFF"
+          "trapTag": "REVERSED_SD_INTERPRETATION",
+          "roast": "SD越細先越穩定，搞反甲乙啦！"
+        },
+        {
+          "id": "C",
+          "text": "兩人穩定性相同",
+          "isCorrect": false,
+          "trapTag": "IGNORED_SD_DIFF",
+          "roast": "SD唔同，穩定性就唔會相同！"
         },
         {
           "id": "D",
-          "text": "甲選手每一箭的分數一定高於乙選手",
+          "text": "甲每箭必高過乙",
           "isCorrect": false,
-          "trapTag": "MISREAD_SD_AS_HIGHER"
+          "trapTag": "MISREAD_SD_AS_HIGHER",
+          "roast": "穩定唔代表每箭高分，只係少波動！"
         }
       ]
     },
@@ -848,33 +953,41 @@
       "unit": "MATH_DATA_DISP",
       "tier": 3,
       "expectedTimeSec": 30,
-      "stem": "Chloe 拎出佢最鍾意考人嘅 DSE 經典伏題：一組原本不全相等嘅數據平均數為 $\\mu$、標準差為 $\\sigma > 0$。如果突然有個「完美平均人」帶住剛剛好等於 $\\mu$ 嘅數值加入呢組數據，新數據嘅**標準差**同**分佈域**點變？",
-      "hint": "加入剛等於 $\\mu$ 嘅數，新數據與平均值的距離係 $0$，總離差平方和不變但總人數 $N$ 變大，令標準差**必定減少**；最大與最小值無變，所以分佈域**維持不變**！",
+      "stem": "Chloe冷笑：$\\sigma>0$ 嘅數據加多一個平均數 $\\mu$，SD 同分佈域點變？",
+      "stemParts": {
+        "tone": "Chloe冷笑：",
+        "body": "$\\sigma>0$ 嘅數據加多一個平均數 $\\mu$，",
+        "ask": "SD 同分佈域點變？"
+      },
+      "hint": "加入 $\\mu$ 使分母 $N$ 增而分子不變，故標準差減、分佈域不變。",
       "funny": true,
       "senpaiId": "senpai_strict_chloe",
       "options": [
         {
           "id": "A",
-          "text": "標準差增加，分佈域減少",
+          "text": "SD 升、分佈域跌",
           "isCorrect": false,
-          "trapTag": "REVERSED_EFFECT"
+          "trapTag": "REVERSED_EFFECT",
+          "roast": "加入中間數，SD只會跌唔會升！"
         },
         {
           "id": "B",
-          "text": "標準差減少，分佈域減少",
-          "isCorrect": false,
-          "trapTag": "WRONG_RANGE_CHANGE"
+          "text": "SD 跌、分佈域不變",
+          "isCorrect": true
         },
         {
           "id": "C",
-          "text": "標準差不變，分佈域不變",
+          "text": "兩者都不變",
           "isCorrect": false,
-          "trapTag": "FORGOT_DENOM_INCREASE_TRAP"
+          "trapTag": "FORGOT_DENOM_INCREASE_TRAP",
+          "roast": "中伏！人數N大咗分母變大，SD跌！"
         },
         {
           "id": "D",
-          "text": "標準差減少，分佈域不變",
-          "isCorrect": true
+          "text": "SD 跌、分佈域跌",
+          "isCorrect": false,
+          "trapTag": "WRONG_RANGE_CHANGE",
+          "roast": "平均數喺中間，首尾唔變分佈域不變！"
         }
       ]
     },
@@ -887,33 +1000,41 @@
       "unit": "MATH_DATA_DISP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "數據集 $S = \\{2, 4, 6, 8, 10\\}$ 對稱分佈於 $6$ 兩旁。若同時移去最小值 $2$ 及最大值 $10$，成為 $S' = \\{4, 6, 8\\}$，毋須計算標準差數值，以下哪項變化正確？",
-      "hint": "同時移去對稱於平均數 $6$ 的兩個最遠端數值，對稱中心仍在 $6$（平均值不變），餘下數據更集中於 $6$ 附近，故分佈域與標準差必然一併減少！",
+      "stem": "學姐快問：$\\{2,4,6,8,10\\}$ 刪 $2$ 同 $10$，平均同離差點變？",
+      "stemParts": {
+        "tone": "學姐快問：",
+        "body": "$\\{2,4,6,8,10\\}$ 刪 $2$ 同 $10$，",
+        "ask": "平均同離差點變？"
+      },
+      "hint": "對稱移去兩端極值，平均值仍為 $6$，分佈域與標準差皆減。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "平均值增加，標準差增加",
+          "text": "平均升、SD 升",
           "isCorrect": false,
-          "trapTag": "REVERSED_EFFECT"
+          "trapTag": "REVERSED_EFFECT",
+          "roast": "對稱刪兩端，平均不變且變集中！"
         },
         {
           "id": "B",
-          "text": "平均值不變，分佈域與標準差均減少",
-          "isCorrect": true
+          "text": "平均同 SD 不變",
+          "isCorrect": false,
+          "trapTag": "IGNORED_EXTREME_REMOVAL",
+          "roast": "刪走最遠兩端，SD一定會跌！"
         },
         {
           "id": "C",
-          "text": "平均值不變，標準差不變",
-          "isCorrect": false,
-          "trapTag": "IGNORED_EXTREME_REMOVAL"
+          "text": "平均不變、離差跌",
+          "isCorrect": true
         },
         {
           "id": "D",
-          "text": "平均值減少，分佈域減少",
+          "text": "平均跌、分佈域跌",
           "isCorrect": false,
-          "trapTag": "WRONG_MEAN_CHANGE"
+          "trapTag": "WRONG_MEAN_CHANGE",
+          "roast": "2同10對稱於6，平均維持6不變！"
         }
       ]
     },
@@ -926,8 +1047,13 @@
       "unit": "MATH_DATA_DISP",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】某同學說：「只要從一組數據中刪去一個最大值，分佈域就**必定**減少。」以下哪一組數據能作為反例推翻這個說法？",
-      "hint": "當最大值出現多於一次（如 $\\{2, 5, 8, 8\\}$ 有兩個 $8$），刪去其中一個 $8$ 後最大值仍然是 $8$，分佈域維持不變！只有刪去**唯一**最大值時，分佈域才必定減少。",
+      "stem": "學姐捉蟲：有人話「刪最大數，分佈域必減」，邊組數據推翻佢？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "有人話「刪最大數，分佈域必減」，",
+        "ask": "邊組數據推翻佢？"
+      },
+      "hint": "若最大值有重複（如兩個 $8$），刪去一個後分佈域不變。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -935,24 +1061,20 @@
           "id": "A",
           "text": "$\\{2, 4, 6, 8\\}$",
           "isCorrect": false,
-          "trapTag": "UNIQUE_MAX_RANGE_DROPS"
+          "trapTag": "UNIQUE_MAX_RANGE_DROPS",
+          "roast": "8得一個，刪咗分佈域真係會跌！"
         },
         {
           "id": "B",
-          "text": "$\\{1, 3, 5, 9\\}$",
-          "isCorrect": false,
-          "trapTag": "UNIQUE_MAX_RANGE_DROPS"
-        },
-        {
-          "id": "C",
           "text": "$\\{2, 5, 8, 8\\}$",
           "isCorrect": true
         },
         {
-          "id": "D",
-          "text": "$\\{3, 4, 7, 10\\}$",
+          "id": "C",
+          "text": "$\\{1, 3, 5, 9\\}$",
           "isCorrect": false,
-          "trapTag": "UNIQUE_MAX_RANGE_DROPS"
+          "trapTag": "UNIQUE_MAX_RANGE_DROPS",
+          "roast": "9冇重複，刪走分佈域由8變4！"
         }
       ]
     }

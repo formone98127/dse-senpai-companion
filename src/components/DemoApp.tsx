@@ -5,6 +5,7 @@ import IntruderOverlay from './IntruderOverlay';
 import RushMode, { RUSH_AFFECTION_PER_HIT } from './RushMode';
 import RollingNumber from './RollingNumber';
 import GalleryLightbox, { type LightboxPhoto } from './GalleryLightbox';
+import FirstPhotoToast, { type FirstPhotoToastData } from './FirstPhotoToast';
 import {
   SenpaiCanteenSheet,
   CanteenEmojiPop,
@@ -30,6 +31,7 @@ import {
   type Senpai,
 } from '../lib/gameData';
 import { deterministicShuffle } from '../lib/shuffle';
+import { EARLY_BOOST_BONUS, EARLY_BOOST_CORRECT_LIMIT, applyEarlyAffectionBoost } from '../lib/earlyBoost';
 import type { SenpaiMood, EngineResult, Tier } from '../lib/engine';
 import demoJson from '../../data/demo_questions.json';
 
@@ -44,7 +46,7 @@ const QUESTIONS = (demoJson as { questions: DemoQ[] }).questions;
 const STORE_KEY = 'dse_senpai_demo_v1';
 const BET_STATS_KEY = 'dse_senpai_demo_bet_stats_v1';
 const RUSH_PB_KEY = 'dse_senpai_demo_rush_pb_v1';
-const ANSWER_AFFECTION = 20;
+const ANSWER_AFFECTION = 15;
 const DOUBLE_BET_WRONG_PENALTY = 4;
 const SPAM_PENALTY = 2;
 const SPAM_THRESHOLD_SEC = 2.5;
@@ -347,6 +349,8 @@ interface DemoProfile {
   answered: string[];
   qIdx: number;
   combo: number;
+  earlyCorrectCount: number; // UI 層前期好感加成：頭 3 題答啱額外 +10♥
+  firstPhotoCelebrated: boolean; // 開局見相：是否已展示「📸 解鎖第一張相！」全屏儀式
 }
 
 interface RevealCeremony {
@@ -373,6 +377,8 @@ function defaultProfile(): DemoProfile {
     answered: [],
     qIdx: 0,
     combo: 0,
+    earlyCorrectCount: 0,
+    firstPhotoCelebrated: false,
   };
 }
 
@@ -400,6 +406,10 @@ function loadProfile(): DemoProfile {
           if (v === true) revealedRaw[k] = true;
         }
       }
+      const earlyCorrectRaw =
+        typeof parsed.earlyCorrectCount === 'number' && Number.isFinite(parsed.earlyCorrectCount) && parsed.earlyCorrectCount >= 0
+          ? Math.floor(parsed.earlyCorrectCount)
+          : 0;
       return {
         ...defaultProfile(),
         ...parsed,
@@ -409,6 +419,8 @@ function loadProfile(): DemoProfile {
         canteenSpent: canteenSpentRaw,
         revealed: revealedRaw,
         starredCheatSheets: Array.isArray(parsed.starredCheatSheets) ? parsed.starredCheatSheets : [],
+        earlyCorrectCount: earlyCorrectRaw,
+        firstPhotoCelebrated: parsed.firstPhotoCelebrated === true,
       };
     }
   } catch { /* ignore */ }
@@ -445,9 +457,11 @@ export default function DemoApp() {
   const [showHint, setShowHint] = useState(false);
   const [spamLock, setSpamLock] = useState(false);
   const [toasts, setToasts] = useState<Toast[]>([]);
-  const [floatText, setFloatText] = useState<{ id: number; delta: number } | null>(null);
+  const [floatText, setFloatText] = useState<{ id: number; delta: number; boosted: boolean } | null>(null);
   const [dustBurstId, setDustBurstId] = useState<number>(0);
   const [reveal, setReveal] = useState<GalleryUnlock | null>(null);
+  const [firstPhotoToast, setFirstPhotoToast] = useState<FirstPhotoToastData | null>(null);
+  const pendingAfterFirstPhotoRef = useRef<PendingAction | null>(null);
   const [lightboxId, setLightboxId] = useState<string | null>(null);
   const [revealCeremony, setRevealCeremony] = useState<RevealCeremony | null>(null);
   // 🏪 學姐小賣部 Bottom Sheet + 搞笑台詞／emoji 彈出 + 30 張「考前一夜」打氣信
@@ -486,6 +500,7 @@ export default function DemoApp() {
   const [rushSummary, setRushSummary] = useState<RushSummary | null>(null);
   const rushActiveRef = useRef(false);
   const rushScoreRef = useRef(0);
+  const rushAffectionRef = useRef(0);
 
   // ★7 雙姐亂入 state
   const [intruder, setIntruder] = useState<IntruderState | null>(null);
@@ -786,7 +801,7 @@ export default function DemoApp() {
   }, [betMode, feedback, spamLock, modalOpen, options]);
 
   const onAnswer = useCallback((optionId: string) => {
-    if (feedback || spamLock || modalOpen || canteenOpen || examEveLetterOpen) return;
+    if (feedback || spamLock || modalOpen || canteenOpen || examEveLetterOpen || firstPhotoToast) return;
     setCanteenReaction(null);
     const timeSpent = (performance.now() - qStartRef.current) / 1000;
     const opt = currentQ.options.find(o => o.id === optionId);
@@ -801,8 +816,10 @@ export default function DemoApp() {
     let mood: SenpaiMood;
     let line: string;
     let delta = 0;
+    let boosted = false;
     let pending: PendingAction;
     let triggeredReveal = false;
+    let triggeredFirstPhotoToast = false;
 
     if (opt.isCorrect) {
       setT3WrongStreak(0);
@@ -835,10 +852,32 @@ export default function DemoApp() {
         delta *= 2;
       }
 
+      // UI 層前期好感加成：頭 3 題答啱額外 +10♥
+      const earlyBoost = applyEarlyAffectionBoost(delta, true, profile.earlyCorrectCount);
+      delta = earlyBoost.effectiveDelta;
+      boosted = earlyBoost.boosted;
+
       const aff = Math.max(0, (profile.affection[senpai.id] ?? 0) + delta);
       const already = profile.unlocked[senpai.id] ?? [];
-      const newlyList = isRevealed || triggeredReveal ? checkUnlocks(senpai.id, aff, already) : [];
+      const hadAnyUnlockedBefore = Object.values(profile.unlocked).some(ids => ids.length > 0);
+      const shouldCelebrateFirstPhoto = !hadAnyUnlockedBefore && !profile.firstPhotoCelebrated;
+
+      let newlyList = isRevealed || triggeredReveal ? checkUnlocks(senpai.id, aff, already) : [];
+      // 開局見相保底：全新玩家第一次答啱必解鎖第一張相
+      if (
+        shouldCelebrateFirstPhoto &&
+        newlyList.length === 0 &&
+        (isRevealed || triggeredReveal) &&
+        senpai.unlockables &&
+        senpai.unlockables.length > 0
+      ) {
+        const firstUnlock = senpai.unlockables[0].gallery;
+        if (!already.includes(firstUnlock.id)) {
+          newlyList = [firstUnlock];
+        }
+      }
       const nextUnlocked = newlyList.length > 0 ? [...already, ...newlyList.map(g => g.id)] : already;
+      triggeredFirstPhotoToast = shouldCelebrateFirstPhoto && newlyList.length > 0;
 
       const newProfile: DemoProfile = {
         ...profile,
@@ -846,6 +885,8 @@ export default function DemoApp() {
         affection: { ...profile.affection, [senpai.id]: aff },
         unlocked: { ...profile.unlocked, [senpai.id]: nextUnlocked },
         combo: profile.combo + 1,
+        earlyCorrectCount: earlyBoost.nextCorrectCount,
+        firstPhotoCelebrated: profile.firstPhotoCelebrated || triggeredFirstPhotoToast,
       };
       if (triggeredReveal) {
         try {
@@ -862,7 +903,18 @@ export default function DemoApp() {
         });
         pushToast(`✨ ${senpai.name} 加入伴讀行列！`);
       }
-      if (newlyList.length > 0) {
+      if (triggeredFirstPhotoToast) {
+        const firstNew = newlyList[0];
+        pendingAfterFirstPhotoRef.current = pending;
+        setFirstPhotoToast({
+          senpaiName: senpai.name,
+          accentColor: mysteryPersona?.accentColor ?? senpai.themeColor ?? '#FFB85C',
+          photo: firstNew,
+          affectionDelta: delta,
+          boosted,
+          extraUnlockedCount: Math.max(0, newlyList.length - 1),
+        });
+      } else if (newlyList.length > 0) {
         const firstNew = newlyList[0];
         pushToast(
           newlyList.length > 1
@@ -942,16 +994,27 @@ export default function DemoApp() {
 
     if (delta !== 0) {
       const id = ++floatSeq.current;
-      setFloatText({ id, delta });
+      setFloatText({ id, delta, boosted });
       window.setTimeout(() => setFloatText(f => (f?.id === id ? null : f)), 1200);
     }
 
     setFeedback({ mood, line, isCorrect: opt.isCorrect, selectedId: optionId, isSpam: spam, pending });
-    const delay = triggeredReveal ? REVEAL_CEREMONY_DELAY_MS : spam ? 1800 : 1400;
-    feedbackTimer.current = window.setTimeout(() => applyPendingAction(pending), delay);
-  }, [feedback, spamLock, modalOpen, canteenOpen, examEveLetterOpen, currentQ, currentTier, t3WrongStreak, profile, senpai, isRevealed, isUnrevealedMystery, currentCharKey, mysteryPersona, silhouette, betMode, applyPendingAction, pushToast, checkUnlocks, triggerIntruder]);
+    if (!triggeredFirstPhotoToast) {
+      const delay = triggeredReveal ? REVEAL_CEREMONY_DELAY_MS : spam ? 1800 : 1400;
+      feedbackTimer.current = window.setTimeout(() => applyPendingAction(pending), delay);
+    }
+  }, [feedback, spamLock, modalOpen, canteenOpen, examEveLetterOpen, firstPhotoToast, currentQ, currentTier, t3WrongStreak, profile, senpai, isRevealed, isUnrevealedMystery, currentCharKey, mysteryPersona, silhouette, betMode, applyPendingAction, pushToast, checkUnlocks, triggerIntruder]);
 
-  // ★3 狂熱快閃：答對即時 +2 好感，且照用每 2 題輪換次序（神秘學姐答啱同樣即刻現身）
+  const dismissFirstPhotoToast = useCallback(() => {
+    setFirstPhotoToast(null);
+    const pending = pendingAfterFirstPhotoRef.current;
+    pendingAfterFirstPhotoRef.current = null;
+    if (pending) {
+      applyPendingAction(pending);
+    }
+  }, [applyPendingAction]);
+
+  // ★3 狂熱快閃：答對即時 +2 好感（頭 3 題答啱額外 +10 = +12），且照用每 2 題輪換次序（神秘學姐答啱同樣即刻現身）
   const onRushAnswer = useCallback((isCorrect: boolean) => {
     const cur = profileRef.current;
     const curRotIdx = cur.rotationIndex % ROTATION_SENPAIS.length;
@@ -962,25 +1025,51 @@ export default function DemoApp() {
     let nextAff = cur.affection[sid] ?? 0;
     let nextUnlocked = cur.unlocked[sid] ?? [];
     let nextRevealed = cur.revealed;
+    let nextEarlyCorrectCount = cur.earlyCorrectCount;
+    let nextFirstPhotoCelebrated = cur.firstPhotoCelebrated;
     let justRevealed = false;
 
     if (isCorrect) {
       rushScoreRef.current += 1;
-      nextAff = Math.max(0, nextAff + RUSH_AFFECTION_PER_HIT);
+      const earlyBoost = applyEarlyAffectionBoost(RUSH_AFFECTION_PER_HIT, true, cur.earlyCorrectCount);
+      const rushDelta = earlyBoost.effectiveDelta;
+      nextEarlyCorrectCount = earlyBoost.nextCorrectCount;
+      rushAffectionRef.current += rushDelta;
+      nextAff = Math.max(0, nextAff + rushDelta);
       if (curSenpai.status === 'coming_soon' && !wasRevealed) {
         const key = charKeyFor(curSenpai);
         nextRevealed = { ...cur.revealed, [key]: true };
         justRevealed = true;
         pushToast(`✨ ${curSenpai.name} 加入伴讀行列！`);
       }
-      const newlyList = checkUnlocks(sid, nextAff, nextUnlocked);
+      const hadAnyUnlockedBefore = Object.values(cur.unlocked).some(ids => ids.length > 0);
+      const shouldCelebrateFirstPhoto = !hadAnyUnlockedBefore && !cur.firstPhotoCelebrated;
+      let newlyList = checkUnlocks(sid, nextAff, nextUnlocked);
+      if (shouldCelebrateFirstPhoto && newlyList.length === 0 && curSenpai.unlockables?.[0]) {
+        const firstUnlock = curSenpai.unlockables[0].gallery;
+        if (!nextUnlocked.includes(firstUnlock.id)) {
+          newlyList = [firstUnlock];
+        }
+      }
       if (newlyList.length > 0) {
         nextUnlocked = [...nextUnlocked, ...newlyList.map(g => g.id)];
-        pushToast(
-          newlyList.length > 1
-            ? `📸 解鎖「${newlyList[0].title}」等 ${newlyList.length} 張！`
-            : `📸 解鎖「${newlyList[0].title}」！`
-        );
+        if (shouldCelebrateFirstPhoto) {
+          nextFirstPhotoCelebrated = true;
+          setFirstPhotoToast({
+            senpaiName: curSenpai.name,
+            accentColor: curSenpai.themeColor ?? '#FFB85C',
+            photo: newlyList[0],
+            affectionDelta: rushDelta,
+            boosted: earlyBoost.boosted,
+            extraUnlockedCount: Math.max(0, newlyList.length - 1),
+          });
+        } else {
+          pushToast(
+            newlyList.length > 1
+              ? `📸 解鎖「${newlyList[0].title}」等 ${newlyList.length} 張！`
+              : `📸 解鎖「${newlyList[0].title}」！`
+          );
+        }
       }
     }
 
@@ -1000,6 +1089,8 @@ export default function DemoApp() {
       rotationIndex: nextRotIdx,
       turnQuestionCount: shouldRotate ? 0 : nextTurnCount,
       raffleTickets: nextTickets,
+      earlyCorrectCount: nextEarlyCorrectCount,
+      firstPhotoCelebrated: nextFirstPhotoCelebrated,
     };
     profileRef.current = nextProfile;
     setProfile(nextProfile);
@@ -1032,7 +1123,7 @@ export default function DemoApp() {
     setRushPb(bestPb);
     setRushSummary({
       correctCount,
-      affectionEarned: correctCount * RUSH_AFFECTION_PER_HIT,
+      affectionEarned: rushAffectionRef.current,
       bestPb,
       isNewRecord,
       exitedEarly,
@@ -1042,6 +1133,7 @@ export default function DemoApp() {
   const startRushRound = useCallback(() => {
     setRushSummary(null);
     rushScoreRef.current = 0;
+    rushAffectionRef.current = 0;
     rushActiveRef.current = true;
     setRushActive(true);
     setRushRunId(r => r + 1);
@@ -1212,9 +1304,9 @@ export default function DemoApp() {
   return (
     <div
       className={`night-study-root relative mx-auto flex h-[100dvh] w-full max-w-md flex-col overflow-hidden bg-[#14121A] text-[#F8F4EC] ${
-        feedback && !modalOpen && !canteenOpen && !examEveLetterOpen ? 'cursor-pointer' : ''
+        feedback && !modalOpen && !canteenOpen && !examEveLetterOpen && !firstPhotoToast ? 'cursor-pointer' : ''
       }`}
-      onClick={feedback && !modalOpen && !canteenOpen && !examEveLetterOpen ? skipFeedback : undefined}
+      onClick={feedback && !modalOpen && !canteenOpen && !examEveLetterOpen && !firstPhotoToast ? skipFeedback : undefined}
     >
       {/* 景深書枱底層（暖光斑 bokeh，純 radial-gradient 零 CSS blur） */}
       <div className="desk-bokeh-layer" aria-hidden="true">
@@ -1619,6 +1711,16 @@ export default function DemoApp() {
               />
             )}
 
+            {/* 前期好感加成徽章（頭 3 題答啱 +10♥） */}
+            {profile.earlyCorrectCount < EARLY_BOOST_CORRECT_LIMIT && !isUnrevealedMystery && (
+              <div
+                data-testid="early-boost-badge"
+                className="pointer-events-none absolute left-3 top-12 z-10 rounded-full border border-[#FFB85C]/50 bg-[#14121A]/85 px-2.5 py-0.5 text-[10px] font-black text-[#FFD79A] shadow"
+              >
+                ⚡ 新手+{EARLY_BOOST_BONUS}♥ · 剩 {EARLY_BOOST_CORRECT_LIMIT - profile.earlyCorrectCount} 題
+              </div>
+            )}
+
             {/* 好感度飄字 */}
             {floatText && (
               <span
@@ -1628,7 +1730,9 @@ export default function DemoApp() {
                   floatText.delta > 0 ? 'text-[#FFB85C]' : 'text-rose-400'
                 }`}
               >
-                {floatText.delta > 0 ? `+${floatText.delta} ♥` : `${floatText.delta} ♥`}
+                {floatText.delta > 0
+                  ? `+${floatText.delta} ♥${floatText.boosted ? ` (+${EARLY_BOOST_BONUS})` : ''}`
+                  : `${floatText.delta} ♥`}
               </span>
             )}
           </section>
@@ -2313,6 +2417,11 @@ export default function DemoApp() {
             收埋
           </button>
         </div>
+      )}
+
+      {/* 📸 開局見相：全新玩家首次答啱全屏儀式感 toast */}
+      {firstPhotoToast && (
+        <FirstPhotoToast data={firstPhotoToast} onClose={dismissFirstPhotoToast} />
       )}
 
       {/* 非溫習頁購買小賣部貨品時，同樣於畫面中央彈出 emoji 大圖 */}

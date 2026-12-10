@@ -22,8 +22,13 @@
       "unit": "MATH_ADV_APP",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Sora 幫你沖手沖咖啡，以**恆定速率**向一個「**下窄上闊**」嘅圓錐台形咖啡杯注水。觀察「水位高度 $h$ 對時間 $t$」嘅圖像，曲線嘅斜率（上升快慢）會有咩變化？",
-      "hint": "一開始杯底較窄，等量水流令水位升得好快（斜率大）；越上越闊，等量水流令水位升得越慢（斜率漸減），圖像呈「先陡後緩」曲線！",
+      "stem": "Sora 畫圖：勻速注水入**下窄上闊**杯，睇 $h-t$ 圖，斜率會點變化？",
+      "stemParts": {
+        "tone": "Sora 畫圖：",
+        "body": "勻速注水入**下窄上闊**杯，睇 $h-t$ 圖，",
+        "ask": "斜率會點變化？"
+      },
+      "hint": "越上越闊令水位越升越慢，斜率漸小（先陡後緩）。",
       "funny": true,
       "senpaiId": "senpai_visual_sora",
       "options": [
@@ -31,24 +36,27 @@
           "id": "A",
           "text": "高度先升後跌",
           "isCorrect": false,
-          "trapTag": "WATER_HEIGHT_CANNOT_DROP"
+          "trapTag": "WATER_HEIGHT_CANNOT_DROP",
+          "roast": "一直注水冇倒走，水位點會跌？"
         },
         {
           "id": "B",
-          "text": "斜率保持不變（一條直線）",
-          "isCorrect": false,
-          "trapTag": "ASSUMED_CYLINDER_CONSTANT_SLOPE"
+          "text": "斜率漸細先陡後緩",
+          "isCorrect": true
         },
         {
           "id": "C",
-          "text": "高度持續上升，斜率逐漸變大（圖像先緩後陡）",
+          "text": "斜率漸大先緩後陡",
           "isCorrect": false,
-          "trapTag": "REVERSED_CONTAINER_WIDTH_EFFECT"
+          "trapTag": "REVERSED_CONTAINER_WIDTH_EFFECT",
+          "roast": "上面越闊升越慢，唔係越升越快！"
         },
         {
           "id": "D",
-          "text": "高度持續上升，但斜率逐漸變小（圖像先陡後緩）",
-          "isCorrect": true
+          "text": "斜率不變直線",
+          "isCorrect": false,
+          "trapTag": "ASSUMED_CYLINDER_CONSTANT_SLOPE",
+          "roast": "圓柱體先係直線，隻杯上闊下窄！"
         }
       ]
     },
@@ -61,33 +69,34 @@
       "unit": "MATH_ADV_APP",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】在「距離對時間」行程圖像中，某一段呈現完全**水平**的線段。有同學答「這代表物體正以固定非零速率勻速前進」。這判斷犯了甚麼概念錯誤？",
-      "hint": "看清楚縱軸名稱！在「距離對時間」圖中，水平線表示時間流逝但距離不變（斜率 $= 0$），即**靜止不動**；「速率對時間」圖的水平線才代表勻速前進！",
+      "stem": "學姐捉蟲：距離對時間圖水平線被答成「勻速」，犯咗咩概念錯？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "距離對時間圖水平線被答成「勻速」，",
+        "ask": "犯咗咩概念錯？"
+      },
+      "hint": "距離不變（斜率 $0$）即**靜止**；速率對時間圖水平線才是勻速。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "錯在水平線段代表物體正在加速折返起點",
+          "text": "水平線其實係折返",
           "isCorrect": false,
-          "trapTag": "CONFUSED_WITH_RETURN"
+          "trapTag": "CONFUSED_WITH_RETURN",
+          "roast": "折返斜率係負，水平線根本冇郁！"
         },
         {
           "id": "B",
-          "text": "錯在水平線段代表物體正以勻加速前進",
+          "text": "冇錯，水平必勻速",
           "isCorrect": false,
-          "trapTag": "CONFUSED_WITH_ACCELERATION"
+          "trapTag": "IGNORED_AXIS_LABEL",
+          "roast": "睇清縱軸！速率圖水平線先係勻速。"
         },
         {
           "id": "C",
-          "text": "混淆了「距離對時間」與「速率對時間」圖像；距離不變（斜率為 $0$）代表物體在該時段內**靜止不動**",
+          "text": "距離不變應係靜止",
           "isCorrect": true
-        },
-        {
-          "id": "D",
-          "text": "沒有錯誤，任何行程圖像的水平線都代表以固定非零速率前進",
-          "isCorrect": false,
-          "trapTag": "IGNORED_AXIS_LABEL"
         }
       ]
     },
@@ -100,33 +109,41 @@
       "unit": "MATH_ADV_APP",
       "tier": 1,
       "expectedTimeSec": 15,
-      "stem": "【概念確認】若以恆定速率向一個上下粗幼完全一樣的直立**圓柱體**水桶注水，水位高度對時間的圖像形狀是？",
-      "hint": "圓柱體橫截面處處相同，每單位時間水位上升的高度完全一致，因此圖像是一條斜率不變的上升直線。",
+      "stem": "概念確認：勻速向直立**圓柱體**水桶注水，水位對時間圖係？",
+      "stemParts": {
+        "tone": "概念確認：",
+        "body": "勻速向直立**圓柱體**水桶注水，",
+        "ask": "水位對時間圖係？"
+      },
+      "hint": "橫截面恆定令水位升速不變，圖像為上升直線。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "一條通過原點、斜率恆定的上升直線",
-          "isCorrect": true
+          "text": "一條水平直線",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_RATE_WITH_HEIGHT",
+          "roast": "水平線即水位唔升，你冇開水喉？"
         },
         {
           "id": "B",
-          "text": "一條向上彎曲的拋物線",
+          "text": "向上彎拋物線",
           "isCorrect": false,
-          "trapTag": "WRONG_SLOPE_CHANGE"
+          "trapTag": "WRONG_SLOPE_CHANGE",
+          "roast": "圓柱截面唔變，斜率恆定唔會彎！"
         },
         {
           "id": "C",
-          "text": "一條水平直線",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_RATE_WITH_HEIGHT"
+          "text": "過原點上升直線",
+          "isCorrect": true
         },
         {
           "id": "D",
           "text": "一條下降直線",
           "isCorrect": false,
-          "trapTag": "REVERSED_SIGN"
+          "trapTag": "REVERSED_SIGN",
+          "roast": "係注水唔係放水，水位點會跌？"
         }
       ]
     }

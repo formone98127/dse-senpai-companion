@@ -25,33 +25,34 @@
       "unit": "MATH_ALG_POLY",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Rachel 幫你整理多項式除法核對清單：同學計 $(2x^3 - 5x + 1) \\div (x - 2)$，寫出「商式 $2x^2 + 4x + 3$、餘式 $x - 1$」。唔使重新長除，Rachel 一眼就話一定錯，原因係咩？",
-      "hint": "除法算式規定：餘式次數必須嚴格小於除式次數。除式 $x - 2$ 係 $1$ 次，餘式只可以係常數（$0$ 次或零）。",
+      "stem": "Rachel查：除以 $(x-2)$ 竟得餘式 $x-1$，點解一眼知錯？",
+      "stemParts": {
+        "tone": "Rachel查：",
+        "body": "除以 $(x-2)$ 竟得餘式 $x-1$，",
+        "ask": "點解一眼知錯？"
+      },
+      "hint": "餘式次數須嚴格小於除式；除式 $1$ 次，餘式只能為常數。",
       "funny": false,
       "senpaiId": "senpai_system_rachel",
       "options": [
         {
           "id": "A",
-          "text": "被除式缺咗 $x^2$ 項，所以商式唔可以有 $x$ 項",
-          "isCorrect": false,
-          "trapTag": "MISCONCEPTION_MISSING_TERM"
-        },
-        {
-          "id": "B",
-          "text": "三次多項式除以一次式，商式應該係三次",
-          "isCorrect": false,
-          "trapTag": "WRONG_QUOTIENT_DEGREE"
-        },
-        {
-          "id": "C",
-          "text": "除式係一次式，餘式次數必須嚴格小於 $1$（只能係常數），唔可以仲有 $x$",
+          "text": "餘式次數唔細過除式",
           "isCorrect": true
         },
         {
-          "id": "D",
-          "text": "被除式最高係奇數次方，除以一次式餘數一定係 $0$",
+          "id": "B",
+          "text": "商式應該係三次",
           "isCorrect": false,
-          "trapTag": "FALSE_DIVISIBILITY_RULE"
+          "trapTag": "WRONG_QUOTIENT_DEGREE",
+          "roast": "三次除一次，商式係二次冇錯呀！"
+        },
+        {
+          "id": "C",
+          "text": "缺項商式唔可有 $x$",
+          "isCorrect": false,
+          "trapTag": "MISCONCEPTION_MISSING_TERM",
+          "roast": "被除式缺項補 0，商式可以有 x！"
         }
       ]
     },
@@ -64,33 +65,41 @@
       "unit": "MATH_ALG_POLY",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】已知多項式 $P(x)$ 除以 $x + 3$ 時，商式為 $2x - 1$，餘數為 $5$。運用除法算式，如何表示 $P(x)$？",
+      "stem": "起手式：$P(x)$ 除 $x+3$ 得商 $2x-1$、餘 $5$，除法算式係邊條？",
+      "stemParts": {
+        "tone": "起手式：",
+        "body": "$P(x)$ 除 $x+3$ 得商 $2x-1$、餘 $5$，",
+        "ask": "除法算式係邊條？"
+      },
       "hint": "除法算式：被除式 $=$ 除式 $\\times$ 商式 $+$ 餘式。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$P(x) = (x + 3)(2x - 1) + 5$",
+          "text": "$P(x)=(x+3)(2x-1)+5$",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$P(x) = (x + 3)(2x - 1 + 5)$",
+          "text": "$P(x)=(x+3)(2x-1+5)$",
           "isCorrect": false,
-          "trapTag": "REMAINDER_INSIDE_BRACKET"
+          "trapTag": "REMAINDER_INSIDE_BRACKET",
+          "roast": "餘數放括號外面加，咪乘埋除式！"
         },
         {
           "id": "C",
-          "text": "$P(x) = (x + 3)(2x - 1) - 5$",
+          "text": "$P(x)=(x+3)(2x-1)-5$",
           "isCorrect": false,
-          "trapTag": "REMAINDER_SIGN_FLIP"
+          "trapTag": "REMAINDER_SIGN_FLIP",
+          "roast": "除法算式係加餘數，唔係減呀！"
         },
         {
           "id": "D",
-          "text": "$P(x) = (2x - 1) + 5(x + 3)$",
+          "text": "$P(x)=(2x-1)+5(x+3)$",
           "isCorrect": false,
-          "trapTag": "SWAPPED_DIVISOR_REM"
+          "trapTag": "SWAPPED_DIVISOR_REM",
+          "roast": "除式應該乘商式，唔係乘餘數！"
         }
       ]
     },
@@ -103,33 +112,41 @@
       "unit": "MATH_ALG_POLY",
       "tier": 1,
       "expectedTimeSec": 15,
-      "stem": "【概念確認】一個三次多項式除以一個一次多項式，所得的商式次數和餘數次數最高分別可以是？",
-      "hint": "商式次數 $= 3 - 1 = 2$；餘式次數必須嚴格小於除式次數（小於 $1$ 即 $0$ 次常數或 $0$）。",
+      "stem": "概念確認：三次多項式除以一次多項式，商同餘最高幾次？",
+      "stemParts": {
+        "tone": "概念確認：",
+        "body": "三次多項式除以一次多項式，",
+        "ask": "商同餘最高幾次？"
+      },
+      "hint": "商式為 $3 - 1 = 2$ 次；餘式次數須小於 $1$ 即常數或零。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "商式為二次，餘式為一次",
+          "text": "商二次，餘一次",
           "isCorrect": false,
-          "trapTag": "REM_DEGREE_NOT_LESS"
+          "trapTag": "REM_DEGREE_NOT_LESS",
+          "roast": "餘式次數必細過除式，唔可以一次！"
         },
         {
           "id": "B",
-          "text": "商式為一次，餘式為二次",
-          "isCorrect": false,
-          "trapTag": "SWAPPED_QUOTIENT_REM"
+          "text": "商二次，餘常數",
+          "isCorrect": true
         },
         {
           "id": "C",
-          "text": "商式為三次，餘式為一次",
+          "text": "商三次，餘一次",
           "isCorrect": false,
-          "trapTag": "WRONG_DEGREE_SUB"
+          "trapTag": "WRONG_DEGREE_SUB",
+          "roast": "除完次數要相減，3-1 係二次！"
         },
         {
           "id": "D",
-          "text": "商式為二次，餘式為常數（$0$ 次或零）",
-          "isCorrect": true
+          "text": "商一次，餘二次",
+          "isCorrect": false,
+          "trapTag": "SWAPPED_QUOTIENT_REM",
+          "roast": "商同餘次數完全調轉晒啦！"
         }
       ]
     },
@@ -142,33 +159,41 @@
       "unit": "MATH_ALG_POLY",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Kiki 教你一秒睇穿 DSE 經典陷阱：已知多項式 $f(x)$ 除以 $x - 2$ 嘅餘數係 $5$。咁 $f(x)$ 除以 $2x - 4$ 時嘅餘數係幾多？唔使計長除呀！",
-      "hint": "令除式 $2x - 4 = 0$，同樣解得 $x = 2$！由餘式定理，餘數依然係 $f(2) = 5$（變嘅只係商式減半）。",
+      "stem": "Kiki 考你：$f(x)$ 除 $x-2$ 餘 $5$，改除 $2x-4$，新餘數係幾多？",
+      "stemParts": {
+        "tone": "Kiki 考你：",
+        "body": "$f(x)$ 除 $x-2$ 餘 $5$，改除 $2x-4$，",
+        "ask": "新餘數係幾多？"
+      },
+      "hint": "令 $2x - 4 = 0$ 同得 $x = 2$，故餘數仍為 $f(2) = 5$。",
       "funny": false,
       "senpaiId": "senpai_speed_kiki",
       "options": [
         {
           "id": "A",
-          "text": "$10$（除式變兩倍，餘數都變兩倍）",
+          "text": "$10$",
           "isCorrect": false,
-          "trapTag": "SCALED_REMAINDER_UP"
+          "trapTag": "SCALED_REMAINDER_UP",
+          "roast": "除式兩倍唔代表餘數跟住兩倍！"
         },
         {
           "id": "B",
-          "text": "$\\frac{5}{2}$（除式變兩倍，餘數減半）",
+          "text": "$\\frac{5}{2}$",
           "isCorrect": false,
-          "trapTag": "SCALED_REMAINDER_DOWN"
+          "trapTag": "SCALED_REMAINDER_DOWN",
+          "roast": "係商式減半，餘數依然係 f(2)！"
         },
         {
           "id": "C",
-          "text": "$5$（令 $2x - 4 = 0$ 同樣代入 $x = 2$）",
+          "text": "$5$",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "資料不足，必須知道 $f(x)$ 嘅算式",
+          "text": "資料不足",
           "isCorrect": false,
-          "trapTag": "MISSED_REMAINDER_THM"
+          "trapTag": "MISSED_REMAINDER_THM",
+          "roast": "2x-4=0同樣代x=2就秒殺！"
         }
       ]
     },
@@ -181,32 +206,40 @@
       "unit": "MATH_ALG_POLY",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "在坐標平面上，多項式函數 $y = f(x)$ 的圖像通過點 $(2, 5)$。根據餘式定理，由此可直接判斷下列哪一項必定正確？",
-      "hint": "圖像通過 $(2, 5)$ 即代表 $f(2) = 5$；由餘式定理，$f(2)$ 正好是 $f(x)$ 除以 $x - 2$ 的餘數。",
+      "stem": "學姐快問：多項式 $y=f(x)$ 過 $(2,5)$，餘式定理推得咩？",
+      "stemParts": {
+        "tone": "學姐快問：",
+        "body": "多項式 $y=f(x)$ 過 $(2,5)$，",
+        "ask": "餘式定理推得咩？"
+      },
+      "hint": "過 $(2, 5)$ 即 $f(2) = 5$，正為除以 $x - 2$ 的餘數。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$f(x)$ 除以 $x + 2$ 的餘數為 $5$",
+          "text": "除 $x+2$ 餘 $5$",
           "isCorrect": false,
-          "trapTag": "SIGN_ERROR_DIVISOR"
+          "trapTag": "SIGN_ERROR_DIVISOR",
+          "roast": "f(2)對應除 x-2，符號睇反！"
         },
         {
           "id": "B",
-          "text": "$f(x)$ 除以 $x - 5$ 的餘數為 $2$",
+          "text": "除 $x-5$ 餘 $2$",
           "isCorrect": false,
-          "trapTag": "SWAPPED_X_AND_Y"
+          "trapTag": "SWAPPED_X_AND_Y",
+          "roast": "x=2、y=5，坐標同餘數調轉咗！"
         },
         {
           "id": "C",
-          "text": "$x - 2$ 是 $f(x)$ 的因式",
+          "text": "$x-2$ 係因式",
           "isCorrect": false,
-          "trapTag": "NONZERO_REM_NOT_FACTOR"
+          "trapTag": "NONZERO_REM_NOT_FACTOR",
+          "roast": "餘數係 5 唔係 0，點會係因式！"
         },
         {
           "id": "D",
-          "text": "$f(x)$ 除以 $x - 2$ 的餘數為 $5$",
+          "text": "除 $x-2$ 餘 $5$",
           "isCorrect": true
         }
       ]
@@ -220,33 +253,41 @@
       "unit": "MATH_ALG_POLY",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】根據餘式定理，求多項式 $p(x)$ 除以 $3x + 2$ 的餘數，應計算下列哪一個值？",
+      "stem": "起手式：求 $p(x)$ 除以 $3x+2$ 的餘數，應該計邊個值？",
+      "stemParts": {
+        "tone": "起手式：",
+        "body": "求 $p(x)$ 除以 $3x+2$ 的餘數，",
+        "ask": "應該計邊個值？"
+      },
       "hint": "令除式 $3x + 2 = 0$，解得 $x = -\\frac{2}{3}$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$p\\left(-\\frac{3}{2}\\right)$",
-          "isCorrect": false,
-          "trapTag": "RECIPROCAL_ERROR"
+          "text": "$p\\left(-\\frac{2}{3}\\right)$",
+          "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$p\\left(-\\frac{2}{3}\\right)$",
-          "isCorrect": true
+          "text": "$p\\left(-\\frac{3}{2}\\right)$",
+          "isCorrect": false,
+          "trapTag": "RECIPROCAL_ERROR",
+          "roast": "分子分母調轉咗，係 -2 除 3！"
         },
         {
           "id": "C",
           "text": "$p(-2)$",
           "isCorrect": false,
-          "trapTag": "IGNORED_LEADING_COEFF"
+          "trapTag": "IGNORED_LEADING_COEFF",
+          "roast": "漏咗除 x 嘅係數 3 呀！"
         },
         {
           "id": "D",
           "text": "$p\\left(\\frac{2}{3}\\right)$",
           "isCorrect": false,
-          "trapTag": "SIGN_ERROR_DIVISOR"
+          "trapTag": "SIGN_ERROR_DIVISOR",
+          "roast": "3x+2=0 移項要變負數呀！"
         }
       ]
     },
@@ -260,33 +301,34 @@
       "unit": "MATH_ALG_POLY",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Chloe 拎起紅筆喺你份卷劃個大交叉：「已知 $f(x)$ 除以 $x - 1$ 餘 $2$，除以 $x + 2$ 餘 $5$，你竟然答除以 $(x - 1)(x + 2)$ 嘅餘式係 $2 \\times 5 = 10$？」點解唔可以直接將兩個餘數相乘？",
-      "hint": "寫出 $f(x) = (x - 1)(x + 2)Q(x) + R(x)$：代入 $x = 1$ 得 $R(1) = 2$，代入 $x = -2$ 得 $R(-2) = 5$，餘式一般係一次式 $ax + b$，唔係兩餘數相乘！",
+      "stem": "Chloe審卷：除 $x-1$ 餘 $2$、除 $x+2$ 餘 $5$，餘式寫 $10$，點解唔啱？",
+      "stemParts": {
+        "tone": "Chloe審卷：",
+        "body": "除 $x-1$ 餘 $2$、除 $x+2$ 餘 $5$，餘式寫 $10$，",
+        "ask": "點解唔啱？"
+      },
+      "hint": "餘式 $R(x) = ax + b$ 須滿足 $R(1) = 2$ 及 $R(-2) = 5$，非相乘。",
       "funny": false,
       "senpaiId": "senpai_strict_chloe",
       "options": [
         {
           "id": "A",
-          "text": "若設餘式為 $R(x) = ax + b$，必須同時滿足 $R(1) = 2$ 及 $R(-2) = 5$，常數 $10$ 根本唔滿足",
-          "isCorrect": true
+          "text": "兩餘數要相加",
+          "isCorrect": false,
+          "trapTag": "ADDED_REMAINDERS_TRAP",
+          "roast": "唔係加亦唔係乘，要設 ax+b 解！"
         },
         {
           "id": "B",
-          "text": "因為兩個餘數應該相加（$2 + 5 = 7$），唔係相乘",
-          "isCorrect": false,
-          "trapTag": "ADDED_REMAINDERS_TRAP"
+          "text": "餘式要設 $ax+b$",
+          "isCorrect": true
         },
         {
           "id": "C",
-          "text": "因為除式係二次，餘式必須係二次多項式 $ax^2 + bx + c$",
+          "text": "餘式必係二次式",
           "isCorrect": false,
-          "trapTag": "REM_SAME_DEGREE_AS_DIV"
-        },
-        {
-          "id": "D",
-          "text": "因為兩個一次除式正負號相反，餘數要變 $-10$",
-          "isCorrect": false,
-          "trapTag": "SIGN_MULTIPLY_TRAP"
+          "trapTag": "REM_SAME_DEGREE_AS_DIV",
+          "roast": "除式二次，餘式最多得一次呀！"
         }
       ]
     },
@@ -299,8 +341,13 @@
       "unit": "MATH_ALG_POLY",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "已知多項式 $P(x)$ 除以 $x(x - 2)$ 時，所得的餘式為 $3x + 4$。問 $P(x)$ 除以 $x$ 時的餘數是多少？",
-      "hint": "寫出 $P(x) = x(x - 2)Q(x) + 3x + 4$，除以 $x$ 的餘數即 $P(0) = 0 + 3(0) + 4 = 4$。",
+      "stem": "學姐快問：$P(x)$ 除 $x(x-2)$ 餘 $3x+4$，改除 $x$ 餘幾多？",
+      "stemParts": {
+        "tone": "學姐快問：",
+        "body": "$P(x)$ 除 $x(x-2)$ 餘 $3x+4$，",
+        "ask": "改除 $x$ 餘幾多？"
+      },
+      "hint": "由 $P(x) = x(x - 2)Q(x) + 3x + 4$，餘數即 $P(0) = 4$。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -308,7 +355,8 @@
           "id": "A",
           "text": "$3$",
           "isCorrect": false,
-          "trapTag": "READ_SLOPE_AS_REMAINDER"
+          "trapTag": "READ_SLOPE_AS_REMAINDER",
+          "roast": "代 x=0 得 4，3 係斜率嚟！"
         },
         {
           "id": "B",
@@ -319,13 +367,15 @@
           "id": "C",
           "text": "$7$",
           "isCorrect": false,
-          "trapTag": "PLUGGED_X_1_INSTEAD_0"
+          "trapTag": "PLUGGED_X_1_INSTEAD_0",
+          "roast": "除 x 代 0，你代錯 1 啦！"
         },
         {
           "id": "D",
           "text": "$10$",
           "isCorrect": false,
-          "trapTag": "PLUGGED_X_2_INSTEAD_0"
+          "trapTag": "PLUGGED_X_2_INSTEAD_0",
+          "roast": "代 2 係除 x-2，呢題除 x！"
         }
       ]
     },
@@ -338,32 +388,33 @@
       "unit": "MATH_ALG_POLY",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "凌晨一點，Mina 望住你喺草稿紙寫「設除以 $(x - 1)(x + 3)$ 嘅餘式為常數 $r$」，即刻冷靜按停你支筆：「除式係二次，你當餘式得常數，係咪想瞓着覺送分？」除以二次多項式時，餘式嘅一般形式應該點設？",
-      "hint": "餘式次數必須小於除式次數（$< 2$），即最高可以是 $1$ 次多項式。",
+      "stem": "Mina 捉蟲：除二次式 $(x-1)(x+3)$ 設餘式為常數，一般要點設？",
+      "stemParts": {
+        "tone": "Mina 捉蟲：",
+        "body": "除二次式 $(x-1)(x+3)$ 設餘式為常數，",
+        "ask": "一般要點設？"
+      },
+      "hint": "餘式次數須小於除式次數（$< 2$），最高為 $1$ 次多項式。",
       "funny": true,
       "senpaiId": "senpai_night_mina",
       "options": [
         {
           "id": "A",
-          "text": "$a(x - 1)(x + 3)$",
+          "text": "$c$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_WITH_DIVISOR"
+          "trapTag": "REM_ONLY_CONST",
+          "roast": "仲可以有一次項，設常數會漏解！"
         },
         {
           "id": "B",
-          "text": "$c$（單一常數）",
+          "text": "$ax^2+bx+c$",
           "isCorrect": false,
-          "trapTag": "REM_ONLY_CONST"
+          "trapTag": "REM_SAME_DEGREE_AS_DIV",
+          "roast": "餘式次數必細過除式，唔可以二次！"
         },
         {
           "id": "C",
-          "text": "$ax^2 + bx + c$",
-          "isCorrect": false,
-          "trapTag": "REM_SAME_DEGREE_AS_DIV"
-        },
-        {
-          "id": "D",
-          "text": "$ax + b$（其中 $a, b$ 為常數）",
+          "text": "$ax+b$",
           "isCorrect": true
         }
       ]
@@ -377,33 +428,41 @@
       "unit": "MATH_ALG_POLY",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Vivi 輕輕一笑，好似睇穿你個腦：「好多同學見到 $2x + 1$ 係多項式 $p(x)$ 嘅因式，就會直覺寫 $p(1) = 0$ 或者 $p(-1) = 0$。」根據因式定理，邊個條件先係同「$2x + 1$ 係 $p(x)$ 嘅因式」完全等價？",
-      "hint": "令因式 $2x + 1 = 0$，解得 $x = -\\frac{1}{2}$，故等價條件為 $p\\left(-\\frac{1}{2}\\right) = 0$。",
+      "stem": "Vivi 讀心：「$2x+1$ 係 $p(x)$ 因式」等價於，邊個條件先啱？",
+      "stemParts": {
+        "tone": "Vivi 讀心：",
+        "body": "「$2x+1$ 係 $p(x)$ 因式」等價於，",
+        "ask": "邊個條件先啱？"
+      },
+      "hint": "令 $2x + 1 = 0$ 得 $x = -\\frac{1}{2}$，故等價於 $p\\left(-\\frac{1}{2}\\right) = 0$。",
       "funny": false,
       "senpaiId": "senpai_mind_vivi",
       "options": [
         {
           "id": "A",
-          "text": "$p(-1) = 0$",
+          "text": "$p(-1)=0$",
           "isCorrect": false,
-          "trapTag": "IGNORED_LEADING_COEFF"
+          "trapTag": "IGNORED_LEADING_COEFF",
+          "roast": "漏咗除 x 係數 2 呀！"
         },
         {
           "id": "B",
-          "text": "$p\\left(\\frac{1}{2}\\right) = 0$",
+          "text": "$p\\left(\\frac{1}{2}\\right)=0$",
           "isCorrect": false,
-          "trapTag": "FACTOR_SIGN_FLIP"
+          "trapTag": "FACTOR_SIGN_FLIP",
+          "roast": "2x+1=0 解係負半，漏負號啦！"
         },
         {
           "id": "C",
-          "text": "$p(-2) = 0$",
-          "isCorrect": false,
-          "trapTag": "RECIPROCAL_ERROR"
+          "text": "$p\\left(-\\frac{1}{2}\\right)=0$",
+          "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$p\\left(-\\frac{1}{2}\\right) = 0$",
-          "isCorrect": true
+          "text": "$p(-2)=0$",
+          "isCorrect": false,
+          "trapTag": "RECIPROCAL_ERROR",
+          "roast": "分子分母調轉咗，係 -1/2 呀！"
         }
       ]
     },
@@ -416,33 +475,41 @@
       "unit": "MATH_ALG_POLY",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】題目給出三次多項式函數 $y = f(x)$ 的圖像與 $x$ 軸相交於點 $(3, 0)$，要求將 $f(x)$ 因式分解。根據因式定理，第一步應先鎖定哪一個線性因式作為除式？",
-      "hint": "圖像與 $x$ 軸交於 $(3, 0)$ 代表 $f(3) = 0$；由因式定理，起手即刻鎖定 $x - 3$ 作為 $f(x)$ 的一個線性因式！",
+      "stem": "起手式：三次圖 $y=f(x)$ 交 $x$ 軸於 $(3,0)$，先鎖定邊個因式？",
+      "stemParts": {
+        "tone": "起手式：",
+        "body": "三次圖 $y=f(x)$ 交 $x$ 軸於 $(3,0)$，",
+        "ask": "先鎖定邊個因式？"
+      },
+      "hint": "交於 $(3, 0)$ 即 $f(3) = 0$，據因式定理鎖定 $x - 3$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "由 $f(3) = 0$ 鎖定 $x - 3$ 是 $f(x)$ 的因式，並以 $x - 3$ 進行長除拆解",
-          "isCorrect": true
+          "text": "直接用二次公式",
+          "isCorrect": false,
+          "trapTag": "WRONG_METHOD_FOR_CUBIC",
+          "roast": "三次式用唔到二次公式，要先抽因式！"
         },
         {
           "id": "B",
-          "text": "由 $f(3) = 0$ 鎖定 $x + 3$ 是 $f(x)$ 的因式",
+          "text": "因式 $x+3$",
           "isCorrect": false,
-          "trapTag": "SIGN_REVERSED_FACTOR"
+          "trapTag": "SIGN_REVERSED_FACTOR",
+          "roast": "f(3)=0對應x-3，符號反咗！"
         },
         {
           "id": "C",
-          "text": "先代入 $f(0) = 3$，以確認 $x - 3$ 不是因式",
+          "text": "先代 $f(0)=3$",
           "isCorrect": false,
-          "trapTag": "SWAPPED_X_Y_INTERCEPT"
+          "trapTag": "SWAPPED_X_Y_INTERCEPT",
+          "roast": "過(3,0)係 f(3)=0 呀！"
         },
         {
           "id": "D",
-          "text": "直接用二次公式求解，毋須尋找線性因式",
-          "isCorrect": false,
-          "trapTag": "WRONG_METHOD_FOR_CUBIC"
+          "text": "因式 $x-3$",
+          "isCorrect": true
         }
       ]
     },
@@ -455,33 +522,41 @@
       "unit": "MATH_ALG_POLY",
       "tier": 1,
       "expectedTimeSec": 15,
-      "stem": "【概念確認】根據因式定理，若多項式 $f(x)$ 滿足 $f(-4) = 0$，則下列哪一項必為 $f(x)$ 的因式？",
-      "hint": "$f(a) = 0 \\iff (x - a)$ 是因式；這裏 $a = -4$，所以 $x - (-4) = x + 4$。",
+      "stem": "概念確認：按因式定理，若 $f(-4)=0$，邊項必係因式？",
+      "stemParts": {
+        "tone": "概念確認：",
+        "body": "按因式定理，若 $f(-4)=0$，",
+        "ask": "邊項必係因式？"
+      },
+      "hint": "$f(a) = 0 \\iff (x - a)$ 是因式，故 $x - (-4) = x + 4$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$x - 4$",
-          "isCorrect": false,
-          "trapTag": "FACTOR_SIGN_FLIP"
-        },
-        {
-          "id": "B",
-          "text": "$x + \\frac{1}{4}$",
-          "isCorrect": false,
-          "trapTag": "RECIPROCAL_ERROR"
-        },
-        {
-          "id": "C",
-          "text": "$x + 4$",
+          "text": "$x+4$",
           "isCorrect": true
         },
         {
-          "id": "D",
-          "text": "$4x + 1$",
+          "id": "B",
+          "text": "$x+\\frac{1}{4}$",
           "isCorrect": false,
-          "trapTag": "RECIPROCAL_ERROR"
+          "trapTag": "RECIPROCAL_ERROR",
+          "roast": "唔係倒數，直接寫 x+4 就得！"
+        },
+        {
+          "id": "C",
+          "text": "$x-4$",
+          "isCorrect": false,
+          "trapTag": "FACTOR_SIGN_FLIP",
+          "roast": "x-(-4)負負得正變x+4！"
+        },
+        {
+          "id": "D",
+          "text": "$4x+1$",
+          "isCorrect": false,
+          "trapTag": "RECIPROCAL_ERROR",
+          "roast": "4x+1係代-1/4，唔係-4！"
         }
       ]
     },
@@ -494,33 +569,41 @@
       "unit": "MATH_ALG_POLY",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Yumi 溫柔咁遞上公式卡幫你清概念：「好多同學會將 $x^3 - 8$ 同 $(x - 2)^3$ 撈亂，或者將後面括號中間項寫錯。」運用立方差公式分解 $x^3 - 8$，正確結構應該係邊個？",
-      "hint": "睇成 $x^3 - 2^3$，套用 $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$：前減後加，而且中間項只係 $+ab$（即 $+2x$），唔係 $+2ab$！",
+      "stem": "Yumi 提你：用立方差分解 $x^3-8$，咪同 $(x-2)^3$ 撈亂，結果係邊條？",
+      "stemParts": {
+        "tone": "Yumi 提你：",
+        "body": "用立方差分解 $x^3-8$，咪同 $(x-2)^3$ 撈亂，",
+        "ask": "結果係邊條？"
+      },
+      "hint": "$a^3 - b^3 = (a - b)(a^2 + ab + b^2)$，中間項為 $+2x$ 非 $+4x$。",
       "funny": false,
       "senpaiId": "senpai_gentle_yumi",
       "options": [
         {
           "id": "A",
-          "text": "$(x - 2)(x^2 - 2x + 4)$",
+          "text": "$(x-2)(x^2-2x+4)$",
           "isCorrect": false,
-          "trapTag": "CUBE_FORMULA_SIGN_ERROR"
+          "trapTag": "CUBE_FORMULA_SIGN_ERROR",
+          "roast": "前減後面全部係加，中間要 +2x！"
         },
         {
           "id": "B",
-          "text": "$(x - 2)(x^2 + 4x + 4)$",
-          "isCorrect": false,
-          "trapTag": "USED_2AB_IN_CUBE_FORMULA"
+          "text": "$(x-2)(x^2+2x+4)$",
+          "isCorrect": true
         },
         {
           "id": "C",
-          "text": "$(x - 2)^3$",
+          "text": "$(x-2)^3$",
           "isCorrect": false,
-          "trapTag": "CONFUSE_DIFF_CUBES_WITH_CUBE_DIFF"
+          "trapTag": "CONFUSE_DIFF_CUBES_WITH_CUBE_DIFF",
+          "roast": "提咗你咪同(x-2)³撈亂啦！"
         },
         {
           "id": "D",
-          "text": "$(x - 2)(x^2 + 2x + 4)$",
-          "isCorrect": true
+          "text": "$(x-2)(x^2+4x+4)$",
+          "isCorrect": false,
+          "trapTag": "USED_2AB_IN_CUBE_FORMULA",
+          "roast": "立方公式中間係 ab 唔係 2ab！"
         }
       ]
     },
@@ -534,33 +617,34 @@
       "unit": "MATH_ALG_POLY",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "某同學把三次多項式分解成 $f(x) = (x - 1)(x^2 + 4)$ 後，再把 $x^2 + 4$ 寫成 $(x + 2)(x - 2)$，宣稱 $f(x) = 0$ 有 $3$ 個實根。這一步錯在哪裏，而原方程其實有多少個實根？",
-      "hint": "平方差公式只適用於 $x^2 - 4$！對任何實數 $x$，$x^2 + 4 \\ge 4 > 0$ 恆不為零，在實數範圍內不可再分解，故 $f(x) = 0$ 只有 $1$ 個實根 $x = 1$。",
+      "stem": "學姐捉蟲：拆 $(x-1)(x^2+4)$ 得 $3$ 實根，錯喺邊兼幾實根？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "拆 $(x-1)(x^2+4)$ 得 $3$ 實根，",
+        "ask": "錯喺邊兼幾實根？"
+      },
+      "hint": "$x^2 + 4 > 0$ 在實數內不可再分，故僅得 $1$ 個實根 $x = 1$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "誤將「平方和」當作「平方差」；$x^2 + 4 > 0$ 在實數範圍內不可再分解，故 $f(x) = 0$ 只有 $1$ 個實根（$x = 1$）",
+          "text": "平方和難分，僅$1$根",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "沒有錯誤，$x^2 + 4$ 確實可分解為 $(x + 2)(x - 2)$，共有 $3$ 個相異實根",
+          "text": "無錯，共 $3$ 實根",
           "isCorrect": false,
-          "trapTag": "FACTORED_SUM_OF_SQUARES"
+          "trapTag": "FACTORED_SUM_OF_SQUARES",
+          "roast": "平方和 x²+4 唔可以當平方差拆！"
         },
         {
           "id": "C",
-          "text": "錯在應把 $x^2 + 4$ 分解成 $(x + 2)^2$，故共有 $2$ 個實根",
+          "text": "拆完全平方，得$2$根",
           "isCorrect": false,
-          "trapTag": "CONFUSED_WITH_PERFECT_SQUARE"
-        },
-        {
-          "id": "D",
-          "text": "因為出現了 $+4$，整條方程根本沒有任何實根",
-          "isCorrect": false,
-          "trapTag": "IGNORED_LINEAR_FACTOR"
+          "trapTag": "CONFUSED_WITH_PERFECT_SQUARE",
+          "roast": "(x+2)² 多咗 4x 呀！"
         }
       ]
     },
@@ -573,33 +657,41 @@
       "unit": "MATH_ALG_POLY",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】Tasha 揮住毛巾喺操場邊同你喊口號打氣：「立方和 $a^3 + b^3$ 口訣——前加、後減、尾加，中間千祈唔好乘 $2$！」咁用立方和公式拆解 $x^3 + 1$，應該係邊個？",
-      "hint": "把 $1$ 看成 $1^3$，套用 $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$，中間項係 $-1 \\cdot x = -x$。",
+      "stem": "Tasha 喊：立方和「前加後減尾加，咪乘 $2$」，拆 $x^3+1$，拆出嚟係邊條？",
+      "stemParts": {
+        "tone": "Tasha 喊：",
+        "body": "立方和「前加後減尾加，咪乘 $2$」，拆 $x^3+1$，",
+        "ask": "拆出嚟係邊條？"
+      },
+      "hint": "套用 $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$，中間項為 $-x$。",
       "funny": true,
       "senpaiId": "senpai_hype_tasha",
       "options": [
         {
           "id": "A",
-          "text": "$(x + 1)(x^2 - 2x + 1)$",
+          "text": "$(x+1)(x^2-2x+1)$",
           "isCorrect": false,
-          "trapTag": "USED_2AB_IN_CUBE_FORMULA"
+          "trapTag": "USED_2AB_IN_CUBE_FORMULA",
+          "roast": "口訣講明中間咪乘 2 呀！"
         },
         {
           "id": "B",
-          "text": "$(x - 1)(x^2 + x + 1)$",
+          "text": "$(x-1)(x^2+x+1)$",
           "isCorrect": false,
-          "trapTag": "CONFUSE_SUM_DIFF_CUBES"
+          "trapTag": "CONFUSE_SUM_DIFF_CUBES",
+          "roast": "呢條係立方差，題目係 x³+1！"
         },
         {
           "id": "C",
-          "text": "$(x + 1)(x^2 - x + 1)$",
+          "text": "$(x+1)(x^2-x+1)$",
           "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$(x + 1)(x^2 + x + 1)$",
+          "text": "$(x+1)(x^2+x+1)$",
           "isCorrect": false,
-          "trapTag": "CUBE_FORMULA_SIGN_ERROR"
+          "trapTag": "CUBE_FORMULA_SIGN_ERROR",
+          "roast": "前加後減呀，中間項要係 -x！"
         }
       ]
     }

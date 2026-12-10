@@ -21,33 +21,41 @@
       "unit": "MATH_DATA_STATUSE",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Rachel 發現學生會想調查全校同學嘅午膳滿意度，點知幹事淨係企喺籃球場邊，隨手訪問咗 $15$ 個啱啱打完波嘅同學就出報告！呢種屬於咩抽樣方法，而且點解有偏差？",
-      "hint": "隨手訪問容易接觸到的人屬於**方便抽樣**（非概率抽樣），受訪者集中於打波同學，唔能代表全校總體。",
+      "stem": "Rachel查：調查全校卻只在球場問 $15$ 波友，呢種屬邊類抽樣？",
+      "stemParts": {
+        "tone": "Rachel查：",
+        "body": "調查全校卻只在球場問 $15$ 波友，",
+        "ask": "呢種屬邊類抽樣？"
+      },
+      "hint": "隨手訪問易接觸者屬**方便抽樣**，樣本缺乏全校代表性。",
       "funny": true,
       "senpaiId": "senpai_system_rachel",
       "options": [
         {
           "id": "A",
-          "text": "方便抽樣（非概率抽樣），樣本缺乏代表性",
-          "isCorrect": true
+          "text": "簡單隨機抽樣",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_CONVENIENCE_WITH_SRS",
+          "roast": "隨手問唔係等概率，唔係簡單隨機！"
         },
         {
           "id": "B",
-          "text": "分層隨機抽樣，樣本極具代表性",
+          "text": "分層隨機抽樣",
           "isCorrect": false,
-          "trapTag": "MISIDENTIFIED_STRATIFIED"
+          "trapTag": "MISIDENTIFIED_STRATIFIED",
+          "roast": "冇按特徵分層隨機抽，點會係分層？"
         },
         {
           "id": "C",
-          "text": "系統抽樣，每個學生被抽中概率相同",
+          "text": "系統抽樣",
           "isCorrect": false,
-          "trapTag": "MISIDENTIFIED_SYSTEMATIC"
+          "trapTag": "MISIDENTIFIED_SYSTEMATIC",
+          "roast": "冇編號亦冇固定間隔，唔係系統抽樣！"
         },
         {
           "id": "D",
-          "text": "簡單隨機抽樣，只是人數太少",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_CONVENIENCE_WITH_SRS"
+          "text": "方便抽樣，無代表性",
+          "isCorrect": true
         }
       ]
     },
@@ -60,33 +68,41 @@
       "unit": "MATH_DATA_STATUSE",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "學校將全校學生按年級（中一至中六）分成 $6$ 層，再按各級人數比例在每層中隨機抽出相應人數組成樣本。這是哪一種抽樣方法？",
-      "hint": "先按特徵將總體分層，再按比例在每層隨機抽樣，正是**分層隨機抽樣**（概率抽樣）。",
+      "stem": "學姐快問：按年級分 $6$ 層再按比例隨機抽，屬邊種抽樣法？",
+      "stemParts": {
+        "tone": "學姐快問：",
+        "body": "按年級分 $6$ 層再按比例隨機抽，",
+        "ask": "屬邊種抽樣法？"
+      },
+      "hint": "按特徵分層後每層按比例隨機抽取，為**分層隨機抽樣**。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "自願抽樣",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_PROB_NONPROB"
+          "text": "分層隨機抽樣",
+          "isCorrect": true
         },
         {
           "id": "B",
           "text": "方便抽樣",
           "isCorrect": false,
-          "trapTag": "CONFUSED_PROB_NONPROB"
+          "trapTag": "CONFUSED_PROB_NONPROB",
+          "roast": "有分層又隨機，唔係隨手方便抽！"
         },
         {
           "id": "C",
-          "text": "分層隨機抽樣",
-          "isCorrect": true
+          "text": "自願抽樣",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_PROB_NONPROB",
+          "roast": "係主動隨機抽，唔係等人自願填！"
         },
         {
           "id": "D",
           "text": "系統抽樣",
           "isCorrect": false,
-          "trapTag": "CONFUSED_STRATIFIED_SYSTEMATIC"
+          "trapTag": "CONFUSED_STRATIFIED_SYSTEMATIC",
+          "roast": "系統抽樣係固定間隔抽，唔係分層！"
         }
       ]
     },
@@ -99,8 +115,13 @@
       "unit": "MATH_DATA_STATUSE",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "將 $20$ 名社團會員由 $1$ 至 $20$ 編號，隨機抽一個起始號碼（例如 $2$），之後每隔 $4$ 個號抽一人（$2, 6, 10, 14, 18$）。這屬於哪一種概率抽樣？",
-      "hint": "先隨機決定起點，再按固定間隔順序抽取，稱為**系統抽樣**。",
+      "stem": "學姐快問：編號後隨機抽 $2$，再每隔 $4$ 號抽，屬邊種抽樣法？",
+      "stemParts": {
+        "tone": "學姐快問：",
+        "body": "編號後隨機抽 $2$，再每隔 $4$ 號抽，",
+        "ask": "屬邊種抽樣法？"
+      },
+      "hint": "隨機定起點後按固定間隔順序抽取，稱為**系統抽樣**。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -108,7 +129,8 @@
           "id": "A",
           "text": "簡單隨機抽樣",
           "isCorrect": false,
-          "trapTag": "CONFUSED_SYSTEMATIC_SRS"
+          "trapTag": "CONFUSED_SYSTEMATIC_SRS",
+          "roast": "定起點後固定間隔抽，係系統抽樣！"
         },
         {
           "id": "B",
@@ -119,13 +141,15 @@
           "id": "C",
           "text": "分層隨機抽樣",
           "isCorrect": false,
-          "trapTag": "CONFUSED_SYSTEMATIC_STRATIFIED"
+          "trapTag": "CONFUSED_SYSTEMATIC_STRATIFIED",
+          "roast": "全程冇分組分層，唔係分層抽樣！"
         },
         {
           "id": "D",
           "text": "方便抽樣",
           "isCorrect": false,
-          "trapTag": "CONFUSED_PROB_NONPROB"
+          "trapTag": "CONFUSED_PROB_NONPROB",
+          "roast": "有隨機起點同規律，屬概率抽樣！"
         }
       ]
     },
@@ -138,33 +162,34 @@
       "unit": "MATH_DATA_STATUSE",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Yumi 幫你審核一份校園問卷，見到條題目寫住：「你每星期溫數學幾多小時？選項：A. $1-3$ 小時；B. $3-5$ 小時；C. $5$ 小時以上」。佢笑住拎起紅筆圈住兩個大毛病——呢條選項設計有咩問題？",
-      "hint": "剛好溫 $3$ 小時嘅同學唔知揀 A 定 B（**選項重疊**）；完全無溫（$0$ 小時）或者少於 $1$ 小時又無選項可揀（**遺漏選項**）呀～",
+      "stem": "Yumi 笑問：問卷選項：$1-3$、$3-5$、$5$ 以上，有咩設計毛病？",
+      "stemParts": {
+        "tone": "Yumi 笑問：",
+        "body": "問卷選項：$1-3$、$3-5$、$5$ 以上，",
+        "ask": "有咩設計毛病？"
+      },
+      "hint": "$3$ 小時同屬 A、B（**重疊**）；少於 $1$ 小時無選項（**遺漏**）。",
       "funny": true,
       "senpaiId": "senpai_gentle_yumi",
       "options": [
         {
           "id": "A",
-          "text": "題目太短，應該改為開放式長答題",
+          "text": "太短應改長答",
           "isCorrect": false,
-          "trapTag": "MISSED_OVERLAP_GAP"
+          "trapTag": "MISSED_OVERLAP_GAP",
+          "roast": "錯在界線撞車又漏細過1，唔關長短！"
         },
         {
           "id": "B",
-          "text": "選項重疊（$3$ 小時同時出現在 A 與 B）且遺漏少於 $1$ 小時的選項",
-          "isCorrect": true
+          "text": "用咗引導性字眼",
+          "isCorrect": false,
+          "trapTag": "MISIDENTIFIED_LEADING_Q",
+          "roast": "字眼好中性，問題出喺選項範圍！"
         },
         {
           "id": "C",
-          "text": "問題帶有嚴重引導性字眼",
-          "isCorrect": false,
-          "trapTag": "MISIDENTIFIED_LEADING_Q"
-        },
-        {
-          "id": "D",
-          "text": "完全沒有問題，分類非常清晰",
-          "isCorrect": false,
-          "trapTag": "MISSED_OVERLAP_GAP"
+          "text": "重疊又遺漏細過 $1$",
+          "isCorrect": true
         }
       ]
     },
@@ -177,33 +202,34 @@
       "unit": "MATH_DATA_STATUSE",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】問卷題目寫道：「你是否同意不負責任的同學應該被罰留堂？」這條題目犯了哪一項問卷設計毛病？",
-      "hint": "「不負責任」帶有強烈負面主觀標籤，會引導受訪者偏向回答「同意」，降低問卷效度。",
+      "stem": "學姐捉蟲：問「不負責任同學應否罰留堂？」，犯咗咩問卷毛病？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "問「不負責任同學應否罰留堂？」，",
+        "ask": "犯咗咩問卷毛病？"
+      },
+      "hint": "「不負責任」帶負面標籤，屬**引導性字眼**，影響效度。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "使用了引導性（帶立場）字眼，影響問卷效度",
+          "text": "帶引導性字眼",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "選項之間互相重疊",
+          "text": "選項互相重疊",
           "isCorrect": false,
-          "trapTag": "WRONG_DEFECT_TYPE"
+          "trapTag": "WRONG_DEFECT_TYPE",
+          "roast": "呢題只問同意與否，冇數字重疊！"
         },
         {
           "id": "C",
-          "text": "問題沒有語病，完全合適",
+          "text": "冇毛病完全合適",
           "isCorrect": false,
-          "trapTag": "MISSED_LEADING_WORDING"
-        },
-        {
-          "id": "D",
-          "text": "樣本容量過大",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_SAMPLING_WITH_Q"
+          "trapTag": "MISSED_LEADING_WORDING",
+          "roast": "「不負責任」已經扣帽引導答案！"
         }
       ]
     },
@@ -216,8 +242,13 @@
       "unit": "MATH_DATA_STATUSE",
       "tier": 1,
       "expectedTimeSec": 15,
-      "stem": "【概念確認】問卷中出現「你認為學校飯堂的食物既美味又便宜嗎？（是／否）」，這類同時問兩件事的問題稱為？",
-      "hint": "受訪者可能覺得便宜但不好吃，無法用單一「是／否」準確回應，這類毛病稱為**雙重問題**。",
+      "stem": "概念確認：問「飯堂食物既美味又便宜嗎？」，一題問兩事叫乜？",
+      "stemParts": {
+        "tone": "概念確認：",
+        "body": "問「飯堂食物既美味又便宜嗎？」，",
+        "ask": "一題問兩事叫乜？"
+      },
+      "hint": "一題問兩事無法用單一「是／否」回答，稱為**雙重問題**。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -225,24 +256,27 @@
           "id": "A",
           "text": "隨機問題",
           "isCorrect": false,
-          "trapTag": "WRONG_TERM"
+          "trapTag": "WRONG_TERM",
+          "roast": "統計冇隨機問題呢個毛病名稱！"
         },
         {
           "id": "B",
-          "text": "有效覆核問題",
+          "text": "覆核問題",
           "isCorrect": false,
-          "trapTag": "MISSED_DOUBLE_BARRELED"
+          "trapTag": "MISSED_DOUBLE_BARRELED",
+          "roast": "又平又難食點答是定否？係病句！"
         },
         {
           "id": "C",
-          "text": "分層問題",
-          "isCorrect": false,
-          "trapTag": "WRONG_TERM"
+          "text": "雙重問題",
+          "isCorrect": true
         },
         {
           "id": "D",
-          "text": "雙重問題（應拆分為兩條獨立問題）",
-          "isCorrect": true
+          "text": "分層問題",
+          "isCorrect": false,
+          "trapTag": "WRONG_TERM",
+          "roast": "分層係抽樣方法，唔係問卷毛病！"
         }
       ]
     },
@@ -255,33 +289,34 @@
       "unit": "MATH_DATA_STATUSE",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Chloe 揭穿某間補習社嘅廣告棒形圖：滿分 $20$ 分嘅小測中，A 班平均 $16$ 分、B 班平均 $18$ 分，但張圖條縱軸竟然由 $15$ 分開始畫，搞到 B 班條柱望落高過 A 班三倍！呢種係咩常見統計誤用手法？",
-      "hint": "縱軸唔由 $0$ 開始（**截斷縱軸**），令柱高視覺比例（$3 : 1$）嚴重誇大真實差距（$18 : 16$），係廣告最常見嘅視覺陷阱！",
+      "stem": "Chloe捉蟲：平均 $16, 18$ 分但棒形圖縱軸由 $15$ 起，邊度誤導咗人？",
+      "stemParts": {
+        "tone": "Chloe捉蟲：",
+        "body": "平均 $16, 18$ 分但棒形圖縱軸由 $15$ 起，",
+        "ask": "邊度誤導咗人？"
+      },
+      "hint": "縱軸不從 $0$ 起（**截斷縱軸**），柱高比例 $3:1$ 誇大真實差距。",
       "funny": true,
       "senpaiId": "senpai_strict_chloe",
       "options": [
         {
           "id": "A",
-          "text": "棒形圖本身不能顯示平均分",
+          "text": "棒形圖唔畫平均",
           "isCorrect": false,
-          "trapTag": "WRONG_GRAPH_RULE"
+          "trapTag": "WRONG_GRAPH_RULE",
+          "roast": "棒形圖畫得平均分，係條軸做手腳！"
         },
         {
           "id": "B",
-          "text": "選用了中位數而非平均值",
-          "isCorrect": false,
-          "trapTag": "WRONG_MISUSE_TYPE"
-        },
-        {
-          "id": "C",
-          "text": "截斷縱軸（縱軸並非由 $0$ 開始），誇大了兩者差距",
+          "text": "縱軸冇由 $0$ 起",
           "isCorrect": true
         },
         {
-          "id": "D",
-          "text": "樣本必須採用系統抽樣",
+          "id": "C",
+          "text": "應用中位數先啱",
           "isCorrect": false,
-          "trapTag": "WRONG_MISUSE_TYPE"
+          "trapTag": "WRONG_MISUSE_TYPE",
+          "roast": "問題喺張圖截軸，唔係選錯平均數！"
         }
       ]
     },
@@ -294,33 +329,34 @@
       "unit": "MATH_DATA_STATUSE",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "某公司今年盈利是去年的 $2$ 倍，廣告用兩個相似正方形圖示代表兩年盈利，並把今年正方形的**邊長**畫成去年的 $2$ 倍。這幅統計圖有何誤導？",
-      "hint": "相似平面圖形邊長變為 $2$ 倍時，**面積會變為 $2^2 = 4$ 倍**，令讀者視覺上誤以為盈利升了 $4$ 倍（而非 $2$ 倍）。",
+      "stem": "學姐捉蟲：盈利變 $2$ 倍，相似正方形邊長畫 $2$ 倍，張圖點樣誤導？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "盈利變 $2$ 倍，相似正方形邊長畫 $2$ 倍，",
+        "ask": "張圖點樣誤導？"
+      },
+      "hint": "相似圖形邊長變 $2$ 倍，**面積變 $2^2=4$ 倍**，視覺誇大增幅。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "面積變為原來的 $4$ 倍，誇大了盈利增幅（實際只有 $2$ 倍）",
-          "isCorrect": true
+          "text": "面積只變 $\\sqrt{2}$ 倍",
+          "isCorrect": false,
+          "trapTag": "REVERSED_AREA_SCALE",
+          "roast": "相似面積比係邊長平方，唔係開方！"
         },
         {
           "id": "B",
-          "text": "正方形不能用作象形圖",
+          "text": "冇誤導完全正確",
           "isCorrect": false,
-          "trapTag": "WRONG_REASON"
+          "trapTag": "MISSED_2D_AREA_DISTORTION",
+          "roast": "邊長2倍面積變2²=4倍，視覺吹大！"
         },
         {
           "id": "C",
-          "text": "完全正確，沒有任何誤導",
-          "isCorrect": false,
-          "trapTag": "MISSED_2D_AREA_DISTORTION"
-        },
-        {
-          "id": "D",
-          "text": "面積只變為原來的 $\\sqrt{2}$ 倍，低估了增幅",
-          "isCorrect": false,
-          "trapTag": "REVERSED_AREA_SCALE"
+          "text": "面積變 $4$ 倍誇大",
+          "isCorrect": true
         }
       ]
     },
@@ -333,33 +369,41 @@
       "unit": "MATH_DATA_STATUSE",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】某初創公司有 $9$ 名普通員工薪金相若，但 $1$ 名老闆的月薪高出十多倍。若要客觀向求職者反映一般員工的薪酬水平而避免統計誤導，起手最合適選用哪一個做法？",
-      "hint": "數據含有極端高值（老闆月薪）時，單用平均值會被大幅拉高；起手應改用**中位數**（或同時披露中位數與平均值），避免誤導求職者！",
+      "stem": "起手式：$9$ 員工薪金相若，$1$ 老闆高薪十倍，點反映一般薪酬？",
+      "stemParts": {
+        "tone": "起手式：",
+        "body": "$9$ 員工薪金相若，$1$ 老闆高薪十倍，",
+        "ask": "點反映一般薪酬？"
+      },
+      "hint": "極端高薪會拉高平均值，宜改用**中位數**（或兩者並陳）。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "只標榜公司平均月薪即可，因為平均值永遠最客觀",
+          "text": "淨報平均月薪",
           "isCorrect": false,
-          "trapTag": "MEAN_ALWAYS_OBJECTIVE"
+          "trapTag": "MEAN_ALWAYS_OBJECTIVE",
+          "roast": "老闆高薪拉高平均，咁報會誤導！"
         },
         {
           "id": "B",
-          "text": "改以**中位數**作代表（或同時列出中位數與平均值），避免極端高值拉高平均值造成誤導",
-          "isCorrect": true
+          "text": "隨機抽 $1$ 人公佈",
+          "isCorrect": false,
+          "trapTag": "SINGLE_SAMPLE_INSTEAD_OF_MEDIAN",
+          "roast": "抽得1個人點代表全公司薪酬？"
         },
         {
           "id": "C",
-          "text": "改用截斷縱軸的棒形圖來呈現平均月薪",
+          "text": "截斷縱軸畫圖",
           "isCorrect": false,
-          "trapTag": "ADDED_TRUNCATED_AXIS_MISUSE"
+          "trapTag": "ADDED_TRUNCATED_AXIS_MISUSE",
+          "roast": "截斷縱軸仲誤導，係火上加油呀！"
         },
         {
           "id": "D",
-          "text": "因為只有 $10$ 人所以不能作任何統計，只應隨機抽 $1$ 人薪金公佈",
-          "isCorrect": false,
-          "trapTag": "SINGLE_SAMPLE_INSTEAD_OF_MEDIAN"
+          "text": "改用中位數",
+          "isCorrect": true
         }
       ]
     },
@@ -372,33 +416,34 @@
       "unit": "MATH_DATA_STATUSE",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "深夜滑手機時，Mina 拎走你部電話指住篇網上廣告報道：「『全部試飲過呢款能量飲品嘅考生都話即時醒神！』細字寫住：共訪問 $3$ 人，全數為品牌職員。」從統計角度評估，呢篇報道最關鍵嘅問題係？",
-      "hint": "樣本得區區 $3$ 個人兼且有嚴重利益衝突（非隨機抽樣），即使「全部贊成」，亦完全唔可以推論至全體考生！",
+      "stem": "Mina 拆穿：廣告讚好評，但僅訪 $3$ 名自家職員，最關鍵毛病係？",
+      "stemParts": {
+        "tone": "Mina 拆穿：",
+        "body": "廣告讚好評，但僅訪 $3$ 名自家職員，",
+        "ask": "最關鍵毛病係？"
+      },
+      "hint": "樣本極小（僅 $3$ 人）且有利益衝突，無法推論全體。",
       "funny": true,
       "senpaiId": "senpai_night_mina",
       "options": [
         {
           "id": "A",
-          "text": "結論完全可信，因為受訪的 $3$ 人確實全部贊成",
-          "isCorrect": false,
-          "trapTag": "BLIND_TRUST_RATIO"
+          "text": "樣本細又有偏差",
+          "isCorrect": true
         },
         {
           "id": "B",
-          "text": "因為報道沒有列出方差與標準差",
+          "text": "冇列標準差方差",
           "isCorrect": false,
-          "trapTag": "WRONG_CRITIQUE"
+          "trapTag": "WRONG_CRITIQUE",
+          "roast": "樣本爛晒，補齊方差都冇用呀！"
         },
         {
           "id": "C",
-          "text": "只要把結果改用圓形圖顯示就會變得可信",
+          "text": "全贊成好可信",
           "isCorrect": false,
-          "trapTag": "CHART_CANNOT_FIX_BAD_SAMPLE"
-        },
-        {
-          "id": "D",
-          "text": "樣本容量極小且受訪者全是品牌職員（嚴重抽樣偏差），結論不可信",
-          "isCorrect": true
+          "trapTag": "BLIND_TRUST_RATIO",
+          "roast": "淨問3個自己友，百分百讚都係假！"
         }
       ]
     },
@@ -411,33 +456,34 @@
       "unit": "MATH_DATA_STATUSE",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "某報道指出「過去十年雪糕銷量上升的月份，泳池遇溺人數亦同步上升」，並據此斷言「吃雪糕會導致遇溺」。從統計推論邏輯角度，這個結論犯了什麼錯誤？",
-      "hint": "**相關不等於因果**！雪糕銷量與泳池人流同時上升，背後共同的影響因素是「炎熱夏天」，並非吃雪糕導致遇溺。",
+      "stem": "學姐捉蟲：雪糕銷量同遇溺齊升，話食雪糕致溺，犯咗咩邏輯錯？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "雪糕銷量同遇溺齊升，話食雪糕致溺，",
+        "ask": "犯咗咩邏輯錯？"
+      },
+      "hint": "**相關不等於因果**，兩者皆受共同因素「炎熱夏天」影響。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "收集數據的時間太短，必須觀察更久才可下因果結論",
+          "text": "觀察期唔夠長",
           "isCorrect": false,
-          "trapTag": "MISSED_CORRELATION_CAUSATION"
+          "trapTag": "MISSED_CORRELATION_CAUSATION",
+          "roast": "觀察多十年都唔會變因果，係夏天！"
         },
         {
           "id": "B",
-          "text": "推論正確，因為兩組數據同步上升必然存在因果關係",
-          "isCorrect": false,
-          "trapTag": "FELL_FOR_CAUSATION_FALLACY"
-        },
-        {
-          "id": "C",
-          "text": "混淆相關性與因果關係（忽略了炎熱天氣等共同影響因素）",
+          "text": "混淆相關與因果",
           "isCorrect": true
         },
         {
-          "id": "D",
-          "text": "沒有使用框線圖表示銷量",
+          "id": "C",
+          "text": "冇錯，同步即因果",
           "isCorrect": false,
-          "trapTag": "WRONG_CRITIQUE"
+          "trapTag": "FELL_FOR_CAUSATION_FALLACY",
+          "roast": "兩件事齊升唔代表互為因果呀！"
         }
       ]
     },
@@ -450,33 +496,41 @@
       "unit": "MATH_DATA_STATUSE",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "學生會想製作一份能客觀推論至「全港中學生對功課量意見」的調查報告，避免網上公開自願投票的嚴重偏差。設計調查方案時，**起手最關鍵的改進策略**應是？",
-      "hint": "網上公開投票屬自願抽樣（非概率抽樣），易有自願回應偏差及重複投票；要推論至全港中學生，必須改用**概率抽樣**並核實受訪者身份！",
+      "stem": "起手式：查全港中學生意見，免網上投票偏差，起手最關鍵係？",
+      "stemParts": {
+        "tone": "起手式：",
+        "body": "查全港中學生意見，免網上投票偏差，",
+        "ask": "起手最關鍵係？"
+      },
+      "hint": "網上自願抽樣易有偏差，應改用**概率抽樣**並防重複作答。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "改用概率抽樣（如按學校／年級分層隨機抽樣），並核實受訪者身份與防止重複作答",
+          "text": "改用概率抽樣",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "維持網上公開投票，只要把支持比例改用圓形圖展示即可代表全港",
+          "text": "改用圓形圖展示",
           "isCorrect": false,
-          "trapTag": "CHART_TYPE_FIXES_BIAS"
+          "trapTag": "CHART_TYPE_FIXES_BIAS",
+          "roast": "換圖表醫唔到抽樣偏差呢個病！"
         },
         {
           "id": "C",
-          "text": "把同一條網上投票連結轉成紙本擺在一個商場入口任人自願填寫",
+          "text": "商場任人自願填",
           "isCorrect": false,
-          "trapTag": "STILL_CONVENIENCE_VOLUNTARY"
+          "trapTag": "STILL_CONVENIENCE_VOLUNTARY",
+          "roast": "換紙本一樣係方便自願抽樣，照偏！"
         },
         {
           "id": "D",
-          "text": "只需邀請身邊意見最一致的 $10$ 位同學作答即可減少分歧",
+          "text": "只問 $10$ 個熟人",
           "isCorrect": false,
-          "trapTag": "TINY_BIASED_SAMPLE"
+          "trapTag": "TINY_BIASED_SAMPLE",
+          "roast": "10個同溫層熟人點代表全港？"
         }
       ]
     }

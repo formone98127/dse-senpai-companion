@@ -20,33 +20,41 @@
       "unit": "MATH_ADV_INQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Tasha 幫學校小賣部做數學建模，估算午息條人龍幾時可以清零！假設目前有排隊人潮，每分鐘有 $4$ 名新同學加入隊尾，而收銀員每分鐘最多服務 $3$ 人（速率恆定）。Tasha 睇完呢兩個數即刻大叫——根據呢個模型，條隊會點樣變化？",
-      "hint": "建模第一時間要比較「流入」同「流出」速率：每分鐘入 $4$ 人、出 $3$ 人，淨變化係每分鐘多 $1$ 人，所以隊伍只會越排越長！",
+      "stem": "Tasha 問：每分鐘 $4$ 人排隊只服務 $3$ 人，人龍會點樣變？",
+      "stemParts": {
+        "tone": "Tasha 問：",
+        "body": "每分鐘 $4$ 人排隊只服務 $3$ 人，",
+        "ask": "人龍會點樣變？"
+      },
+      "hint": "每分鐘流入 $4$ 人、流出 $3$ 人，淨增 $1$ 人，故條隊越排越長。",
       "funny": true,
       "senpaiId": "senpai_hype_tasha",
       "options": [
         {
           "id": "A",
-          "text": "條隊每分鐘淨減 $1$ 人，很快就會清零",
+          "text": "每分鐘減 $1$ 人清零",
           "isCorrect": false,
-          "trapTag": "REVERSED_NET_RATE"
+          "trapTag": "REVERSED_NET_RATE",
+          "roast": "4減3係淨增1人，條龍邊會短呀？"
         },
         {
           "id": "B",
-          "text": "條隊每分鐘淨減 $7$ 人，收銀效率極高",
+          "text": "每分鐘減 $7$ 人",
           "isCorrect": false,
-          "trapTag": "ADDED_RATES_INSTEAD_SUBTRACT"
+          "trapTag": "ADDED_RATES_INSTEAD_SUBTRACT",
+          "roast": "入同出點會加埋當減人？搞錯方向！"
         },
         {
           "id": "C",
-          "text": "加入速率高於服務速率，條隊只會越排越長，在該模型下無法清零",
-          "isCorrect": true
+          "text": "開頭少人就會清零",
+          "isCorrect": false,
+          "trapTag": "IGNORED_GROWTH_RATE",
+          "roast": "入快過出，開頭0人一樣越排越長！"
         },
         {
           "id": "D",
-          "text": "只要一開始排隊人數夠少，條隊就一定會自動清零",
-          "isCorrect": false,
-          "trapTag": "IGNORED_GROWTH_RATE"
+          "text": "人龍越排越長",
+          "isCorrect": true
         }
       ]
     },
@@ -59,33 +67,41 @@
       "unit": "MATH_ADV_INQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "在建立一個估算「香港某商場停車場所需車位數目」的數學模型時，**第一步**最合理的做法是？",
-      "hint": "數學建模的起點是明確界定問題、辨識關鍵變量並作出合理簡化假設，而非盲目套公式或先設立場。",
+      "stem": "學姐快問：建模估算商場停車場需要幾多車位，第一步最合理係？",
+      "stemParts": {
+        "tone": "學姐快問：",
+        "body": "建模估算商場停車場需要幾多車位，",
+        "ask": "第一步最合理係？"
+      },
+      "hint": "建模起點是界定問題、識別關鍵變量並訂立合理簡化假設。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "不理會現實情境，直接隨便套用二次公式求解",
-          "isCorrect": false,
-          "trapTag": "BLIND_FORMULA_USE"
-        },
-        {
-          "id": "B",
-          "text": "界定問題與關鍵變量（如車流抵達率、平均泊車時長）並列出簡化假設",
+          "text": "界定變量同設假設",
           "isCorrect": true
         },
         {
-          "id": "C",
-          "text": "無須任何假設，先量度商場地板的圓周率",
+          "id": "B",
+          "text": "直接套二次公式",
           "isCorrect": false,
-          "trapTag": "IRRELEVANT_STEP"
+          "trapTag": "BLIND_FORMULA_USE",
+          "roast": "連變量都未定就亂套公式？"
+        },
+        {
+          "id": "C",
+          "text": "先度地板圓周率",
+          "isCorrect": false,
+          "trapTag": "IRRELEVANT_STEP",
+          "roast": "圓周率關泊車位咩事呀？"
         },
         {
           "id": "D",
-          "text": "先主觀認定一個固定答案再倒推公式",
+          "text": "先定答案再倒推",
           "isCorrect": false,
-          "trapTag": "CONFIRMATION_BIAS"
+          "trapTag": "CONFIRMATION_BIAS",
+          "roast": "先射箭再畫靶，唔係科學建模！"
         }
       ]
     },
@@ -98,33 +114,41 @@
       "unit": "MATH_ADV_INQ",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】某校園列印計劃基本月費為 $18$ 元（已包含首 $5$ 份彩色列印），超過 $5$ 份後每額外 $1$ 份收 $4$ 元。若學生本月列印 $x$ 份（$x > 5$），建立月費 $C$（元）的數學模型應為？",
-      "hint": "基本月費 $18$ 元已包首 $5$ 份，所以只須為超出的 $(x - 5)$ 份額外付費，切忌誤寫成 $18 + 4x$！",
+      "stem": "起手式：月費 $18$ 包 $5$ 份，超出每份 $4$（$x>5$），月費方程係？",
+      "stemParts": {
+        "tone": "起手式：",
+        "body": "月費 $18$ 包 $5$ 份，超出每份 $4$（$x>5$），",
+        "ask": "月費方程係？"
+      },
+      "hint": "$18$ 元已包首 $5$ 份，僅須為超出的 $(x-5)$ 份付費，勿寫 $18+4x$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$C = 18 + 4(x - 5)$",
-          "isCorrect": true
+          "text": "$C = 18 + 4x$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_SUBTRACT_INCLUDED_QUOTA_TRAP",
+          "roast": "首5份包咗啦！唔減5變收雙重錢！"
         },
         {
           "id": "B",
-          "text": "$C = 18 + 4x$",
-          "isCorrect": false,
-          "trapTag": "FORGOT_SUBTRACT_INCLUDED_QUOTA_TRAP"
+          "text": "$C = 18 + 4(x - 5)$",
+          "isCorrect": true
         },
         {
           "id": "C",
           "text": "$C = 4(x - 5)$",
           "isCorrect": false,
-          "trapTag": "FORGOT_BASE_FEE"
+          "trapTag": "FORGOT_BASE_FEE",
+          "roast": "漏咗月費18蚊，印5份唔係免費㗎！"
         },
         {
           "id": "D",
           "text": "$C = 18x + 4$",
           "isCorrect": false,
-          "trapTag": "SWAPPED_BASE_AND_RATE"
+          "trapTag": "SWAPPED_BASE_AND_RATE",
+          "roast": "月費同單價調轉咗，每份係4蚊！"
         }
       ]
     },
@@ -137,33 +161,34 @@
       "unit": "MATH_ADV_INQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Rachel 檢驗你寫嘅「杯麵冷卻線性模型」：你假設熱湯每分鐘固定降溫幾度，結果當你代入放咗半個鐘之後，模型竟然預測碗杯麵跌到低過零度、結晒冰！呢個檢驗結果說明咩？",
-      "hint": "檢驗模型合理性時，一旦推論出現違背常識的結果（熱湯在室溫自動結冰），就反映線性假設超出適用範圍，必須修訂模型！",
+      "stem": "Rachel審：線性降溫模型預測杯麵室溫結冰，呢個結果說明乜？",
+      "stemParts": {
+        "tone": "Rachel審：",
+        "body": "線性降溫模型預測杯麵室溫結冰，",
+        "ask": "呢個結果說明乜？"
+      },
+      "hint": "推論違背常識（室溫結冰），反映線性模型超限須修訂假設。",
       "funny": true,
       "senpaiId": "senpai_system_rachel",
       "options": [
         {
           "id": "A",
-          "text": "只要把負溫度強行改寫成正數，模型就完全精準",
-          "isCorrect": false,
-          "trapTag": "ARBITRARY_FIX"
-        },
-        {
-          "id": "B",
-          "text": "杯麵放在室溫下半小時真的會自動結冰",
-          "isCorrect": false,
-          "trapTag": "BLIND_TRUST_MODEL_OUTPUT"
-        },
-        {
-          "id": "C",
-          "text": "該線性模型超出適用時間範圍，未能反映溫度最終趨近室溫的現實，須修訂假設",
+          "text": "模型超限須修訂",
           "isCorrect": true
         },
         {
-          "id": "D",
-          "text": "數學本身出錯，以後不應使用任何函數建模",
+          "id": "B",
+          "text": "室溫真係會結冰",
           "isCorrect": false,
-          "trapTag": "OVERGENERALIZATION"
+          "trapTag": "BLIND_TRUST_MODEL_OUTPUT",
+          "roast": "盲信模型反常識，室溫點結冰？"
+        },
+        {
+          "id": "C",
+          "text": "負數改正即精準",
+          "isCorrect": false,
+          "trapTag": "ARBITRARY_FIX",
+          "roast": "夾硬改符號治標唔治本，模型錯！"
         }
       ]
     },
@@ -176,33 +201,34 @@
       "unit": "MATH_ADV_INQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "某線性模型預測「每多溫習 $1$ 小時，小測分數增加 $2$ 分」（$S = 6 + 2h$，而該小測滿分為 $10$ 分）。當代入 $h = 5$ 時竟得出 $S = 16$ 分。這反映模型欠缺哪項檢驗與修正？",
-      "hint": "現實小測分數有滿分上限（$10$ 分），且溫習效果不會無限線性暴升；檢驗出不合理輸出後應加上定義域限制或修正模型。",
+      "stem": "學姐捉蟲：滿分 $10$ 分，但 $S=6+2h$ 預測 $16$ 分，模型欠缺咩修正？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "滿分 $10$ 分，但 $S=6+2h$ 預測 $16$ 分，",
+        "ask": "模型欠缺咩修正？"
+      },
+      "hint": "分數有上限（$10$ 分）且效益遞減，應限定義域或改非線性模型。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "未考慮分數上界（滿分 $10$ 分）與邊際效益遞減，須設定適用範圍或改用非線性飽和模型",
-          "isCorrect": true
+          "text": "改滿分做 $20$ 分",
+          "isCorrect": false,
+          "trapTag": "ALTER_REALITY_FOR_MODEL",
+          "roast": "邊有為就模型去改現實滿分㗎？"
         },
         {
           "id": "B",
-          "text": "應把小測滿分改成 $20$ 分以配合模型",
-          "isCorrect": false,
-          "trapTag": "ALTER_REALITY_FOR_MODEL"
+          "text": "要設上界或改模型",
+          "isCorrect": true
         },
         {
           "id": "C",
-          "text": "模型完全沒有問題，只需禁止學生溫習超過 $2$ 小時",
+          "text": "禁學生溫過 $2$ 小時",
           "isCorrect": false,
-          "trapTag": "MISSED_MODEL_LIMITATION"
-        },
-        {
-          "id": "D",
-          "text": "應把斜率 $2$ 改為 $-2$",
-          "isCorrect": false,
-          "trapTag": "WRONG_REVISION"
+          "trapTag": "MISSED_MODEL_LIMITATION",
+          "roast": "錯在模型冇上限，唔係怪學生溫書！"
         }
       ]
     },
@@ -215,33 +241,41 @@
       "unit": "MATH_ADV_INQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "完成數學建模求解後，下列哪一項是「檢驗與修正」階段的必要步驟？",
-      "hint": "建模是循環優化的過程：必須把數學解帶回現實檢查合理性與誤差，並在必要時修訂原本假設。",
+      "stem": "學姐快問：完成建模求解進入「檢驗與修正」，邊步係必要嘅？",
+      "stemParts": {
+        "tone": "學姐快問：",
+        "body": "完成建模求解進入「檢驗與修正」，",
+        "ask": "邊步係必要嘅？"
+      },
+      "hint": "須把結果對照現實檢查合理性與誤差，必要時修訂假設。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "只要代數計算無誤，就無須對照現實數據",
+          "text": "代數啱就唔使對照",
           "isCorrect": false,
-          "trapTag": "SKIPPED_VALIDATION"
+          "trapTag": "SKIPPED_VALIDATION",
+          "roast": "計得啱唔代表合現實，必驗數據！"
         },
         {
           "id": "B",
-          "text": "將運算結果對照現實情境與實測數據，分析誤差來源並按需要修訂假設",
-          "isCorrect": true
+          "text": "刪走唔合模型數據",
+          "isCorrect": false,
+          "trapTag": "DATA_CHERRY_PICKING",
+          "roast": "刪真實數據造假，係統計大忌！"
         },
         {
           "id": "C",
-          "text": "為了減少誤差，直接刪除不符合模型的真實數據",
-          "isCorrect": false,
-          "trapTag": "DATA_CHERRY_PICKING"
+          "text": "對照現實再修假設",
+          "isCorrect": true
         },
         {
           "id": "D",
-          "text": "模型一經建立就永不可修改參數",
+          "text": "建好永不可改參數",
           "isCorrect": false,
-          "trapTag": "RIGID_MODELING"
+          "trapTag": "RIGID_MODELING",
+          "roast": "建模係循環改進，邊有永不修改？"
         }
       ]
     },
@@ -254,33 +288,27 @@
       "unit": "MATH_ADV_INQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Vivi 神秘一笑問你：「有位同學測試咗 $n = 1, 2, 3$，發現 $2n + 1$ 分別得出 $3, 5, 7$ 全部係質數，就拍心口猜想『對所有正整數 $n$，$2n + 1$ 必定係質數』！」點樣用一個最簡潔嘅**反例**即刻推翻佢？",
-      "hint": "舉幾多個例子都**唔足以證明**全稱命題，但只要搵到**一個反例**（如 $n = 4$ 得 $9$ 非質數），就已經可以徹底推翻佢！",
+      "stem": "Vivi 笑問：試 $n=1,2,3$ 得 $2n+1$ 質數，話永成立，一個反例夠唔夠？",
+      "stemParts": {
+        "tone": "Vivi 笑問：",
+        "body": "試 $n=1,2,3$ 得 $2n+1$ 質數，話永成立，",
+        "ask": "一個反例夠唔夠？"
+      },
+      "hint": "舉例不能證明全稱命題，但**一個反例**（$n=4$ 得 $9$）即可推翻。",
       "funny": true,
       "senpaiId": "senpai_mind_vivi",
       "options": [
         {
           "id": "A",
-          "text": "舉反例 $n = 4$（得 $9 = 3 \\times 3$ 非質數），一個反例即足以推翻全稱猜想",
-          "isCorrect": true
+          "text": "唔夠，要試無限個",
+          "isCorrect": false,
+          "trapTag": "MISUNDERSTOOD_COUNTEREXAMPLE",
+          "roast": "推翻全稱命題，一個反例已經KO！"
         },
         {
           "id": "B",
-          "text": "既然首 $3$ 個數都成立，這個猜想就必然永久成立",
-          "isCorrect": false,
-          "trapTag": "HASTY_GENERALIZATION_TRAP"
-        },
-        {
-          "id": "C",
-          "text": "再代 $n = 5$ 得 $11$ 也是質數，所以已經證明猜想正確",
-          "isCorrect": false,
-          "trapTag": "EXAMPLES_CANNOT_PROVE_UNIVERSAL"
-        },
-        {
-          "id": "D",
-          "text": "必須測試無限多個數才可推翻該猜想",
-          "isCorrect": false,
-          "trapTag": "MISUNDERSTOOD_COUNTEREXAMPLE"
+          "text": "夠，$n=4$ 即推翻",
+          "isCorrect": true
         }
       ]
     },
@@ -293,8 +321,13 @@
       "unit": "MATH_ADV_INQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "觀察以下規律：$1 = 1^2$；$1 + 3 = 2^2$；$1 + 3 + 5 = 3^2$；$1 + 3 + 5 + 7 = 4^2$。根據此規律提出猜想，首 $n$ 個正奇數之和 $1 + 3 + 5 + \\dots + (2n - 1)$ 等於？",
-      "hint": "首 $1, 2, 3, 4$ 個正奇數之和正好對應 $1^2, 2^2, 3^2, 4^2$，因此自然歸納出首 $n$ 個正奇數之和為 $n^2$ 的猜想。",
+      "stem": "學姐快問：$1=1^2, 1+3=2^2, 1+3+5=3^2$，首 $n$ 奇數和係？",
+      "stemParts": {
+        "tone": "學姐快問：",
+        "body": "$1=1^2, 1+3=2^2, 1+3+5=3^2$，",
+        "ask": "首 $n$ 奇數和係？"
+      },
+      "hint": "首 $1,2,3,4$ 個正奇數和為 $1^2,2^2,3^2,4^2$，歸納猜想和為 $n^2$。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -302,24 +335,27 @@
           "id": "A",
           "text": "$(2n - 1)^2$",
           "isCorrect": false,
-          "trapTag": "SQUARED_LAST_TERM_ERROR"
+          "trapTag": "SQUARED_LAST_TERM_ERROR",
+          "roast": "係項數n平方，唔係尾項平方！"
         },
         {
           "id": "B",
-          "text": "$n^2$",
-          "isCorrect": true
+          "text": "$2n - 1$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_LAST_TERM_WITH_SUM",
+          "roast": "2n-1只係第n項，唔係總和呀！"
         },
         {
           "id": "C",
           "text": "$n(n + 1)$",
           "isCorrect": false,
-          "trapTag": "FORMULA_FOR_EVEN_SUM"
+          "trapTag": "FORMULA_FOR_EVEN_SUM",
+          "roast": "n(n+1)係偶數和，奇數和係n²！"
         },
         {
           "id": "D",
-          "text": "$2n - 1$",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_LAST_TERM_WITH_SUM"
+          "text": "$n^2$",
+          "isCorrect": true
         }
       ]
     },
@@ -332,32 +368,33 @@
       "unit": "MATH_ADV_INQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Kiki 見到同學測試咗 $1 + 3 = 4$、$3 + 5 = 8$、$5 + 7 = 12$ 三個例子，就大叫「我證明咗任意兩個連續奇數之和都係 $4$ 嘅倍數！」點解 Kiki 話佢未算完成**嚴謹證明**，而且應該點做先算真證明？",
-      "hint": "記住數學論證金律：試幾多個特例都只係「歸納猜想」，要用代數符號（如 $2k - 1$ 與 $2k + 1$）涵蓋**全部**整數，先算嚴謹證明！",
+      "stem": "Kiki 考你：試 $3$ 組連續奇數和係 $4$ 倍數就話證完，點解唔算證明？",
+      "stemParts": {
+        "tone": "Kiki 考你：",
+        "body": "試 $3$ 組連續奇數和係 $4$ 倍數就話證完，",
+        "ask": "點解唔算證明？"
+      },
+      "hint": "特例只能作猜想；須設 $2k-1$ 與 $2k+1$ 涵蓋所有整數才算證明。",
       "funny": false,
       "senpaiId": "senpai_speed_kiki",
       "options": [
         {
           "id": "A",
-          "text": "只要多試 $5$ 組數字都成立，就已經構成嚴謹數學證明",
+          "text": "多試 $5$ 組就當證完",
           "isCorrect": false,
-          "trapTag": "MORE_EXAMPLES_NOT_PROOF"
+          "trapTag": "MORE_EXAMPLES_NOT_PROOF",
+          "roast": "試一萬組都只係例子，唔係證明！"
         },
         {
           "id": "B",
-          "text": "因為這個猜想根本不成立，只要找一個大奇數就會出錯",
+          "text": "猜想錯，大數會錯",
           "isCorrect": false,
-          "trapTag": "FALSELY_REJECTED_TRUE_CLAIM"
+          "trapTag": "FALSELY_REJECTED_TRUE_CLAIM",
+          "roast": "呢句其實係真，只係未用代數證！"
         },
         {
           "id": "C",
-          "text": "因為沒有畫出統計圖像，所以不能算是證明",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_GRAPH_WITH_PROOF"
-        },
-        {
-          "id": "D",
-          "text": "有限個例子只能提出猜想而不能涵蓋所有情況；應設任意兩連續奇數為 $2k - 1$ 與 $2k + 1$（$k$ 為整數），得和為 $4k$ 以證明對所有整數皆成立",
+          "text": "須設 $2k\\pm1$ 證",
           "isCorrect": true
         }
       ]

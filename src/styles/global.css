@@ -569,6 +569,49 @@ body:has(.night-study-root) {
   animation: canteenEmojiPop 2200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* 📸 開局見相全屏儀式 toast 進場動畫 */
+@keyframes firstPhotoFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.first-photo-backdrop {
+  animation: firstPhotoFadeIn 240ms ease-out forwards;
+}
+
+@keyframes firstPhotoCardPop {
+  0%   { opacity: 0; transform: translateY(20px) scale(0.86); }
+  68%  { opacity: 1; transform: translateY(-3px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.first-photo-card {
+  animation: firstPhotoCardPop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes firstPhotoGlowPulse {
+  0%   { opacity: 0.55; transform: translate(-50%, -50%) scale(0.92); }
+  100% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.06); }
+}
+.first-photo-glow {
+  animation: firstPhotoGlowPulse 1800ms ease-in-out infinite alternate;
+}
+
+/* 💕 Q4–Q6 重溫雙倍♥動畫提示 & Q3 爆點徽章 */
+@keyframes doubleHeartPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.35); }
+  50%      { transform: scale(1.06); box-shadow: 0 0 12px 2px rgba(244, 63, 94, 0.5); }
+}
+.double-heart-pulse {
+  animation: doubleHeartPulse 1400ms ease-in-out infinite;
+}
+
+@keyframes sparkBannerIn {
+  0%   { opacity: 0; transform: translateY(-6px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.spark-banner-in {
+  animation: sparkBannerIn 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 /* 尊重系統減少動態偏好 */
 @media (prefers-reduced-motion: reduce) {
   .stage-fade,
@@ -592,7 +635,10 @@ body:has(.night-study-root) {
   .reveal-card-enter,
   .toast-enter,
   .sheet-enter,
-  .canteen-emoji-pop {
+  .canteen-emoji-pop,
+  .first-photo-backdrop,
+  .first-photo-card,
+  .first-photo-glow {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }

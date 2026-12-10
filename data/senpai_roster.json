@@ -23,30 +23,8 @@
    },
    "unlockables": [
     {
-     "unlockLevel": 2,
-     "requiredAffection": 50,
-     "gallery": {
-      "id": "gal_yumi_01",
-      "title": "放學後的手搖珍珠奶茶",
-      "image": "/assets/gallery/yumi_01.webp",
-      "diary": "今日見你做判別式越做越順手，特登買多杯少甜珍奶獎勵你！繼續加油呀～"
-     },
-     "cheatSheetId": "note_quad_delta_01"
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 300,
-     "gallery": {
-      "id": "gal_yumi_02",
-      "title": "木系 Cafe 的午後自習",
-      "image": "/assets/gallery/yumi_02.webp",
-      "diary": "搵到間好靜嘅樓上 Cafe，陽光晒落張數學筆記度好舒服，下次一齊嚟溫書？"
-     },
-     "cheatSheetId": "note_quad_delta_02"
-    },
-    {
      "unlockLevel": 1,
-     "requiredAffection": 10,
+     "requiredAffection": 15,
      "gallery": {
       "id": "gal_yumi_v3_01",
       "title": "書房溫習嘅午後",
@@ -57,7 +35,7 @@
     },
     {
      "unlockLevel": 1,
-     "requiredAffection": 15,
+     "requiredAffection": 30,
      "gallery": {
       "id": "gal_yumi_v3_02",
       "title": "凌晨三點嘅杯麵陪讀",
@@ -68,7 +46,7 @@
     },
     {
      "unlockLevel": 1,
-     "requiredAffection": 20,
+     "requiredAffection": 45,
      "gallery": {
       "id": "gal_yumi_v3_03",
       "title": "窗邊紅筆圈重點",
@@ -78,8 +56,8 @@
      "cheatSheetId": "note_quad_delta_01"
     },
     {
-     "unlockLevel": 1,
-     "requiredAffection": 25,
+     "unlockLevel": 2,
+     "requiredAffection": 65,
      "gallery": {
       "id": "gal_yumi_v3_04",
       "title": "芝士撈麵誘惑瞬間",
@@ -89,8 +67,8 @@
      "cheatSheetId": "note_quad_delta_02"
     },
     {
-     "unlockLevel": 1,
-     "requiredAffection": 35,
+     "unlockLevel": 2,
+     "requiredAffection": 85,
      "gallery": {
       "id": "gal_yumi_v3_05",
       "title": "圖書館嘅安靜角落",
@@ -100,8 +78,8 @@
      "cheatSheetId": "note_quad_delta_01"
     },
     {
-     "unlockLevel": 1,
-     "requiredAffection": 45,
+     "unlockLevel": 2,
+     "requiredAffection": 100,
      "gallery": {
       "id": "gal_yumi_v3_06",
       "title": "便利店雪糕戰利品",
@@ -112,7 +90,18 @@
     },
     {
      "unlockLevel": 2,
-     "requiredAffection": 55,
+     "requiredAffection": 111,
+     "gallery": {
+      "id": "gal_yumi_01",
+      "title": "放學後的手搖珍珠奶茶",
+      "image": "/assets/gallery/yumi_01.webp",
+      "diary": "今日見你做判別式越做越順手，特登買多杯少甜珍奶獎勵你！繼續加油呀～"
+     },
+     "cheatSheetId": "note_quad_delta_01"
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 122,
      "gallery": {
       "id": "gal_yumi_v3_07",
       "title": "手寫步驟小抄本",
@@ -122,7 +111,7 @@
     },
     {
      "unlockLevel": 2,
-     "requiredAffection": 65,
+     "requiredAffection": 133,
      "gallery": {
       "id": "gal_yumi_v3_08",
       "title": "手搖茶微糖去冰研究",
@@ -132,7 +121,7 @@
     },
     {
      "unlockLevel": 2,
-     "requiredAffection": 75,
+     "requiredAffection": 144,
      "gallery": {
       "id": "gal_yumi_v3_09",
       "title": "木系枱燈下嘅補底課",
@@ -141,8 +130,8 @@
      }
     },
     {
-     "unlockLevel": 2,
-     "requiredAffection": 85,
+     "unlockLevel": 3,
+     "requiredAffection": 155,
      "gallery": {
       "id": "gal_yumi_v3_10",
       "title": "偷食薯片被斷正",
@@ -151,8 +140,8 @@
      }
     },
     {
-     "unlockLevel": 2,
-     "requiredAffection": 95,
+     "unlockLevel": 3,
+     "requiredAffection": 166,
      "gallery": {
       "id": "gal_yumi_v3_11",
       "title": "自修室嘅溫柔督促",
@@ -161,8 +150,8 @@
      }
     },
     {
-     "unlockLevel": 2,
-     "requiredAffection": 105,
+     "unlockLevel": 3,
+     "requiredAffection": 177,
      "gallery": {
       "id": "gal_yumi_v3_12",
       "title": "奶茶珍珠塞飲管事故",
@@ -171,8 +160,8 @@
      }
     },
     {
-     "unlockLevel": 2,
-     "requiredAffection": 115,
+     "unlockLevel": 3,
+     "requiredAffection": 188,
      "gallery": {
       "id": "gal_yumi_v3_13",
       "title": "筆記本邊嘅笑臉貼紙",
@@ -181,8 +170,8 @@
      }
     },
     {
-     "unlockLevel": 2,
-     "requiredAffection": 125,
+     "unlockLevel": 3,
+     "requiredAffection": 200,
      "gallery": {
       "id": "gal_yumi_v3_14",
       "title": "茶餐廳凍檸茶特訓",
@@ -191,8 +180,8 @@
      }
     },
     {
-     "unlockLevel": 2,
-     "requiredAffection": 135,
+     "unlockLevel": 3,
+     "requiredAffection": 212,
      "gallery": {
       "id": "gal_yumi_v3_15",
       "title": "傍晚教室嘅餘暉",
@@ -202,7 +191,7 @@
     },
     {
      "unlockLevel": 3,
-     "requiredAffection": 150,
+     "requiredAffection": 224,
      "gallery": {
       "id": "gal_yumi_v3_16",
       "title": "深夜叮叮點心派對",
@@ -212,7 +201,7 @@
     },
     {
      "unlockLevel": 3,
-     "requiredAffection": 165,
+     "requiredAffection": 236,
      "gallery": {
       "id": "gal_yumi_v3_17",
       "title": "麵包店新鮮菠蘿油",
@@ -222,7 +211,7 @@
     },
     {
      "unlockLevel": 3,
-     "requiredAffection": 180,
+     "requiredAffection": 248,
      "gallery": {
       "id": "gal_yumi_v3_18",
       "title": "放學後嘅暖橙夕陽",
@@ -232,7 +221,7 @@
     },
     {
      "unlockLevel": 3,
-     "requiredAffection": 195,
+     "requiredAffection": 260,
      "gallery": {
       "id": "gal_yumi_v3_19",
       "title": "格仔餅雙醬大滿足",
@@ -242,7 +231,7 @@
     },
     {
      "unlockLevel": 3,
-     "requiredAffection": 210,
+     "requiredAffection": 272,
      "gallery": {
       "id": "gal_yumi_v3_20",
       "title": "雨天共撐一把傘",
@@ -252,7 +241,7 @@
     },
     {
      "unlockLevel": 3,
-     "requiredAffection": 225,
+     "requiredAffection": 284,
      "gallery": {
       "id": "gal_yumi_v3_21",
       "title": "自製溏心蛋失敗作",
@@ -262,7 +251,7 @@
     },
     {
      "unlockLevel": 3,
-     "requiredAffection": 240,
+     "requiredAffection": 296,
      "gallery": {
       "id": "gal_yumi_v3_22",
       "title": "Cafe 靠窗嘅雙人座",
@@ -271,8 +260,8 @@
      }
     },
     {
-     "unlockLevel": 3,
-     "requiredAffection": 255,
+     "unlockLevel": 4,
+     "requiredAffection": 308,
      "gallery": {
       "id": "gal_yumi_v3_23",
       "title": "咖啡廳拉花驚喜",
@@ -281,8 +270,8 @@
      }
     },
     {
-     "unlockLevel": 3,
-     "requiredAffection": 270,
+     "unlockLevel": 4,
+     "requiredAffection": 320,
      "gallery": {
       "id": "gal_yumi_v3_24",
       "title": "借你聽嘅半邊耳機",
@@ -291,8 +280,8 @@
      }
     },
     {
-     "unlockLevel": 3,
-     "requiredAffection": 285,
+     "unlockLevel": 4,
+     "requiredAffection": 332,
      "gallery": {
       "id": "gal_yumi_v3_25",
       "title": "超市掃零食嘅背影",
@@ -302,7 +291,18 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 300,
+     "requiredAffection": 344,
+     "gallery": {
+      "id": "gal_yumi_02",
+      "title": "木系 Cafe 的午後自習",
+      "image": "/assets/gallery/yumi_02.webp",
+      "diary": "搵到間好靜嘅樓上 Cafe，陽光晒落張數學筆記度好舒服，下次一齊嚟溫書？"
+     },
+     "cheatSheetId": "note_quad_delta_02"
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 357,
      "gallery": {
       "id": "gal_yumi_v3_26",
       "title": "針織袖口嘅溫柔遞茶",
@@ -312,7 +312,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 320,
+     "requiredAffection": 370,
      "gallery": {
       "id": "gal_yumi_v3_27",
       "title": "雞蛋仔邊行邊溫書",
@@ -322,7 +322,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 340,
+     "requiredAffection": 383,
      "gallery": {
       "id": "gal_yumi_v3_28",
       "title": "公園長椅嘅深呼吸",
@@ -332,7 +332,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 360,
+     "requiredAffection": 396,
      "gallery": {
       "id": "gal_yumi_v3_29",
       "title": "外賣落錯辣度慘劇",
@@ -342,7 +342,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 380,
+     "requiredAffection": 409,
      "gallery": {
       "id": "gal_yumi_v3_30",
       "title": "書店揀參考書嘅午後",
@@ -352,7 +352,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 400,
+     "requiredAffection": 423,
      "gallery": {
       "id": "gal_yumi_v3_31",
       "title": "甜品舖芒果班戟時間",
@@ -362,7 +362,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 420,
+     "requiredAffection": 438,
      "gallery": {
       "id": "gal_yumi_v3_32",
       "title": "夜風中嘅輕聲鼓勵",
@@ -372,7 +372,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 440,
+     "requiredAffection": 454,
      "gallery": {
       "id": "gal_yumi_v3_33",
       "title": "只俾你睇嘅俏皮眨眼",
@@ -382,7 +382,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 460,
+     "requiredAffection": 471,
      "gallery": {
       "id": "gal_yumi_v3_34",
       "title": "托腮等你答啱嘅瞬間",
@@ -392,7 +392,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 480,
+     "requiredAffection": 489,
      "gallery": {
       "id": "gal_yumi_v3_35",
       "title": "暖黃燈下嘅近距離微笑",
@@ -402,7 +402,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 500,
+     "requiredAffection": 508,
      "gallery": {
       "id": "gal_yumi_v3_36",
       "title": "專屬獎勵嘅輕輕摸頭",
@@ -412,7 +412,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 525,
+     "requiredAffection": 528,
      "gallery": {
       "id": "gal_yumi_v3_37",
       "title": "偷拍你認真溫書嘅角度",
@@ -432,7 +432,7 @@
     },
     {
      "unlockLevel": 5,
-     "requiredAffection": 575,
+     "requiredAffection": 574,
      "gallery": {
       "id": "gal_yumi_v3_39",
       "title": "深夜窗台嘅心事時間",
@@ -765,30 +765,8 @@
    },
    "unlockables": [
     {
-     "unlockLevel": 2,
-     "requiredAffection": 50,
-     "gallery": {
-      "id": "gal_chloe_01",
-      "title": "自修室深夜備戰",
-      "image": "/assets/gallery/chloe_01.webp",
-      "diary": "唔好以為答啱幾題就夠，我幫你圈晒近十年 Past Paper 最陰濕嘅伏位，睇熟佢。"
-     },
-     "cheatSheetId": "note_quad_delta_01"
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 300,
-     "gallery": {
-      "id": "gal_chloe_02",
-      "title": "維港海旁的除眼鏡時刻",
-      "image": "/assets/gallery/chloe_02.webp",
-      "diary": "難得今日你冇犯低級錯誤，準你陪我喺海旁吹陣風休息十分鐘啦。"
-     },
-     "cheatSheetId": "note_quad_delta_02"
-    },
-    {
      "unlockLevel": 1,
-     "requiredAffection": 10,
+     "requiredAffection": 15,
      "gallery": {
       "id": "gal_chloe_v3_01",
       "title": "金絲眼鏡下嘅銳利審卷",
@@ -799,7 +777,7 @@
     },
     {
      "unlockLevel": 1,
-     "requiredAffection": 15,
+     "requiredAffection": 30,
      "gallery": {
       "id": "gal_chloe_v3_02",
       "title": "高冷學霸嘅杯麵反差萌",
@@ -810,7 +788,7 @@
     },
     {
      "unlockLevel": 1,
-     "requiredAffection": 20,
+     "requiredAffection": 45,
      "gallery": {
       "id": "gal_chloe_v3_03",
       "title": "紅筆批改嘅零容忍時刻",
@@ -820,8 +798,8 @@
      "cheatSheetId": "note_quad_delta_01"
     },
     {
-     "unlockLevel": 1,
-     "requiredAffection": 25,
+     "unlockLevel": 2,
+     "requiredAffection": 65,
      "gallery": {
       "id": "gal_chloe_v3_04",
       "title": "黑咖啡苦到皺眉瞬間",
@@ -831,8 +809,8 @@
      "cheatSheetId": "note_quad_delta_02"
     },
     {
-     "unlockLevel": 1,
-     "requiredAffection": 35,
+     "unlockLevel": 2,
+     "requiredAffection": 85,
      "gallery": {
       "id": "gal_chloe_v3_05",
       "title": "自修室最嚴格嘅監場",
@@ -842,8 +820,8 @@
      "cheatSheetId": "note_quad_delta_01"
     },
     {
-     "unlockLevel": 1,
-     "requiredAffection": 45,
+     "unlockLevel": 2,
+     "requiredAffection": 100,
      "gallery": {
       "id": "gal_chloe_v3_06",
       "title": "被辣魚蛋嗆到嘅學霸",
@@ -854,7 +832,18 @@
     },
     {
      "unlockLevel": 2,
-     "requiredAffection": 55,
+     "requiredAffection": 111,
+     "gallery": {
+      "id": "gal_chloe_01",
+      "title": "自修室深夜備戰",
+      "image": "/assets/gallery/chloe_01.webp",
+      "diary": "唔好以為答啱幾題就夠，我幫你圈晒近十年 Past Paper 最陰濕嘅伏位，睇熟佢。"
+     },
+     "cheatSheetId": "note_quad_delta_01"
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 122,
      "gallery": {
       "id": "gal_chloe_v3_07",
       "title": "十年 Past Paper 精讀筆記",
@@ -864,7 +853,7 @@
     },
     {
      "unlockLevel": 2,
-     "requiredAffection": 65,
+     "requiredAffection": 133,
      "gallery": {
       "id": "gal_chloe_v3_08",
       "title": "偷食朱古力補腦現場",
@@ -874,7 +863,7 @@
     },
     {
      "unlockLevel": 2,
-     "requiredAffection": 75,
+     "requiredAffection": 144,
      "gallery": {
       "id": "gal_chloe_v3_09",
       "title": "黑板前嘅推導示範",
@@ -883,8 +872,8 @@
      }
     },
     {
-     "unlockLevel": 2,
-     "requiredAffection": 85,
+     "unlockLevel": 3,
+     "requiredAffection": 155,
      "gallery": {
       "id": "gal_chloe_v3_10",
       "title": "點錯珍珠奶茶全糖事故",
@@ -893,8 +882,8 @@
      }
     },
     {
-     "unlockLevel": 2,
-     "requiredAffection": 95,
+     "unlockLevel": 3,
+     "requiredAffection": 166,
      "gallery": {
       "id": "gal_chloe_v3_11",
       "title": "白恤衫嘅冷靜壓場感",
@@ -903,8 +892,8 @@
      }
     },
     {
-     "unlockLevel": 2,
-     "requiredAffection": 105,
+     "unlockLevel": 3,
+     "requiredAffection": 177,
      "gallery": {
       "id": "gal_chloe_v3_12",
       "title": "夾公仔竟然唔輸蝕",
@@ -913,8 +902,8 @@
      }
     },
     {
-     "unlockLevel": 2,
-     "requiredAffection": 115,
+     "unlockLevel": 3,
+     "requiredAffection": 188,
      "gallery": {
       "id": "gal_chloe_v3_13",
       "title": "計時器旁嘅精準校對",
@@ -923,8 +912,8 @@
      }
     },
     {
-     "unlockLevel": 2,
-     "requiredAffection": 125,
+     "unlockLevel": 3,
+     "requiredAffection": 200,
      "gallery": {
       "id": "gal_chloe_v3_14",
       "title": "便利店飯糰嘅優雅食相",
@@ -933,8 +922,8 @@
      }
     },
     {
-     "unlockLevel": 2,
-     "requiredAffection": 135,
+     "unlockLevel": 3,
+     "requiredAffection": 212,
      "gallery": {
       "id": "gal_chloe_v3_15",
       "title": "深夜書桌嘅最後覆盤",
@@ -944,7 +933,7 @@
     },
     {
      "unlockLevel": 3,
-     "requiredAffection": 150,
+     "requiredAffection": 224,
      "gallery": {
       "id": "gal_chloe_v3_16",
       "title": "麥當勞深夜薯條交易",
@@ -954,7 +943,7 @@
     },
     {
      "unlockLevel": 3,
-     "requiredAffection": 165,
+     "requiredAffection": 236,
      "gallery": {
       "id": "gal_chloe_v3_17",
       "title": "熱湯雲吞麵吹極唔涼",
@@ -964,7 +953,7 @@
     },
     {
      "unlockLevel": 3,
-     "requiredAffection": 180,
+     "requiredAffection": 248,
      "gallery": {
       "id": "gal_chloe_v3_18",
       "title": "除低眼鏡嘅短暫放鬆",
@@ -974,7 +963,7 @@
     },
     {
      "unlockLevel": 3,
-     "requiredAffection": 195,
+     "requiredAffection": 260,
      "gallery": {
       "id": "gal_chloe_v3_19",
       "title": "茶記西多士罪惡感爆發",
@@ -984,7 +973,7 @@
     },
     {
      "unlockLevel": 3,
-     "requiredAffection": 210,
+     "requiredAffection": 272,
      "gallery": {
       "id": "gal_chloe_v3_20",
       "title": "維港海風吹亂長髮",
@@ -994,7 +983,7 @@
     },
     {
      "unlockLevel": 3,
-     "requiredAffection": 225,
+     "requiredAffection": 284,
      "gallery": {
       "id": "gal_chloe_v3_21",
       "title": "雪糕融晒滴落手指",
@@ -1004,7 +993,7 @@
     },
     {
      "unlockLevel": 3,
-     "requiredAffection": 240,
+     "requiredAffection": 296,
      "gallery": {
       "id": "gal_chloe_v3_22",
       "title": "天橋夜景下嘅傲嬌稱讚",
@@ -1013,8 +1002,8 @@
      }
     },
     {
-     "unlockLevel": 3,
-     "requiredAffection": 255,
+     "unlockLevel": 4,
+     "requiredAffection": 308,
      "gallery": {
       "id": "gal_chloe_v3_23",
       "title": "掃街碗仔翅認真品評",
@@ -1023,8 +1012,8 @@
      }
     },
     {
-     "unlockLevel": 3,
-     "requiredAffection": 270,
+     "unlockLevel": 4,
+     "requiredAffection": 320,
      "gallery": {
       "id": "gal_chloe_v3_24",
       "title": "圖書館外嘅黃昏獨處",
@@ -1033,8 +1022,8 @@
      }
     },
     {
-     "unlockLevel": 3,
-     "requiredAffection": 285,
+     "unlockLevel": 4,
+     "requiredAffection": 332,
      "gallery": {
       "id": "gal_chloe_v3_25",
       "title": "自動販賣機卡罐危機",
@@ -1044,7 +1033,18 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 300,
+     "requiredAffection": 344,
+     "gallery": {
+      "id": "gal_chloe_02",
+      "title": "維港海旁的除眼鏡時刻",
+      "image": "/assets/gallery/chloe_02.webp",
+      "diary": "難得今日你冇犯低級錯誤，準你陪我喺海旁吹陣風休息十分鐘啦。"
+     },
+     "cheatSheetId": "note_quad_delta_02"
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 357,
      "gallery": {
       "id": "gal_chloe_v3_26",
       "title": "遞上暖罐裝咖啡嘅距離",
@@ -1054,7 +1054,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 320,
+     "requiredAffection": 370,
      "gallery": {
       "id": "gal_chloe_v3_27",
       "title": "宵夜點心紙畫滿剔號",
@@ -1064,7 +1064,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 340,
+     "requiredAffection": 383,
      "gallery": {
       "id": "gal_chloe_v3_28",
       "title": "雨後咖啡店嘅私密補課",
@@ -1074,7 +1074,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 360,
+     "requiredAffection": 396,
      "gallery": {
       "id": "gal_chloe_v3_29",
       "title": "凍檸茶少甜變走冰驚魂",
@@ -1084,7 +1084,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 380,
+     "requiredAffection": 409,
      "gallery": {
       "id": "gal_chloe_v3_30",
       "title": "書頁間嘅手寫便條",
@@ -1094,7 +1094,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 400,
+     "requiredAffection": 423,
      "gallery": {
       "id": "gal_chloe_v3_31",
       "title": "芝士撻出爐嘅真香警告",
@@ -1104,7 +1104,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 420,
+     "requiredAffection": 438,
      "gallery": {
       "id": "gal_chloe_v3_32",
       "title": "月光下嘅罕見微笑",
@@ -1114,7 +1114,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 440,
+     "requiredAffection": 454,
      "gallery": {
       "id": "gal_chloe_v3_33",
       "title": "推一推眼鏡嘅挑釁眼神",
@@ -1124,7 +1124,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 460,
+     "requiredAffection": 471,
      "gallery": {
       "id": "gal_chloe_v3_34",
       "title": "靠近耳邊揭穿伏位",
@@ -1134,7 +1134,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 480,
+     "requiredAffection": 489,
      "gallery": {
       "id": "gal_chloe_v3_35",
       "title": "傲嬌學霸嘅破例撒嬌",
@@ -1144,7 +1144,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 500,
+     "requiredAffection": 508,
      "gallery": {
       "id": "gal_chloe_v3_36",
       "title": "深夜私房嘅俏皮反差",
@@ -1154,7 +1154,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 525,
+     "requiredAffection": 528,
      "gallery": {
       "id": "gal_chloe_v3_37",
       "title": "扯住你衣袖唔準走",
@@ -1174,7 +1174,7 @@
     },
     {
      "unlockLevel": 5,
-     "requiredAffection": 575,
+     "requiredAffection": 574,
      "gallery": {
       "id": "gal_chloe_v3_39",
       "title": "唇角微揚嘅勝負宣言",
@@ -1507,30 +1507,8 @@
    },
    "unlockables": [
     {
-     "unlockLevel": 2,
-     "requiredAffection": 50,
-     "gallery": {
-      "id": "gal_kiki_01",
-      "title": "便利店深夜凍飲補給",
-      "image": "/assets/gallery/kiki_01.webp",
-      "diary": "做 MC 講求節奏同爆發力！飲啖凍汽水醒一醒神，下局目標全部 15 秒內秒殺！"
-     },
-     "cheatSheetId": "note_quad_delta_01"
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 300,
-     "gallery": {
-      "id": "gal_kiki_02",
-      "title": "天台黃昏的城市散步",
-      "image": "/assets/gallery/kiki_02.webp",
-      "diary": "你最近做題速度快咗好多，上嚟天台吹下風、睇下個城市，當係獎勵自己啦。"
-     },
-     "cheatSheetId": "note_quad_delta_02"
-    },
-    {
      "unlockLevel": 1,
-     "requiredAffection": 10,
+     "requiredAffection": 15,
      "gallery": {
       "id": "gal_kiki_v3_01",
       "title": "計數機 Program 極速調校",
@@ -1541,7 +1519,7 @@
     },
     {
      "unlockLevel": 1,
-     "requiredAffection": 15,
+     "requiredAffection": 30,
      "gallery": {
       "id": "gal_kiki_v3_02",
       "title": "便利店零點汽水乾杯",
@@ -1552,7 +1530,7 @@
     },
     {
      "unlockLevel": 1,
-     "requiredAffection": 20,
+     "requiredAffection": 45,
      "gallery": {
       "id": "gal_kiki_v3_03",
       "title": "衛衣袖捲起嘅實戰模式",
@@ -1562,8 +1540,8 @@
      "cheatSheetId": "note_quad_delta_01"
     },
     {
-     "unlockLevel": 1,
-     "requiredAffection": 25,
+     "unlockLevel": 2,
+     "requiredAffection": 65,
      "gallery": {
       "id": "gal_kiki_v3_04",
       "title": "掃街魚蛋極速補給",
@@ -1573,8 +1551,8 @@
      "cheatSheetId": "note_quad_delta_02"
     },
     {
-     "unlockLevel": 1,
-     "requiredAffection": 35,
+     "unlockLevel": 2,
+     "requiredAffection": 85,
      "gallery": {
       "id": "gal_kiki_v3_05",
       "title": "三步秒殺 MC 教學",
@@ -1584,8 +1562,8 @@
      "cheatSheetId": "note_quad_delta_01"
     },
     {
-     "unlockLevel": 1,
-     "requiredAffection": 45,
+     "unlockLevel": 2,
+     "requiredAffection": 100,
      "gallery": {
       "id": "gal_kiki_v3_06",
       "title": "深夜拉麵加底大作戰",
@@ -1596,7 +1574,18 @@
     },
     {
      "unlockLevel": 2,
-     "requiredAffection": 55,
+     "requiredAffection": 111,
+     "gallery": {
+      "id": "gal_kiki_01",
+      "title": "便利店深夜凍飲補給",
+      "image": "/assets/gallery/kiki_01.webp",
+      "diary": "做 MC 講求節奏同爆發力！飲啖凍汽水醒一醒神，下局目標全部 15 秒內秒殺！"
+     },
+     "cheatSheetId": "note_quad_delta_01"
+    },
+    {
+     "unlockLevel": 2,
+     "requiredAffection": 122,
      "gallery": {
       "id": "gal_kiki_v3_07",
       "title": "紅藍筆劃出時間分配表",
@@ -1606,7 +1595,7 @@
     },
     {
      "unlockLevel": 2,
-     "requiredAffection": 65,
+     "requiredAffection": 133,
      "gallery": {
       "id": "gal_kiki_v3_08",
       "title": "手搖水果茶搖到起泡",
@@ -1616,7 +1605,7 @@
     },
     {
      "unlockLevel": 2,
-     "requiredAffection": 75,
+     "requiredAffection": 144,
      "gallery": {
       "id": "gal_kiki_v3_09",
       "title": "自修室碼錶計時特訓",
@@ -1625,8 +1614,8 @@
      }
     },
     {
-     "unlockLevel": 2,
-     "requiredAffection": 85,
+     "unlockLevel": 3,
+     "requiredAffection": 155,
      "gallery": {
       "id": "gal_kiki_v3_10",
       "title": "炸雞配汽水慶功宴",
@@ -1635,8 +1624,8 @@
      }
     },
     {
-     "unlockLevel": 2,
-     "requiredAffection": 95,
+     "unlockLevel": 3,
+     "requiredAffection": 166,
      "gallery": {
       "id": "gal_kiki_v3_11",
       "title": "草稿紙極簡運算術",
@@ -1645,8 +1634,8 @@
      }
     },
     {
-     "unlockLevel": 2,
-     "requiredAffection": 105,
+     "unlockLevel": 3,
+     "requiredAffection": 177,
      "gallery": {
       "id": "gal_kiki_v3_12",
       "title": "茶記沙爹牛麵五分鐘清碗",
@@ -1655,8 +1644,8 @@
      }
     },
     {
-     "unlockLevel": 2,
-     "requiredAffection": 115,
+     "unlockLevel": 3,
+     "requiredAffection": 188,
      "gallery": {
       "id": "gal_kiki_v3_13",
       "title": "計數機按鍵殘影教學",
@@ -1665,8 +1654,8 @@
      }
     },
     {
-     "unlockLevel": 2,
-     "requiredAffection": 125,
+     "unlockLevel": 3,
+     "requiredAffection": 200,
      "gallery": {
       "id": "gal_kiki_v3_14",
       "title": "便利店關東煮湯底研究",
@@ -1675,8 +1664,8 @@
      }
     },
     {
-     "unlockLevel": 2,
-     "requiredAffection": 135,
+     "unlockLevel": 3,
+     "requiredAffection": 212,
      "gallery": {
       "id": "gal_kiki_v3_15",
       "title": "考前五分鐘極速掃描",
@@ -1686,7 +1675,7 @@
     },
     {
      "unlockLevel": 3,
-     "requiredAffection": 150,
+     "requiredAffection": 224,
      "gallery": {
       "id": "gal_kiki_v3_16",
       "title": "冰室紅豆冰撈到滿瀉",
@@ -1696,7 +1685,7 @@
     },
     {
      "unlockLevel": 3,
-     "requiredAffection": 165,
+     "requiredAffection": 236,
      "gallery": {
       "id": "gal_kiki_v3_17",
       "title": "實戰模擬卷壓哨過關",
@@ -1706,7 +1695,7 @@
     },
     {
      "unlockLevel": 3,
-     "requiredAffection": 180,
+     "requiredAffection": 248,
      "gallery": {
       "id": "gal_kiki_v3_18",
       "title": "宵夜串燒外賣開箱",
@@ -1716,7 +1705,7 @@
     },
     {
      "unlockLevel": 3,
-     "requiredAffection": 195,
+     "requiredAffection": 260,
      "gallery": {
       "id": "gal_kiki_v3_19",
       "title": "排除法一箭雙鵰示範",
@@ -1726,7 +1715,7 @@
     },
     {
      "unlockLevel": 3,
-     "requiredAffection": 210,
+     "requiredAffection": 272,
      "gallery": {
       "id": "gal_kiki_v3_20",
       "title": "街頭煎釀三寶選擇困難",
@@ -1736,7 +1725,7 @@
     },
     {
      "unlockLevel": 3,
-     "requiredAffection": 225,
+     "requiredAffection": 284,
      "gallery": {
       "id": "gal_kiki_v3_21",
       "title": "圖形題直覺秒判技巧",
@@ -1746,7 +1735,7 @@
     },
     {
      "unlockLevel": 3,
-     "requiredAffection": 240,
+     "requiredAffection": 296,
      "gallery": {
       "id": "gal_kiki_v3_22",
       "title": "能量飲品雙罐並排",
@@ -1755,8 +1744,8 @@
      }
     },
     {
-     "unlockLevel": 3,
-     "requiredAffection": 255,
+     "unlockLevel": 4,
+     "requiredAffection": 308,
      "gallery": {
       "id": "gal_kiki_v3_23",
       "title": "最後衝刺嘅高效節拍",
@@ -1765,8 +1754,8 @@
      }
     },
     {
-     "unlockLevel": 3,
-     "requiredAffection": 270,
+     "unlockLevel": 4,
+     "requiredAffection": 320,
      "gallery": {
       "id": "gal_kiki_v3_24",
       "title": "薯片盲測猜口味大賽",
@@ -1775,8 +1764,8 @@
      }
     },
     {
-     "unlockLevel": 3,
-     "requiredAffection": 285,
+     "unlockLevel": 4,
+     "requiredAffection": 332,
      "gallery": {
       "id": "gal_kiki_v3_25",
       "title": "車仔麵九宮格配料表",
@@ -1786,7 +1775,18 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 300,
+     "requiredAffection": 344,
+     "gallery": {
+      "id": "gal_kiki_02",
+      "title": "天台黃昏的城市散步",
+      "image": "/assets/gallery/kiki_02.webp",
+      "diary": "你最近做題速度快咗好多，上嚟天台吹下風、睇下個城市，當係獎勵自己啦。"
+     },
+     "cheatSheetId": "note_quad_delta_02"
+    },
+    {
+     "unlockLevel": 4,
+     "requiredAffection": 357,
      "gallery": {
       "id": "gal_kiki_v3_26",
       "title": "深夜糖水舖楊枝甘露",
@@ -1796,7 +1796,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 320,
+     "requiredAffection": 370,
      "gallery": {
       "id": "gal_kiki_v3_27",
       "title": "熱狗店大啖咬落去",
@@ -1806,7 +1806,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 340,
+     "requiredAffection": 383,
      "gallery": {
       "id": "gal_kiki_v3_28",
       "title": "迷你蛋撻一盒秒清",
@@ -1816,7 +1816,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 360,
+     "requiredAffection": 396,
      "gallery": {
       "id": "gal_kiki_v3_29",
       "title": "夜市鹽酥雞九層塔香氣",
@@ -1826,7 +1826,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 380,
+     "requiredAffection": 409,
      "gallery": {
       "id": "gal_kiki_v3_30",
       "title": "凍阿華田特濃走冰版",
@@ -1836,7 +1836,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 400,
+     "requiredAffection": 423,
      "gallery": {
       "id": "gal_kiki_v3_31",
       "title": "日式飯糰挑戰三秒拆封",
@@ -1846,7 +1846,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 420,
+     "requiredAffection": 438,
      "gallery": {
       "id": "gal_kiki_v3_32",
       "title": "凌晨麥樂雞十八件分享",
@@ -1856,7 +1856,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 440,
+     "requiredAffection": 454,
      "gallery": {
       "id": "gal_kiki_v3_33",
       "title": "天台黃昏嘅自由微風",
@@ -1866,7 +1866,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 460,
+     "requiredAffection": 471,
      "gallery": {
       "id": "gal_kiki_v3_34",
       "title": "衛衣帽拉起嘅俏皮回眸",
@@ -1876,7 +1876,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 480,
+     "requiredAffection": 489,
      "gallery": {
       "id": "gal_kiki_v3_35",
       "title": "霓虹街角嘅輕鬆散步",
@@ -1886,7 +1886,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 500,
+     "requiredAffection": 508,
      "gallery": {
       "id": "gal_kiki_v3_36",
       "title": "球場邊長椅嘅暢快大笑",
@@ -1896,7 +1896,7 @@
     },
     {
      "unlockLevel": 4,
-     "requiredAffection": 525,
+     "requiredAffection": 528,
      "gallery": {
       "id": "gal_kiki_v3_37",
       "title": "夜市燈影下嘅並肩合照",
@@ -1916,7 +1916,7 @@
     },
     {
      "unlockLevel": 5,
-     "requiredAffection": 575,
+     "requiredAffection": 574,
      "gallery": {
       "id": "gal_kiki_v3_39",
       "title": "深夜巴士上層第一排",
@@ -2245,27 +2245,7 @@
    },
    "unlockables": [
     {
-     "requiredAffection": 50,
-     "gallery": {
-      "id": "gal_mina_L1_01",
-      "title": "溫書伴讀",
-      "image": "/assets/gallery2/mina_L1_01.webp",
-      "diary": "同你溫書嘅每一晚，我都記住晒。"
-     },
-     "cheatSheetId": ""
-    },
-    {
-     "requiredAffection": 300,
-     "gallery": {
-      "id": "gal_mina_L1_02",
-      "title": "圖書館時光",
-      "image": "/assets/gallery2/mina_L1_02.webp",
-      "diary": "同你溫書嘅每一晚，我都記住晒。"
-     },
-     "cheatSheetId": ""
-    },
-    {
-     "requiredAffection": 10,
+     "requiredAffection": 15,
      "gallery": {
       "id": "gal_mina_L1_03",
       "title": "筆記整理夜",
@@ -2275,7 +2255,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 15,
+     "requiredAffection": 30,
      "gallery": {
       "id": "gal_mina_L1_04",
       "title": "茶點小休",
@@ -2285,7 +2265,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 20,
+     "requiredAffection": 45,
      "gallery": {
       "id": "gal_mina_L1_05",
       "title": "溫書伴讀",
@@ -2295,7 +2275,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 25,
+     "requiredAffection": 65,
      "gallery": {
       "id": "gal_mina_L1_06",
       "title": "圖書館時光",
@@ -2305,7 +2285,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 35,
+     "requiredAffection": 85,
      "gallery": {
       "id": "gal_mina_L1_07",
       "title": "筆記整理夜",
@@ -2315,7 +2295,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 45,
+     "requiredAffection": 100,
      "gallery": {
       "id": "gal_mina_L1_08",
       "title": "茶點小休",
@@ -2325,7 +2305,17 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 55,
+     "requiredAffection": 111,
+     "gallery": {
+      "id": "gal_mina_L1_01",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/mina_L1_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 122,
      "gallery": {
       "id": "gal_mina_L1_09",
       "title": "溫書伴讀",
@@ -2335,7 +2325,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 65,
+     "requiredAffection": 133,
      "gallery": {
       "id": "gal_mina_L1_10",
       "title": "圖書館時光",
@@ -2345,7 +2335,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 75,
+     "requiredAffection": 144,
      "gallery": {
       "id": "gal_mina_L1_11",
       "title": "筆記整理夜",
@@ -2355,7 +2345,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 85,
+     "requiredAffection": 155,
      "gallery": {
       "id": "gal_mina_L1_12",
       "title": "茶點小休",
@@ -2365,7 +2355,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 95,
+     "requiredAffection": 166,
      "gallery": {
       "id": "gal_mina_L1_13",
       "title": "溫書伴讀",
@@ -2375,7 +2365,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 105,
+     "requiredAffection": 177,
      "gallery": {
       "id": "gal_mina_L1_14",
       "title": "圖書館時光",
@@ -2385,7 +2375,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 115,
+     "requiredAffection": 188,
      "gallery": {
       "id": "gal_mina_L1_15",
       "title": "筆記整理夜",
@@ -2395,7 +2385,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 125,
+     "requiredAffection": 200,
      "gallery": {
       "id": "gal_mina_L1_16",
       "title": "茶點小休",
@@ -2405,7 +2395,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 135,
+     "requiredAffection": 212,
      "gallery": {
       "id": "gal_mina_L1_17",
       "title": "溫書伴讀",
@@ -2415,7 +2405,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 150,
+     "requiredAffection": 224,
      "gallery": {
       "id": "gal_mina_L1_18",
       "title": "圖書館時光",
@@ -2425,7 +2415,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 165,
+     "requiredAffection": 236,
      "gallery": {
       "id": "gal_mina_L1_19",
       "title": "筆記整理夜",
@@ -2435,7 +2425,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 180,
+     "requiredAffection": 248,
      "gallery": {
       "id": "gal_mina_L1_20",
       "title": "茶點小休",
@@ -2445,7 +2435,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 195,
+     "requiredAffection": 260,
      "gallery": {
       "id": "gal_mina_L2_01",
       "title": "暖笑瞬間",
@@ -2455,7 +2445,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 210,
+     "requiredAffection": 272,
      "gallery": {
       "id": "gal_mina_L2_02",
       "title": "便利店補給",
@@ -2465,7 +2455,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 225,
+     "requiredAffection": 284,
      "gallery": {
       "id": "gal_mina_L2_03",
       "title": "窩居衝刺",
@@ -2475,7 +2465,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 240,
+     "requiredAffection": 296,
      "gallery": {
       "id": "gal_mina_L2_04",
       "title": "鼓勵手勢",
@@ -2485,7 +2475,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 255,
+     "requiredAffection": 308,
      "gallery": {
       "id": "gal_mina_L2_05",
       "title": "暖笑瞬間",
@@ -2495,7 +2485,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 270,
+     "requiredAffection": 320,
      "gallery": {
       "id": "gal_mina_L2_06",
       "title": "便利店補給",
@@ -2505,7 +2495,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 285,
+     "requiredAffection": 332,
      "gallery": {
       "id": "gal_mina_L2_07",
       "title": "窩居衝刺",
@@ -2515,7 +2505,17 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 300,
+     "requiredAffection": 344,
+     "gallery": {
+      "id": "gal_mina_L1_02",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/mina_L1_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 357,
      "gallery": {
       "id": "gal_mina_L2_08",
       "title": "鼓勵手勢",
@@ -2525,7 +2525,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 320,
+     "requiredAffection": 370,
      "gallery": {
       "id": "gal_mina_L2_09",
       "title": "暖笑瞬間",
@@ -2535,7 +2535,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 340,
+     "requiredAffection": 383,
      "gallery": {
       "id": "gal_mina_L2_10",
       "title": "便利店補給",
@@ -2545,7 +2545,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 360,
+     "requiredAffection": 396,
      "gallery": {
       "id": "gal_mina_L2_11",
       "title": "窩居衝刺",
@@ -2555,7 +2555,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 380,
+     "requiredAffection": 409,
      "gallery": {
       "id": "gal_mina_L2_12",
       "title": "鼓勵手勢",
@@ -2565,7 +2565,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 400,
+     "requiredAffection": 423,
      "gallery": {
       "id": "gal_mina_L3_01",
       "title": "公園耳機",
@@ -2575,7 +2575,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 420,
+     "requiredAffection": 438,
      "gallery": {
       "id": "gal_mina_L3_02",
       "title": "伸展小劇場",
@@ -2585,7 +2585,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 440,
+     "requiredAffection": 454,
      "gallery": {
       "id": "gal_mina_L3_03",
       "title": " revisions 玩心",
@@ -2595,7 +2595,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 460,
+     "requiredAffection": 471,
      "gallery": {
       "id": "gal_mina_L3_04",
       "title": "公園耳機",
@@ -2605,7 +2605,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 480,
+     "requiredAffection": 489,
      "gallery": {
       "id": "gal_mina_L4_01",
       "title": "扣殺瞬間",
@@ -2615,7 +2615,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 500,
+     "requiredAffection": 508,
      "gallery": {
       "id": "gal_mina_L4_02",
       "title": "跑道追逐",
@@ -2625,7 +2625,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 525,
+     "requiredAffection": 528,
      "gallery": {
       "id": "gal_mina_L4_03",
       "title": "親身指導",
@@ -2645,7 +2645,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 575,
+     "requiredAffection": 574,
      "gallery": {
       "id": "gal_mina_L5_01",
       "title": "窗台晨光",
@@ -2835,27 +2835,7 @@
    },
    "unlockables": [
     {
-     "requiredAffection": 50,
-     "gallery": {
-      "id": "gal_sora_L1_01",
-      "title": "溫書伴讀",
-      "image": "/assets/gallery2/sora_L1_01.webp",
-      "diary": "同你溫書嘅每一晚，我都記住晒。"
-     },
-     "cheatSheetId": ""
-    },
-    {
-     "requiredAffection": 300,
-     "gallery": {
-      "id": "gal_sora_L1_02",
-      "title": "圖書館時光",
-      "image": "/assets/gallery2/sora_L1_02.webp",
-      "diary": "同你溫書嘅每一晚，我都記住晒。"
-     },
-     "cheatSheetId": ""
-    },
-    {
-     "requiredAffection": 10,
+     "requiredAffection": 15,
      "gallery": {
       "id": "gal_sora_L1_03",
       "title": "筆記整理夜",
@@ -2865,7 +2845,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 15,
+     "requiredAffection": 30,
      "gallery": {
       "id": "gal_sora_L1_04",
       "title": "茶點小休",
@@ -2875,7 +2855,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 20,
+     "requiredAffection": 45,
      "gallery": {
       "id": "gal_sora_L1_05",
       "title": "溫書伴讀",
@@ -2885,7 +2865,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 25,
+     "requiredAffection": 65,
      "gallery": {
       "id": "gal_sora_L1_06",
       "title": "圖書館時光",
@@ -2895,7 +2875,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 35,
+     "requiredAffection": 85,
      "gallery": {
       "id": "gal_sora_L1_07",
       "title": "筆記整理夜",
@@ -2905,7 +2885,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 45,
+     "requiredAffection": 100,
      "gallery": {
       "id": "gal_sora_L1_08",
       "title": "茶點小休",
@@ -2915,7 +2895,17 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 55,
+     "requiredAffection": 111,
+     "gallery": {
+      "id": "gal_sora_L1_01",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/sora_L1_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 122,
      "gallery": {
       "id": "gal_sora_L1_09",
       "title": "溫書伴讀",
@@ -2925,7 +2915,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 65,
+     "requiredAffection": 133,
      "gallery": {
       "id": "gal_sora_L1_10",
       "title": "圖書館時光",
@@ -2935,7 +2925,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 75,
+     "requiredAffection": 144,
      "gallery": {
       "id": "gal_sora_L1_11",
       "title": "筆記整理夜",
@@ -2945,7 +2935,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 85,
+     "requiredAffection": 155,
      "gallery": {
       "id": "gal_sora_L1_12",
       "title": "茶點小休",
@@ -2955,7 +2945,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 95,
+     "requiredAffection": 166,
      "gallery": {
       "id": "gal_sora_L1_13",
       "title": "溫書伴讀",
@@ -2965,7 +2955,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 105,
+     "requiredAffection": 177,
      "gallery": {
       "id": "gal_sora_L1_14",
       "title": "圖書館時光",
@@ -2975,7 +2965,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 115,
+     "requiredAffection": 188,
      "gallery": {
       "id": "gal_sora_L1_15",
       "title": "筆記整理夜",
@@ -2985,7 +2975,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 125,
+     "requiredAffection": 200,
      "gallery": {
       "id": "gal_sora_L1_16",
       "title": "茶點小休",
@@ -2995,7 +2985,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 135,
+     "requiredAffection": 212,
      "gallery": {
       "id": "gal_sora_L1_17",
       "title": "溫書伴讀",
@@ -3005,7 +2995,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 150,
+     "requiredAffection": 224,
      "gallery": {
       "id": "gal_sora_L1_18",
       "title": "圖書館時光",
@@ -3015,7 +3005,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 165,
+     "requiredAffection": 236,
      "gallery": {
       "id": "gal_sora_L1_19",
       "title": "筆記整理夜",
@@ -3025,7 +3015,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 180,
+     "requiredAffection": 248,
      "gallery": {
       "id": "gal_sora_L1_20",
       "title": "茶點小休",
@@ -3035,7 +3025,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 195,
+     "requiredAffection": 260,
      "gallery": {
       "id": "gal_sora_L2_01",
       "title": "暖笑瞬間",
@@ -3045,7 +3035,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 210,
+     "requiredAffection": 272,
      "gallery": {
       "id": "gal_sora_L2_02",
       "title": "便利店補給",
@@ -3055,7 +3045,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 225,
+     "requiredAffection": 284,
      "gallery": {
       "id": "gal_sora_L2_03",
       "title": "窩居衝刺",
@@ -3065,7 +3055,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 240,
+     "requiredAffection": 296,
      "gallery": {
       "id": "gal_sora_L2_04",
       "title": "鼓勵手勢",
@@ -3075,7 +3065,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 255,
+     "requiredAffection": 308,
      "gallery": {
       "id": "gal_sora_L2_05",
       "title": "暖笑瞬間",
@@ -3085,7 +3075,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 270,
+     "requiredAffection": 320,
      "gallery": {
       "id": "gal_sora_L2_06",
       "title": "便利店補給",
@@ -3095,7 +3085,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 285,
+     "requiredAffection": 332,
      "gallery": {
       "id": "gal_sora_L2_07",
       "title": "窩居衝刺",
@@ -3105,7 +3095,17 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 300,
+     "requiredAffection": 344,
+     "gallery": {
+      "id": "gal_sora_L1_02",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/sora_L1_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 357,
      "gallery": {
       "id": "gal_sora_L2_08",
       "title": "鼓勵手勢",
@@ -3115,7 +3115,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 320,
+     "requiredAffection": 370,
      "gallery": {
       "id": "gal_sora_L2_09",
       "title": "暖笑瞬間",
@@ -3125,7 +3125,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 340,
+     "requiredAffection": 383,
      "gallery": {
       "id": "gal_sora_L2_10",
       "title": "便利店補給",
@@ -3135,7 +3135,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 360,
+     "requiredAffection": 396,
      "gallery": {
       "id": "gal_sora_L2_11",
       "title": "窩居衝刺",
@@ -3145,7 +3145,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 380,
+     "requiredAffection": 409,
      "gallery": {
       "id": "gal_sora_L2_12",
       "title": "鼓勵手勢",
@@ -3155,7 +3155,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 400,
+     "requiredAffection": 423,
      "gallery": {
       "id": "gal_sora_L3_01",
       "title": "公園耳機",
@@ -3165,7 +3165,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 420,
+     "requiredAffection": 438,
      "gallery": {
       "id": "gal_sora_L3_02",
       "title": "伸展小劇場",
@@ -3175,7 +3175,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 440,
+     "requiredAffection": 454,
      "gallery": {
       "id": "gal_sora_L3_03",
       "title": " revisions 玩心",
@@ -3185,7 +3185,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 460,
+     "requiredAffection": 471,
      "gallery": {
       "id": "gal_sora_L3_04",
       "title": "公園耳機",
@@ -3195,7 +3195,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 480,
+     "requiredAffection": 489,
      "gallery": {
       "id": "gal_sora_L4_01",
       "title": "扣殺瞬間",
@@ -3205,7 +3205,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 500,
+     "requiredAffection": 508,
      "gallery": {
       "id": "gal_sora_L4_02",
       "title": "跑道追逐",
@@ -3215,7 +3215,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 525,
+     "requiredAffection": 528,
      "gallery": {
       "id": "gal_sora_L4_03",
       "title": "親身指導",
@@ -3235,7 +3235,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 575,
+     "requiredAffection": 574,
      "gallery": {
       "id": "gal_sora_L5_01",
       "title": "窗台晨光",
@@ -3425,27 +3425,7 @@
    },
    "unlockables": [
     {
-     "requiredAffection": 50,
-     "gallery": {
-      "id": "gal_rachel_L1_01",
-      "title": "溫書伴讀",
-      "image": "/assets/gallery2/rachel_L1_01.webp",
-      "diary": "同你溫書嘅每一晚，我都記住晒。"
-     },
-     "cheatSheetId": ""
-    },
-    {
-     "requiredAffection": 300,
-     "gallery": {
-      "id": "gal_rachel_L1_02",
-      "title": "圖書館時光",
-      "image": "/assets/gallery2/rachel_L1_02.webp",
-      "diary": "同你溫書嘅每一晚，我都記住晒。"
-     },
-     "cheatSheetId": ""
-    },
-    {
-     "requiredAffection": 10,
+     "requiredAffection": 15,
      "gallery": {
       "id": "gal_rachel_L1_03",
       "title": "筆記整理夜",
@@ -3455,7 +3435,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 15,
+     "requiredAffection": 30,
      "gallery": {
       "id": "gal_rachel_L1_04",
       "title": "茶點小休",
@@ -3465,7 +3445,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 20,
+     "requiredAffection": 45,
      "gallery": {
       "id": "gal_rachel_L1_05",
       "title": "溫書伴讀",
@@ -3475,7 +3455,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 25,
+     "requiredAffection": 65,
      "gallery": {
       "id": "gal_rachel_L1_06",
       "title": "圖書館時光",
@@ -3485,7 +3465,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 35,
+     "requiredAffection": 85,
      "gallery": {
       "id": "gal_rachel_L1_07",
       "title": "筆記整理夜",
@@ -3495,7 +3475,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 45,
+     "requiredAffection": 100,
      "gallery": {
       "id": "gal_rachel_L1_08",
       "title": "茶點小休",
@@ -3505,7 +3485,17 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 55,
+     "requiredAffection": 111,
+     "gallery": {
+      "id": "gal_rachel_L1_01",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/rachel_L1_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 122,
      "gallery": {
       "id": "gal_rachel_L1_09",
       "title": "溫書伴讀",
@@ -3515,7 +3505,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 65,
+     "requiredAffection": 133,
      "gallery": {
       "id": "gal_rachel_L1_10",
       "title": "圖書館時光",
@@ -3525,7 +3515,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 75,
+     "requiredAffection": 144,
      "gallery": {
       "id": "gal_rachel_L1_11",
       "title": "筆記整理夜",
@@ -3535,7 +3525,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 85,
+     "requiredAffection": 155,
      "gallery": {
       "id": "gal_rachel_L1_12",
       "title": "茶點小休",
@@ -3545,7 +3535,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 95,
+     "requiredAffection": 166,
      "gallery": {
       "id": "gal_rachel_L1_13",
       "title": "溫書伴讀",
@@ -3555,7 +3545,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 105,
+     "requiredAffection": 177,
      "gallery": {
       "id": "gal_rachel_L1_14",
       "title": "圖書館時光",
@@ -3565,7 +3555,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 115,
+     "requiredAffection": 188,
      "gallery": {
       "id": "gal_rachel_L1_15",
       "title": "筆記整理夜",
@@ -3575,7 +3565,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 125,
+     "requiredAffection": 200,
      "gallery": {
       "id": "gal_rachel_L1_16",
       "title": "茶點小休",
@@ -3585,7 +3575,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 135,
+     "requiredAffection": 212,
      "gallery": {
       "id": "gal_rachel_L1_17",
       "title": "溫書伴讀",
@@ -3595,7 +3585,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 150,
+     "requiredAffection": 224,
      "gallery": {
       "id": "gal_rachel_L1_18",
       "title": "圖書館時光",
@@ -3605,7 +3595,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 165,
+     "requiredAffection": 236,
      "gallery": {
       "id": "gal_rachel_L1_19",
       "title": "筆記整理夜",
@@ -3615,7 +3605,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 180,
+     "requiredAffection": 248,
      "gallery": {
       "id": "gal_rachel_L1_20",
       "title": "茶點小休",
@@ -3625,7 +3615,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 195,
+     "requiredAffection": 260,
      "gallery": {
       "id": "gal_rachel_L2_01",
       "title": "暖笑瞬間",
@@ -3635,7 +3625,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 210,
+     "requiredAffection": 272,
      "gallery": {
       "id": "gal_rachel_L2_02",
       "title": "便利店補給",
@@ -3645,7 +3635,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 225,
+     "requiredAffection": 284,
      "gallery": {
       "id": "gal_rachel_L2_03",
       "title": "窩居衝刺",
@@ -3655,7 +3645,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 240,
+     "requiredAffection": 296,
      "gallery": {
       "id": "gal_rachel_L2_04",
       "title": "鼓勵手勢",
@@ -3665,7 +3655,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 255,
+     "requiredAffection": 308,
      "gallery": {
       "id": "gal_rachel_L2_05",
       "title": "暖笑瞬間",
@@ -3675,7 +3665,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 270,
+     "requiredAffection": 320,
      "gallery": {
       "id": "gal_rachel_L2_06",
       "title": "便利店補給",
@@ -3685,7 +3675,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 285,
+     "requiredAffection": 332,
      "gallery": {
       "id": "gal_rachel_L2_07",
       "title": "窩居衝刺",
@@ -3695,7 +3685,17 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 300,
+     "requiredAffection": 344,
+     "gallery": {
+      "id": "gal_rachel_L1_02",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/rachel_L1_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 357,
      "gallery": {
       "id": "gal_rachel_L2_08",
       "title": "鼓勵手勢",
@@ -3705,7 +3705,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 320,
+     "requiredAffection": 370,
      "gallery": {
       "id": "gal_rachel_L2_09",
       "title": "暖笑瞬間",
@@ -3715,7 +3715,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 340,
+     "requiredAffection": 383,
      "gallery": {
       "id": "gal_rachel_L2_10",
       "title": "便利店補給",
@@ -3725,7 +3725,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 360,
+     "requiredAffection": 396,
      "gallery": {
       "id": "gal_rachel_L2_11",
       "title": "窩居衝刺",
@@ -3735,7 +3735,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 380,
+     "requiredAffection": 409,
      "gallery": {
       "id": "gal_rachel_L2_12",
       "title": "鼓勵手勢",
@@ -3745,7 +3745,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 400,
+     "requiredAffection": 423,
      "gallery": {
       "id": "gal_rachel_L3_01",
       "title": "公園耳機",
@@ -3755,7 +3755,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 420,
+     "requiredAffection": 438,
      "gallery": {
       "id": "gal_rachel_L3_02",
       "title": "伸展小劇場",
@@ -3765,7 +3765,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 440,
+     "requiredAffection": 454,
      "gallery": {
       "id": "gal_rachel_L3_03",
       "title": " revisions 玩心",
@@ -3775,7 +3775,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 460,
+     "requiredAffection": 471,
      "gallery": {
       "id": "gal_rachel_L3_04",
       "title": "公園耳機",
@@ -3785,7 +3785,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 480,
+     "requiredAffection": 489,
      "gallery": {
       "id": "gal_rachel_L4_01",
       "title": "扣殺瞬間",
@@ -3795,7 +3795,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 500,
+     "requiredAffection": 508,
      "gallery": {
       "id": "gal_rachel_L4_02",
       "title": "跑道追逐",
@@ -3805,7 +3805,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 525,
+     "requiredAffection": 528,
      "gallery": {
       "id": "gal_rachel_L4_03",
       "title": "親身指導",
@@ -3825,7 +3825,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 575,
+     "requiredAffection": 574,
      "gallery": {
       "id": "gal_rachel_L5_01",
       "title": "窗台晨光",
@@ -4015,27 +4015,7 @@
    },
    "unlockables": [
     {
-     "requiredAffection": 50,
-     "gallery": {
-      "id": "gal_tasha_L1_01",
-      "title": "溫書伴讀",
-      "image": "/assets/gallery2/tasha_L1_01.webp",
-      "diary": "同你溫書嘅每一晚，我都記住晒。"
-     },
-     "cheatSheetId": ""
-    },
-    {
-     "requiredAffection": 300,
-     "gallery": {
-      "id": "gal_tasha_L1_02",
-      "title": "圖書館時光",
-      "image": "/assets/gallery2/tasha_L1_02.webp",
-      "diary": "同你溫書嘅每一晚，我都記住晒。"
-     },
-     "cheatSheetId": ""
-    },
-    {
-     "requiredAffection": 10,
+     "requiredAffection": 15,
      "gallery": {
       "id": "gal_tasha_L1_03",
       "title": "筆記整理夜",
@@ -4045,7 +4025,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 15,
+     "requiredAffection": 30,
      "gallery": {
       "id": "gal_tasha_L1_04",
       "title": "茶點小休",
@@ -4055,7 +4035,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 20,
+     "requiredAffection": 45,
      "gallery": {
       "id": "gal_tasha_L1_05",
       "title": "溫書伴讀",
@@ -4065,7 +4045,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 25,
+     "requiredAffection": 65,
      "gallery": {
       "id": "gal_tasha_L1_06",
       "title": "圖書館時光",
@@ -4075,7 +4055,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 35,
+     "requiredAffection": 85,
      "gallery": {
       "id": "gal_tasha_L1_07",
       "title": "筆記整理夜",
@@ -4085,7 +4065,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 45,
+     "requiredAffection": 100,
      "gallery": {
       "id": "gal_tasha_L1_08",
       "title": "茶點小休",
@@ -4095,7 +4075,17 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 55,
+     "requiredAffection": 111,
+     "gallery": {
+      "id": "gal_tasha_L1_01",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/tasha_L1_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 122,
      "gallery": {
       "id": "gal_tasha_L1_09",
       "title": "溫書伴讀",
@@ -4105,7 +4095,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 65,
+     "requiredAffection": 133,
      "gallery": {
       "id": "gal_tasha_L1_10",
       "title": "圖書館時光",
@@ -4115,7 +4105,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 75,
+     "requiredAffection": 144,
      "gallery": {
       "id": "gal_tasha_L1_11",
       "title": "筆記整理夜",
@@ -4125,7 +4115,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 85,
+     "requiredAffection": 155,
      "gallery": {
       "id": "gal_tasha_L1_12",
       "title": "茶點小休",
@@ -4135,7 +4125,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 95,
+     "requiredAffection": 166,
      "gallery": {
       "id": "gal_tasha_L1_13",
       "title": "溫書伴讀",
@@ -4145,7 +4135,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 105,
+     "requiredAffection": 177,
      "gallery": {
       "id": "gal_tasha_L1_14",
       "title": "圖書館時光",
@@ -4155,7 +4145,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 115,
+     "requiredAffection": 188,
      "gallery": {
       "id": "gal_tasha_L1_15",
       "title": "筆記整理夜",
@@ -4165,7 +4155,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 125,
+     "requiredAffection": 200,
      "gallery": {
       "id": "gal_tasha_L1_16",
       "title": "茶點小休",
@@ -4175,7 +4165,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 135,
+     "requiredAffection": 212,
      "gallery": {
       "id": "gal_tasha_L1_17",
       "title": "溫書伴讀",
@@ -4185,7 +4175,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 150,
+     "requiredAffection": 224,
      "gallery": {
       "id": "gal_tasha_L1_18",
       "title": "圖書館時光",
@@ -4195,7 +4185,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 165,
+     "requiredAffection": 236,
      "gallery": {
       "id": "gal_tasha_L1_19",
       "title": "筆記整理夜",
@@ -4205,7 +4195,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 180,
+     "requiredAffection": 248,
      "gallery": {
       "id": "gal_tasha_L1_20",
       "title": "茶點小休",
@@ -4215,7 +4205,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 195,
+     "requiredAffection": 260,
      "gallery": {
       "id": "gal_tasha_L2_01",
       "title": "暖笑瞬間",
@@ -4225,7 +4215,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 210,
+     "requiredAffection": 272,
      "gallery": {
       "id": "gal_tasha_L2_02",
       "title": "便利店補給",
@@ -4235,7 +4225,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 225,
+     "requiredAffection": 284,
      "gallery": {
       "id": "gal_tasha_L2_03",
       "title": "窩居衝刺",
@@ -4245,7 +4235,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 240,
+     "requiredAffection": 296,
      "gallery": {
       "id": "gal_tasha_L2_04",
       "title": "鼓勵手勢",
@@ -4255,7 +4245,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 255,
+     "requiredAffection": 308,
      "gallery": {
       "id": "gal_tasha_L2_05",
       "title": "暖笑瞬間",
@@ -4265,7 +4255,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 270,
+     "requiredAffection": 320,
      "gallery": {
       "id": "gal_tasha_L2_06",
       "title": "便利店補給",
@@ -4275,7 +4265,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 285,
+     "requiredAffection": 332,
      "gallery": {
       "id": "gal_tasha_L2_07",
       "title": "窩居衝刺",
@@ -4285,7 +4275,17 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 300,
+     "requiredAffection": 344,
+     "gallery": {
+      "id": "gal_tasha_L1_02",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/tasha_L1_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 357,
      "gallery": {
       "id": "gal_tasha_L2_08",
       "title": "鼓勵手勢",
@@ -4295,7 +4295,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 320,
+     "requiredAffection": 370,
      "gallery": {
       "id": "gal_tasha_L2_09",
       "title": "暖笑瞬間",
@@ -4305,7 +4305,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 340,
+     "requiredAffection": 383,
      "gallery": {
       "id": "gal_tasha_L2_10",
       "title": "便利店補給",
@@ -4315,7 +4315,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 360,
+     "requiredAffection": 396,
      "gallery": {
       "id": "gal_tasha_L2_11",
       "title": "窩居衝刺",
@@ -4325,7 +4325,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 380,
+     "requiredAffection": 409,
      "gallery": {
       "id": "gal_tasha_L2_12",
       "title": "鼓勵手勢",
@@ -4335,7 +4335,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 400,
+     "requiredAffection": 423,
      "gallery": {
       "id": "gal_tasha_L3_01",
       "title": "公園耳機",
@@ -4345,7 +4345,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 420,
+     "requiredAffection": 438,
      "gallery": {
       "id": "gal_tasha_L3_02",
       "title": "伸展小劇場",
@@ -4355,7 +4355,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 440,
+     "requiredAffection": 454,
      "gallery": {
       "id": "gal_tasha_L3_03",
       "title": " revisions 玩心",
@@ -4365,7 +4365,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 460,
+     "requiredAffection": 471,
      "gallery": {
       "id": "gal_tasha_L3_04",
       "title": "公園耳機",
@@ -4375,7 +4375,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 480,
+     "requiredAffection": 489,
      "gallery": {
       "id": "gal_tasha_L4_01",
       "title": "扣殺瞬間",
@@ -4385,7 +4385,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 500,
+     "requiredAffection": 508,
      "gallery": {
       "id": "gal_tasha_L4_02",
       "title": "跑道追逐",
@@ -4395,7 +4395,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 525,
+     "requiredAffection": 528,
      "gallery": {
       "id": "gal_tasha_L4_03",
       "title": "親身指導",
@@ -4415,7 +4415,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 575,
+     "requiredAffection": 574,
      "gallery": {
       "id": "gal_tasha_L5_01",
       "title": "窗台晨光",
@@ -4605,27 +4605,7 @@
    },
    "unlockables": [
     {
-     "requiredAffection": 50,
-     "gallery": {
-      "id": "gal_vivi_L1_01",
-      "title": "溫書伴讀",
-      "image": "/assets/gallery2/vivi_L1_01.webp",
-      "diary": "同你溫書嘅每一晚，我都記住晒。"
-     },
-     "cheatSheetId": ""
-    },
-    {
-     "requiredAffection": 300,
-     "gallery": {
-      "id": "gal_vivi_L1_02",
-      "title": "圖書館時光",
-      "image": "/assets/gallery2/vivi_L1_02.webp",
-      "diary": "同你溫書嘅每一晚，我都記住晒。"
-     },
-     "cheatSheetId": ""
-    },
-    {
-     "requiredAffection": 10,
+     "requiredAffection": 15,
      "gallery": {
       "id": "gal_vivi_L1_03",
       "title": "筆記整理夜",
@@ -4635,7 +4615,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 15,
+     "requiredAffection": 30,
      "gallery": {
       "id": "gal_vivi_L1_04",
       "title": "茶點小休",
@@ -4645,7 +4625,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 20,
+     "requiredAffection": 45,
      "gallery": {
       "id": "gal_vivi_L1_05",
       "title": "溫書伴讀",
@@ -4655,7 +4635,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 25,
+     "requiredAffection": 65,
      "gallery": {
       "id": "gal_vivi_L1_06",
       "title": "圖書館時光",
@@ -4665,7 +4645,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 35,
+     "requiredAffection": 85,
      "gallery": {
       "id": "gal_vivi_L1_07",
       "title": "筆記整理夜",
@@ -4675,7 +4655,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 45,
+     "requiredAffection": 100,
      "gallery": {
       "id": "gal_vivi_L1_08",
       "title": "茶點小休",
@@ -4685,7 +4665,17 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 55,
+     "requiredAffection": 111,
+     "gallery": {
+      "id": "gal_vivi_L1_01",
+      "title": "溫書伴讀",
+      "image": "/assets/gallery2/vivi_L1_01.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 122,
      "gallery": {
       "id": "gal_vivi_L1_09",
       "title": "溫書伴讀",
@@ -4695,7 +4685,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 65,
+     "requiredAffection": 133,
      "gallery": {
       "id": "gal_vivi_L1_10",
       "title": "圖書館時光",
@@ -4705,7 +4695,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 75,
+     "requiredAffection": 144,
      "gallery": {
       "id": "gal_vivi_L1_11",
       "title": "筆記整理夜",
@@ -4715,7 +4705,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 85,
+     "requiredAffection": 155,
      "gallery": {
       "id": "gal_vivi_L1_12",
       "title": "茶點小休",
@@ -4725,7 +4715,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 95,
+     "requiredAffection": 166,
      "gallery": {
       "id": "gal_vivi_L1_13",
       "title": "溫書伴讀",
@@ -4735,7 +4725,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 105,
+     "requiredAffection": 177,
      "gallery": {
       "id": "gal_vivi_L1_14",
       "title": "圖書館時光",
@@ -4745,7 +4735,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 115,
+     "requiredAffection": 188,
      "gallery": {
       "id": "gal_vivi_L1_15",
       "title": "筆記整理夜",
@@ -4755,7 +4745,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 125,
+     "requiredAffection": 200,
      "gallery": {
       "id": "gal_vivi_L1_16",
       "title": "茶點小休",
@@ -4765,7 +4755,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 135,
+     "requiredAffection": 212,
      "gallery": {
       "id": "gal_vivi_L1_17",
       "title": "溫書伴讀",
@@ -4775,7 +4765,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 150,
+     "requiredAffection": 224,
      "gallery": {
       "id": "gal_vivi_L1_18",
       "title": "圖書館時光",
@@ -4785,7 +4775,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 165,
+     "requiredAffection": 236,
      "gallery": {
       "id": "gal_vivi_L1_19",
       "title": "筆記整理夜",
@@ -4795,7 +4785,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 180,
+     "requiredAffection": 248,
      "gallery": {
       "id": "gal_vivi_L1_20",
       "title": "茶點小休",
@@ -4805,7 +4795,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 195,
+     "requiredAffection": 260,
      "gallery": {
       "id": "gal_vivi_L2_01",
       "title": "暖笑瞬間",
@@ -4815,7 +4805,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 210,
+     "requiredAffection": 272,
      "gallery": {
       "id": "gal_vivi_L2_02",
       "title": "便利店補給",
@@ -4825,7 +4815,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 225,
+     "requiredAffection": 284,
      "gallery": {
       "id": "gal_vivi_L2_03",
       "title": "窩居衝刺",
@@ -4835,7 +4825,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 240,
+     "requiredAffection": 296,
      "gallery": {
       "id": "gal_vivi_L2_04",
       "title": "鼓勵手勢",
@@ -4845,7 +4835,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 255,
+     "requiredAffection": 308,
      "gallery": {
       "id": "gal_vivi_L2_05",
       "title": "暖笑瞬間",
@@ -4855,7 +4845,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 270,
+     "requiredAffection": 320,
      "gallery": {
       "id": "gal_vivi_L2_06",
       "title": "便利店補給",
@@ -4865,7 +4855,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 285,
+     "requiredAffection": 332,
      "gallery": {
       "id": "gal_vivi_L2_07",
       "title": "窩居衝刺",
@@ -4875,7 +4865,17 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 300,
+     "requiredAffection": 344,
+     "gallery": {
+      "id": "gal_vivi_L1_02",
+      "title": "圖書館時光",
+      "image": "/assets/gallery2/vivi_L1_02.webp",
+      "diary": "同你溫書嘅每一晚，我都記住晒。"
+     },
+     "cheatSheetId": ""
+    },
+    {
+     "requiredAffection": 357,
      "gallery": {
       "id": "gal_vivi_L2_08",
       "title": "鼓勵手勢",
@@ -4885,7 +4885,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 320,
+     "requiredAffection": 370,
      "gallery": {
       "id": "gal_vivi_L2_09",
       "title": "暖笑瞬間",
@@ -4895,7 +4895,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 340,
+     "requiredAffection": 383,
      "gallery": {
       "id": "gal_vivi_L2_10",
       "title": "便利店補給",
@@ -4905,7 +4905,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 360,
+     "requiredAffection": 396,
      "gallery": {
       "id": "gal_vivi_L2_11",
       "title": "窩居衝刺",
@@ -4915,7 +4915,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 380,
+     "requiredAffection": 409,
      "gallery": {
       "id": "gal_vivi_L2_12",
       "title": "鼓勵手勢",
@@ -4925,7 +4925,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 400,
+     "requiredAffection": 423,
      "gallery": {
       "id": "gal_vivi_L3_01",
       "title": "公園耳機",
@@ -4935,7 +4935,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 420,
+     "requiredAffection": 438,
      "gallery": {
       "id": "gal_vivi_L3_02",
       "title": "伸展小劇場",
@@ -4945,7 +4945,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 440,
+     "requiredAffection": 454,
      "gallery": {
       "id": "gal_vivi_L3_03",
       "title": " revisions 玩心",
@@ -4955,7 +4955,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 460,
+     "requiredAffection": 471,
      "gallery": {
       "id": "gal_vivi_L3_04",
       "title": "公園耳機",
@@ -4965,7 +4965,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 480,
+     "requiredAffection": 489,
      "gallery": {
       "id": "gal_vivi_L4_01",
       "title": "扣殺瞬間",
@@ -4975,7 +4975,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 500,
+     "requiredAffection": 508,
      "gallery": {
       "id": "gal_vivi_L4_02",
       "title": "跑道追逐",
@@ -4985,7 +4985,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 525,
+     "requiredAffection": 528,
      "gallery": {
       "id": "gal_vivi_L4_03",
       "title": "親身指導",
@@ -5005,7 +5005,7 @@
      "cheatSheetId": ""
     },
     {
-     "requiredAffection": 575,
+     "requiredAffection": 574,
      "gallery": {
       "id": "gal_vivi_L5_01",
       "title": "窗台晨光",

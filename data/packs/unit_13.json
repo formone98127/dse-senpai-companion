@@ -22,33 +22,41 @@
       "unit": "MATH_GEO_CIRCEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Tasha 幫運動場劃鉛球投擲區，喺圖則寫低咗個圓嘅標準式方程 $(x - 3)^2 + (y + 2)^2 = 16$！佢熱血拍一拍你膊頭：「睇實正負號同右邊個數呀，一眼講出圓心坐標同半徑係幾多！」",
-      "hint": "對照標準式 $(x - h)^2 + (y - k)^2 = r^2$：$(y + 2) = (y - (-2))$ 故圓心為 $(3, -2)$；右邊 $16 = r^2$，開方得半徑 $r = 4$！",
+      "stem": "Tasha 問：圓 $(x-3)^2+(y+2)^2=16$，圓心同半徑係？",
+      "stemParts": {
+        "tone": "Tasha 問：",
+        "body": "圓 $(x-3)^2+(y+2)^2=16$，",
+        "ask": "圓心同半徑係？"
+      },
+      "hint": "對照 $(x - h)^2 + (y - k)^2 = r^2$：圓心 $(3, -2)$，半徑 $\\sqrt{16} = 4$。",
       "funny": false,
       "senpaiId": "senpai_hype_tasha",
       "options": [
         {
           "id": "A",
-          "text": "圓心 $(-3, 2)$，半徑 $4$",
+          "text": "$(-3, 2),\\, r = 4$",
           "isCorrect": false,
-          "trapTag": "CENTER_SIGN_REVERSED"
+          "trapTag": "CENTER_SIGN_REVERSED",
+          "roast": "括號內正負掉轉咗！減h先係+h。"
         },
         {
           "id": "B",
-          "text": "圓心 $(3, -2)$，半徑 $4$",
-          "isCorrect": true
+          "text": "$(-3, 2),\\, r = 16$",
+          "isCorrect": false,
+          "trapTag": "SIGN_AND_RADIUS_BOTH_WRONG",
+          "roast": "符號又反、半徑又唔開方，全中伏！"
         },
         {
           "id": "C",
-          "text": "圓心 $(3, -2)$，半徑 $16$",
+          "text": "$(3, -2),\\, r = 16$",
           "isCorrect": false,
-          "trapTag": "FORGOT_SQUARE_ROOT_RADIUS"
+          "trapTag": "FORGOT_SQUARE_ROOT_RADIUS",
+          "roast": "右邊係r²唔係r，記得開方呀！"
         },
         {
           "id": "D",
-          "text": "圓心 $(-3, 2)$，半徑 $16$",
-          "isCorrect": false,
-          "trapTag": "SIGN_AND_RADIUS_BOTH_WRONG"
+          "text": "$(3, -2),\\, r = 4$",
+          "isCorrect": true
         }
       ]
     },
@@ -61,33 +69,41 @@
       "unit": "MATH_GEO_CIRCEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "若已知線段 $AB$ 為一個圓的直徑，在建立該圓的標準式方程前，應該如何找出圓心與半徑？",
-      "hint": "直徑必經過圓心且長度等於兩倍半徑，因此圓心為 $AB$ 中點，半徑為線段 $AB$ 長度的一半。",
+      "stem": "學姐快問：線段 $AB$ 係圓嘅直徑，點搵圓心同半徑？",
+      "stemParts": {
+        "tone": "學姐快問：",
+        "body": "線段 $AB$ 係圓嘅直徑，",
+        "ask": "點搵圓心同半徑？"
+      },
+      "hint": "直徑經圓心且長 $2r$，故圓心為 $AB$ 中點，半徑為 $AB$ 一半。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "以 $AB$ 的中點為圓心，以線段 $AB$ 的全長為半徑",
-          "isCorrect": false,
-          "trapTag": "USED_DIAMETER_AS_RADIUS"
-        },
-        {
-          "id": "B",
-          "text": "以端點 $A$ 為圓心，以線段 $AB$ 的全長為半徑",
-          "isCorrect": false,
-          "trapTag": "USED_ENDPOINT_AS_CENTER"
-        },
-        {
-          "id": "C",
-          "text": "以 $AB$ 的中點為圓心，以線段 $AB$ 長度的一半為半徑",
+          "text": "中點、半長做 $r$",
           "isCorrect": true
         },
         {
-          "id": "D",
-          "text": "以原點為圓心，以 $A$ 至原點的距離為半徑",
+          "id": "B",
+          "text": "$A$ 點、全長做 $r$",
           "isCorrect": false,
-          "trapTag": "ASSUMED_CENTER_AT_ORIGIN"
+          "trapTag": "USED_ENDPOINT_AS_CENTER",
+          "roast": "A喺圓周上，點會係圓心呀？"
+        },
+        {
+          "id": "C",
+          "text": "中點、全長做 $r$",
+          "isCorrect": false,
+          "trapTag": "USED_DIAMETER_AS_RADIUS",
+          "roast": "直徑係2r，唔好直接當半徑呀！"
+        },
+        {
+          "id": "D",
+          "text": "原點、$OA$ 做 $r$",
+          "isCorrect": false,
+          "trapTag": "ASSUMED_CENTER_AT_ORIGIN",
+          "roast": "題目冇講過圓心喺原點喎！"
         }
       ]
     },
@@ -100,8 +116,13 @@
       "unit": "MATH_GEO_CIRCEQ",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】已知一個圓的圓心為 $(-4, 1)$ 且半徑為 $3$，其標準式方程是？",
-      "hint": "標準式為 $(x - h)^2 + (y - k)^2 = r^2$，注意 $x - (-4) = x + 4$ 及右邊是 $r^2 = 9$。",
+      "stem": "起手式：圓心 $(-4, 1)$、半徑 $3$，標準式方程係邊條？",
+      "stemParts": {
+        "tone": "起手式：",
+        "body": "圓心 $(-4, 1)$、半徑 $3$，",
+        "ask": "標準式方程係邊條？"
+      },
+      "hint": "$(x - h)^2 + (y - k)^2 = r^2$：$x - (-4) = x + 4$，右邊 $r^2 = 9$。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -109,24 +130,27 @@
           "id": "A",
           "text": "$(x + 4)^2 - (y - 1)^2 = 9$",
           "isCorrect": false,
-          "trapTag": "MINUS_BETWEEN_SQUARES"
+          "trapTag": "MINUS_BETWEEN_SQUARES",
+          "roast": "兩項平方中間係加號，減號變雙曲線！"
         },
         {
           "id": "B",
-          "text": "$(x + 4)^2 + (y - 1)^2 = 3$",
-          "isCorrect": false,
-          "trapTag": "FORGOT_SQUARE_RADIUS"
+          "text": "$(x + 4)^2 + (y - 1)^2 = 9$",
+          "isCorrect": true
         },
         {
           "id": "C",
           "text": "$(x - 4)^2 + (y + 1)^2 = 9$",
           "isCorrect": false,
-          "trapTag": "CENTER_SIGN_REVERSED"
+          "trapTag": "CENTER_SIGN_REVERSED",
+          "roast": "減負4變加4！符號全部倒轉晒。"
         },
         {
           "id": "D",
-          "text": "$(x + 4)^2 + (y - 1)^2 = 9$",
-          "isCorrect": true
+          "text": "$(x + 4)^2 + (y - 1)^2 = 3$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_SQUARE_RADIUS",
+          "roast": "右邊要計r²，3唔平方就漏分！"
         }
       ]
     },
@@ -139,33 +163,41 @@
       "unit": "MATH_GEO_CIRCEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Kiki 拍手教你一眼睇穿圓過原點嘅特例：「如果一個圓同時通過原點 $O(0, 0)$、$x$ 軸上一點 $A(a, 0)$ 同 $y$ 軸上一點 $B(0, b)$（$a, b \\ne 0$），唔使代入解方程，淨靠幾何直覺即刻知道邊項一定啱？」",
-      "hint": "兩坐標軸在原點互相垂直成直角，由半圓上的圓周角逆定理可知 $AB$ 必為直徑；又因圓過 $(0, 0)$，代入一般式即得 $F = 0$！",
+      "stem": "Kiki 考你：圓過 $O(0,0)$、$A(a,0)$、$B(0,b)$（$ab\\ne 0$），邊項一定啱？",
+      "stemParts": {
+        "tone": "Kiki 考你：",
+        "body": "圓過 $O(0,0)$、$A(a,0)$、$B(0,b)$（$ab\\ne 0$），",
+        "ask": "邊項一定啱？"
+      },
+      "hint": "兩軸垂直故 $AB$ 為直徑；過原點代入一般式即得 $F = 0$。",
       "funny": false,
       "senpaiId": "senpai_speed_kiki",
       "options": [
         {
           "id": "A",
-          "text": "原點 $O$ 必然是該圓的圓心",
+          "text": "$O$ 必係圓心",
           "isCorrect": false,
-          "trapTag": "ASSUMED_ORIGIN_IS_CENTER"
+          "trapTag": "ASSUMED_ORIGIN_IS_CENTER",
+          "roast": "O只係圓周上一點，唔係圓心！"
         },
         {
           "id": "B",
-          "text": "線段 $AB$ 必然是該圓的直徑，且一般式中的常數項 $F = 0$",
-          "isCorrect": true
+          "text": "$OA$係直徑且$F>0$",
+          "isCorrect": false,
+          "trapTag": "WRONG_DIAMETER_AND_F",
+          "roast": "直角對住AB先係直徑，過原點F=0！"
         },
         {
           "id": "C",
-          "text": "線段 $OA$ 必然是該圓的直徑，且一般式中的常數項 $F > 0$",
-          "isCorrect": false,
-          "trapTag": "WRONG_DIAMETER_AND_F"
+          "text": "$AB$係直徑且$F=0$",
+          "isCorrect": true
         },
         {
           "id": "D",
-          "text": "三個點共線，不可能構成一個圓",
+          "text": "三點共線唔成圓",
           "isCorrect": false,
-          "trapTag": "CONFUSED_AXES_WITH_COLLINEAR"
+          "trapTag": "CONFUSED_AXES_WITH_COLLINEAR",
+          "roast": "兩點喺x、y軸，夾直角點會共線？"
         }
       ]
     },
@@ -178,8 +210,13 @@
       "unit": "MATH_GEO_CIRCEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "一個圓的圓心位於第一象限，且同時與 $x$ 軸及 $y$ 軸相切，半徑為正數 $r$。下列哪一項是該圓的方程？",
-      "hint": "圓同時與兩坐標軸相切且圓心在第一象限，故圓心至兩軸距離均等於半徑 $r$，圓心為 $(r, r)$，方程右邊為 $r^2$。",
+      "stem": "學姐快問：圓心喺第一象限，半徑 $r$ 切兩軸，方程係邊條？",
+      "stemParts": {
+        "tone": "學姐快問：",
+        "body": "圓心喺第一象限，半徑 $r$ 切兩軸，",
+        "ask": "方程係邊條？"
+      },
+      "hint": "圓心在第一象限且距兩軸均為 $r$，故圓心為 $(r, r)$，右邊 $r^2$。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -187,19 +224,22 @@
           "id": "A",
           "text": "$(x - r)^2 + (y - r)^2 = r$",
           "isCorrect": false,
-          "trapTag": "FORGOT_SQUARE_RADIUS"
+          "trapTag": "FORGOT_SQUARE_RADIUS",
+          "roast": "右邊又唔記得平方！係r²呀。"
         },
         {
           "id": "B",
           "text": "$(x + r)^2 + (y + r)^2 = r^2$",
           "isCorrect": false,
-          "trapTag": "WRONG_QUADRANT_SIGN"
+          "trapTag": "WRONG_QUADRANT_SIGN",
+          "roast": "第一象限圓心(r,r)，減r先啱！"
         },
         {
           "id": "C",
           "text": "$(x - \\frac{r}{2})^2 + (y - \\frac{r}{2})^2 = r^2$",
           "isCorrect": false,
-          "trapTag": "HALVED_CENTER_COORDS"
+          "trapTag": "HALVED_CENTER_COORDS",
+          "roast": "切兩軸距軸係r，做乜除2呀？"
         },
         {
           "id": "D",
@@ -217,33 +257,34 @@
       "unit": "MATH_GEO_CIRCEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "某同學聲稱：「只要隨便給出坐標平面上任意 $3$ 個相異點，就必定可以唯一確定一個圓的方程。」以下哪一種情況正好推翻這個說法？",
-      "hint": "只有三個**不共線**的點才能唯一確定一個圓！若三點共線，兩條弦的垂直平分線互相平行而不相交，根本無法定出圓心！",
+      "stem": "學姐捉蟲：有人話「任意 $3$ 相異點必成一圓」，邊種情況推翻佢？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "有人話「任意 $3$ 相異點必成一圓」，",
+        "ask": "邊種情況推翻佢？"
+      },
+      "hint": "須三點**不共線**才能唯一確定圓；共線時無法交出圓心。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "當這 $3$ 個相異點**共線**（位於同一直線上）時，無法構成任何圓",
+          "text": "三點共線唔成圓",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "當這 $3$ 個點構成一個鈍角三角形時，無法構成圓",
+          "text": "三點成鈍角三角形",
           "isCorrect": false,
-          "trapTag": "OBTUSE_TRIANGLE_HAS_NO_CIRCUMCIRCLE"
+          "trapTag": "OBTUSE_TRIANGLE_HAS_NO_CIRCUMCIRCLE",
+          "roast": "鈍角三角形都有外接圓，圓心喺外啫！"
         },
         {
           "id": "C",
-          "text": "當其中一點是原點 $(0, 0)$ 時，無法唯一確定圓方程",
+          "text": "一定啱，冇反例",
           "isCorrect": false,
-          "trapTag": "ORIGIN_INVALID_POINT"
-        },
-        {
-          "id": "D",
-          "text": "該說法完全正確，任何 $3$ 個相異點都能唯一確定一個圓",
-          "isCorrect": false,
-          "trapTag": "IGNORED_COLLINEAR_EXCEPTION"
+          "trapTag": "IGNORED_COLLINEAR_EXCEPTION",
+          "roast": "三點排成一直線，點畫圓呀？"
         }
       ]
     },
@@ -256,33 +297,34 @@
       "unit": "MATH_GEO_CIRCEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Chloe 拎住支紅筆敲住圓方程 $2x^2 + 2y^2 - 8x + 12y - 6 = 0$ 冷笑：「有人未睇清首項係數就衝去套圓心公式 $\\left(-\\frac{D}{2}, -\\frac{E}{2}\\right)$，再犯我就將你張草稿紙摺成紙飛機射出窗！」要套用一般式圓心公式前，**第一步**必須先將方程化成邊條標準一般式？",
-      "hint": "一般式圓心公式 $\\left(-\\frac{D}{2}, -\\frac{E}{2}\\right)$ 的前提是 $x^2$ 與 $y^2$ 的係數必須先化為 $1$！所以第一步一定要全式同除 $2$！",
+      "stem": "Chloe冷笑：$2x^2+2y^2-8x+12y-6=0$，套公式前第一步？",
+      "stemParts": {
+        "tone": "Chloe冷笑：",
+        "body": "$2x^2+2y^2-8x+12y-6=0$，",
+        "ask": "套公式前第一步？"
+      },
+      "hint": "套公式前須先令 $x^2$、$y^2$ 係數為 $1$，故全式先除 $2$！",
       "funny": true,
       "senpaiId": "senpai_strict_chloe",
       "options": [
         {
           "id": "A",
-          "text": "毋須化簡，直接把 $D = -8$、$E = 12$ 代入 $\\left(-\\frac{D}{2}, -\\frac{E}{2}\\right)$ 即可",
+          "text": "直接代 $D=-8$",
           "isCorrect": false,
-          "trapTag": "FORGOT_DIVIDE_LEADING_COEFF"
+          "trapTag": "FORGOT_DIVIDE_LEADING_COEFF",
+          "roast": "係數唔係1就代公式，等摺紙飛機！"
         },
         {
           "id": "B",
-          "text": "只把 $2x^2 + 2y^2$ 除以 $2$，化成 $x^2 + y^2 - 8x + 12y - 6 = 0$",
-          "isCorrect": false,
-          "trapTag": "DIVIDED_ONLY_QUADRATIC_TERMS"
-        },
-        {
-          "id": "C",
-          "text": "先全式除以 $2$，令 $x^2$ 與 $y^2$ 的係數同為 $1$，化成 $x^2 + y^2 - 4x + 6y - 3 = 0$",
+          "text": "全式除 $2$ 再套",
           "isCorrect": true
         },
         {
-          "id": "D",
-          "text": "先全式乘以 $-1$，化成 $-2x^2 - 2y^2 + 8x - 12y + 6 = 0$ 才可套公式",
+          "id": "C",
+          "text": "淨係平方項除 $2$",
           "isCorrect": false,
-          "trapTag": "FLIPPED_SIGN_INSTEAD_OF_DIVIDE"
+          "trapTag": "DIVIDED_ONLY_QUADRATIC_TERMS",
+          "roast": "淨除頭兩項會破壞等式，要全式除！"
         }
       ]
     },
@@ -295,33 +337,41 @@
       "unit": "MATH_GEO_CIRCEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "對於方程 $x^2 + y^2 + Dx + Ey + F = 0$，令 $(h, k) = \\left(-\\frac{D}{2}, -\\frac{E}{2}\\right)$。若 $h^2 + k^2 - F = 0$，此方程在坐標平面上代表甚麼？",
-      "hint": "半徑 $r = \\sqrt{h^2 + k^2 - F}$：大於 $0$ 為實圓；等於 $0$ 時半徑為 $0$，退化為點圓；小於 $0$ 則為虛圓（無實點）。",
+      "stem": "概念確認：一般式圓心 $(h,k)$，若 $h^2+k^2-F=0$，代表咩圖形？",
+      "stemParts": {
+        "tone": "概念確認：",
+        "body": "一般式圓心 $(h,k)$，若 $h^2+k^2-F=0$，",
+        "ask": "代表咩圖形？"
+      },
+      "hint": "半徑 $r = \\sqrt{h^2 + k^2 - F} = 0$，退化為單一點的點圓。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "一個半徑大於 $0$ 的實圓",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_POINT_WITH_REAL_CIRCLE"
-        },
-        {
-          "id": "B",
-          "text": "一個半徑為 $0$ 的點圓（只包含單一點 $(h, k)$）",
+          "text": "一點（點圓）",
           "isCorrect": true
         },
         {
-          "id": "C",
-          "text": "一個虛圓（坐標平面上沒有任何實點）",
+          "id": "B",
+          "text": "半徑大於 $0$ 實圓",
           "isCorrect": false,
-          "trapTag": "CONFUSED_ZERO_WITH_NEGATIVE"
+          "trapTag": "CONFUSED_POINT_WITH_REAL_CIRCLE",
+          "roast": "r=0點會係實圓？大於0先係！"
+        },
+        {
+          "id": "C",
+          "text": "虛圓（無實點）",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_ZERO_WITH_NEGATIVE",
+          "roast": "細過0先係虛圓，等於0仲有一點！"
         },
         {
           "id": "D",
-          "text": "一條通過原點的直線",
+          "text": "過原點直線",
           "isCorrect": false,
-          "trapTag": "CONFUSED_CIRCLE_WITH_LINE"
+          "trapTag": "CONFUSED_CIRCLE_WITH_LINE",
+          "roast": "仲有x²同y²，點會變直線？"
         }
       ]
     },
@@ -334,33 +384,34 @@
       "unit": "MATH_GEO_CIRCEQ",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "深夜兩點，Mina 望住你把點 $P$ 坐標代入圓方程 $(x - 2)^2 + (y + 1)^2 = 9$ 計到左邊等於 $16$，然後斷言「$16 > 9$ 即係數值大過個圓，所以點 $P$ 被包喺圓入面」。Mina 淡淡咁按住你支筆話你調轉咗邏輯——點解佢話點 $P$ 其實喺**圓外**？",
-      "hint": "標準式左邊正是點 $P$ 至圓心距離的平方 $PG^2$：$PG^2 < r^2$ 在圓內、$PG^2 = r^2$ 在圓上、$PG^2 > r^2$ 則代表距離大過半徑，位於**圓外**！",
+      "stem": "Mina 捉蟲：點 $P$ 代標準式 $(x-2)^2+(y+1)^2=9$ 得 $16>9$，點解喺圓外？",
+      "stemParts": {
+        "tone": "Mina 捉蟲：",
+        "body": "點 $P$ 代標準式 $(x-2)^2+(y+1)^2=9$ 得 $16>9$，",
+        "ask": "點解喺圓外？"
+      },
+      "hint": "左邊是點至圓心距離平方 $PG^2$，$PG^2 > r^2$ 即 $PG > r$ 在**圓外**！",
       "funny": false,
       "senpaiId": "senpai_night_mina",
       "options": [
         {
           "id": "A",
-          "text": "左邊 $(x - 2)^2 + (y + 1)^2$ 代表點 $P$ 至圓心距離的平方 $PG^2$；$PG^2 = 16 > 9 = r^2$ 表示 $PG > r$，故點 $P$ 位於圓外",
-          "isCorrect": true
+          "text": "得正數必喺圓周",
+          "isCorrect": false,
+          "trapTag": "POSITIVE_MEANS_ON_CIRCLE",
+          "roast": "等於r²先喺圓周，唔係正數就得！"
         },
         {
           "id": "B",
-          "text": "應先將 $16$ 除以 $2$ 得 $8 < 9$，其實原說法說點 $P$ 位於圓內才是正確的",
+          "text": "除 $2$ 變 $8$，圓內",
           "isCorrect": false,
-          "trapTag": "DIVIDE_DISTANCE_BY_2"
+          "trapTag": "DIVIDE_DISTANCE_BY_2",
+          "roast": "距離平方做乜無端端除2呀？"
         },
         {
           "id": "C",
-          "text": "只要代入圓方程左邊得出正數，點 $P$ 就必定落在圓周上",
-          "isCorrect": false,
-          "trapTag": "POSITIVE_MEANS_ON_CIRCLE"
-        },
-        {
-          "id": "D",
-          "text": "標準式不能用來判斷點的位置，必須先展開成一般式才能比較",
-          "isCorrect": false,
-          "trapTag": "NEED_GENERAL_FORM"
+          "text": "距圓心大過半徑",
+          "isCorrect": true
         }
       ]
     }

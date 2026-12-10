@@ -22,33 +22,41 @@
       "unit": "MATH_ALG_VAR",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Kiki 話佢飲珍珠奶茶嘅滿足感 $y$ 隨杯徑 $x$ 嘅平方正變（即 $y = kx^2$）！如果今日店員幫佢將杯徑升級做原本嘅 $2$ 倍，Kiki 嘅滿足感會變成原本嘅幾多倍？",
-      "hint": "新杯徑為 $2x$，代入得新滿足感 $y' = k(2x)^2 = 4kx^2 = 4y$，平方正變會令倍數再平方！",
+      "stem": "Kiki 笑問：珍奶滿足感 $y=kx^2$，杯徑變 $2$ 倍，滿足感變幾倍？",
+      "stemParts": {
+        "tone": "Kiki 笑問：",
+        "body": "珍奶滿足感 $y=kx^2$，杯徑變 $2$ 倍，",
+        "ask": "滿足感變幾倍？"
+      },
+      "hint": "代入 $2x$ 得 $k(2x)^2 = 4kx^2$，倍數要平方！",
       "funny": true,
       "senpaiId": "senpai_speed_kiki",
       "options": [
         {
           "id": "A",
-          "text": "$4$ 倍",
-          "isCorrect": true
+          "text": "不變",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_K_WITH_Y",
+          "roast": "k唔變，但y會跟x²變呀！"
         },
         {
           "id": "B",
           "text": "$2$ 倍",
           "isCorrect": false,
-          "trapTag": "FORGOT_SQUARE_X"
+          "trapTag": "FORGOT_SQUARE_X",
+          "roast": "漏咗平方呀，(2x)² 係 4 倍！"
         },
         {
           "id": "C",
           "text": "$8$ 倍",
           "isCorrect": false,
-          "trapTag": "CUBED_INSTEAD_OF_SQUARED"
+          "trapTag": "CUBED_INSTEAD_OF_SQUARED",
+          "roast": "係平方唔係立方，2² 係 4 呀！"
         },
         {
           "id": "D",
-          "text": "不變（因為變分常數 $k$ 唔會變）",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_K_WITH_Y"
+          "text": "$4$ 倍",
+          "isCorrect": true
         }
       ]
     },
@@ -61,33 +69,34 @@
       "unit": "MATH_ALG_VAR",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "已知 $y$ 隨 $x^3$ 正變。有同學說：「當 $x$ 變為原來的 $2$ 倍時，把倍數 $2$ 乘以指數 $3$，所以 $y$ 會變為原來的 $6$ 倍。」這個推論錯在哪裏？",
-      "hint": "設 $y = kx^3$，代入 $2x$ 得 $y' = k(2x)^3 = 2^3 kx^3 = 8y$；倍數要**取立方**而非乘以 $3$！",
+      "stem": "學姐捉蟲：$y\\propto x^3$，$x$ 變 $2$ 倍竟答 $y$ 變 $6$ 倍，呢步錯喺邊？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "$y\\propto x^3$，$x$ 變 $2$ 倍竟答 $y$ 變 $6$ 倍，",
+        "ask": "呢步錯喺邊？"
+      },
+      "hint": "代入 $2x$ 得 $k(2x)^3 = 8kx^3$，倍數應**取立方**而非乘 $3$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "正變不論次方多少，倍數都保持相同，故 $y$ 只變為原來的 $2$ 倍",
+          "text": "無錯，$2\\times3=6$",
           "isCorrect": false,
-          "trapTag": "IGNORED_POWER_IN_VARIATION"
+          "trapTag": "MULTIPLIED_BY_EXPONENT",
+          "roast": "次方係取立方 2³=8，唔係乘 3！"
         },
         {
           "id": "B",
-          "text": "推論沒有錯，因為次方為 $3$ 時倍數直接乘以 $3$ 得 $6$ 倍",
-          "isCorrect": false,
-          "trapTag": "MULTIPLIED_BY_EXPONENT"
-        },
-        {
-          "id": "C",
-          "text": "錯把「取立方」當成「乘以 $3$」；代入 $2x$ 得 $(2x)^3 = 8x^3$，故 $y$ 應變為原來的 $8$ 倍",
+          "text": "應取立方變 $8$ 倍",
           "isCorrect": true
         },
         {
-          "id": "D",
-          "text": "應該把倍數平方而非立方，故 $y$ 變為原來的 $4$ 倍",
+          "id": "C",
+          "text": "應平方變 $4$ 倍",
           "isCorrect": false,
-          "trapTag": "SQUARED_INSTEAD_OF_CUBED"
+          "trapTag": "SQUARED_INSTEAD_OF_CUBED",
+          "roast": "題目係 x³ 三次方，唔係平方呀！"
         }
       ]
     },
@@ -100,33 +109,41 @@
       "unit": "MATH_ALG_VAR",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "若正數 $p$ 隨 $q$ 正變，則當 $p$ 與 $q$ 同時改變時，下列哪一個數值必定保持不變（為常數）？",
-      "hint": "正變定義為 $p = kq$（$k \\ne 0$），移項即得比值 $\\frac{p}{q} = k$ 恆為常數。",
+      "stem": "學姐快問：若正數 $p$ 隨 $q$ 正變，邊項必係常數？",
+      "stemParts": {
+        "tone": "學姐快問：",
+        "body": "若正數 $p$ 隨 $q$ 正變，",
+        "ask": "邊項必係常數？"
+      },
+      "hint": "由 $p = kq$（$k \\ne 0$）得比值 $\\frac{p}{q} = k$ 恆不變。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$p - q$",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_RATIO_WITH_DIFF"
+          "text": "$\\frac{p}{q}$",
+          "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$\\frac{p}{q}$",
-          "isCorrect": true
+          "text": "$p-q$",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_RATIO_WITH_DIFF",
+          "roast": "正變係比值定常，唔係差固定！"
         },
         {
           "id": "C",
           "text": "$pq$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_DIRECT_WITH_INVERSE"
+          "trapTag": "CONFUSED_DIRECT_WITH_INVERSE",
+          "roast": "積係常數屬反變，正變要相除！"
         },
         {
           "id": "D",
-          "text": "$p + q$",
+          "text": "$p+q$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_RATIO_WITH_SUM"
+          "trapTag": "CONFUSED_RATIO_WITH_SUM",
+          "roast": "和固定唔係正變，p=kq 要睇比！"
         }
       ]
     },
@@ -139,33 +156,41 @@
       "unit": "MATH_ALG_VAR",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Chloe 挑眉考你概念：已知 $y$ 隨 $\\sqrt{x}$ 反變（$x > 0$）。如果 $x$ 變成原本嘅 $4$ 倍，咁 $y$ 會點變？咪同我答變原本嘅 $\\frac{1}{4}$ 呀！",
-      "hint": "當 $x$ 變為 $4x$ 時，$\\sqrt{4x} = 2\\sqrt{x}$ 變為 $2$ 倍；因為係反變，$y$ 反而變為原本嘅 $\\frac{1}{2}$！",
+      "stem": "Chloe捉伏：$y$ 隨 $\\sqrt{x}$ 反變，$x$ 變 $4$ 倍，$y$ 會變成幾多？",
+      "stemParts": {
+        "tone": "Chloe捉伏：",
+        "body": "$y$ 隨 $\\sqrt{x}$ 反變，$x$ 變 $4$ 倍，",
+        "ask": "$y$ 會變成幾多？"
+      },
+      "hint": "$\\sqrt{4x} = 2\\sqrt{x}$ 變 $2$ 倍，反變故 $y$ 變為原本的 $\\frac{1}{2}$。",
       "funny": false,
       "senpaiId": "senpai_strict_chloe",
       "options": [
         {
           "id": "A",
-          "text": "變為原本的 $\\frac{1}{2}$",
-          "isCorrect": true
+          "text": "原本的 $\\frac{1}{4}$",
+          "isCorrect": false,
+          "trapTag": "IGNORED_SQRT_FACTOR",
+          "roast": "漏咗開方呀，√4=2 唔係 4！"
         },
         {
           "id": "B",
-          "text": "變為原本的 $\\frac{1}{4}$",
-          "isCorrect": false,
-          "trapTag": "IGNORED_SQRT_FACTOR"
+          "text": "原本的 $\\frac{1}{2}$",
+          "isCorrect": true
         },
         {
           "id": "C",
-          "text": "變為原本的 $2$ 倍",
+          "text": "原本的 $2$ 倍",
           "isCorrect": false,
-          "trapTag": "CONFUSED_DIRECT_INVERSE"
+          "trapTag": "CONFUSED_DIRECT_INVERSE",
+          "roast": "係反變唔係正變，要倒數變一半！"
         },
         {
           "id": "D",
-          "text": "變為原本的 $\\frac{1}{16}$",
+          "text": "原本的 $\\frac{1}{16}$",
           "isCorrect": false,
-          "trapTag": "SQUARED_INSTEAD_OF_SQRT"
+          "trapTag": "SQUARED_INSTEAD_OF_SQRT",
+          "roast": "開方變 2 唔係平方變 16 呀！"
         }
       ]
     },
@@ -178,33 +203,34 @@
       "unit": "MATH_ALG_VAR",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "同學認為「只要 $x$ 增加時 $y$ 減少，就代表 $y$ 隨 $x$ 反變」。下列哪一條方程可以作為反例，證明這個說法是錯誤的？",
-      "hint": "反變必須滿足 $xy = k$（乘積為非零常數）；$y = 10 - x$ 雖然 $x$ 增大時 $y$ 減小，但 $xy$ 並非定值，所以不是反變！",
+      "stem": "學姐捉蟲：話「$x$ 增 $y$ 減就係反變」，邊條可作反例？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "話「$x$ 增 $y$ 減就係反變」，",
+        "ask": "邊條可作反例？"
+      },
+      "hint": "反變須滿足 $xy = k$；$y = 10 - x$ 雖遞減，但 $xy$ 非定值。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$y = \\frac{6}{x}$",
+          "text": "$y=\\frac{6}{x}$",
           "isCorrect": false,
-          "trapTag": "ACTUALLY_INVERSE_VARIATION"
+          "trapTag": "ACTUALLY_INVERSE_VARIATION",
+          "roast": "呢條真係反變，xy 恆等於 6 呀！"
         },
         {
           "id": "B",
-          "text": "$xy = 8$",
+          "text": "$y=3x$",
           "isCorrect": false,
-          "trapTag": "ACTUALLY_INVERSE_VARIATION"
+          "trapTag": "INCREASING_NOT_DECREASING",
+          "roast": "呢條 x 增 y 都增，做唔到反例！"
         },
         {
           "id": "C",
-          "text": "$y = 10 - x$",
+          "text": "$y=10-x$",
           "isCorrect": true
-        },
-        {
-          "id": "D",
-          "text": "$y = 3x$",
-          "isCorrect": false,
-          "trapTag": "INCREASING_NOT_DECREASING"
         }
       ]
     },
@@ -217,33 +243,41 @@
       "unit": "MATH_ALG_VAR",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Tasha 帶隊去運動場練跑：如果大家都要跑完同一段固定賽道，所需時間 $t$ 同平均速率 $v$ 之間有咩變分關係？如果今日佢發力跑快一倍（速率變 $2$ 倍），時間會點變？",
-      "hint": "距離 $= vt$ 為常數，即 $t = \\frac{\\text{距離}}{v}$ 屬於反變；速率變為 $2$ 倍，所需時間便減半（變為原本的 $\\frac{1}{2}$）。",
+      "stem": "Tasha 考：跑同段賽道，$v$ 加快至 $2$ 倍，屬咩變分兼點變？",
+      "stemParts": {
+        "tone": "Tasha 考：",
+        "body": "跑同段賽道，$v$ 加快至 $2$ 倍，",
+        "ask": "屬咩變分兼點變？"
+      },
+      "hint": "距離 $vt$ 為常數故屬反變；速率變 $2$ 倍，時間減半至 $\\frac{1}{2}$。",
       "funny": true,
       "senpaiId": "senpai_hype_tasha",
       "options": [
         {
           "id": "A",
-          "text": "正變；時間變成原本的 $2$ 倍",
+          "text": "正變，時間 $2$ 倍",
           "isCorrect": false,
-          "trapTag": "CONFUSED_DIRECT_INVERSE"
+          "trapTag": "CONFUSED_DIRECT_INVERSE",
+          "roast": "跑快咗時間反而耐咗？反變先啱！"
         },
         {
           "id": "B",
-          "text": "反變；時間變成原本的 $\\frac{1}{2}$",
-          "isCorrect": true
+          "text": "部分變，減 $2$ 秒",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_RATIO_WITH_DIFF",
+          "roast": "距離=vt 係倍數反變，唔係減秒！"
         },
         {
           "id": "C",
-          "text": "部分變；時間減少 $2$ 秒",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_RATIO_WITH_DIFF"
+          "text": "反變，時間減半",
+          "isCorrect": true
         },
         {
           "id": "D",
-          "text": "反變；時間變成原本的 $\\frac{1}{4}$",
+          "text": "反變，變 $\\frac{1}{4}$",
           "isCorrect": false,
-          "trapTag": "SQUARED_INVERSE_ERROR"
+          "trapTag": "SQUARED_INVERSE_ERROR",
+          "roast": "v 冇平方，時間減半就啱！"
         }
       ]
     },
@@ -256,32 +290,40 @@
       "unit": "MATH_ALG_VAR",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Sora 喺鏡頭前舉起四張圖像卡問你：若 $y$ 隨 $x$ 正變（$k > 0$），佢嘅 $y$ 對 $x$ 圖像必具備邊個特徵？",
-      "hint": "正變方程係 $y = kx$（沒有常數項 $c$），必為**通過原點 $(0, 0)$** 且斜率為正的直線！",
+      "stem": "Sora 畫圖：若 $y$ 隨 $x$ 正變（$k>0$），圖像必有咩特徵？",
+      "stemParts": {
+        "tone": "Sora 畫圖：",
+        "body": "若 $y$ 隨 $x$ 正變（$k>0$），",
+        "ask": "圖像必有咩特徵？"
+      },
+      "hint": "$y = kx$ 無常數項，必為過原點且斜率為正的直線。",
       "funny": false,
       "senpaiId": "senpai_visual_sora",
       "options": [
         {
           "id": "A",
-          "text": "在第一象限下降的雙曲線",
+          "text": "下降雙曲線",
           "isCorrect": false,
-          "trapTag": "CONFUSED_WITH_INVERSE_GRAPH"
+          "trapTag": "CONFUSED_WITH_INVERSE_GRAPH",
+          "roast": "雙曲線係反變圖像，正變係直線！"
         },
         {
           "id": "B",
-          "text": "通過原點且開口向上的拋物線",
+          "text": "開口向上拋物線",
           "isCorrect": false,
-          "trapTag": "CONFUSED_LINEAR_QUADRATIC"
+          "trapTag": "CONFUSED_LINEAR_QUADRATIC",
+          "roast": "y=kx 係一次直線，唔係二次曲線！"
         },
         {
           "id": "C",
-          "text": "通過 $(0, 3)$ 且斜率為正的直線",
+          "text": "過 $(0,3)$ 直線",
           "isCorrect": false,
-          "trapTag": "NONZERO_Y_INTERCEPT_TRAP"
+          "trapTag": "NONZERO_Y_INTERCEPT_TRAP",
+          "roast": "正變冇常數項，必過原點 (0,0)！"
         },
         {
           "id": "D",
-          "text": "通過原點 $(0, 0)$ 且向右上傾斜的直線",
+          "text": "過原點上升直線",
           "isCorrect": true
         }
       ]
@@ -295,33 +337,41 @@
       "unit": "MATH_ALG_VAR",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】已知 $y$ 隨 $x$ 反變（$x > 0, k > 0$），原本的 $y$ 對 $x$ 圖像是一條下降曲線。若想把它化成**直線圖像**以便直接從斜率讀出變分常數 $k$，起手應改畫哪一對坐標軸的圖像？",
-      "hint": "把反變式 $y = \\frac{k}{x}$ 改寫成 $y = k\\left(\\frac{1}{x}\\right)$：以 $\\frac{1}{x}$ 為橫軸、$y$ 為縱軸，就能得到一條趨近原點、斜率為 $k$ 的直線！",
+      "stem": "起手式：$y$ 隨 $x$ 反變，想畫直線讀斜率 $k$，應改畫邊對軸？",
+      "stemParts": {
+        "tone": "起手式：",
+        "body": "$y$ 隨 $x$ 反變，想畫直線讀斜率 $k$，",
+        "ask": "應改畫邊對軸？"
+      },
+      "hint": "$y = k\\left(\\frac{1}{x}\\right)$：以 $\\frac{1}{x}$ 作橫軸，可得斜率為 $k$ 的直線。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "改畫 $y$ 對 $\\frac{1}{x}$ 的圖像（因 $y = k\\left(\\frac{1}{x}\\right)$ 是一條趨近原點、斜率為 $k$ 的直線）",
+          "text": "$y$ 對 $\\frac{1}{x}$",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "改畫 $y$ 對 $x^2$ 的圖像，將曲線拉直",
+          "text": "$y$ 對 $x^2$",
           "isCorrect": false,
-          "trapTag": "WRONG_LINEARIZATION_AXIS_X2"
+          "trapTag": "WRONG_LINEARIZATION_AXIS_X2",
+          "roast": "反變係1/x，畫x²依然係彎！"
         },
         {
           "id": "C",
-          "text": "改畫 $y$ 對 $-x$ 的圖像，使斜率變成正數",
+          "text": "$y$ 對 $-x$",
           "isCorrect": false,
-          "trapTag": "WRONG_LINEARIZATION_AXIS_NEGX"
+          "trapTag": "WRONG_LINEARIZATION_AXIS_NEGX",
+          "roast": "加負號只係反轉，曲線拉唔直㗎！"
         },
         {
           "id": "D",
-          "text": "反變圖像永遠無法以任何變數替換轉成直線",
+          "text": "無法畫成直線",
           "isCorrect": false,
-          "trapTag": "THOUGHT_UNLINEARIZABLE"
+          "trapTag": "THOUGHT_UNLINEARIZABLE",
+          "roast": "橫軸換成 1/x 即刻變過原點直線！"
         }
       ]
     },
@@ -334,33 +384,27 @@
       "unit": "MATH_ALG_VAR",
       "tier": 1,
       "expectedTimeSec": 15,
-      "stem": "【概念確認】直線 $y = 2x + 5$ 是否代表「$y$ 隨 $x$ 正變」？",
-      "hint": "正變必須滿足 $y = kx$ 且通過原點；$y = 2x + 5$ 有非零常數項 $+5$，屬於部分變而非正變。",
+      "stem": "概念確認：直線 $y=2x+5$ 代表「$y$ 隨 $x$ 正變」，呢句係咪啱？",
+      "stemParts": {
+        "tone": "概念確認：",
+        "body": "直線 $y=2x+5$ 代表「$y$ 隨 $x$ 正變」，",
+        "ask": "呢句係咪啱？"
+      },
+      "hint": "正變須過原點；$y = 2x + 5$ 有常數項 $+5$，屬部分變。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "是，因為它是直線且斜率為正",
-          "isCorrect": false,
-          "trapTag": "THINK_ANY_LINE_IS_DIRECT"
-        },
-        {
-          "id": "B",
-          "text": "不是，因為該直線不通過原點（$y$ 截距為 $5$）",
+          "text": "唔係，唔過原點",
           "isCorrect": true
         },
         {
-          "id": "C",
-          "text": "是，變分常數為 $5$",
+          "id": "B",
+          "text": "係，斜率為正",
           "isCorrect": false,
-          "trapTag": "CONFUSED_INTERCEPT_WITH_K"
-        },
-        {
-          "id": "D",
-          "text": "不是，因為它是反變",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_PARTIAL_WITH_INVERSE"
+          "trapTag": "THINK_ANY_LINE_IS_DIRECT",
+          "roast": "正變必過原點，有 +5 係部分變！"
         }
       ]
     },
@@ -373,33 +417,34 @@
       "unit": "MATH_ALG_VAR",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Rachel 幫你拆解聯變公式 $z = \\frac{kx}{y^2}$（$k > 0$）：有同學見到「$x$ 變原本 $2$ 倍、$y$ 亦變原本 $2$ 倍」，就拍心口話分子分母各自乘 $2$ 剛好約走，所以 $z$ 維持不變。Rachel 即刻用紅筆圈起分母個次方——點解呢個推論錯晒，而且 $z$ 其實會點變？",
-      "hint": "代入新值檢視公式結構：$z' = \\frac{k(2x)}{(2y)^2} = \\frac{2}{4} \\cdot \\frac{kx}{y^2} = \\frac{1}{2}z$；千祈唔好漏咗分母嘅平方！",
+      "stem": "Rachel查：$z=\\frac{kx}{y^2}$，$x,y$ 兩倍竟話 $z$ 不變，錯喺邊兼點變？",
+      "stemParts": {
+        "tone": "Rachel查：",
+        "body": "$z=\\frac{kx}{y^2}$，$x,y$ 兩倍竟話 $z$ 不變，",
+        "ask": "錯喺邊兼點變？"
+      },
+      "hint": "代入得 $z' = \\frac{k(2x)}{(2y)^2} = \\frac{1}{2}z$，勿漏分母平方！",
       "funny": false,
       "senpaiId": "senpai_system_rachel",
       "options": [
         {
           "id": "A",
-          "text": "分母是 $y^2$ 而非 $y$，當 $y$ 變 $2$ 倍時分母變為 $2^2 = 4$ 倍，大過分子的 $2$ 倍，故 $z$ 會減小（變為原本的一半）",
+          "text": "分母$4$倍，$z$減半",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "推論沒有錯，因為分子與分母同樣變為 $2$ 倍，倍數必定完全抵消",
+          "text": "無錯，上下抵消",
           "isCorrect": false,
-          "trapTag": "FORGOT_SQUARE_IN_DENOMINATOR"
+          "trapTag": "FORGOT_SQUARE_IN_DENOMINATOR",
+          "roast": "漏咗分母y²變4倍，約唔晒！"
         },
         {
           "id": "C",
-          "text": "因為聯變必定越乘越大，所以 $z$ 應變為原本的 $4$ 倍",
+          "text": "$z$ 應變 $4$ 倍",
           "isCorrect": false,
-          "trapTag": "TREATED_INVERSE_AS_DIRECT"
-        },
-        {
-          "id": "D",
-          "text": "無法判斷，因為當 $x$ 與 $y$ 改變時，變分常數 $k$ 亦會跟著改變",
-          "isCorrect": false,
-          "trapTag": "MISUNDERSTOOD_CONSTANT_K"
+          "trapTag": "TREATED_INVERSE_AS_DIRECT",
+          "roast": "y² 喺分母係反變，分子除分母變半！"
         }
       ]
     },
@@ -412,33 +457,41 @@
       "unit": "MATH_ALG_VAR",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Tasha 幫社際接力隊買運動飲品：總水費 $w$ 隨隊數 $u$ 同每隊人數 $v$ 聯變（$w = kuv$）。如果今年參賽隊數變原本 $2$ 倍、每隊人數變原本 $3$ 倍，總水費會變成原本幾多倍？",
-      "hint": "代入 $2u$ 及 $3v$：新費用 $w' = k(2u)(3v) = 6kuv = 6w$，聯變倍數直接相乘！",
+      "stem": "Tasha 問：水費 $w=kuv$，$u$ 變 $2$ 倍、$v$ 變 $3$ 倍，水費變幾倍？",
+      "stemParts": {
+        "tone": "Tasha 問：",
+        "body": "水費 $w=kuv$，$u$ 變 $2$ 倍、$v$ 變 $3$ 倍，",
+        "ask": "水費變幾倍？"
+      },
+      "hint": "代入得 $k(2u)(3v) = 6kuv$，聯變倍數直接相乘！",
       "funny": true,
       "senpaiId": "senpai_hype_tasha",
       "options": [
         {
           "id": "A",
-          "text": "$5$ 倍（$2 + 3$）",
+          "text": "$5$ 倍",
           "isCorrect": false,
-          "trapTag": "ADDED_FACTORS_INSTEAD_MULT"
+          "trapTag": "ADDED_FACTORS_INSTEAD_MULT",
+          "roast": "聯變倍數要相乘，唔係 2+3 呀！"
         },
         {
           "id": "B",
-          "text": "$3$ 倍（只計每隊人數）",
-          "isCorrect": false,
-          "trapTag": "IGNORED_ONE_VARIABLE"
-        },
-        {
-          "id": "C",
-          "text": "$6$ 倍（$2 \\times 3$）",
+          "text": "$6$ 倍",
           "isCorrect": true
         },
         {
-          "id": "D",
-          "text": "$12$ 倍（仲要乘多一次 $2$）",
+          "id": "C",
+          "text": "$3$ 倍",
           "isCorrect": false,
-          "trapTag": "DOUBLED_K_ERROR"
+          "trapTag": "IGNORED_ONE_VARIABLE",
+          "roast": "唔好漏咗隊數 u 都變咗 2 倍！"
+        },
+        {
+          "id": "D",
+          "text": "$12$ 倍",
+          "isCorrect": false,
+          "trapTag": "DOUBLED_K_ERROR",
+          "roast": "2×3係6倍，唔使再乘2㗎！"
         }
       ]
     },
@@ -451,33 +504,41 @@
       "unit": "MATH_ALG_VAR",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】「$A$ 隨 $r^2$ 正變，且隨 $h$ 反變」應寫成哪一條代數方程？（$k$ 為非零常數）",
-      "hint": "正變放分子、反變放分母，且全程只用一個非零變分常數 $k$。",
+      "stem": "起手式：$A$ 隨 $r^2$ 正變，且隨 $h$ 反變，方程係邊條？",
+      "stemParts": {
+        "tone": "起手式：",
+        "body": "$A$ 隨 $r^2$ 正變，且隨 $h$ 反變，",
+        "ask": "方程係邊條？"
+      },
+      "hint": "正變放分子、反變放分母，只用一個常數 $k$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$A = kr^2 + \\frac{k}{h}$",
+          "text": "$A=kr^2+\\frac{k}{h}$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_JOINT_WITH_PARTIAL"
+          "trapTag": "CONFUSED_JOINT_WITH_PARTIAL",
+          "roast": "聯變係乘埋一齊，用加號變咗部分變！"
         },
         {
           "id": "B",
-          "text": "$A = \\frac{kr^2}{h}$",
-          "isCorrect": true
+          "text": "$A=kr^2h$",
+          "isCorrect": false,
+          "trapTag": "BOTH_DIRECT_ERROR",
+          "roast": "隨 h 反變，h 要放分母唔係分子！"
         },
         {
           "id": "C",
-          "text": "$A = kr^2 h$",
-          "isCorrect": false,
-          "trapTag": "BOTH_DIRECT_ERROR"
+          "text": "$A=\\frac{kr^2}{h}$",
+          "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$A = \\frac{kh}{r^2}$",
+          "text": "$A=\\frac{kh}{r^2}$",
           "isCorrect": false,
-          "trapTag": "SWAPPED_DIRECT_INVERSE"
+          "trapTag": "SWAPPED_DIRECT_INVERSE",
+          "roast": "正變放分子、反變放分母，倒轉咗！"
         }
       ]
     },
@@ -490,33 +551,41 @@
       "unit": "MATH_ALG_VAR",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Yumi 同你去影印舖印溫書筆記本，老闆話每本要收「固定釘裝費」再加「按頁數計嘅影印費」。咁總成本 $C$ 同頁數 $n$ 之間屬於邊一種變分？",
-      "hint": "固定釘裝費係常數 $k_1$，按頁數計費係 $k_2 n$，總成本 $C = k_1 + k_2 n$，正是部分變！",
+      "stem": "Yumi 笑問：印天書收固定費加按頁費，成本同頁數屬邊種？",
+      "stemParts": {
+        "tone": "Yumi 笑問：",
+        "body": "印天書收固定費加按頁費，",
+        "ask": "成本同頁數屬邊種？"
+      },
+      "hint": "固定費 $k_1$ 加按頁費 $k_2 n$，即 $C = k_1 + k_2 n$，屬部分變。",
       "funny": true,
       "senpaiId": "senpai_gentle_yumi",
       "options": [
         {
           "id": "A",
-          "text": "正變（$C = kn$）",
+          "text": "正變",
           "isCorrect": false,
-          "trapTag": "IGNORED_FIXED_FEE"
+          "trapTag": "IGNORED_FIXED_FEE",
+          "roast": "仲有固定釘裝費，唔係純正變呀！"
         },
         {
           "id": "B",
-          "text": "反變（$C = \\frac{k}{n}$）",
+          "text": "反變",
           "isCorrect": false,
-          "trapTag": "CONFUSED_PARTIAL_WITH_INVERSE"
+          "trapTag": "CONFUSED_PARTIAL_WITH_INVERSE",
+          "roast": "印多啲頁反而平啲？邊有咁著數！"
         },
         {
           "id": "C",
-          "text": "部分變（$C = k_1 + k_2 n$，$k_1, k_2$ 為非零常數）",
-          "isCorrect": true
+          "text": "聯變",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_PARTIAL_WITH_JOINT",
+          "roast": "兩項係相加唔係相乘，屬部分變！"
         },
         {
           "id": "D",
-          "text": "聯變（$C = k_1 k_2 n$）",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_PARTIAL_WITH_JOINT"
+          "text": "部分變",
+          "isCorrect": true
         }
       ]
     },
@@ -529,33 +598,41 @@
       "unit": "MATH_ALG_VAR",
       "tier": 3,
       "expectedTimeSec": 30,
-      "stem": "已知 $y$ 一部分為正數常數，另一部分隨 $x$ 正變（即 $y = k_1 + k_2 x$，其中 $k_1, k_2 > 0$）。當正數 $x$ 變為原來的 $2$ 倍時，下列哪一項描述正確？",
-      "hint": "新 $y' = k_1 + 2k_2 x$，由於常數項 $k_1$ 不會變為 $2k_1$，所以 $y'$ 會小於原來的 $2$ 倍（$2k_1 + 2k_2 x$）！",
+      "stem": "學姐快問：$y=k_1+k_2x$（$k_1,k_2>0$），$x$ 變 $2$ 倍，$y$ 會點樣變？",
+      "stemParts": {
+        "tone": "學姐快問：",
+        "body": "$y=k_1+k_2x$（$k_1,k_2>0$），$x$ 變 $2$ 倍，",
+        "ask": "$y$ 會點樣變？"
+      },
+      "hint": "新值 $k_1 + 2k_2 x$ 中 $k_1$ 未倍增，故小於原來的 $2$ 倍。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$y$ 必定剛好變為原來的 $2$ 倍",
-          "isCorrect": false,
-          "trapTag": "TREATED_PARTIAL_AS_DIRECT"
+          "text": "增加但細過 $2$ 倍",
+          "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$y$ 必定變為原來的 $4$ 倍",
+          "text": "剛好變 $4$ 倍",
           "isCorrect": false,
-          "trapTag": "SQUARED_FACTOR_ERROR"
+          "trapTag": "SQUARED_FACTOR_ERROR",
+          "roast": "x 冇平方，點解會變 4 倍呀？"
         },
         {
           "id": "C",
-          "text": "$y$ 會比原來的 $2$ 倍更大",
+          "text": "大過原來 $2$ 倍",
           "isCorrect": false,
-          "trapTag": "REVERSED_INEQUALITY_INTUITION"
+          "trapTag": "REVERSED_INEQUALITY_INTUITION",
+          "roast": "k1 冇倍增，新值一定細過原來兩倍！"
         },
         {
           "id": "D",
-          "text": "$y$ 會增加，但小於原來的 $2$ 倍（因為常數部分不變）",
-          "isCorrect": true
+          "text": "剛好變 $2$ 倍",
+          "isCorrect": false,
+          "trapTag": "TREATED_PARTIAL_AS_DIRECT",
+          "roast": "常數k1冇倍增，唔會剛好2倍！"
         }
       ]
     },
@@ -568,33 +645,41 @@
       "unit": "MATH_ALG_VAR",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Vivi 輕聲提醒你千祈唔好少寫一個常數：如果 $y$ 一部分隨 $x$ 正變，另一部分隨 $x^2$ 正變，設方程嗰陣必須點寫？",
-      "hint": "部分變兩部分各自獨立，必須設兩個不同常數 $k_1, k_2$，千祈唔好用同一個 $k$！",
+      "stem": "Vivi 讀心：$y$ 一部分隨 $x$、另一部分隨 $x^2$ 正變，方程必須點寫？",
+      "stemParts": {
+        "tone": "Vivi 讀心：",
+        "body": "$y$ 一部分隨 $x$、另一部分隨 $x^2$ 正變，",
+        "ask": "方程必須點寫？"
+      },
+      "hint": "部分變須設兩個獨立常數 $k_1, k_2$，切勿共用同一個 $k$。",
       "funny": false,
       "senpaiId": "senpai_mind_vivi",
       "options": [
         {
           "id": "A",
-          "text": "$y = k x \\cdot x^2$",
+          "text": "$y=kx\\cdot x^2$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_PARTIAL_WITH_JOINT"
+          "trapTag": "CONFUSED_PARTIAL_WITH_JOINT",
+          "roast": "「一部分…另一部分」係相加唔係乘！"
         },
         {
           "id": "B",
-          "text": "$y = k_1 x + k_2 x^2$（$k_1, k_2$ 為非零常數）",
+          "text": "$y=k_1x+k_2x^2$",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "$y = k(x + x^2)$（$k$ 為非零常數）",
+          "text": "$y=k(x+x^2)$",
           "isCorrect": false,
-          "trapTag": "SAME_K_FOR_BOTH_PARTS"
+          "trapTag": "SAME_K_FOR_BOTH_PARTS",
+          "roast": "部分變要設兩個獨立常數 k1、k2！"
         },
         {
           "id": "D",
-          "text": "$y = k_1 + k_2 x^2$",
+          "text": "$y=k_1+k_2x^2$",
           "isCorrect": false,
-          "trapTag": "MISREAD_FIRST_PART_AS_CONST"
+          "trapTag": "MISREAD_FIRST_PART_AS_CONST",
+          "roast": "第一部分隨 x 正變，唔係常數呀！"
         }
       ]
     }

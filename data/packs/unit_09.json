@@ -24,33 +24,41 @@
       "unit": "MATH_ALG_GRAPH",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Yumi 溫柔咁攤開四大基本函數圖像表同你溫書：「比較線性函數 $y = 2x + 1$、二次函數 $y = x^2$ 同正弦函數 $y = \\sin x$，邊一個圖像喺整個實數定義域上具有**週期性**（會不斷重複同一段波浪形狀）呢？」",
-      "hint": "三角函數 $y = \\sin x$ 的圖像像波浪般周而復始地重複，具有週期性；線性函數與二次函數都不會重複。",
+      "stem": "Yumi 輕問：$y=2x+1$、$y=x^2$、$y=\\sin x$ 中，邊個具週期性？",
+      "stemParts": {
+        "tone": "Yumi 輕問：",
+        "body": "$y=2x+1$、$y=x^2$、$y=\\sin x$ 中，",
+        "ask": "邊個具週期性？"
+      },
+      "hint": "$y = \\sin x$ 如波浪周而復始，具週期性；其餘兩者皆否。",
       "funny": false,
       "senpaiId": "senpai_gentle_yumi",
       "options": [
         {
           "id": "A",
-          "text": "只有 $y = 2x + 1$",
+          "text": "$y = 2x + 1$",
           "isCorrect": false,
-          "trapTag": "CONCEPT_MISUNDERSTANDING"
+          "trapTag": "CONCEPT_MISUNDERSTANDING",
+          "roast": "直線一直斜行，邊會重複循環呀？"
         },
         {
           "id": "B",
-          "text": "只有 $y = \\sin x$",
+          "text": "$y = \\sin x$",
           "isCorrect": true
         },
         {
           "id": "C",
-          "text": "$y = x^2$ 和 $y = \\sin x$",
+          "text": "$x^2$同$\\sin x$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_SYMMETRY_WITH_PERIODIC"
+          "trapTag": "CONFUSED_SYMMETRY_WITH_PERIODIC",
+          "roast": "拋物線只係對稱，唔會波浪重複㗎！"
         },
         {
           "id": "D",
-          "text": "三個函數都有週期性",
+          "text": "三個都有",
           "isCorrect": false,
-          "trapTag": "CONCEPT_MISUNDERSTANDING"
+          "trapTag": "CONCEPT_MISUNDERSTANDING",
+          "roast": "得三角函數先會周而復始重覆呀！"
         }
       ]
     },
@@ -63,8 +71,13 @@
       "unit": "MATH_ALG_GRAPH",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "在實數定義域上，比較以下四個函數的圖像，哪一個**同時沒有極大值也沒有極小值**？",
-      "hint": "非水平的線性函數 $y = mx + c$（$m \\ne 0$）兩端無限向上及向下延伸，既沒有最高點也沒有最低點。",
+      "stem": "概念確認：在實數定義域上，下列邊個函數無極大亦無極小？",
+      "stemParts": {
+        "tone": "概念確認：",
+        "body": "在實數定義域上，下列邊個函數",
+        "ask": "無極大亦無極小？"
+      },
+      "hint": "非水平線性函數（$m \\ne 0$）兩端無限延伸，無極值。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -72,24 +85,27 @@
           "id": "A",
           "text": "$y = 4$",
           "isCorrect": false,
-          "trapTag": "CONST_FUNC_IS_BOUNDED"
+          "trapTag": "CONST_FUNC_IS_BOUNDED",
+          "roast": "常數函數處處係4，上下都被鎖死！"
         },
         {
           "id": "B",
           "text": "$y = \\cos x$",
           "isCorrect": false,
-          "trapTag": "TRIG_FUNC_IS_BOUNDED"
+          "trapTag": "TRIG_FUNC_IS_BOUNDED",
+          "roast": "cos夾死喺-1同1之間，有晒極值！"
         },
         {
           "id": "C",
-          "text": "$y = 2x^2 - 1$",
-          "isCorrect": false,
-          "trapTag": "QUADRATIC_HAS_MIN_VALUE"
+          "text": "$y = -3x + 5$",
+          "isCorrect": true
         },
         {
           "id": "D",
-          "text": "$y = -3x + 5$",
-          "isCorrect": true
+          "text": "$y = 2x^2 - 1$",
+          "isCorrect": false,
+          "trapTag": "QUADRATIC_HAS_MIN_VALUE",
+          "roast": "開口向上拋物線有最低點極小值呀！"
         }
       ]
     },
@@ -102,33 +118,34 @@
       "unit": "MATH_ALG_GRAPH",
       "tier": 2,
       "expectedTimeSec": 20,
-      "stem": "【起手式拆解】某同學比較常值函數 $y = 5$ 與二次函數 $y = x^2 - 4$ 的圖像對稱性，寫下：「水平線 $y = 5$ 沒有對稱軸，而拋物線 $y = x^2 - 4$ 有兩條對稱軸。」以下哪項糾正完全正確？",
-      "hint": "常值函數 $y = 5$ 是一條水平線，沿**任何一條鉛垂線**對摺都能重合；而拋物線 $y = x^2 - 4$ 只有一條對稱軸 $x = 0$！",
+      "stem": "學姐捉蟲：同學指 $y=5$ 無對稱軸、$y=x^2-4$ 有兩條。邊個糾正啱？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "同學指 $y=5$ 無對稱軸、$y=x^2-4$ 有兩條。",
+        "ask": "邊個糾正啱？"
+      },
+      "hint": "水平線 $y = 5$ 有無限條鉛垂對稱軸；拋物線只有 $x = 0$ 一條。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "兩個函數的圖像其實都沒有任何對稱軸",
+          "text": "兩者都無對稱軸",
           "isCorrect": false,
-          "trapTag": "NO_SYMMETRY_AT_ALL"
+          "trapTag": "NO_SYMMETRY_AT_ALL",
+          "roast": "水平線同拋物線都對稱，點會全無！"
         },
         {
           "id": "B",
-          "text": "水平線 $y = 5$ 只關於 $x$ 軸對稱，而 $y = x^2 - 4$ 沒有對稱軸",
+          "text": "原說法完全啱",
           "isCorrect": false,
-          "trapTag": "WRONG_AXIS_FOR_CONSTANT_FUNC"
+          "trapTag": "TWO_INTERCEPTS_MEANS_TWO_AXES",
+          "roast": "有兩個截距唔代表有兩條對稱軸呀！"
         },
         {
           "id": "C",
-          "text": "剛好相反：水平線 $y = 5$ 關於任意鉛垂線對稱（無限多條對稱軸），而 $y = x^2 - 4$ 只有一條對稱軸 $x = 0$",
+          "text": "反轉：無限條同1條",
           "isCorrect": true
-        },
-        {
-          "id": "D",
-          "text": "原說法正確，拋物線 $y = x^2 - 4$ 因為與 $x$ 軸交於兩點所以有兩條對稱軸",
-          "isCorrect": false,
-          "trapTag": "TWO_INTERCEPTS_MEANS_TWO_AXES"
         }
       ]
     },
@@ -141,33 +158,41 @@
       "unit": "MATH_ALG_GRAPH",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Vivi 雙手合十望住 $y = f(x)$ 嘅波浪圖，神神秘秘咁話：「我已經睇穿你個腦諗緊乜啦！我畫條水平紅線 $y = 3$ 橫掃過去，佢同條曲線剛好撞到 $3$ 點——即係話方程 $f(x) = 3$ 點樣呢？」",
-      "hint": "方程 $f(x) = k$ 的實根數目，正正等於曲線 $y = f(x)$ 與水平線 $y = k$ 的交點數目。",
+      "stem": "Vivi 讀心：$y=3$ 橫掃 $y=f(x)$ 撞中 $3$ 點，$f(x)=3$ 點樣？",
+      "stemParts": {
+        "tone": "Vivi 讀心：",
+        "body": "$y=3$ 橫掃 $y=f(x)$ 撞中 $3$ 點，",
+        "ask": "$f(x)=3$ 點樣？"
+      },
+      "hint": "$f(x) = k$ 實根數等於 $y = f(x)$ 與 $y = k$ 的交點數。",
       "funny": true,
       "senpaiId": "senpai_mind_vivi",
       "options": [
         {
           "id": "A",
-          "text": "有 $3$ 個相異實根",
-          "isCorrect": true
+          "text": "沒有實根",
+          "isCorrect": false,
+          "trapTag": "CONCEPT_MISUNDERSTANDING",
+          "roast": "明明撞中3點，點會變冇實根呀？"
         },
         {
           "id": "B",
-          "text": "只有 $1$ 個實根，而且一定是 $x = 3$",
+          "text": "只有1根$x=3$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_K_WITH_ROOT"
+          "trapTag": "CONFUSED_K_WITH_ROOT",
+          "roast": "3係交點數同y值，唔係根x等於3！"
         },
         {
           "id": "C",
-          "text": "所有實根加埋一定等於 $3$",
+          "text": "所有實根和係3",
           "isCorrect": false,
-          "trapTag": "CONFUSED_COUNT_WITH_SUM"
+          "trapTag": "CONFUSED_COUNT_WITH_SUM",
+          "roast": "撞中3點係講根嘅數量，唔係總和！"
         },
         {
           "id": "D",
-          "text": "沒有實根",
-          "isCorrect": false,
-          "trapTag": "CONCEPT_MISUNDERSTANDING"
+          "text": "有3個相異實根",
+          "isCorrect": true
         }
       ]
     },
@@ -180,33 +205,41 @@
       "unit": "MATH_ALG_GRAPH",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "已有函數 $y = x^3 - 3x$ 的圖像。若要直接在圖上加畫一條**水平線**來讀出方程 $x^3 - 3x + 2 = 0$ 的實根，應該加畫哪一條直線？",
-      "hint": "把方程改寫成「原函數 $=$ 常數」：$x^3 - 3x = -2$，因此要加畫水平線 $y = -2$（記住移項要變號！）。",
+      "stem": "學姐快問：已有 $y=x^3-3x$ 圖，解 $x^3-3x+2=0$，要加畫邊條線？",
+      "stemParts": {
+        "tone": "學姐快問：",
+        "body": "已有 $y=x^3-3x$ 圖，解 $x^3-3x+2=0$，",
+        "ask": "要加畫邊條線？"
+      },
+      "hint": "移項化為 $x^3 - 3x = -2$，故加畫水平線 $y = -2$（勿忘變號）。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "$y = 2$",
-          "isCorrect": false,
-          "trapTag": "FORGOT_TRANSPOSE_SIGN"
+          "text": "$y = -2$",
+          "isCorrect": true
         },
         {
           "id": "B",
-          "text": "$y = -2$",
-          "isCorrect": true
+          "text": "$y = 2$",
+          "isCorrect": false,
+          "trapTag": "FORGOT_TRANSPOSE_SIGN",
+          "roast": "+2移過右邊要變負號，中伏啦！"
         },
         {
           "id": "C",
           "text": "$x = -2$",
           "isCorrect": false,
-          "trapTag": "VERTICAL_INSTEAD_HORIZONTAL"
+          "trapTag": "VERTICAL_INSTEAD_HORIZONTAL",
+          "roast": "畫錯鉛垂線！方程常數對水平線y。"
         },
         {
           "id": "D",
           "text": "$y = x - 2$",
           "isCorrect": false,
-          "trapTag": "ADDED_EXTRA_X_TERM"
+          "trapTag": "ADDED_EXTRA_X_TERM",
+          "roast": "方程左邊已齊晒x項，唔使多加x！"
         }
       ]
     },
@@ -219,8 +252,13 @@
       "unit": "MATH_ALG_GRAPH",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "已知開口向下的二次函數 $y = f(x)$ 最高點（頂點）為 $(2, 5)$。若要令方程 $f(x) = k$ **沒有實根**，水平線 $y = k$ 中的 $k$ 必須滿足什麼條件？",
-      "hint": "圖像最高只去到 $y = 5$；當水平線 $y = k$ 嚴格高於最高點（即 $k > 5$）時，兩者便不會相交。",
+      "stem": "學姐快問：向下拋物線頂點 $(2, 5)$，要 $f(x)=k$ 無根，$k$ 條件係？",
+      "stemParts": {
+        "tone": "學姐快問：",
+        "body": "向下拋物線頂點 $(2, 5)$，要 $f(x)=k$ 無根，",
+        "ask": "$k$ 條件係？"
+      },
+      "hint": "圖像最高為 $y = 5$，水平線高於頂點（$k > 5$）即不相交。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -228,24 +266,27 @@
           "id": "A",
           "text": "$k < 5$",
           "isCorrect": false,
-          "trapTag": "REVERSED_OPENING_DIRECTION"
+          "trapTag": "REVERSED_OPENING_DIRECTION",
+          "roast": "開口向下！線喺頂點下面會撞兩次！"
         },
         {
           "id": "B",
-          "text": "$k > 2$",
-          "isCorrect": false,
-          "trapTag": "USED_VERTEX_X_NOT_Y"
+          "text": "$k > 5$",
+          "isCorrect": true
         },
         {
           "id": "C",
-          "text": "$k > 5$",
-          "isCorrect": true
+          "text": "$k > 2$",
+          "isCorrect": false,
+          "trapTag": "USED_VERTEX_X_NOT_Y",
+          "roast": "睇錯x坐標2啦！水平線係睇高度y。"
         },
         {
           "id": "D",
           "text": "$k \\ge 5$",
           "isCorrect": false,
-          "trapTag": "STRICT_INEQUALITY_TRAP"
+          "trapTag": "STRICT_INEQUALITY_TRAP",
+          "roast": "k=5會剛好掂頂點，有1個實根呀！"
         }
       ]
     },
@@ -258,33 +299,41 @@
       "unit": "MATH_ALG_GRAPH",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "Tasha 活力滿滿幫你指住幅圖：「衝呀！曲線 $y = f(x)$ 同水平線 $y = 2$ 交於 $x = -1$ 同 $x = 5$，而且淨係喺 $-1 < x < 5$ 之間高過條水平線！快啲睇圖讀出 $f(x) \\ge 2$ 嘅解啦！」",
-      "hint": "$f(x) \\ge 2$ 表示曲線位於水平線 $y = 2$ 的**上方或線上**，所以連同兩個交點 $-1$ 及 $5$ 都要包括在內。",
+      "stem": "Tasha 問：$f(x)$ 僅在 $-1<x<5$ 高於 $y=2$，求 $f(x)\\ge 2$。解集係咩？",
+      "stemParts": {
+        "tone": "Tasha 問：",
+        "body": "$f(x)$ 僅在 $-1<x<5$ 高於 $y=2$，求 $f(x)\\ge 2$。",
+        "ask": "解集係咩？"
+      },
+      "hint": "$f(x) \\ge 2$ 取水平線**上方及交點**，須包含 $-1$ 與 $5$。",
       "funny": false,
       "senpaiId": "senpai_hype_tasha",
       "options": [
         {
           "id": "A",
-          "text": "$-1 \\le x \\le 5$",
-          "isCorrect": true
+          "text": "$x \\ge 2$",
+          "isCorrect": false,
+          "trapTag": "READ_Y_VALUE_AS_X",
+          "roast": "2係水平線y值，解不等式係寫x範圍！"
         },
         {
           "id": "B",
-          "text": "$x \\le -1$ 或 $x \\ge 5$",
+          "text": "$x\\le-1$或$x\\ge 5$",
           "isCorrect": false,
-          "trapTag": "CONFUSED_ABOVE_BELOW"
+          "trapTag": "CONFUSED_ABOVE_BELOW",
+          "roast": "大於等於係睇線上方，你揀咗下方！"
         },
         {
           "id": "C",
-          "text": "$x \\ge 2$",
-          "isCorrect": false,
-          "trapTag": "READ_Y_VALUE_AS_X"
+          "text": "$-1 \\le x \\le 5$",
+          "isCorrect": true
         },
         {
           "id": "D",
           "text": "$-1 < x < 5$",
           "isCorrect": false,
-          "trapTag": "STRICT_INEQUALITY_TRAP"
+          "trapTag": "STRICT_INEQUALITY_TRAP",
+          "roast": "符號有等號呀！交點-1同5都要包！"
         }
       ]
     },
@@ -297,33 +346,34 @@
       "unit": "MATH_ALG_GRAPH",
       "tier": 3,
       "expectedTimeSec": 30,
-      "stem": "在 $0 \\le x \\le 10$ 內，曲線 $y = f(x)$ 與水平線 $y = 4$ 交於 $x = 2$ 及 $x = 8$，並在 $2 < x < 8$ 之間拱起於 $y = 4$ 上方。有同學把 $f(x) < 4$ 的解寫成「$x < 2$ 或 $x > 8$」，點解這個寫法有漏洞？",
-      "hint": "圖解法解不等式時，解集不可超出指定定義域 $0 \\le x \\le 10$；例如 $x = 12$ 根本不在範圍內，正確解應是 $0 \\le x < 2$ 或 $8 < x \\le 10$。",
+      "stem": "學姐捉蟲：定義域 $0\\le x\\le 10$，解 $f(x)<4$ 寫 $x<2$ 或 $x>8$。邊度有漏洞？",
+      "stemParts": {
+        "tone": "學姐捉蟲：",
+        "body": "定義域 $0\\le x\\le 10$，解 $f(x)<4$ 寫 $x<2$ 或 $x>8$。",
+        "ask": "邊度有漏洞？"
+      },
+      "hint": "解集不可超定義域 $0 \\le x \\le 10$，正解為 $0 \\le x < 2$ 或 $8 < x \\le 10$。",
       "funny": false,
       "senpaiId": null,
       "options": [
         {
           "id": "A",
-          "text": "因為漏了把 $x = 2$ 及 $x = 8$ 寫成實心點（$\\le$ 及 $\\ge$）",
-          "isCorrect": false,
-          "trapTag": "STRICT_INEQUALITY_TRAP"
-        },
-        {
-          "id": "B",
-          "text": "因為 $f(x) < 4$ 應該看水平線上方，正確解是 $2 < x < 8$",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_ABOVE_BELOW"
-        },
-        {
-          "id": "C",
-          "text": "因為超出了定義域 $0 \\le x \\le 10$（例如 $x = 12$ 不在範圍內），正確解應為 $0 \\le x < 2$ 或 $8 < x \\le 10$",
+          "text": "超出定義域範圍",
           "isCorrect": true
         },
         {
-          "id": "D",
-          "text": "因為 $x = 0$ 與 $x = 10$ 必須排除，正確解應為 $0 < x < 2$ 或 $8 < x < 10$",
+          "id": "B",
+          "text": "睇反咗應寫中間",
           "isCorrect": false,
-          "trapTag": "DROPPED_DOMAIN_ENDPOINTS"
+          "trapTag": "CONFUSED_ABOVE_BELOW",
+          "roast": "細過4係睇線下方，方向冇錯係漏界！"
+        },
+        {
+          "id": "C",
+          "text": "漏包交點2同8",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP",
+          "roast": "題目係嚴格細過4，交點本身唔包呀！"
         }
       ]
     },
@@ -337,8 +387,13 @@
       "unit": "MATH_ALG_GRAPH",
       "tier": 3,
       "expectedTimeSec": 25,
-      "stem": "已知一條向上傾斜（斜率為正）的直線 $y = f(x)$ 與水平線 $y = 6$ 相交於點 $(5, 6)$。不用代入計算，直接由圖像判斷不等式 $f(x) \\le 6$ 的解是？",
-      "hint": "解不等式要讀交點的 **$x$ 坐標**而非 $y$ 坐標！直線向右上升，因此在交點 $(5, 6)$ 左側及交點本身都滿足 $f(x) \\le 6$。",
+      "stem": "學姐快問：正斜率 $f(x)$ 交 $y=6$ 於 $(5,6)$，解 $f(x)\\le 6$。正解係邊個？",
+      "stemParts": {
+        "tone": "學姐快問：",
+        "body": "正斜率 $f(x)$ 交 $y=6$ 於 $(5,6)$，解 $f(x)\\le 6$。",
+        "ask": "正解係邊個？"
+      },
+      "hint": "須讀交點 **$x$ 坐標**；直線上升，交點左側及本身滿足 $\\le 6$。",
       "funny": false,
       "senpaiId": null,
       "options": [
@@ -346,24 +401,27 @@
           "id": "A",
           "text": "$x \\le 6$",
           "isCorrect": false,
-          "trapTag": "READ_Y_VALUE_AS_X"
+          "trapTag": "READ_Y_VALUE_AS_X",
+          "roast": "6係y坐標！解集要睇交點x坐標5！"
         },
         {
           "id": "B",
-          "text": "$x \\le 5$",
-          "isCorrect": true
+          "text": "$x < 5$",
+          "isCorrect": false,
+          "trapTag": "STRICT_INEQUALITY_TRAP",
+          "roast": "題目係細於或等於，漏咗等號啦！"
         },
         {
           "id": "C",
           "text": "$x \\ge 5$",
           "isCorrect": false,
-          "trapTag": "REVERSED_INEQUALITY"
+          "trapTag": "REVERSED_INEQUALITY",
+          "roast": "直線向上升，細過等於6係喺左邊呀！"
         },
         {
           "id": "D",
-          "text": "$x < 5$",
-          "isCorrect": false,
-          "trapTag": "STRICT_INEQUALITY_TRAP"
+          "text": "$x \\le 5$",
+          "isCorrect": true
         }
       ]
     }

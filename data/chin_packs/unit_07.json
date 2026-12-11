@@ -24,6 +24,520 @@
   ],
   "questions": [
     {
+      "qId": "Q_U07_L0_01",
+      "nodeId": "CHIN_U07_THEME",
+      "pointIds": [
+        "CHIN_U07_THEME"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 0,
+      "order": 1,
+      "isBoss": false,
+      "expectedTimeSec": 10,
+      "stem": "熱身送分：《師說》嘅作者係邊個？",
+      "stemParts": {
+        "tone": "熱身送分：",
+        "body": "《師說》呢篇指定篇章，",
+        "ask": "作者係邊個？"
+      },
+      "hint": "唐宋八大家之首：韓愈。",
+      "conceptNote": "《師說》係唐代文學家韓愈嘅經典議論文。",
+      "funny": true,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "韓愈",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "李白",
+          "isCorrect": false,
+          "trapTag": "AUTHOR_TRAP",
+          "roast": "李白寫詩㗎，《師說》係韓愈！"
+        }
+      ],
+      "questionType": "comprehension_theme",
+      "excerpt": {
+        "text": "古之學者必有師。",
+        "source": "指定文言篇章《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L0_02",
+      "nodeId": "CHIN_U07_STRUCT",
+      "pointIds": [
+        "CHIN_U07_STRUCT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 0,
+      "order": 2,
+      "isBoss": false,
+      "expectedTimeSec": 10,
+      "stem": "原句填空：「古之學者必有＿＿。」",
+      "stemParts": {
+        "tone": "原句填空：",
+        "body": "開篇第一句：「古之學者必有＿＿。」",
+        "ask": "填邊個字？"
+      },
+      "hint": "全篇講「從師」，填「師」字！",
+      "conceptNote": "《師說》開門見山：「古之學者必有師」，直接點出全文中心。",
+      "funny": true,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "師",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "錢",
+          "isCorrect": false,
+          "trapTag": "FILL_TRAP",
+          "roast": "讀書要搵老師，唔係搵錢呀！"
+        }
+      ],
+      "questionType": "vocab_meaning"
+    },
+    {
+      "qId": "Q_U07_L0_03",
+      "nodeId": "CHIN_U07_VOCAB_CONTENT",
+      "pointIds": [
+        "CHIN_U07_VOCAB_CONTENT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 0,
+      "order": 3,
+      "isBoss": false,
+      "expectedTimeSec": 10,
+      "stem": "原句填空：「師者，所以傳道、＿＿、解惑也。」",
+      "stemParts": {
+        "tone": "原句填空：",
+        "body": "「師者，所以傳道、＿＿、解惑也。」",
+        "ask": "中間填邊個詞？"
+      },
+      "hint": "老師嘅三大職責：傳道、受業、解惑。",
+      "conceptNote": "原文係「傳道、受業、解惑」，記住用「受」字！",
+      "funny": true,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "受業",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "放假",
+          "isCorrect": false,
+          "trapTag": "FILL_TRAP",
+          "roast": "哈哈放假邊算老師職責呀！"
+        }
+      ],
+      "questionType": "vocab_meaning"
+    },
+    {
+      "qId": "Q_U07_L0_04",
+      "nodeId": "CHIN_U07_VOCAB_CONTENT",
+      "pointIds": [
+        "CHIN_U07_VOCAB_CONTENT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 0,
+      "order": 4,
+      "isBoss": false,
+      "expectedTimeSec": 10,
+      "stem": "認字熱身：「孰能無惑」嘅「惑」指咩？",
+      "stemParts": {
+        "tone": "認字熱身：",
+        "body": "「人非生而知之者，孰能無==惑==？」",
+        "ask": "「惑」指咩？"
+      },
+      "hint": "「疑惑」、「唔明白嘅事」。",
+      "conceptNote": "「惑」＝疑惑。人唔係天生就識晒，邊個會冇疑惑？",
+      "funny": true,
+      "senpaiId": "senpai_speed_kiki",
+      "options": [
+        {
+          "id": "A",
+          "text": "疑惑",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "快樂",
+          "isCorrect": false,
+          "trapTag": "VOCAB_TRAP",
+          "roast": "「惑」係疑惑，唔係快樂呀！"
+        }
+      ],
+      "questionType": "vocab_meaning",
+      "excerpt": {
+        "text": "人非生而知之者，孰能無==惑==？",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L0_05",
+      "nodeId": "CHIN_U07_RHETORIC",
+      "pointIds": [
+        "CHIN_U07_RHETORIC"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 0,
+      "order": 5,
+      "isBoss": false,
+      "expectedTimeSec": 10,
+      "stem": "原句填空：「三人行，則必有我＿＿。」",
+      "stemParts": {
+        "tone": "原句填空：",
+        "body": "孔子名言：「三人行，則必有我＿＿。」",
+        "ask": "最後一個字係？"
+      },
+      "hint": "超熟悉名句：必有我「師」！",
+      "conceptNote": "韓愈引用孔子「三人行，則必有我師」證明人人皆可為師。",
+      "funny": true,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "師",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "貓",
+          "isCorrect": false,
+          "trapTag": "FILL_TRAP",
+          "roast": "行路邊有貓做老師呀哈哈！"
+        }
+      ],
+      "questionType": "vocab_meaning"
+    },
+    {
+      "qId": "Q_U07_P06_T1_01",
+      "nodeId": "CHIN_U07_THEME",
+      "pointIds": [
+        "CHIN_U07_THEME"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 0,
+      "order": 6,
+      "isBoss": false,
+      "expectedTimeSec": 12,
+      "stem": "認朝代：《師說》作者韓愈係邊個朝代嘅人？",
+      "stemParts": {
+        "tone": "認朝代：",
+        "body": "《師說》作者韓愈，",
+        "ask": "係邊個朝代嘅人？"
+      },
+      "hint": "唐宋八大家之首，唐代人。",
+      "conceptNote": "韓愈係唐代人，唐宋八大家之首，古文運動倡導者。",
+      "funny": true,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "唐代",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "宋代",
+          "isCorrect": false,
+          "trapTag": "DYNASTY_TRAP",
+          "roast": "韓愈係唐代，唔好同蘇洵撈亂！"
+        }
+      ],
+      "questionType": "comprehension_theme"
+    },
+    {
+      "qId": "Q_U07_L0_07",
+      "nodeId": "CHIN_U07_VOCAB_CONTENT",
+      "pointIds": [
+        "CHIN_U07_VOCAB_CONTENT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 0,
+      "order": 7,
+      "isBoss": false,
+      "expectedTimeSec": 12,
+      "stem": "原句填空：「道之所存，＿＿之所存也。」",
+      "stemParts": {
+        "tone": "原句填空：",
+        "body": "「道之所存，＿＿之所存也。」",
+        "ask": "空格填邊個字？"
+      },
+      "hint": "有「道」喺邊，老師（「師」）就喺邊！",
+      "conceptNote": "「道之所存，師之所存也」係擇師嘅唯一標準：以「道」為準。",
+      "funny": true,
+      "senpaiId": "senpai_speed_kiki",
+      "options": [
+        {
+          "id": "A",
+          "text": "師",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "官",
+          "isCorrect": false,
+          "trapTag": "FILL_TRAP",
+          "roast": "係睇「道」搵「師」，唔係搵官！"
+        }
+      ],
+      "questionType": "vocab_meaning"
+    },
+    {
+      "qId": "Q_U07_P04_T1_01",
+      "nodeId": "CHIN_U07_STRUCT",
+      "pointIds": [
+        "CHIN_U07_STRUCT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 0,
+      "order": 8,
+      "isBoss": false,
+      "expectedTimeSec": 12,
+      "stem": "認文體：《師說》嘅「說」屬於咩文體？",
+      "stemParts": {
+        "tone": "認文體：",
+        "body": "《師說》嘅「說」呢種文體，",
+        "ask": "屬於邊一類？"
+      },
+      "hint": "「說」係古代議論文一類，用來講道理。",
+      "conceptNote": "「說」係古代議論文（如《馬說》《愛蓮說》），用以陳述見解。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "議論文",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "遊記",
+          "isCorrect": false,
+          "trapTag": "GENRE_TRAP",
+          "roast": "遊記係寫風景，《師說》係議論！"
+        }
+      ],
+      "questionType": "comprehension_theme"
+    },
+    {
+      "qId": "Q_U07_L0_09",
+      "nodeId": "CHIN_U07_THEME",
+      "pointIds": [
+        "CHIN_U07_THEME"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 0,
+      "order": 9,
+      "isBoss": false,
+      "expectedTimeSec": 12,
+      "stem": "認人物：《師說》結尾寫俾邊個年輕人？",
+      "stemParts": {
+        "tone": "認人物：",
+        "body": "韓愈喺文尾寫《師說》贈送俾邊個？",
+        "ask": "係邊位後生仔？"
+      },
+      "hint": "原文：「李氏子蟠，年十七」。",
+      "conceptNote": "韓愈嘉許十七歲嘅李蟠不拘於時、願意從師，作《師說》贈佢。",
+      "funny": true,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "李蟠",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "諸葛亮",
+          "isCorrect": false,
+          "trapTag": "PERSON_TRAP",
+          "roast": "諸葛亮寫《出師表》，呢度係李蟠！"
+        }
+      ],
+      "questionType": "comprehension_theme",
+      "excerpt": {
+        "text": "==李氏子蟠==，年十七，好古文，",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L0_B1",
+      "nodeId": "CHIN_U07_VOCAB_CONTENT",
+      "pointIds": [
+        "CHIN_U07_VOCAB_CONTENT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 0,
+      "order": 10,
+      "isBoss": true,
+      "expectedTimeSec": 12,
+      "stem": "L0 小 Boss：「聞道有先後，術業有＿＿。」",
+      "stemParts": {
+        "tone": "小Boss：",
+        "body": "「聞道有先後，術業有＿＿。」",
+        "ask": "後半句係？"
+      },
+      "hint": "每個人專業唔同：術業有「專攻」！",
+      "conceptNote": "「聞道有先後，術業有專攻」意思係學識有早遲、專業各有擅長。",
+      "funny": true,
+      "senpaiId": "senpai_speed_kiki",
+      "options": [
+        {
+          "id": "A",
+          "text": "專攻",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "偷懶",
+          "isCorrect": false,
+          "trapTag": "FILL_TRAP",
+          "roast": "學姐點會教你「術業有偷懶」呀！"
+        }
+      ],
+      "questionType": "vocab_meaning"
+    },
+    {
+      "qId": "Q_U07_L0_B2",
+      "nodeId": "CHIN_U07_VOCAB_CONTENT",
+      "pointIds": [
+        "CHIN_U07_VOCAB_CONTENT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 0,
+      "order": 11,
+      "isBoss": true,
+      "expectedTimeSec": 12,
+      "stem": "L0 小 Boss：「無貴無賤，無長無＿＿。」",
+      "stemParts": {
+        "tone": "小Boss：",
+        "body": "「無貴無賤，無長無＿＿。」",
+        "ask": "「長」對邊個字？"
+      },
+      "hint": "年長對年少：填「少」字！",
+      "conceptNote": "「無貴無賤，無長無少」強調無論地位高低、年紀大細都可以為師。",
+      "funny": true,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "少",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "多",
+          "isCorrect": false,
+          "trapTag": "FILL_TRAP",
+          "roast": "「長」係年長，對返年「少」！"
+        }
+      ],
+      "questionType": "vocab_meaning"
+    },
+    {
+      "qId": "Q_U07_L0_B3",
+      "nodeId": "CHIN_U07_VOCAB_CONTENT",
+      "pointIds": [
+        "CHIN_U07_VOCAB_CONTENT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 0,
+      "order": 12,
+      "isBoss": true,
+      "expectedTimeSec": 12,
+      "stem": "L0 小 Boss：「擇師而教之」嘅「擇」解咩？",
+      "stemParts": {
+        "tone": "小Boss：",
+        "body": "「愛其子，==擇==師而教之」中，",
+        "ask": "「擇」係咩意思？"
+      },
+      "hint": "「選擇」老師教個仔。",
+      "conceptNote": "「擇」＝選擇。父母愛錫子女就會揀老師去教佢哋。",
+      "funny": true,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "選擇",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "放棄",
+          "isCorrect": false,
+          "trapTag": "VOCAB_TRAP",
+          "roast": "愛個仔點會放棄老師，係選擇！"
+        }
+      ],
+      "questionType": "vocab_meaning",
+      "excerpt": {
+        "text": "愛其子，==擇==師而教之，",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L0_B4",
+      "nodeId": "CHIN_U07_THEME",
+      "pointIds": [
+        "CHIN_U07_THEME"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 0,
+      "order": 13,
+      "isBoss": true,
+      "expectedTimeSec": 12,
+      "stem": "L0 小 Boss：「是故弟子不必不如＿＿。」",
+      "stemParts": {
+        "tone": "小Boss：",
+        "body": "「是故弟子不必不如＿＿。」",
+        "ask": "空格填咩？"
+      },
+      "hint": "學生唔一定差過老師，填「師」！",
+      "conceptNote": "「弟子不必不如師，師不必賢於弟子」係《師說》最出名嘅師生觀。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "師",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "友",
+          "isCorrect": false,
+          "trapTag": "FILL_TRAP",
+          "roast": "「弟子」對返「師」先啱呀！"
+        }
+      ],
+      "questionType": "vocab_meaning"
+    },
+    {
       "qId": "Q_U07_P01_T1_01",
       "nodeId": "CHIN_U07_VOCAB_CONTENT",
       "pointIds": [
@@ -32,12 +546,14 @@
       "unit": "CHIN_P1A_SHISHUO",
       "passageId": "PASSAGE_07_SHISHUO",
       "tier": 1,
+      "order": 14,
+      "isBoss": false,
       "expectedTimeSec": 15,
-      "stem": "急救確認：「不齒」嘅意思係？",
+      "stem": "基礎字詞：「君子不齒」嘅「不齒」意思係？",
       "stemParts": {
-        "tone": "急救確認：",
-        "body": "「不齒」嘅意思，",
-        "ask": "係咩？"
+        "tone": "基礎字詞：",
+        "body": "句中加點詞「==不齒==」，",
+        "ask": "準確意思係咩？"
       },
       "hint": "「齒」解「同列」；「不齒」＝不屑與之同列。",
       "conceptNote": "「不齒」＝不屑與之同列，表示鄙視；唔係「牙齒」字面義。",
@@ -57,163 +573,12 @@
           "roast": "字面直譯係最大伏呀！"
         }
       ],
+      "questionType": "vocab_meaning",
       "excerpt": {
         "text": "君子==不齒==，今其智乃反不能及，",
         "source": "韓愈《師說》",
         "isOriginalText": true
-      },
-      "questionType": "vocab_meaning"
-    },
-    {
-      "qId": "Q_U07_P01_T2_01",
-      "nodeId": "CHIN_U07_VOCAB_CONTENT",
-      "pointIds": [
-        "CHIN_U07_VOCAB_CONTENT"
-      ],
-      "unit": "CHIN_P1A_SHISHUO",
-      "passageId": "PASSAGE_07_SHISHUO",
-      "tier": 2,
-      "expectedTimeSec": 20,
-      "stem": "拆步驟：先確認「眾人」喺文言嘅意思，再答佢指咩人。",
-      "stemParts": {
-        "tone": "拆步驟：",
-        "body": "先鎖定「眾人」同「聖人」相對，",
-        "ask": "「眾人」即係咩人？"
-      },
-      "hint": "「眾人」同「聖人」對舉，指一般人。",
-      "conceptNote": "「眾人」＝一般人、普通人；「下聖人」＝比聖人差。",
-      "funny": true,
-      "senpaiId": "senpai_strict_chloe",
-      "options": [
-        {
-          "id": "A",
-          "text": "一般人、普通人",
-          "isCorrect": true
-        },
-        {
-          "id": "B",
-          "text": "好多人",
-          "isCorrect": false,
-          "trapTag": "MODERN_MEANING_TRAP",
-          "roast": "唔係數量多呀，係同「聖人」對舉嘅一般人！"
-        },
-        {
-          "id": "C",
-          "text": "群眾、百姓",
-          "isCorrect": false,
-          "trapTag": "NEAR_MEANING_TRAP",
-          "roast": "差少少：重點係「普通」而唔係「百姓」身份！"
-        }
-      ],
-      "excerpt": {
-        "text": "今之==眾人==，其下聖人也亦遠矣，而恥學於師；",
-        "source": "韓愈《師說》",
-        "isOriginalText": true
-      },
-      "questionType": "vocab_meaning"
-    },
-    {
-      "qId": "Q_U07_P01_T3_01",
-      "nodeId": "CHIN_U07_VOCAB_CONTENT",
-      "pointIds": [
-        "CHIN_U07_VOCAB_CONTENT"
-      ],
-      "unit": "CHIN_P1A_SHISHUO",
-      "passageId": "PASSAGE_07_SHISHUO",
-      "tier": 3,
-      "expectedTimeSec": 20,
-      "stem": "Chloe捉蟲：句中「小學」屬古今異義，喺度準確解作咩？咪用現代意思硬撞！",
-      "stemParts": {
-        "tone": "Chloe捉蟲：",
-        "body": "句中加點詞「==小學==」屬古今異義，",
-        "ask": "喺度準確解作咩？"
-      },
-      "hint": "望下「小」同「大遺」對舉：講緊學嘅嘢細定大。",
-      "conceptNote": "「小學」與「大遺」對舉：「小」指句讀等細微學問，「大」指傳道解惑，故「小學」＝在細微方面學習，非現代的小學校。",
-      "funny": true,
-      "senpaiId": "senpai_strict_chloe",
-      "options": [
-        {
-          "id": "A",
-          "text": "在細微方面學習",
-          "isCorrect": true
-        },
-        {
-          "id": "B",
-          "text": "讀小學的年紀",
-          "isCorrect": false,
-          "trapTag": "MODERN_MEANING_TRAP",
-          "roast": "唐朝邊有小一至小六呀，中咗古今異義伏！"
-        },
-        {
-          "id": "C",
-          "text": "稍為學習一下",
-          "isCorrect": false,
-          "trapTag": "LITERAL_TRAP",
-          "roast": "「小」同「大」對舉，唔係「稍為」！"
-        },
-        {
-          "id": "D",
-          "text": "文字音韻訓詁學",
-          "isCorrect": false,
-          "trapTag": "OUT_OF_CONTEXT_TRAP",
-          "roast": "漢代先咁解，呢句同「大遺」對舉呀！"
-        }
-      ],
-      "excerpt": {
-        "text": "句讀之不知，惑之不解，或師焉，或不焉，==小學==而大遺，吾未見其明也。",
-        "source": "韓愈《師說》",
-        "isOriginalText": true
-      },
-      "questionType": "vocab_meaning"
-    },
-    {
-      "qId": "Q_U07_P01_T3_02",
-      "nodeId": "CHIN_U07_VOCAB_CONTENT",
-      "pointIds": [
-        "CHIN_U07_VOCAB_CONTENT"
-      ],
-      "unit": "CHIN_P1A_SHISHUO",
-      "passageId": "PASSAGE_07_SHISHUO",
-      "tier": 3,
-      "expectedTimeSec": 20,
-      "stem": "Yumi笑住問：「師者，所以傳道、受業、解惑也」嘅「所以」，同現代嘅「所以」有咩唔同？",
-      "stemParts": {
-        "tone": "Yumi笑住問：",
-        "body": "「所以」喺文言嘅用法，",
-        "ask": "同現代白話有咩唔同？"
-      },
-      "hint": "文言「所以」＝「用來……的」，同現代表結果嘅「所以」唔同。",
-      "conceptNote": "文言「所以」常解「用來……的（工具、方法）」；現代「所以」係連詞表結果，兩者意思唔同。",
-      "funny": true,
-      "senpaiId": "senpai_bright_yumi",
-      "options": [
-        {
-          "id": "A",
-          "text": "文言係「用來……的」，現代係表結果連詞",
-          "isCorrect": true
-        },
-        {
-          "id": "B",
-          "text": "文言同現代一樣，都係表結果",
-          "isCorrect": false,
-          "trapTag": "MODERN_MEANING_TRAP",
-          "roast": "照字面直譯就中伏，文言「所以」係「用來……的」！"
-        },
-        {
-          "id": "C",
-          "text": "文言係「……的原因」",
-          "isCorrect": false,
-          "trapTag": "PARTIAL_TRAP",
-          "roast": "「……的原因」係另一種用法，呢句係「用來……的」！"
-        }
-      ],
-      "excerpt": {
-        "text": "師者，==所以==傳道、受業、解惑也。",
-        "source": "韓愈《師說》",
-        "isOriginalText": true
-      },
-      "questionType": "comprehension_theme"
+      }
     },
     {
       "qId": "Q_U07_P02_T1_01",
@@ -224,14 +589,16 @@
       "unit": "CHIN_P1A_SHISHUO",
       "passageId": "PASSAGE_07_SHISHUO",
       "tier": 1,
+      "order": 15,
+      "isBoss": false,
       "expectedTimeSec": 15,
-      "stem": "急救確認：「庸知」嘅「庸」解咩？",
+      "stem": "基礎虛詞：「庸知」嘅「庸」解咩？",
       "stemParts": {
-        "tone": "急救確認：",
-        "body": "「庸知」嘅「庸」，",
-        "ask": "解咩？"
+        "tone": "基礎虛詞：",
+        "body": "「夫==庸==知其年之先後」中，",
+        "ask": "「庸」字解咩？"
       },
-      "hint": "「庸」＝哪、哪裡，反問語氣。",
+      "hint": "「庸」＝哪、哪裡，帶反問語氣。",
       "conceptNote": "「庸」表反問＝「哪」；「庸知」＝哪管、哪用知道。",
       "funny": true,
       "senpaiId": "senpai_strict_chloe",
@@ -249,156 +616,12 @@
           "roast": "照「平庸」解就讀唔通啦！"
         }
       ],
+      "questionType": "func_word",
       "excerpt": {
         "text": "夫==庸==知其年之先後生於吾乎？",
         "source": "韓愈《師說》",
         "isOriginalText": true
-      },
-      "questionType": "func_word"
-    },
-    {
-      "qId": "Q_U07_P02_T2_01",
-      "nodeId": "CHIN_U07_VOCAB_FUNC",
-      "pointIds": [
-        "CHIN_U07_VOCAB_FUNC"
-      ],
-      "unit": "CHIN_P1A_SHISHUO",
-      "passageId": "PASSAGE_07_SHISHUO",
-      "tier": 2,
-      "expectedTimeSec": 20,
-      "stem": "拆步驟：「其可怪也歟」嘅「其」表咩語氣？",
-      "stemParts": {
-        "tone": "拆步驟：",
-        "body": "「其可怪也歟」嘅「其」，",
-        "ask": "表咩語氣？"
-      },
-      "hint": "句末「歟」配「其」，係感嘆兼反詰語氣。",
-      "conceptNote": "「其……歟」表感嘆兼帶反詰；「大概」嘅推測用法係「其皆出於此乎」嗰句。",
-      "funny": true,
-      "senpaiId": "senpai_strict_chloe",
-      "options": [
-        {
-          "id": "A",
-          "text": "感嘆語氣，帶反詰",
-          "isCorrect": true
-        },
-        {
-          "id": "B",
-          "text": "推測語氣：大概",
-          "isCorrect": false,
-          "trapTag": "MIXUP_TRAP",
-          "roast": "「大概」係「其皆出於此乎」嗰句呀！"
-        },
-        {
-          "id": "C",
-          "text": "命令語氣",
-          "isCorrect": false,
-          "trapTag": "MOOD_TRAP",
-          "roast": "呢度冇命令成分，係感嘆呀！"
-        }
-      ],
-      "excerpt": {
-        "text": "君子不齒，今其智乃反不能及，==其==可怪也歟！",
-        "source": "韓愈《師說》",
-        "isOriginalText": true
-      },
-      "questionType": "func_word"
-    },
-    {
-      "qId": "Q_U07_P02_T3_01",
-      "nodeId": "CHIN_U07_VOCAB_FUNC",
-      "pointIds": [
-        "CHIN_U07_VOCAB_FUNC"
-      ],
-      "unit": "CHIN_P1A_SHISHUO",
-      "passageId": "PASSAGE_07_SHISHUO",
-      "tier": 3,
-      "expectedTimeSec": 25,
-      "stem": "捉蟲：「不恥相師」嘅「恥」係詞類活用，活用後嘅意思係？",
-      "stemParts": {
-        "tone": "捉蟲：",
-        "body": "「恥」喺「不恥相師」，",
-        "ask": "屬邊種活用同解咩？"
-      },
-      "hint": "「恥」係意動用法：以……為恥。",
-      "conceptNote": "「恥」意動用法＝「以相師為恥」；唔係形容詞「羞恥」咁解。",
-      "funny": true,
-      "senpaiId": "senpai_strict_chloe",
-      "options": [
-        {
-          "id": "A",
-          "text": "意動用法：以互相學習為恥",
-          "isCorrect": true
-        },
-        {
-          "id": "B",
-          "text": "形容詞：羞恥的感覺",
-          "isCorrect": false,
-          "trapTag": "NO_COGNATE_TRAP",
-          "roast": "冇活用就譯唔通啦，係「以……為恥」呀！"
-        },
-        {
-          "id": "C",
-          "text": "動詞：羞辱別人",
-          "isCorrect": false,
-          "trapTag": "CONFUSED_TRAP",
-          "roast": "「羞辱」係使動先咁解，呢句係意動！"
-        }
-      ],
-      "excerpt": {
-        "text": "巫、醫、樂師、百工之人，==不恥==相師；",
-        "source": "韓愈《師說》",
-        "isOriginalText": true
-      },
-      "questionType": "func_word"
-    },
-    {
-      "qId": "Q_U07_P02_T3_02",
-      "nodeId": "CHIN_U07_VOCAB_FUNC",
-      "pointIds": [
-        "CHIN_U07_VOCAB_FUNC"
-      ],
-      "unit": "CHIN_P1A_SHISHUO",
-      "passageId": "PASSAGE_07_SHISHUO",
-      "tier": 3,
-      "expectedTimeSec": 25,
-      "stem": "考你虛詞：「句讀之不知」嘅「之」，有咩語法功能？",
-      "stemParts": {
-        "tone": "考你虛詞：",
-        "body": "「句讀之不知」嘅「之」，",
-        "ask": "有咩語法功能？"
-      },
-      "hint": "呢個「之」係賓語前置嘅標誌，唔係「的」。",
-      "conceptNote": "「之」喺「句讀之不知」係結構助詞，標誌賓語前置（句讀不知），唔係領屬「的」。",
-      "funny": true,
-      "senpaiId": "senpai_strict_chloe",
-      "options": [
-        {
-          "id": "A",
-          "text": "結構助詞，標誌賓語前置",
-          "isCorrect": true
-        },
-        {
-          "id": "B",
-          "text": "等於「的」",
-          "isCorrect": false,
-          "trapTag": "DEFAULT_YI_TRAP",
-          "roast": "譯「的」就唔通啦，呢個係賓語前置標誌！"
-        },
-        {
-          "id": "C",
-          "text": "第三人稱代詞「它」",
-          "isCorrect": false,
-          "trapTag": "PRONOUN_TRAP",
-          "roast": "呢度「之」唔係代詞，係標誌前置嘅助詞！"
-        }
-      ],
-      "excerpt": {
-        "text": "==句讀之不知==，惑之不解，或師焉，或不焉，",
-        "source": "韓愈《師說》",
-        "isOriginalText": true
-      },
-      "questionType": "func_word"
+      }
     },
     {
       "qId": "Q_U07_P03_T1_01",
@@ -409,14 +632,16 @@
       "unit": "CHIN_P1A_SHISHUO",
       "passageId": "PASSAGE_07_SHISHUO",
       "tier": 1,
+      "order": 16,
+      "isBoss": false,
       "expectedTimeSec": 15,
-      "stem": "急救確認：以下邊句有賓語前置？",
+      "stem": "基礎句式：以下邊句有賓語前置？",
       "stemParts": {
-        "tone": "急救確認：",
-        "body": "以下邊句，",
-        "ask": "有賓語前置？"
+        "tone": "基礎句式：",
+        "body": "以下兩句《師說》原文，",
+        "ask": "邊句有賓語前置？"
       },
-      "hint": "搵「之」夾住賓語同動詞嗰句。",
+      "hint": "搵「之」字夾喺賓語同動詞中間嗰句。",
       "conceptNote": "「句讀之不知」用「之」標誌賓語前置，還原係「不知句讀」。",
       "funny": true,
       "senpaiId": "senpai_strict_chloe",
@@ -437,330 +662,6 @@
       "questionType": "syntax_translation"
     },
     {
-      "qId": "Q_U07_P03_T2_01",
-      "nodeId": "CHIN_U07_SYNTAX",
-      "pointIds": [
-        "CHIN_U07_SYNTAX"
-      ],
-      "unit": "CHIN_P1A_SHISHUO",
-      "passageId": "PASSAGE_07_SHISHUO",
-      "tier": 2,
-      "expectedTimeSec": 20,
-      "stem": "拆步驟：「……者，……也」呢個框架，屬邊種句式？",
-      "stemParts": {
-        "tone": "拆步驟：",
-        "body": "「……者，……也」框架，",
-        "ask": "屬邊種句式？"
-      },
-      "hint": "文言判斷句嘅典型標誌。",
-      "conceptNote": "「……者，……也」係文言判斷句典型標誌，譯「……是……」。",
-      "funny": true,
-      "senpaiId": "senpai_strict_chloe",
-      "options": [
-        {
-          "id": "A",
-          "text": "判斷句",
-          "isCorrect": true
-        },
-        {
-          "id": "B",
-          "text": "被動句",
-          "isCorrect": false,
-          "trapTag": "TYPE_TRAP",
-          "roast": "被動要睇「於／見／為」，呢句係判斷呀！"
-        },
-        {
-          "id": "C",
-          "text": "疑問句",
-          "isCorrect": false,
-          "trapTag": "TYPE_TRAP",
-          "roast": "「者……也」唔係問句架構呀！"
-        }
-      ],
-      "excerpt": {
-        "text": "==師者，所以傳道、受業、解惑也==。",
-        "source": "韓愈《師說》",
-        "isOriginalText": true
-      },
-      "questionType": "syntax_translation"
-    },
-    {
-      "qId": "Q_U07_P03_T3_01",
-      "nodeId": "CHIN_U07_SYNTAX",
-      "pointIds": [
-        "CHIN_U07_SYNTAX"
-      ],
-      "unit": "CHIN_P1A_SHISHUO",
-      "passageId": "PASSAGE_07_SHISHUO",
-      "tier": 3,
-      "expectedTimeSec": 30,
-      "stem": "考語譯：呢兩句譯做白話，邊個譯法先啱（記住調返語序）？",
-      "stemParts": {
-        "tone": "考語譯：",
-        "body": "「句讀之不知，惑之不解」，",
-        "ask": "邊個譯法先啱？"
-      },
-      "hint": "先還原語序：「不知句讀，不解惑」，再直譯。",
-      "conceptNote": "賓語前置還原：「不懂得斷句，不能解除疑惑」；唔可以照原序硬譯。",
-      "funny": true,
-      "senpaiId": "senpai_strict_chloe",
-      "options": [
-        {
-          "id": "A",
-          "text": "不懂得斷句，不能解除疑惑",
-          "isCorrect": true
-        },
-        {
-          "id": "B",
-          "text": "句讀不知道它，疑惑不解決它",
-          "isCorrect": false,
-          "trapTag": "WORD_ORDER_TRAP",
-          "roast": "照原序硬譯就唔成人話啦，要還原賓語前置！"
-        },
-        {
-          "id": "C",
-          "text": "不知道句讀的人，解不開疑惑的人",
-          "isCorrect": false,
-          "trapTag": "AGENT_TRAP",
-          "roast": "加咗「的人」就錯啦，原句講緊「不知道」呢件事！"
-        }
-      ],
-      "excerpt": {
-        "text": "==句讀之不知，惑之不解==，或師焉，或不焉，",
-        "source": "韓愈《師說》",
-        "isOriginalText": true
-      },
-      "questionType": "syntax_translation"
-    },
-    {
-      "qId": "Q_U07_P03_T3_02",
-      "nodeId": "CHIN_U07_SYNTAX",
-      "pointIds": [
-        "CHIN_U07_SYNTAX"
-      ],
-      "unit": "CHIN_P1A_SHISHUO",
-      "passageId": "PASSAGE_07_SHISHUO",
-      "tier": 3,
-      "expectedTimeSec": 30,
-      "stem": "考句式：「不拘於時」嘅「於」，話你知呢句係咩句式？",
-      "stemParts": {
-        "tone": "考句式：",
-        "body": "「不拘於時」嘅句式，",
-        "ask": "係咩句式？"
-      },
-      "hint": "「於」引出行為主動者＝被動標誌。",
-      "conceptNote": "「於」引出施事者（時俗），「不拘於時」＝不被時俗束縛，係被動句。",
-      "funny": true,
-      "senpaiId": "senpai_strict_chloe",
-      "options": [
-        {
-          "id": "A",
-          "text": "被動句：「於」引出施事者",
-          "isCorrect": true
-        },
-        {
-          "id": "B",
-          "text": "主動句：不拘束時俗",
-          "isCorrect": false,
-          "trapTag": "VOICE_TRAP",
-          "roast": "反轉咗！係「被時俗束縛」先啱呀！"
-        },
-        {
-          "id": "C",
-          "text": "省略句",
-          "isCorrect": false,
-          "trapTag": "TYPE_TRAP",
-          "roast": "呢度冇省略成分，重點係「於」字被動！"
-        }
-      ],
-      "excerpt": {
-        "text": "不拘於時，學於余。",
-        "source": "韓愈《師說》",
-        "isOriginalText": true
-      },
-      "questionType": "syntax_translation"
-    },
-    {
-      "qId": "Q_U07_P04_T1_01",
-      "nodeId": "CHIN_U07_STRUCT",
-      "pointIds": [
-        "CHIN_U07_STRUCT"
-      ],
-      "unit": "CHIN_P1A_SHISHUO",
-      "passageId": "PASSAGE_07_SHISHUO",
-      "tier": 1,
-      "expectedTimeSec": 15,
-      "stem": "急救確認：《師說》嘅「說」屬於咩文體？",
-      "stemParts": {
-        "tone": "急救確認：",
-        "body": "「說」呢種文體，",
-        "ask": "屬於咩？"
-      },
-      "hint": "「說」係古代議論文一類。",
-      "conceptNote": "「說」係古代議論文（如《馬說》《愛蓮說》），用以陳述見解。",
-      "funny": true,
-      "senpaiId": "senpai_strict_chloe",
-      "options": [
-        {
-          "id": "A",
-          "text": "議論文",
-          "isCorrect": true
-        },
-        {
-          "id": "B",
-          "text": "遊記",
-          "isCorrect": false,
-          "trapTag": "GENRE_TRAP",
-          "roast": "遊記係《始得西山宴遊記》嗰類呀！"
-        }
-      ],
-      "questionType": "comprehension_theme"
-    },
-    {
-      "qId": "Q_U07_P04_T2_01",
-      "nodeId": "CHIN_U07_STRUCT",
-      "pointIds": [
-        "CHIN_U07_STRUCT"
-      ],
-      "unit": "CHIN_P1A_SHISHUO",
-      "passageId": "PASSAGE_07_SHISHUO",
-      "tier": 2,
-      "expectedTimeSec": 20,
-      "stem": "拆步驟：韓愈寫《師說》直接原因係咩？",
-      "stemParts": {
-        "tone": "拆步驟：",
-        "body": "由結尾段睇，韓愈作《師說》，",
-        "ask": "直接原因係咩？"
-      },
-      "hint": "「余嘉其能行古道，作《師說》以貽之」。",
-      "conceptNote": "結尾點明：嘉許李蟠能不受時俗束縛、行古道從師，所以作此文贈他。",
-      "funny": true,
-      "senpaiId": "senpai_strict_chloe",
-      "options": [
-        {
-          "id": "A",
-          "text": "嘉許李蟠能行古道、從師學習",
-          "isCorrect": true
-        },
-        {
-          "id": "B",
-          "text": "被貶後抒發不平之鳴",
-          "isCorrect": false,
-          "trapTag": "OFF_TOPIC_TRAP",
-          "roast": "抒憤係另一啲文章套路，唔係《師說》緣起呀！"
-        },
-        {
-          "id": "C",
-          "text": "朝廷下令推行師道",
-          "isCorrect": false,
-          "trapTag": "FABRIC_TRAP",
-          "roast": "原文冇呢回事，係佢自己「嘉其能行古道」呀！"
-        }
-      ],
-      "excerpt": {
-        "text": "李氏子蟠，年十七，好古文，六藝經傳，皆通習之；不拘於時，學於余。",
-        "source": "韓愈《師說》",
-        "isOriginalText": true
-      },
-      "questionType": "comprehension_theme"
-    },
-    {
-      "qId": "Q_U07_P04_T3_01",
-      "nodeId": "CHIN_U07_STRUCT",
-      "pointIds": [
-        "CHIN_U07_STRUCT"
-      ],
-      "unit": "CHIN_P1A_SHISHUO",
-      "passageId": "PASSAGE_07_SHISHUO",
-      "tier": 3,
-      "expectedTimeSec": 30,
-      "stem": "考結構：「古之聖人」同「今之眾人」互相比嘅係咩？",
-      "stemParts": {
-        "tone": "考結構：",
-        "body": "「古之聖人」對「今之眾人」，",
-        "ask": "重點對比緊咩？"
-      },
-      "hint": "一個「從師而問」，一個「恥學於師」，對比對從師嘅態度。",
-      "conceptNote": "聖人遠超常人仍從師，眾人遠遜聖人反恥學——對比從師態度，論證「師道不傳」。",
-      "funny": true,
-      "senpaiId": "senpai_strict_chloe",
-      "options": [
-        {
-          "id": "A",
-          "text": "對從師嘅態度：聖人從師，眾人恥學",
-          "isCorrect": true
-        },
-        {
-          "id": "B",
-          "text": "學問高低嘅絕對差距",
-          "isCorrect": false,
-          "trapTag": "SURFACE_TRAP",
-          "roast": "差距係背景，重點係對從師嘅態度相反！"
-        },
-        {
-          "id": "C",
-          "text": "古今教育制度嘅優劣",
-          "isCorrect": false,
-          "trapTag": "OFF_TOPIC_TRAP",
-          "roast": "韓愈冇講制度，講緊風氣同態度呀！"
-        }
-      ],
-      "excerpt": {
-        "text": "古之聖人，其出人也遠矣，猶且從師而問焉；今之眾人，其下聖人也亦遠矣，而恥學於師；",
-        "source": "韓愈《師說》",
-        "isOriginalText": true
-      },
-      "questionType": "comprehension_theme"
-    },
-    {
-      "qId": "Q_U07_P04_T3_02",
-      "nodeId": "CHIN_U07_STRUCT",
-      "pointIds": [
-        "CHIN_U07_STRUCT"
-      ],
-      "unit": "CHIN_P1A_SHISHUO",
-      "passageId": "PASSAGE_07_SHISHUO",
-      "tier": 3,
-      "expectedTimeSec": 30,
-      "stem": "考主旨：全文中心論點係邊句？",
-      "stemParts": {
-        "tone": "考主旨：",
-        "body": "全文中心論點，",
-        "ask": "係邊句？"
-      },
-      "hint": "開篇即立論：「學者必有師」係綱，「師道之不傳」係慨嘆。",
-      "conceptNote": "首段「古之學者必有師」提出中心：從師學道；「師道之不傳」係針砭現象，非中心論點本身。",
-      "funny": true,
-      "senpaiId": "senpai_strict_chloe",
-      "options": [
-        {
-          "id": "A",
-          "text": "古之學者必有師",
-          "isCorrect": true
-        },
-        {
-          "id": "B",
-          "text": "師道之不傳也久矣",
-          "isCorrect": false,
-          "trapTag": "PARTIAL_TRAP",
-          "roast": "呢句係慨嘆現象，中心論點係開篇第一句！"
-        },
-        {
-          "id": "C",
-          "text": "聞道有先後，術業有專攻",
-          "isCorrect": false,
-          "trapTag": "TAIL_TRAP",
-          "roast": "呢句係結尾補充師生關係，唔係中心論點！"
-        }
-      ],
-      "excerpt": {
-        "text": "師道之不傳也久矣！欲人之無惑也難矣！",
-        "source": "韓愈《師說》",
-        "isOriginalText": true
-      },
-      "questionType": "comprehension_theme"
-    },
-    {
       "qId": "Q_U07_P05_T1_01",
       "nodeId": "CHIN_U07_RHETORIC",
       "pointIds": [
@@ -769,14 +670,16 @@
       "unit": "CHIN_P1A_SHISHUO",
       "passageId": "PASSAGE_07_SHISHUO",
       "tier": 1,
+      "order": 17,
+      "isBoss": false,
       "expectedTimeSec": 15,
-      "stem": "急救確認：引孔子呢句話，屬邊種論證手法？",
+      "stem": "基礎手法：引孔子呢句話，屬邊種論證手法？",
       "stemParts": {
-        "tone": "急救確認：",
-        "body": "引孔子名言，",
-        "ask": "屬邊種論證？"
+        "tone": "基礎手法：",
+        "body": "引孔子呢句名言作理據，",
+        "ask": "屬邊種論證手法？"
       },
-      "hint": "引用權威言論作證據。",
+      "hint": "直接引用權威人物嘅言論做證據。",
       "conceptNote": "引用論證（引聖人言），增強說服力。",
       "funny": true,
       "senpaiId": "senpai_strict_chloe",
@@ -791,15 +694,722 @@
           "text": "比喻論證",
           "isCorrect": false,
           "trapTag": "METHOD_TRAP",
-          "roast": "孔子嘅話係直接引用，唔係打比方呀！"
+          "roast": "直接引名言，唔係打比方呀！"
         }
       ],
+      "questionType": "rhetoric_technique",
       "excerpt": {
         "text": "孔子曰︰「三人行，則必有我師。」",
         "source": "韓愈《師說》",
         "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_P01_T2_01",
+      "nodeId": "CHIN_U07_VOCAB_CONTENT",
+      "pointIds": [
+        "CHIN_U07_VOCAB_CONTENT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 1,
+      "order": 18,
+      "isBoss": false,
+      "expectedTimeSec": 16,
+      "stem": "基礎字詞：「今之眾人」嘅「眾人」指咩人？",
+      "stemParts": {
+        "tone": "基礎字詞：",
+        "body": "「今之==眾人==」同「聖人」對舉，",
+        "ask": "「眾人」指咩人？"
       },
-      "questionType": "rhetoric_technique"
+      "hint": "「眾人」同「聖人」對舉，指普通一般人。",
+      "conceptNote": "「眾人」＝一般人、普通人；「下聖人」＝比聖人差。",
+      "funny": true,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "一般人、普通人",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "好多人",
+          "isCorrect": false,
+          "trapTag": "MODERN_MEANING_TRAP",
+          "roast": "唔係講數量多，係普通人呀！"
+        },
+        {
+          "id": "C",
+          "text": "群眾、百姓",
+          "isCorrect": false,
+          "trapTag": "NEAR_MEANING_TRAP",
+          "roast": "重點係「普通」，唔係百姓身份！"
+        }
+      ],
+      "questionType": "vocab_meaning",
+      "excerpt": {
+        "text": "今之==眾人==，其下聖人也亦遠矣，而恥學於師；",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_P03_T2_01",
+      "nodeId": "CHIN_U07_SYNTAX",
+      "pointIds": [
+        "CHIN_U07_SYNTAX"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 1,
+      "order": 19,
+      "isBoss": false,
+      "expectedTimeSec": 16,
+      "stem": "基礎句式：「……者，……也」屬邊種句式？",
+      "stemParts": {
+        "tone": "基礎句式：",
+        "body": "「……者，……也」呢個結構，",
+        "ask": "屬邊種文言句式？"
+      },
+      "hint": "文言「判斷句」最經典嘅標誌。",
+      "conceptNote": "「……者，……也」係文言判斷句典型標誌，譯「……是……」。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "判斷句",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "被動句",
+          "isCorrect": false,
+          "trapTag": "TYPE_TRAP",
+          "roast": "被動睇「於／見」，呢句係判斷！"
+        },
+        {
+          "id": "C",
+          "text": "疑問句",
+          "isCorrect": false,
+          "trapTag": "TYPE_TRAP",
+          "roast": "「者……也」唔係問句架構呀！"
+        }
+      ],
+      "questionType": "syntax_translation",
+      "excerpt": {
+        "text": "==師者，所以傳道、受業、解惑也==。",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L1_07",
+      "nodeId": "CHIN_U07_VOCAB_CONTENT",
+      "pointIds": [
+        "CHIN_U07_VOCAB_CONTENT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 1,
+      "order": 20,
+      "isBoss": false,
+      "expectedTimeSec": 16,
+      "stem": "基礎字詞：「句讀」係指咩？",
+      "stemParts": {
+        "tone": "基礎字詞：",
+        "body": "「習其==句讀==」入面，",
+        "ask": "「句讀」係指咩？"
+      },
+      "hint": "古書冇標點，讀書要自己斷句停頓。",
+      "conceptNote": "「句讀」指文辭嘅停頓與斷句（語意完整為句，語氣稍頓為讀）。",
+      "funny": true,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "文章的斷句停頓",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "朗讀的音量",
+          "isCorrect": false,
+          "trapTag": "LITERAL_TRAP",
+          "roast": "唔係講大細聲，係斷句呀！"
+        },
+        {
+          "id": "C",
+          "text": "背誦的次數",
+          "isCorrect": false,
+          "trapTag": "LITERAL_TRAP",
+          "roast": "同背書次數無關，係斷句！"
+        }
+      ],
+      "questionType": "vocab_meaning",
+      "excerpt": {
+        "text": "彼童子之師，授之書而習其==句讀==者，",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L1_08",
+      "nodeId": "CHIN_U07_VOCAB_CONTENT",
+      "pointIds": [
+        "CHIN_U07_VOCAB_CONTENT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 1,
+      "order": 21,
+      "isBoss": false,
+      "expectedTimeSec": 16,
+      "stem": "基礎字詞：「以貽之」嘅「貽」解咩？",
+      "stemParts": {
+        "tone": "基礎字詞：",
+        "body": "「作《師說》以==貽==之」中，",
+        "ask": "「貽」解作咩？"
+      },
+      "hint": "韓愈寫完文章送俾李蟠。",
+      "conceptNote": "「貽」＝贈送。「作《師說》以貽之」即寫《師說》送俾佢。",
+      "funny": true,
+      "senpaiId": "senpai_speed_kiki",
+      "options": [
+        {
+          "id": "A",
+          "text": "贈送",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "遺失",
+          "isCorrect": false,
+          "trapTag": "SHAPE_TRAP",
+          "roast": "同「遺」似樣但意思係贈送！"
+        },
+        {
+          "id": "C",
+          "text": "責備",
+          "isCorrect": false,
+          "trapTag": "MEANING_TRAP",
+          "roast": "前句講「嘉其能行古道」，係讚呀！"
+        }
+      ],
+      "questionType": "vocab_meaning",
+      "excerpt": {
+        "text": "余嘉其能行古道，作《師說》以==貽==之。",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L1_09",
+      "nodeId": "CHIN_U07_VOCAB_CONTENT",
+      "pointIds": [
+        "CHIN_U07_VOCAB_CONTENT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 1,
+      "order": 22,
+      "isBoss": false,
+      "expectedTimeSec": 16,
+      "stem": "基礎字詞：「聖益聖」嘅「益」解咩？",
+      "stemParts": {
+        "tone": "基礎字詞：",
+        "body": "「是故聖==益==聖，愚益愚」中，",
+        "ask": "「益」字解作咩？"
+      },
+      "hint": "聖人「更加」聖明，愚人「更加」愚昧。",
+      "conceptNote": "「益」作副詞解「更加、越發」，常見於文言程度遞進。",
+      "funny": true,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "更加",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "利益",
+          "isCorrect": false,
+          "trapTag": "MODERN_MEANING_TRAP",
+          "roast": "喺形容詞前面做副詞，解更加！"
+        },
+        {
+          "id": "C",
+          "text": "增加數量",
+          "isCorrect": false,
+          "trapTag": "LITERAL_TRAP",
+          "roast": "呢度講程度加深，譯「更加」！"
+        }
+      ],
+      "questionType": "vocab_meaning",
+      "excerpt": {
+        "text": "是故聖==益==聖，愚益愚，",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L1_B1",
+      "nodeId": "CHIN_U07_VOCAB_CONTENT",
+      "pointIds": [
+        "CHIN_U07_VOCAB_CONTENT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 1,
+      "order": 23,
+      "isBoss": true,
+      "expectedTimeSec": 16,
+      "stem": "L1 小 Boss：「官盛則近諛」嘅「諛」解咩？",
+      "stemParts": {
+        "tone": "小Boss：",
+        "body": "「官盛則近==諛==」入面，",
+        "ask": "「諛」係咩意思？"
+      },
+      "hint": "跟大官學習，人哋會笑你「阿諛奉承」。",
+      "conceptNote": "「諛」＝諂媚、奉承。「官盛則近諛」指老師官位高就似討好奉承。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "諂媚、奉承",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "嫉妒",
+          "isCorrect": false,
+          "trapTag": "MEANING_TRAP",
+          "roast": "對高位者係奉承，唔係嫉妒！"
+        },
+        {
+          "id": "C",
+          "text": "傲慢",
+          "isCorrect": false,
+          "trapTag": "OPPOSITE_TRAP",
+          "roast": "意思啱啱相反，係討好奉承！"
+        }
+      ],
+      "questionType": "vocab_meaning",
+      "excerpt": {
+        "text": "位卑則足羞，官盛則近==諛==。",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L1_B2",
+      "nodeId": "CHIN_U07_VOCAB_CONTENT",
+      "pointIds": [
+        "CHIN_U07_VOCAB_CONTENT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 1,
+      "order": 24,
+      "isBoss": true,
+      "expectedTimeSec": 16,
+      "stem": "L1 小 Boss：「年相若」嘅「相若」解咩？",
+      "stemParts": {
+        "tone": "小Boss：",
+        "body": "「彼與彼年==相若==也」中，",
+        "ask": "「相若」解作咩？"
+      },
+      "hint": "「若」＝好像、似；「相若」＝年紀差唔多。",
+      "conceptNote": "「相若」＝相近、差不多，同下句「道相似也」互文呼應。",
+      "funny": true,
+      "senpaiId": "senpai_speed_kiki",
+      "options": [
+        {
+          "id": "A",
+          "text": "相近、差不多",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "互相假設",
+          "isCorrect": false,
+          "trapTag": "LITERAL_TRAP",
+          "roast": "「若」唔係「如果」，係相近！"
+        },
+        {
+          "id": "C",
+          "text": "相差很遠",
+          "isCorrect": false,
+          "trapTag": "OPPOSITE_TRAP",
+          "roast": "係年紀差唔多先唔肯拜師呀！"
+        }
+      ],
+      "questionType": "vocab_meaning",
+      "excerpt": {
+        "text": "彼與彼年==相若==也，道相似也。",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L1_B3",
+      "nodeId": "CHIN_U07_VOCAB_CONTENT",
+      "pointIds": [
+        "CHIN_U07_VOCAB_CONTENT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 1,
+      "order": 25,
+      "isBoss": true,
+      "expectedTimeSec": 16,
+      "stem": "L1 小 Boss：「好古文」嘅「好」解咩？",
+      "stemParts": {
+        "tone": "小Boss：",
+        "body": "「李氏子蟠，年十七，==好==古文」，",
+        "ask": "「好」字解咩？"
+      },
+      "hint": "讀去聲（hào），解「喜愛」。",
+      "conceptNote": "「好」讀去聲作動詞＝喜愛。「好古文」指喜愛先秦兩漢古文。",
+      "funny": true,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "喜愛",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "美好",
+          "isCorrect": false,
+          "trapTag": "POS_TRAP",
+          "roast": "後面接名詞「古文」，係動詞喜愛！"
+        },
+        {
+          "id": "C",
+          "text": "容易",
+          "isCorrect": false,
+          "trapTag": "MODERN_MEANING_TRAP",
+          "roast": "唔係廣東話「好寫」，係喜愛！"
+        }
+      ],
+      "questionType": "vocab_meaning",
+      "excerpt": {
+        "text": "李氏子蟠，年十七，==好==古文，",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L1_B4",
+      "nodeId": "CHIN_U07_VOCAB_CONTENT",
+      "pointIds": [
+        "CHIN_U07_VOCAB_CONTENT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 1,
+      "order": 26,
+      "isBoss": true,
+      "expectedTimeSec": 16,
+      "stem": "L1 小 Boss：原文「傳道、受業」為何用「受」？",
+      "stemParts": {
+        "tone": "小Boss：",
+        "body": "「傳道、==受業==、解惑」用邊個字？",
+        "ask": "唔好寫錯別字！"
+      },
+      "hint": "EDB 原文用「受業」（通「授」），唔係「授業」！",
+      "conceptNote": "官方原文係「所以傳道、受業、解惑也」，後文「授之書」先用「授」。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "受業（通「授」）",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "授業（原文寫法）",
+          "isCorrect": false,
+          "trapTag": "TYPO_TRAP",
+          "roast": "原文用「受業」，背寫咪寫錯！"
+        },
+        {
+          "id": "C",
+          "text": "修業（原文寫法）",
+          "isCorrect": false,
+          "trapTag": "TYPO_TRAP",
+          "roast": "原文冇「修業」，係「受業」！"
+        }
+      ],
+      "questionType": "vocab_meaning",
+      "excerpt": {
+        "text": "師者，所以傳道、==受業==、解惑也。",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_P01_T3_01",
+      "nodeId": "CHIN_U07_VOCAB_CONTENT",
+      "pointIds": [
+        "CHIN_U07_VOCAB_CONTENT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 2,
+      "order": 27,
+      "isBoss": false,
+      "expectedTimeSec": 20,
+      "stem": "一步推論：「小學而大遺」嘅「小學」準確解作咩？",
+      "stemParts": {
+        "tone": "一步推論：",
+        "body": "加點詞「==小學==」屬古今異義，",
+        "ask": "喺度準確解作咩？"
+      },
+      "hint": "望下「小」同「大遺」對舉：學嘅係細微嘢。",
+      "conceptNote": "「小學」與「大遺」對舉：「小」指句讀等細微學問，「大」指傳道解惑，故解「在細微方面學習」。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "在細微方面學習",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "讀小學的年紀",
+          "isCorrect": false,
+          "trapTag": "MODERN_MEANING_TRAP",
+          "roast": "唐朝邊有小學校呀，古今異義伏！"
+        },
+        {
+          "id": "C",
+          "text": "稍為學習一下",
+          "isCorrect": false,
+          "trapTag": "LITERAL_TRAP",
+          "roast": "「小」對「大」，唔係「稍為」！"
+        },
+        {
+          "id": "D",
+          "text": "文字音韻訓詁學",
+          "isCorrect": false,
+          "trapTag": "OUT_OF_CONTEXT_TRAP",
+          "roast": "呢句同「大遺」對舉，唔係訓詁！"
+        }
+      ],
+      "questionType": "vocab_meaning",
+      "excerpt": {
+        "text": "句讀之不知，惑之不解，或師焉，或不焉，==小學==而大遺，吾未見其明也。",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_P01_T3_02",
+      "nodeId": "CHIN_U07_VOCAB_CONTENT",
+      "pointIds": [
+        "CHIN_U07_VOCAB_CONTENT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 2,
+      "order": 28,
+      "isBoss": false,
+      "expectedTimeSec": 20,
+      "stem": "古今對照：「師者，所以傳道」嘅「所以」同現代有咩唔同？",
+      "stemParts": {
+        "tone": "古今對照：",
+        "body": "「==所以==」喺呢句文言嘅用法，",
+        "ask": "同現代有咩唔同？"
+      },
+      "hint": "文言「所以」＝「用來……的」，唔係表結果。",
+      "conceptNote": "文言「所以」常解「用來……的（憑藉／方法）」；現代「所以」係表結果連詞。",
+      "funny": true,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "文言係「用來……的」，現代係表結果連詞",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "文言同現代一樣，都係表結果",
+          "isCorrect": false,
+          "trapTag": "MODERN_MEANING_TRAP",
+          "roast": "照現代解就中伏，係「用來……的」！"
+        },
+        {
+          "id": "C",
+          "text": "文言係「……的原因」",
+          "isCorrect": false,
+          "trapTag": "PARTIAL_TRAP",
+          "roast": "呢句表憑藉「用來……的」，非原因！"
+        }
+      ],
+      "questionType": "comprehension_theme",
+      "excerpt": {
+        "text": "師者，==所以==傳道、受業、解惑也。",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_P02_T2_01",
+      "nodeId": "CHIN_U07_VOCAB_FUNC",
+      "pointIds": [
+        "CHIN_U07_VOCAB_FUNC"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 2,
+      "order": 29,
+      "isBoss": false,
+      "expectedTimeSec": 20,
+      "stem": "語氣推斷：「其可怪也歟」嘅「其」表咩語氣？",
+      "stemParts": {
+        "tone": "語氣推斷：",
+        "body": "「==其==可怪也歟！」中嘅「其」，",
+        "ask": "表達邊種語氣？"
+      },
+      "hint": "句末「歟」配「其」，係感嘆兼反詰語氣。",
+      "conceptNote": "「其……歟」表感嘆兼反詰；推測語氣「大概」係「其皆出於此乎」嗰句。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "感嘆語氣，帶反詰",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "推測語氣：大概",
+          "isCorrect": false,
+          "trapTag": "MIXUP_TRAP",
+          "roast": "「大概」係「其皆出於此乎」呀！"
+        },
+        {
+          "id": "C",
+          "text": "命令語氣",
+          "isCorrect": false,
+          "trapTag": "MOOD_TRAP",
+          "roast": "呢度冇命令成分，係感嘆呀！"
+        }
+      ],
+      "questionType": "func_word",
+      "excerpt": {
+        "text": "君子不齒，今其智乃反不能及，==其==可怪也歟！",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_P03_T3_02",
+      "nodeId": "CHIN_U07_SYNTAX",
+      "pointIds": [
+        "CHIN_U07_SYNTAX"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 2,
+      "order": 30,
+      "isBoss": false,
+      "expectedTimeSec": 22,
+      "stem": "句式應用：「不拘於時」係咩句式？",
+      "stemParts": {
+        "tone": "句式應用：",
+        "body": "「不拘於時」嘅「於」字，",
+        "ask": "顯示呢句係咩句式？"
+      },
+      "hint": "「於」引出行為主動者（時俗）＝被動標誌。",
+      "conceptNote": "「於」引出施事者（時俗），「不拘於時」＝不被時俗束縛，係被動句。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "被動句：「於」引出施事者",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "主動句：不拘束時俗",
+          "isCorrect": false,
+          "trapTag": "VOICE_TRAP",
+          "roast": "反轉咗！係「被時俗束縛」呀！"
+        },
+        {
+          "id": "C",
+          "text": "省略句",
+          "isCorrect": false,
+          "trapTag": "TYPE_TRAP",
+          "roast": "重點係「於」字表被動，非省略！"
+        }
+      ],
+      "questionType": "syntax_translation",
+      "excerpt": {
+        "text": "不拘於時，學於余。",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_P04_T2_01",
+      "nodeId": "CHIN_U07_STRUCT",
+      "pointIds": [
+        "CHIN_U07_STRUCT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 2,
+      "order": 31,
+      "isBoss": false,
+      "expectedTimeSec": 20,
+      "stem": "推斷緣起：韓愈寫《師說》嘅直接原因係咩？",
+      "stemParts": {
+        "tone": "推斷緣起：",
+        "body": "由結尾段推斷，韓愈作《師說》，",
+        "ask": "直接原因係咩？"
+      },
+      "hint": "留意最後一句：「余嘉其能行古道，作《師說》以貽之」。",
+      "conceptNote": "結尾點明：嘉許李蟠能不受時俗束縛、行古道從師，所以作此文贈佢。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "嘉許李蟠能行古道、從師學習",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "被貶後抒發不平之鳴",
+          "isCorrect": false,
+          "trapTag": "OFF_TOPIC_TRAP",
+          "roast": "《師說》緣起係讚李蟠，非抒貶憤！"
+        },
+        {
+          "id": "C",
+          "text": "朝廷下令推行師道",
+          "isCorrect": false,
+          "trapTag": "FABRIC_TRAP",
+          "roast": "原文冇朝廷下令，係嘉許李蟠！"
+        }
+      ],
+      "questionType": "comprehension_theme",
+      "excerpt": {
+        "text": "李氏子蟠，年十七，好古文，六藝經傳，皆通習之；不拘於時，學於余。",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
     },
     {
       "qId": "Q_U07_P05_T2_01",
@@ -810,14 +1420,16 @@
       "unit": "CHIN_P1A_SHISHUO",
       "passageId": "PASSAGE_07_SHISHUO",
       "tier": 2,
+      "order": 32,
+      "isBoss": false,
       "expectedTimeSec": 20,
-      "stem": "拆步驟：「聞道有先後，術業有專攻」用咩手法令道理易記？",
+      "stem": "修辭應用：「聞道有先後，術業有專攻」用咗咩修辭？",
       "stemParts": {
-        "tone": "拆步驟：",
-        "body": "呢兩句句式整齊、兩兩相對，",
-        "ask": "用咩手法？"
+        "tone": "修辭應用：",
+        "body": "「聞道有先後，術業有專攻」",
+        "ask": "用咗咩修辭手法？"
       },
-      "hint": "句式兩兩相對、字數相當。",
+      "hint": "兩句字數相同、詞性相對、結構工整。",
       "conceptNote": "對偶：句式整齊兩兩相對，令「聞道」「術業」嘅道理易記有力。",
       "funny": true,
       "senpaiId": "senpai_strict_chloe",
@@ -842,12 +1454,647 @@
           "roast": "呢度冇問有答嘅結構呀！"
         }
       ],
+      "questionType": "rhetoric_technique",
       "excerpt": {
         "text": "是故弟子不必不如師，師不必賢於弟子；聞道有先後，術業有專攻，==如是而已==。",
         "source": "韓愈《師說》",
         "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_P06_T3_02",
+      "nodeId": "CHIN_U07_THEME",
+      "pointIds": [
+        "CHIN_U07_THEME"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 2,
+      "order": 33,
+      "isBoss": false,
+      "expectedTimeSec": 22,
+      "stem": "觀點推論：「聞道有先後，術業有專攻」帶出嘅師生觀係？",
+      "stemParts": {
+        "tone": "觀點推論：",
+        "body": "「聞道有先後，術業有專攻」，",
+        "ask": "帶出邊種師生觀？"
       },
-      "questionType": "rhetoric_technique"
+      "hint": "邊個先領悟道理或有專長，就可以做老師。",
+      "conceptNote": "師生關係係相對嘅：聞道有先後、各有所專，無絕對高低。",
+      "funny": true,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "師生關係相對，無絕對高低",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "師一定勝過弟子",
+          "isCorrect": false,
+          "trapTag": "OPPOSITE_TRAP",
+          "roast": "「弟子不必不如師」啱啱相反！"
+        },
+        {
+          "id": "C",
+          "text": "師生身份永遠固定",
+          "isCorrect": false,
+          "trapTag": "OPPOSITE_TRAP",
+          "roast": "「不必賢於弟子」說明身份非固定！"
+        }
+      ],
+      "questionType": "comprehension_theme",
+      "excerpt": {
+        "text": "聞道有先後，術業有專攻，如是而已。",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L2_08",
+      "nodeId": "CHIN_U07_VOCAB_FUNC",
+      "pointIds": [
+        "CHIN_U07_VOCAB_FUNC"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 2,
+      "order": 34,
+      "isBoss": false,
+      "expectedTimeSec": 20,
+      "stem": "通假推斷：「或師焉，或不焉」嘅「不」點解？",
+      "stemParts": {
+        "tone": "通假推斷：",
+        "body": "「或師焉，或==不==焉」中，",
+        "ask": "「不」字點解？"
+      },
+      "hint": "同前句「或師焉」對舉：有啲拜師，有啲「唔」拜師。",
+      "conceptNote": "「不」通「否」（fǒu），意即「不（從師）」。",
+      "funny": true,
+      "senpaiId": "senpai_speed_kiki",
+      "options": [
+        {
+          "id": "A",
+          "text": "通「否」，指不從師",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "表示「不要」的禁令",
+          "isCorrect": false,
+          "trapTag": "MOOD_TRAP",
+          "roast": "呢度係陳述做法，唔係命令！"
+        },
+        {
+          "id": "C",
+          "text": "表示「不同」的意思",
+          "isCorrect": false,
+          "trapTag": "MEANING_TRAP",
+          "roast": "對返「或師焉」，係「不從師」！"
+        }
+      ],
+      "questionType": "func_word",
+      "excerpt": {
+        "text": "句讀之不知，惑之不解，或師焉，或==不==焉，",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L2_09",
+      "nodeId": "CHIN_U07_VOCAB_FUNC",
+      "pointIds": [
+        "CHIN_U07_VOCAB_FUNC"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 2,
+      "order": 35,
+      "isBoss": false,
+      "expectedTimeSec": 20,
+      "stem": "語氣推斷：「其皆出於此乎」嘅「其」表咩語氣？",
+      "stemParts": {
+        "tone": "語氣推斷：",
+        "body": "「==其==皆出於此乎！」嘅「其」，",
+        "ask": "表邊種語氣？"
+      },
+      "hint": "配句末「乎」，推測聖愚差距嘅原因「大概」出於此。",
+      "conceptNote": "「其……乎」表推測語氣，譯「大概」。同「其可怪也歟」感嘆不同！",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "推測語氣：大概",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "反問語氣：難道",
+          "isCorrect": false,
+          "trapTag": "MIXUP_TRAP",
+          "roast": "呢句係委婉推測「大概」，非反問！"
+        },
+        {
+          "id": "C",
+          "text": "代詞：他們",
+          "isCorrect": false,
+          "trapTag": "PRONOUN_TRAP",
+          "roast": "呢度修飾動詞「皆出」，係副詞！"
+        }
+      ],
+      "questionType": "func_word",
+      "excerpt": {
+        "text": "聖人之所以為聖，愚人之所以為愚，==其==皆出於此乎！",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L2_B1",
+      "nodeId": "CHIN_U07_VOCAB_FUNC",
+      "pointIds": [
+        "CHIN_U07_VOCAB_FUNC"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 2,
+      "order": 36,
+      "isBoss": true,
+      "expectedTimeSec": 22,
+      "stem": "L2 小 Boss：「猶且從師而問焉」嘅「猶且」點解？",
+      "stemParts": {
+        "tone": "小Boss：",
+        "body": "「==猶且==從師而問焉」嘅「猶且」，",
+        "ask": "點樣加強語氣？"
+      },
+      "hint": "古之聖人已經遠超常人，「尚且」肯向老師請教。",
+      "conceptNote": "「猶且」＝尚且，退一步襯托聖人謙虛從師，反襯今之眾人可笑。",
+      "funny": true,
+      "senpaiId": "senpai_speed_kiki",
+      "options": [
+        {
+          "id": "A",
+          "text": "尚且（強調聖人仍肯從師）",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "猶豫（表示聖人唔想拜師）",
+          "isCorrect": false,
+          "trapTag": "LITERAL_TRAP",
+          "roast": "「猶且」唔係猶豫，係「尚且」！"
+        },
+        {
+          "id": "C",
+          "text": "而且（單純並列兩件事）",
+          "isCorrect": false,
+          "trapTag": "LOGIC_TRAP",
+          "roast": "呢度係讓步轉折「尚且」，非並列！"
+        }
+      ],
+      "questionType": "func_word",
+      "excerpt": {
+        "text": "古之聖人，其出人也遠矣，==猶且==從師而問焉；",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L2_B2",
+      "nodeId": "CHIN_U07_THEME",
+      "pointIds": [
+        "CHIN_U07_THEME"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 2,
+      "order": 37,
+      "isBoss": true,
+      "expectedTimeSec": 22,
+      "stem": "L2 小 Boss：「位卑則足羞，官盛則近諛」反映士大夫咩心態？",
+      "stemParts": {
+        "tone": "小Boss：",
+        "body": "「位卑則足羞，官盛則近諛」，",
+        "ask": "反映士大夫咩心態？"
+      },
+      "hint": "唔睇對方有冇「道」，淨係計較地位高低同面子。",
+      "conceptNote": "士大夫以官職地位論師，好面子、重門第，故進退失據而恥學於師。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "重地位面子、輕視學道本身",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "尊重長幼尊卑的禮教精神",
+          "isCorrect": false,
+          "trapTag": "OPPOSITE_TRAP",
+          "roast": "韓愈係批評佢哋勢利，唔係讚禮教！"
+        },
+        {
+          "id": "C",
+          "text": "認為官員學識必定高於百姓",
+          "isCorrect": false,
+          "trapTag": "SURFACE_TRAP",
+          "roast": "連官盛都怕「近諛」唔肯學呀！"
+        }
+      ],
+      "questionType": "comprehension_theme",
+      "excerpt": {
+        "text": "位卑則足羞，官盛則近諛。",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L2_B3",
+      "nodeId": "CHIN_U07_RHETORIC",
+      "pointIds": [
+        "CHIN_U07_RHETORIC"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 2,
+      "order": 38,
+      "isBoss": true,
+      "expectedTimeSec": 22,
+      "stem": "L2 小 Boss：「君子不齒」中「君子」實指邊類人？",
+      "stemParts": {
+        "tone": "小Boss：",
+        "body": "「巫、醫、樂師、百工之人，==君子==不齒」，",
+        "ask": "「君子」實指邊班人？"
+      },
+      "hint": "對返上文嘲笑師生嘅「士大夫之族」，帶反諷意味！",
+      "conceptNote": "此處「君子」指地位高嘅士大夫（而非品德高尚者），具反諷效果。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "自視甚高的士大夫（帶諷刺）",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "品德高尚的古之聖人",
+          "isCorrect": false,
+          "trapTag": "LITERAL_TRAP",
+          "roast": "聖人「猶且從師」，唔會不齒百工！"
+        },
+        {
+          "id": "C",
+          "text": "懂古文的年輕學者如李蟠",
+          "isCorrect": false,
+          "trapTag": "OFF_TOPIC_TRAP",
+          "roast": "李蟠肯從師，唔係被諷刺對象！"
+        }
+      ],
+      "questionType": "comprehension_theme",
+      "excerpt": {
+        "text": "巫、醫、樂師、百工之人，==君子==不齒，今其智乃反不能及，",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L2_B4",
+      "nodeId": "CHIN_U07_STRUCT",
+      "pointIds": [
+        "CHIN_U07_STRUCT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 2,
+      "order": 39,
+      "isBoss": true,
+      "expectedTimeSec": 22,
+      "stem": "L2 小 Boss：「愛其子」與「於其身」對比暴露咩矛盾？",
+      "stemParts": {
+        "tone": "小Boss：",
+        "body": "「愛其子，擇師而教之，==於其身也==則恥師焉」",
+        "ask": "暴露咗咩矛盾？"
+      },
+      "hint": "為個仔就揀老師，到自己就以從師為恥，雙重標準！",
+      "conceptNote": "對子女重視啟蒙句讀，對自身卻拒學大道，顯露「小學而大遺」之糊塗。",
+      "funny": true,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "為子擇師、己卻恥師的雙重標準",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "父母過度寵愛子女而不肯嚴教",
+          "isCorrect": false,
+          "trapTag": "OFF_TOPIC_TRAP",
+          "roast": "重點係自己唔肯學，唔係寵溺！"
+        },
+        {
+          "id": "C",
+          "text": "老師只願教童子不願教成人",
+          "isCorrect": false,
+          "trapTag": "AGENT_TRAP",
+          "roast": "係佢自己「恥師」，唔係老師拒教！"
+        }
+      ],
+      "questionType": "comprehension_theme",
+      "excerpt": {
+        "text": "愛其子，擇師而教之，==於其身也==則恥師焉，惑矣！",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_P02_T3_01",
+      "nodeId": "CHIN_U07_VOCAB_FUNC",
+      "pointIds": [
+        "CHIN_U07_VOCAB_FUNC"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 3,
+      "order": 40,
+      "isBoss": false,
+      "expectedTimeSec": 25,
+      "stem": "進階活用：「不恥相師」嘅「恥」活用後嘅意思係？",
+      "stemParts": {
+        "tone": "進階活用：",
+        "body": "「==不恥==相師」嘅「恥」屬詞類活用，",
+        "ask": "係邊種活用同解咩？"
+      },
+      "hint": "意動用法：「以……為恥」，唔係形容詞或使動。",
+      "conceptNote": "「恥」意動用法＝「以相師為恥」；使動先解「使……羞恥」。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "意動：以互相學習為恥",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "形容詞：羞恥的感覺",
+          "isCorrect": false,
+          "trapTag": "NO_COGNATE_TRAP",
+          "roast": "冇活用就譯唔通，係「以…為恥」！"
+        },
+        {
+          "id": "C",
+          "text": "使動：使別人羞恥",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_TRAP",
+          "roast": "使動係令別人羞恥，呢句係意動！"
+        },
+        {
+          "id": "D",
+          "text": "名詞：可恥的行為",
+          "isCorrect": false,
+          "trapTag": "POS_TRAP",
+          "roast": "後接「相師」作賓語，係意動！"
+        }
+      ],
+      "questionType": "func_word",
+      "excerpt": {
+        "text": "巫、醫、樂師、百工之人，==不恥==相師；",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_P02_T3_02",
+      "nodeId": "CHIN_U07_VOCAB_FUNC",
+      "pointIds": [
+        "CHIN_U07_VOCAB_FUNC"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 3,
+      "order": 41,
+      "isBoss": false,
+      "expectedTimeSec": 25,
+      "stem": "進階虛詞：「句讀之不知」嘅「之」有咩語法功能？",
+      "stemParts": {
+        "tone": "進階虛詞：",
+        "body": "「==句讀之不知==」中嘅「之」字，",
+        "ask": "有咩精確語法功能？"
+      },
+      "hint": "呢個「之」幫賓語「句讀」提去動詞「不知」前面。",
+      "conceptNote": "「之」喺「句讀之不知」係結構助詞，標誌賓語前置（不知句讀），非「的」。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "結構助詞，標誌賓語前置",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "結構助詞，等於「的」",
+          "isCorrect": false,
+          "trapTag": "DEFAULT_YI_TRAP",
+          "roast": "譯「的」唔通，係賓語前置標誌！"
+        },
+        {
+          "id": "C",
+          "text": "第三人稱代詞「它」",
+          "isCorrect": false,
+          "trapTag": "PRONOUN_TRAP",
+          "roast": "呢度唔係代詞，係前置助詞！"
+        },
+        {
+          "id": "D",
+          "text": "動詞，解作「前往」",
+          "isCorrect": false,
+          "trapTag": "POS_TRAP",
+          "roast": "「前往」義完全唔合句意呀！"
+        }
+      ],
+      "questionType": "func_word",
+      "excerpt": {
+        "text": "==句讀之不知==，惑之不解，或師焉，或不焉，",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_P03_T3_01",
+      "nodeId": "CHIN_U07_SYNTAX",
+      "pointIds": [
+        "CHIN_U07_SYNTAX"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 3,
+      "order": 42,
+      "isBoss": false,
+      "expectedTimeSec": 28,
+      "stem": "進階語譯：「句讀之不知，惑之不解」邊個譯法先啱？",
+      "stemParts": {
+        "tone": "進階語譯：",
+        "body": "將「句讀之不知，惑之不解」語譯，",
+        "ask": "邊個譯法最準確？"
+      },
+      "hint": "先還原賓語前置語序：「不知句讀，不解惑」，再直譯。",
+      "conceptNote": "賓語前置還原：「不懂得斷句，不能解除疑惑」；不可照原序硬譯。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "不懂得斷句，不能解除疑惑",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "句讀不知道它，疑惑不解決它",
+          "isCorrect": false,
+          "trapTag": "WORD_ORDER_TRAP",
+          "roast": "照原序硬譯唔通，要還原前置！"
+        },
+        {
+          "id": "C",
+          "text": "不知道句讀的人，解不開疑惑的人",
+          "isCorrect": false,
+          "trapTag": "AGENT_TRAP",
+          "roast": "加「的人」錯啦，講緊件事！"
+        },
+        {
+          "id": "D",
+          "text": "句讀和疑惑都無法自行理解",
+          "isCorrect": false,
+          "trapTag": "OMIT_TRAP",
+          "roast": "漏咗兩句並列對應結構呀！"
+        }
+      ],
+      "questionType": "syntax_translation",
+      "excerpt": {
+        "text": "==句讀之不知，惑之不解==，或師焉，或不焉，",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_P04_T3_01",
+      "nodeId": "CHIN_U07_STRUCT",
+      "pointIds": [
+        "CHIN_U07_STRUCT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 3,
+      "order": 43,
+      "isBoss": false,
+      "expectedTimeSec": 28,
+      "stem": "進階結構：「古之聖人」同「今之眾人」重點對比咩？",
+      "stemParts": {
+        "tone": "進階結構：",
+        "body": "「古之聖人」對照「今之眾人」，",
+        "ask": "核心對比緊咩？"
+      },
+      "hint": "睇兩者行動：一個「從師而問」，一個「恥學於師」。",
+      "conceptNote": "聖人遠超常人仍從師，眾人遠遜聖人反恥學——核心對比從師態度，論證師道不傳。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "對從師的態度：聖人從師，眾人恥學",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "學問高低的絕對差距",
+          "isCorrect": false,
+          "trapTag": "SURFACE_TRAP",
+          "roast": "差距只係背景，重點係從師態度！"
+        },
+        {
+          "id": "C",
+          "text": "古今教育制度的優劣",
+          "isCorrect": false,
+          "trapTag": "OFF_TOPIC_TRAP",
+          "roast": "韓愈冇講制度，講緊風氣態度！"
+        },
+        {
+          "id": "D",
+          "text": "天資聰敏與否決定成敗",
+          "isCorrect": false,
+          "trapTag": "OPPOSITE_TRAP",
+          "roast": "韓愈強調後天從師，非天資論！"
+        }
+      ],
+      "questionType": "comprehension_theme",
+      "excerpt": {
+        "text": "古之聖人，其出人也遠矣，猶且從師而問焉；今之眾人，其下聖人也亦遠矣，而恥學於師；",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_P04_T3_02",
+      "nodeId": "CHIN_U07_STRUCT",
+      "pointIds": [
+        "CHIN_U07_STRUCT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 3,
+      "order": 44,
+      "isBoss": false,
+      "expectedTimeSec": 26,
+      "stem": "進階立論：《師說》全文中心論點係邊句？",
+      "stemParts": {
+        "tone": "進階立論：",
+        "body": "以下三句皆屬名句，",
+        "ask": "邊句先係全文中心論點？"
+      },
+      "hint": "分清「中心論點」（開篇立論）同「慨嘆現象」／「補充結論」。",
+      "conceptNote": "首段「古之學者必有師」為全文中心論點；「師道之不傳」係針砭現象。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "古之學者必有師",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "師道之不傳也久矣",
+          "isCorrect": false,
+          "trapTag": "PARTIAL_TRAP",
+          "roast": "呢句係慨嘆現象，非中心論點！"
+        },
+        {
+          "id": "C",
+          "text": "聞道有先後，術業有專攻",
+          "isCorrect": false,
+          "trapTag": "TAIL_TRAP",
+          "roast": "呢句係補充師生關係，非總論點！"
+        },
+        {
+          "id": "D",
+          "text": "余嘉其能行古道",
+          "isCorrect": false,
+          "trapTag": "TAIL_TRAP",
+          "roast": "結尾交代寫作緣起，非中心論點！"
+        }
+      ],
+      "questionType": "comprehension_theme",
+      "excerpt": {
+        "text": "古之學者必有師。師者，所以傳道、受業、解惑也。",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
     },
     {
       "qId": "Q_U07_P05_T3_01",
@@ -858,21 +2105,23 @@
       "unit": "CHIN_P1A_SHISHUO",
       "passageId": "PASSAGE_07_SHISHUO",
       "tier": 3,
-      "expectedTimeSec": 30,
-      "stem": "考手法：「百工之人」對照「士大夫之族」，屬邊種論證手法？",
+      "order": 45,
+      "isBoss": false,
+      "expectedTimeSec": 26,
+      "stem": "進階論證：「百工之人」對照「士大夫之族」屬邊種論證？",
       "stemParts": {
-        "tone": "考手法：",
-        "body": "百工 vs 士大夫嘅對照，",
-        "ask": "屬邊種論證手法？"
+        "tone": "進階論證：",
+        "body": "「百工之人」對照「士大夫之族」，",
+        "ask": "主要運用邊種論證？"
       },
-      "hint": "兩類人對從師態度相反，形成對照。",
-      "conceptNote": "對比論證：身份低微者不恥相師，士大夫反恥學於師，反襯從師之風之壞。",
+      "hint": "兩類身份高低不同嘅人，對從師態度截然相反。",
+      "conceptNote": "對比論證：身份低微者不恥相師，士大夫反恥學於師，強烈反襯時弊。",
       "funny": true,
       "senpaiId": "senpai_strict_chloe",
       "options": [
         {
           "id": "A",
-          "text": "對比（反襯）論證",
+          "text": "對比論證",
           "isCorrect": true
         },
         {
@@ -880,22 +2129,29 @@
           "text": "舉例論證",
           "isCorrect": false,
           "trapTag": "METHOD_TRAP",
-          "roast": "有舉例成分，但重點係兩類人互相對照呀！"
+          "roast": "重點係兩類人互相對照，非單舉例！"
         },
         {
           "id": "C",
           "text": "引用論證",
           "isCorrect": false,
           "trapTag": "METHOD_TRAP",
-          "roast": "呢度冇引經據典，係對照呀！"
+          "roast": "呢度冇引經據典，係對比呀！"
+        },
+        {
+          "id": "D",
+          "text": "比喻論證",
+          "isCorrect": false,
+          "trapTag": "METHOD_TRAP",
+          "roast": "百工同士大夫係真實階層，非比喻！"
         }
       ],
+      "questionType": "rhetoric_technique",
       "excerpt": {
         "text": "巫、醫、樂師、百工之人，不恥相師；士大夫之族，曰師、曰弟子云者，則羣聚而笑之。",
         "source": "韓愈《師說》",
         "isOriginalText": true
-      },
-      "questionType": "rhetoric_technique"
+      }
     },
     {
       "qId": "Q_U07_P05_T3_02",
@@ -906,17 +2162,19 @@
       "unit": "CHIN_P1A_SHISHUO",
       "passageId": "PASSAGE_07_SHISHUO",
       "tier": 3,
-      "expectedTimeSec": 30,
-      "stem": "考手法：「孔子師郯子、萇弘、師襄、老聃」屬邊種論證？",
+      "order": 46,
+      "isBoss": false,
+      "expectedTimeSec": 26,
+      "stem": "進階論證：「孔子師郯子…」屬邊種論證方法？",
       "stemParts": {
-        "tone": "考手法：",
-        "body": "舉孔子拜師嘅例子，",
-        "ask": "屬邊種論證？"
+        "tone": "進階論證：",
+        "body": "舉「孔子師郯子、萇弘、師襄、老聃」，",
+        "ask": "屬邊種論證方法？"
       },
-      "hint": "用具體史實證明「聖人無常師」。",
-      "conceptNote": "舉例論證：以孔子多位老師嘅史實，證明「聖人無常師」。",
+      "hint": "以具體歷史事例證明分論點「聖人無常師」。",
+      "conceptNote": "舉例論證：列舉孔子向四位各有所長者學習嘅史實，力證「聖人無常師」。",
       "funny": true,
-      "senpaiId": "senpai_strict_chloe",
+      "senpaiId": "senpai_speed_kiki",
       "options": [
         {
           "id": "A",
@@ -928,101 +2186,29 @@
           "text": "對比論證",
           "isCorrect": false,
           "trapTag": "METHOD_TRAP",
-          "roast": "呢度冇對照另一方，係單純舉證呀！"
+          "roast": "呢句冇對照另一方，係舉史實！"
         },
         {
           "id": "C",
           "text": "比喻論證",
           "isCorrect": false,
           "trapTag": "METHOD_TRAP",
-          "roast": "唔係打比方，係真實事例呀！"
+          "roast": "唔係打比方，係真實史例呀！"
+        },
+        {
+          "id": "D",
+          "text": "歸納論證",
+          "isCorrect": false,
+          "trapTag": "METHOD_TRAP",
+          "roast": "係先立論「無常師」再舉例呀！"
         }
       ],
+      "questionType": "rhetoric_technique",
       "excerpt": {
         "text": "聖人無常師，==孔子師郯子、萇弘、師襄、老聃==。",
         "source": "韓愈《師說》",
         "isOriginalText": true
-      },
-      "questionType": "rhetoric_technique"
-    },
-    {
-      "qId": "Q_U07_P06_T1_01",
-      "nodeId": "CHIN_U07_THEME",
-      "pointIds": [
-        "CHIN_U07_THEME"
-      ],
-      "unit": "CHIN_P1A_SHISHUO",
-      "passageId": "PASSAGE_07_SHISHUO",
-      "tier": 1,
-      "expectedTimeSec": 15,
-      "stem": "急救確認：《師說》作者韓愈係邊個朝代嘅人？",
-      "stemParts": {
-        "tone": "急救確認：",
-        "body": "韓愈，",
-        "ask": "係邊個朝代嘅人？"
-      },
-      "hint": "唐宋八大家之首，唐代人。",
-      "conceptNote": "韓愈係唐代人，唐宋八大家之首，古文運動倡導者。",
-      "funny": true,
-      "senpaiId": "senpai_bright_yumi",
-      "options": [
-        {
-          "id": "A",
-          "text": "唐代",
-          "isCorrect": true
-        },
-        {
-          "id": "B",
-          "text": "宋代",
-          "isCorrect": false,
-          "trapTag": "DYNASTY_TRAP",
-          "roast": "同蘇洵嗰班搞亂咗？韓愈係唐代呀！"
-        }
-      ],
-      "questionType": "comprehension_theme"
-    },
-    {
-      "qId": "Q_U07_P06_T2_01",
-      "nodeId": "CHIN_U07_THEME",
-      "pointIds": [
-        "CHIN_U07_THEME"
-      ],
-      "unit": "CHIN_P1A_SHISHUO",
-      "passageId": "PASSAGE_07_SHISHUO",
-      "tier": 2,
-      "expectedTimeSec": 20,
-      "stem": "拆步驟：《師說》同《勸學》（荀子）喺主旨上有咩共通點？",
-      "stemParts": {
-        "tone": "拆步驟：",
-        "body": "對比《師說》同《勸學》，",
-        "ask": "共通點係咩？"
-      },
-      "hint": "兩者都強調學習要靠後天努力同正確途徑。",
-      "conceptNote": "兩文都重視後天學習：《勸學》強調學不可以已、善假於物；《師說》強調從師學道。",
-      "funny": true,
-      "senpaiId": "senpai_strict_chloe",
-      "options": [
-        {
-          "id": "A",
-          "text": "重視後天學習同求學途徑",
-          "isCorrect": true
-        },
-        {
-          "id": "B",
-          "text": "都係贈序文體",
-          "isCorrect": false,
-          "trapTag": "GENRE_TRAP",
-          "roast": "《勸學》係議論，《師說》都唔係贈序呀！"
-        },
-        {
-          "id": "C",
-          "text": "都批判士大夫階層",
-          "isCorrect": false,
-          "trapTag": "OFF_TOPIC_TRAP",
-          "roast": "批判士大夫係《師說》獨有，荀子冇呀！"
-        }
-      ],
-      "questionType": "comprehension_theme"
+      }
     },
     {
       "qId": "Q_U07_P06_T3_01",
@@ -1033,21 +2219,23 @@
       "unit": "CHIN_P1A_SHISHUO",
       "passageId": "PASSAGE_07_SHISHUO",
       "tier": 3,
-      "expectedTimeSec": 30,
-      "stem": "考背景：《師說》針對嘅社會風氣係咩？",
+      "order": 47,
+      "isBoss": false,
+      "expectedTimeSec": 26,
+      "stem": "進階背景：《師說》針對嘅社會風氣係咩？",
       "stemParts": {
-        "tone": "考背景：",
-        "body": "韓愈寫《師說》，",
-        "ask": "針對當時咩風氣？"
+        "tone": "進階背景：",
+        "body": "對照原文慨嘆，韓愈寫《師說》",
+        "ask": "主要針對當時咩風氣？"
       },
-      "hint": "士大夫之族恥學於師、恥於相師。",
-      "conceptNote": "針對唐代士大夫恥於從師、笑人相師嘅風氣，提倡師道。",
+      "hint": "留意文中點名批判「士大夫之族」恥學於師、羣聚而笑之。",
+      "conceptNote": "針對中唐士大夫崇尚門第、恥於從師、笑人相師嘅風氣，力倡師道。",
       "funny": true,
       "senpaiId": "senpai_strict_chloe",
       "options": [
         {
           "id": "A",
-          "text": "士大夫恥於從師嘅風氣",
+          "text": "士大夫恥於從師的風氣",
           "isCorrect": true
         },
         {
@@ -1062,63 +2250,1048 @@
           "text": "佛教盛行衝擊儒學",
           "isCorrect": false,
           "trapTag": "FABRIC_TRAP",
-          "roast": "排佛係韓愈另一場仗，唔係《師說》主題呀！"
+          "roast": "排佛係韓愈另一篇文章，非此文！"
+        },
+        {
+          "id": "D",
+          "text": "官員貪污腐敗",
+          "isCorrect": false,
+          "trapTag": "FABRIC_TRAP",
+          "roast": "本文針砭恥學於師，非貪污！"
         }
       ],
+      "questionType": "comprehension_theme",
       "excerpt": {
         "text": "嗟乎！師道之不傳也久矣！欲人之無惑也難矣！",
         "source": "韓愈《師說》",
         "isOriginalText": true
-      },
-      "questionType": "comprehension_theme"
+      }
     },
     {
-      "qId": "Q_U07_P06_T3_02",
+      "qId": "Q_U07_L3_09",
+      "nodeId": "CHIN_U07_VOCAB_FUNC",
+      "pointIds": [
+        "CHIN_U07_VOCAB_FUNC"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 3,
+      "order": 48,
+      "isBoss": false,
+      "expectedTimeSec": 26,
+      "stem": "進階活用：「吾師道也」與「吾從而師之」中「師」字用法？",
+      "stemParts": {
+        "tone": "進階活用：",
+        "body": "「吾==師==道也」同「吾從而==師==之」，",
+        "ask": "兩個「師」字點解？"
+      },
+      "hint": "前者直接作動詞「學習（道）」；後者意動「以……為師」。",
+      "conceptNote": "「吾師道也」＝我學習的是道（名詞作動詞）；「師之」＝以他為師（意動）。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "前者動詞「學習」，後者意動「以之為師」",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "兩者均作名詞「老師」解",
+          "isCorrect": false,
+          "trapTag": "POS_TRAP",
+          "roast": "兩個都帶賓語，已經活用做動詞！"
+        },
+        {
+          "id": "C",
+          "text": "前者意動「以道為師」，後者動詞「教導」",
+          "isCorrect": false,
+          "trapTag": "REVERSE_TRAP",
+          "roast": "「從而師之」係跟從並拜佢為師！"
+        },
+        {
+          "id": "D",
+          "text": "兩者均作使動「使成為老師」",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_TRAP",
+          "roast": "唔係令對方做老師，係自己拜師！"
+        }
+      ],
+      "questionType": "syntax_translation",
+      "excerpt": {
+        "text": "吾從而==師==之。吾==師==道也，夫庸知其年之先後生於吾乎？",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L3_B1",
+      "nodeId": "CHIN_U07_SYNTAX",
+      "pointIds": [
+        "CHIN_U07_SYNTAX"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 3,
+      "order": 49,
+      "isBoss": true,
+      "expectedTimeSec": 28,
+      "stem": "L3 小 Boss：「非吾所謂傳其道、解其惑者也」否定緊咩？",
+      "stemParts": {
+        "tone": "小Boss：",
+        "body": "「授之書而習其句讀者，非吾所謂…」，",
+        "ask": "韓愈否定緊啲咩？"
+      },
+      "hint": "分清楚「童子之師」（教句讀）同韓愈所講嘅「傳道解惑之師」。",
+      "conceptNote": "韓愈區分「句讀之師」與「傳道解惑之師」，指出只教斷句並非佢所強調嘅根本師道。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "否定句讀之師等同傳道解惑之師",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "否定童子需要學習認字和斷句",
+          "isCorrect": false,
+          "trapTag": "DISTORT_TRAP",
+          "roast": "佢冇反對學句讀，只係分輕重！"
+        },
+        {
+          "id": "C",
+          "text": "否定家長應為子女尋找老師",
+          "isCorrect": false,
+          "trapTag": "OPPOSITE_TRAP",
+          "roast": "佢批嘅係父母自身恥師，非擇師！"
+        },
+        {
+          "id": "D",
+          "text": "否定經典書籍具有教育價值",
+          "isCorrect": false,
+          "trapTag": "FABRIC_TRAP",
+          "roast": "原文推崇六藝經傳，冇否定書籍！"
+        }
+      ],
+      "questionType": "comprehension_theme",
+      "excerpt": {
+        "text": "彼童子之師，授之書而習其句讀者，非吾所謂傳其道、解其惑者也。",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L3_B2",
+      "nodeId": "CHIN_U07_STRUCT",
+      "pointIds": [
+        "CHIN_U07_STRUCT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 3,
+      "order": 50,
+      "isBoss": true,
+      "expectedTimeSec": 28,
+      "stem": "L3 小 Boss：兩句並列推論出咩擇師準則？",
+      "stemParts": {
+        "tone": "小Boss：",
+        "body": "「生乎吾前…固先乎吾；生乎吾後…亦先乎吾」，",
+        "ask": "推論出咩擇師準則？"
+      },
+      "hint": "無論早過定遲過自己出世，只要「聞道先乎吾」就拜佢為師。",
+      "conceptNote": "不論年紀長幼，唯一準則係「先聞道」——即「道之所存，師之所存也」。",
+      "funny": true,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "不問年齡先後，只看是否先聞道",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "生於己前者必然先聞道可為師",
+          "isCorrect": false,
+          "trapTag": "PARTIAL_TRAP",
+          "roast": "漏咗「生乎吾後，亦先乎吾」呀！"
+        },
+        {
+          "id": "C",
+          "text": "年輕者總比年長者更早掌握道理",
+          "isCorrect": false,
+          "trapTag": "DISTORT_TRAP",
+          "roast": "原文係話兩者皆可能，非必然！"
+        },
+        {
+          "id": "D",
+          "text": "必須找同齡人互相切磋才算從師",
+          "isCorrect": false,
+          "trapTag": "OPPOSITE_TRAP",
+          "roast": "士大夫正正因同齡而拒拜師呀！"
+        }
+      ],
+      "questionType": "comprehension_theme",
+      "excerpt": {
+        "text": "生乎吾前，其聞道也，固先乎吾，吾從而師之；生乎吾後，其聞道也，亦先乎吾，吾從而師之。",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L3_B3",
+      "nodeId": "CHIN_U07_VOCAB_FUNC",
+      "pointIds": [
+        "CHIN_U07_VOCAB_FUNC"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 3,
+      "order": 51,
+      "isBoss": true,
+      "expectedTimeSec": 28,
+      "stem": "L3 小 Boss：「聖益聖」前後兩個「聖」字詞性分別係？",
+      "stemParts": {
+        "tone": "小Boss：",
+        "body": "「是故==聖==益==聖==，愚益愚」中，",
+        "ask": "前後兩個「聖」詞性係？"
+      },
+      "hint": "第一個做主語（指聖人），第二個受副詞「益」修飾（聖明）。",
+      "conceptNote": "前「聖」＝名詞（聖人，形容詞活用為名詞）；後「聖」＝形容詞（聖明）。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "前名詞，後形容詞",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "兩者皆為名詞",
+          "isCorrect": false,
+          "trapTag": "POS_TRAP",
+          "roast": "副詞「益」後面要接形容詞！"
+        },
+        {
+          "id": "C",
+          "text": "兩者皆為形容詞",
+          "isCorrect": false,
+          "trapTag": "POS_TRAP",
+          "roast": "第一個做主語，指「聖人」呀！"
+        },
+        {
+          "id": "D",
+          "text": "前動詞，後名詞",
+          "isCorrect": false,
+          "trapTag": "MEANING_TRAP",
+          "roast": "冇「崇拜」義，係聖人更聖明！"
+        }
+      ],
+      "questionType": "func_word",
+      "excerpt": {
+        "text": "是故==聖==益==聖==，愚益愚，",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L3_B4",
+      "nodeId": "CHIN_U07_SYNTAX",
+      "pointIds": [
+        "CHIN_U07_SYNTAX"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 3,
+      "order": 52,
+      "isBoss": true,
+      "expectedTimeSec": 28,
+      "stem": "L3 小 Boss：「惑而不從師，其為惑也終不解矣」喺首段嘅作用？",
+      "stemParts": {
+        "tone": "小Boss：",
+        "body": "「惑而不從師，其為惑也終不解矣」",
+        "ask": "喺首段起咩邏輯作用？"
+      },
+      "hint": "由反面指出「唔從師」嘅後果，論證「必有師」嘅必要性。",
+      "conceptNote": "以反面假設推論：人必有惑，唔從師則惑終不解，從而坐實「學者必有師」。",
+      "funny": true,
+      "senpaiId": "senpai_speed_kiki",
+      "options": [
+        {
+          "id": "A",
+          "text": "從反面論證從師解惑的必要性",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "舉例說明唐代士大夫如何犯錯",
+          "isCorrect": false,
+          "trapTag": "STRUCT_TRAP",
+          "roast": "呢度仲係首段道理推論，未講時弊！"
+        },
+        {
+          "id": "C",
+          "text": "解釋「傳道」比「解惑」更重要",
+          "isCorrect": false,
+          "trapTag": "DISTORT_TRAP",
+          "roast": "呢句冇比較傳道同解惑高低！"
+        },
+        {
+          "id": "D",
+          "text": "暗示世上有人生而知之毋須從師",
+          "isCorrect": false,
+          "trapTag": "OPPOSITE_TRAP",
+          "roast": "前句剛講「人非生而知之者」呀！"
+        }
+      ],
+      "questionType": "comprehension_theme",
+      "excerpt": {
+        "text": "人非生而知之者，孰能無惑？惑而不從師，其為惑也終不解矣。",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_P06_T2_01",
       "nodeId": "CHIN_U07_THEME",
       "pointIds": [
         "CHIN_U07_THEME"
       ],
       "unit": "CHIN_P1A_SHISHUO",
       "passageId": "PASSAGE_07_SHISHUO",
-      "tier": 3,
+      "tier": 4,
+      "order": 53,
+      "isBoss": false,
       "expectedTimeSec": 30,
-      "stem": "考理解：「聞道有先後，術業有專攻」帶出嘅師生觀係？",
+      "stem": "跨篇比較：《師說》與《勸學》喺主旨同求學觀上嘅共通點係咩？",
       "stemParts": {
-        "tone": "考理解：",
-        "body": "呢句帶出嘅師生觀，",
-        "ask": "係咩？"
+        "tone": "跨篇比較：",
+        "body": "比較《師說》同荀子《勸學》，",
+        "ask": "兩文主旨核心共通點係？"
       },
-      "hint": "師生關係係相對嘅：聞道先後、各有所專。",
-      "conceptNote": "師生關係相對：邊個先聞道、邊個有專攻，邊個就可以為師，無絕對高低。",
+      "hint": "兩文皆否定天生自足，強調後天學習與借助外在助力。",
+      "conceptNote": "《勸學》強調學不可以已、善假於物；《師說》強調人非生而知之、須從師學道，均重視後天學習途徑。",
       "funny": true,
       "senpaiId": "senpai_strict_chloe",
       "options": [
         {
           "id": "A",
-          "text": "師生關係相對，無絕對高低",
+          "text": "均重視後天學習並須藉助外在途徑",
           "isCorrect": true
         },
         {
           "id": "B",
-          "text": "師一定勝過弟子",
+          "text": "均以「說」為文體贈予年輕門生",
           "isCorrect": false,
-          "trapTag": "OPPOSITE_TRAP",
-          "roast": "「弟子不必不如師」啱啱相反呀！"
+          "trapTag": "GENRE_TRAP",
+          "roast": "《勸學》唔係贈人，文體亦唔同！"
         },
         {
           "id": "C",
-          "text": "師生身份永遠固定",
+          "text": "均點名批判唐代士大夫恥學風氣",
+          "isCorrect": false,
+          "trapTag": "ANACHRON_TRAP",
+          "roast": "荀子係戰國人，點會批唐代呀！"
+        },
+        {
+          "id": "D",
+          "text": "均主張獨自冥思勝於請教他人",
           "isCorrect": false,
           "trapTag": "OPPOSITE_TRAP",
-          "roast": "「不必賢於弟子」就係話身份唔固定呀！"
+          "roast": "《勸學》話「終日而思不如須臾學」！"
         }
       ],
+      "questionType": "cross_passage",
       "excerpt": {
-        "text": "聞道有先後，術業有專攻，如是而已。",
+        "text": "人非生而知之者，孰能無惑？惑而不從師，其為惑也終不解矣。",
         "source": "韓愈《師說》",
         "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L4_02",
+      "nodeId": "CHIN_U07_STRUCT",
+      "pointIds": [
+        "CHIN_U07_STRUCT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 4,
+      "order": 54,
+      "isBoss": false,
+      "expectedTimeSec": 32,
+      "stem": "跨段綜合：第二段三組對比點樣層層推進批判「恥學於師」？",
+      "stemParts": {
+        "tone": "跨段綜合：",
+        "body": "第二段連用三組對比（聖愚／父子／百工士大夫），",
+        "ask": "結構上如何層層推進？"
       },
-      "questionType": "comprehension_theme"
+      "hint": "留意對象範圍：由古今縱比 → 自身矛盾 → 階層橫比，語氣愈來愈辛辣。",
+      "conceptNote": "三組對比由「古今縱比」到「身子自相矛盾」再到「卑尊橫比」，層層逼近士大夫病根，諷刺遞增。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "由古今、身子到階層遞進，諷刺加深",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "三組內容完全重複，只為湊足篇幅",
+          "isCorrect": false,
+          "trapTag": "SURFACE_TRAP",
+          "roast": "三組角度層層深入，絕非重複！"
+        },
+        {
+          "id": "C",
+          "text": "先批百工無知，再讚士大夫懂禮",
+          "isCorrect": false,
+          "trapTag": "OPPOSITE_TRAP",
+          "roast": "係反襯士大夫「其智乃反不能及」！"
+        },
+        {
+          "id": "D",
+          "text": "由抒情轉入敘事，淡化批判語氣",
+          "isCorrect": false,
+          "trapTag": "TONE_TRAP",
+          "roast": "語氣一路升溫至「其可怪也歟」！"
+        }
+      ],
+      "questionType": "comprehension_theme",
+      "excerpt": {
+        "text": "巫、醫、樂師、百工之人，君子不齒，今其智乃反不能及，其可怪也歟！",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L4_03",
+      "nodeId": "CHIN_U07_RHETORIC",
+      "pointIds": [
+        "CHIN_U07_RHETORIC"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 4,
+      "order": 55,
+      "isBoss": false,
+      "expectedTimeSec": 32,
+      "stem": "論證評價：強調「郯子之徒，其賢不及孔子」點樣令論證更有力？",
+      "stemParts": {
+        "tone": "論證評價：",
+        "body": "舉孔子向「賢不及孔子」嘅四人拜師，",
+        "ask": "對反駁時弊有咩關鍵力道？"
+      },
+      "hint": "諗下士大夫唔肯拜師嘅藉口：「年相若」「位卑則足羞」。",
+      "conceptNote": "連至聖孔子都向德才不及己者請教，直接粉碎士大夫以「位卑」「年相若」拒師嘅藉口。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "以至聖不恥下問，徹底瓦解位卑藉口",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "證明孔子早年學問淺薄不如郯子",
+          "isCorrect": false,
+          "trapTag": "OPPOSITE_TRAP",
+          "roast": "原文明言「其賢不及孔子」呀！"
+        },
+        {
+          "id": "C",
+          "text": "說明只有貴族才配做聖人的老師",
+          "isCorrect": false,
+          "trapTag": "OPPOSITE_TRAP",
+          "roast": "師襄係樂官，並非高官顯貴！"
+        },
+        {
+          "id": "D",
+          "text": "強調學生一生只應跟隨一位名師",
+          "isCorrect": false,
+          "trapTag": "OPPOSITE_TRAP",
+          "roast": "正正證明「聖人無常師」呀！"
+        }
+      ],
+      "questionType": "comprehension_theme",
+      "excerpt": {
+        "text": "聖人無常師，孔子師郯子、萇弘、師襄、老聃。郯子之徒，其賢不及孔子。",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L4_04",
+      "nodeId": "CHIN_U07_SYNTAX",
+      "pointIds": [
+        "CHIN_U07_SYNTAX"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 4,
+      "order": 56,
+      "isBoss": false,
+      "expectedTimeSec": 35,
+      "stem": "精細語譯：判斷「彼童子之師，授之書而習其句讀者…」嘅最準確語譯。",
+      "stemParts": {
+        "tone": "精細語譯：",
+        "body": "「彼童子之師…非吾所謂傳其道、解其惑者也」",
+        "ask": "邊個整句語譯最準確？"
+      },
+      "hint": "留意三個位：「彼」＝那些；「授之書」＝教他讀書；「非吾所謂」＝不是我所說的。",
+      "conceptNote": "全句直譯兼顧語氣：「那些教小孩的老師，教他讀書和學習斷句，不是我所說的傳道解惑的老師。」",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "教小孩讀書斷句者，非我說的傳道解惑之師",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "教小孩寫書背誦者，不值得我稱讚為老師",
+          "isCorrect": false,
+          "trapTag": "DISTORT_TRAP",
+          "roast": "「授之書」係教讀書，亦冇貶低！"
+        },
+        {
+          "id": "C",
+          "text": "那童子向老師借書，卻不肯聽從傳道解惑",
+          "isCorrect": false,
+          "trapTag": "AGENT_TRAP",
+          "roast": "主語係「童子之師」，唔係童子！"
+        },
+        {
+          "id": "D",
+          "text": "童子老師只傳道理，卻忽略教導文字斷句",
+          "isCorrect": false,
+          "trapTag": "OPPOSITE_TRAP",
+          "roast": "啱啱掉轉咗「句讀」同「傳道」！"
+        }
+      ],
+      "questionType": "syntax_translation",
+      "excerpt": {
+        "text": "彼童子之師，授之書而習其句讀者，非吾所謂傳其道、解其惑者也。",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L4_05",
+      "nodeId": "CHIN_U07_STRUCT",
+      "pointIds": [
+        "CHIN_U07_STRUCT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 4,
+      "order": 57,
+      "isBoss": false,
+      "expectedTimeSec": 32,
+      "stem": "寫作評價：結尾寫李蟠喺結構同立意上嘅雙重作用係咩？",
+      "stemParts": {
+        "tone": "寫作評價：",
+        "body": "篇末讚李蟠「不拘於時，學於余」，",
+        "ask": "喺結構與立意上有咩雙重作用？"
+      },
+      "hint": "既交代寫作緣起（首尾呼應「古道」），又同前文士大夫形成正面對照。",
+      "conceptNote": "結構上交代寫作緣起並呼應首段「古之學者」；立意上以李蟠作正面典範，暗批時俗。",
+      "funny": true,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "交代緣起呼應首段，並樹立典範反襯時弊",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "純粹炫耀作者本人門下弟子眾多名氣大",
+          "isCorrect": false,
+          "trapTag": "SURFACE_TRAP",
+          "roast": "寫李蟠係為弘揚古道，非自誇！"
+        },
+        {
+          "id": "C",
+          "text": "轉移話題改論十七歲才適合開始讀古文",
+          "isCorrect": false,
+          "trapTag": "OFF_TOPIC_TRAP",
+          "roast": "「年十七」係突出年少已有勇氣！"
+        },
+        {
+          "id": "D",
+          "text": "補充說明只有通習六藝者才准向韓愈求學",
+          "isCorrect": false,
+          "trapTag": "DISTORT_TRAP",
+          "roast": "「通習六藝」係讚佢好學，非門檻！"
+        }
+      ],
+      "questionType": "comprehension_theme",
+      "excerpt": {
+        "text": "李氏子蟠，年十七，好古文，六藝經傳，皆通習之；不拘於時，學於余。",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L4_06",
+      "nodeId": "CHIN_U07_VOCAB_FUNC",
+      "pointIds": [
+        "CHIN_U07_VOCAB_FUNC"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 4,
+      "order": 58,
+      "isBoss": false,
+      "expectedTimeSec": 34,
+      "stem": "虛詞精辨：比較三句中「其」字詞性與語氣嘅精確分別。",
+      "stemParts": {
+        "tone": "虛詞精辨：",
+        "body": "比對「其皆出於此乎」「其可怪也歟」「於其身也」，",
+        "ask": "三個「其」字分別係？"
+      },
+      "hint": "逐句配對：配「乎」表推測；配「歟」表感嘆反詰；配名詞「身」係代詞。",
+      "conceptNote": "「其皆出於此乎」＝副詞（大概）；「其可怪也歟」＝副詞（感嘆反詰）；「於其身也」＝代詞（他自己）。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "推測副詞／感嘆反詰副詞／代詞「自己」",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "三句均為第三人稱代詞「他們」",
+          "isCorrect": false,
+          "trapTag": "PRONOUN_TRAP",
+          "roast": "前兩句修飾動詞／形容詞，係副詞！"
+        },
+        {
+          "id": "C",
+          "text": "感嘆副詞／推測副詞／命令語氣助詞",
+          "isCorrect": false,
+          "trapTag": "MIXUP_TRAP",
+          "roast": "前兩句調轉咗，第三句係代詞！"
+        },
+        {
+          "id": "D",
+          "text": "反問副詞／代詞「他們」／假設連詞",
+          "isCorrect": false,
+          "trapTag": "MIXUP_TRAP",
+          "roast": "「於其身也」係「對於他自身」呀！"
+        }
+      ],
+      "questionType": "comprehension_theme",
+      "excerpt": {
+        "text": "於其身也則恥師焉，惑矣！",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L4_07",
+      "nodeId": "CHIN_U07_THEME",
+      "pointIds": [
+        "CHIN_U07_THEME"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 4,
+      "order": 59,
+      "isBoss": false,
+      "expectedTimeSec": 34,
+      "stem": "觀點評價：針對「韓愈輕視童子句讀教育」呢個說法，依原文點反駁？",
+      "stemParts": {
+        "tone": "觀點評價：",
+        "body": "有人話韓愈「輕視基礎啟蒙教育」，",
+        "ask": "依原文最合理嘅反駁係？"
+      },
+      "hint": "重溫「小學而大遺」：韓愈係批人只學小而放棄大，有冇話唔使學句讀？",
+      "conceptNote": "韓愈並非否定句讀之學，而係批評時人只重視細微句讀（「小學」）、卻遺棄傳道解惑（「大遺」），本末倒置。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "他只批本末倒置「小學而大遺」，未否定句讀",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "原文確實主張兒童不應請老師教句讀",
+          "isCorrect": false,
+          "trapTag": "DISTORT_TRAP",
+          "roast": "原文冇反對為子擇師教句讀呀！"
+        },
+        {
+          "id": "C",
+          "text": "因為童子之師全無學識，故韓愈主張廢除",
+          "isCorrect": false,
+          "trapTag": "FABRIC_TRAP",
+          "roast": "原文只話佢哋職責不同，非廢除！"
+        },
+        {
+          "id": "D",
+          "text": "韓愈認為學完句讀後就自然無惑毋須再學",
+          "isCorrect": false,
+          "trapTag": "OPPOSITE_TRAP",
+          "roast": "「惑之不解」正說明句讀未解大道！"
+        }
+      ],
+      "questionType": "comprehension_theme",
+      "excerpt": {
+        "text": "句讀之不知，惑之不解，或師焉，或不焉，小學而大遺，吾未見其明也。",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L4_08",
+      "nodeId": "CHIN_U07_STRUCT",
+      "pointIds": [
+        "CHIN_U07_STRUCT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 4,
+      "order": 60,
+      "isBoss": false,
+      "expectedTimeSec": 32,
+      "stem": "駁論照應：士大夫以「年相若」拒師，首段邊個論點已提前駁倒？",
+      "stemParts": {
+        "tone": "駁論照應：",
+        "body": "士大夫以「彼與彼年相若也」拒師，",
+        "ask": "首段邊個論點已預先瓦解佢？"
+      },
+      "hint": "搵首段直接談論「年之先後」嗰句反問！",
+      "conceptNote": "首段「吾師道也，夫庸知其年之先後生於吾乎？」已確立以道為師、不論年歲，前後嚴密照應。",
+      "funny": true,
+      "senpaiId": "senpai_speed_kiki",
+      "options": [
+        {
+          "id": "A",
+          "text": "「吾師道也，夫庸知其年之先後生於吾乎」",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "「師者，所以傳道、受業、解惑也」",
+          "isCorrect": false,
+          "trapTag": "PARTIAL_TRAP",
+          "roast": "呢句講老師職責，未直接駁年齡論！"
+        },
+        {
+          "id": "C",
+          "text": "「人非生而知之者，孰能無惑」",
+          "isCorrect": false,
+          "trapTag": "PARTIAL_TRAP",
+          "roast": "呢句講必有惑，未直接針對年歲！"
+        },
+        {
+          "id": "D",
+          "text": "「古之學者必有師」",
+          "isCorrect": false,
+          "trapTag": "PARTIAL_TRAP",
+          "roast": "總論點太泛，破年齡論係「庸知」！"
+        }
+      ],
+      "questionType": "comprehension_theme",
+      "excerpt": {
+        "text": "吾師道也，夫庸知其年之先後生於吾乎？",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L4_09",
+      "nodeId": "CHIN_U07_THEME",
+      "pointIds": [
+        "CHIN_U07_THEME"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 4,
+      "order": 61,
+      "isBoss": false,
+      "expectedTimeSec": 34,
+      "stem": "跨篇比較：《師說》與蘇洵《六國論》喺議論文寫法上有咩共通？",
+      "stemParts": {
+        "tone": "跨篇比較：",
+        "body": "《師說》與《六國論》同屬唐宋議論文，",
+        "ask": "喺論證同寫作意圖上嘅共通係？"
+      },
+      "hint": "兩篇都開篇破題立論、運用對比論證，並且借古論今針砭當世弊病！",
+      "conceptNote": "兩文皆開篇即亮中心論點，善用對比論證，並以古況今、針對當代風氣或政局提出針砭。",
+      "funny": true,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "均破題立論、善用對比，並借古針砭時弊",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "均以戰國軍事史實作為全文唯一論據",
+          "isCorrect": false,
+          "trapTag": "FACT_TRAP",
+          "roast": "《師說》講從師學道，非軍事史！"
+        },
+        {
+          "id": "C",
+          "text": "均先記敘遊山玩水，篇末才點出議論主旨",
+          "isCorrect": false,
+          "trapTag": "GENRE_TRAP",
+          "roast": "先遊記後抒懷係《西山》，非此兩篇！"
+        },
+        {
+          "id": "D",
+          "text": "均避免使用任何感嘆與反問句以保客觀",
+          "isCorrect": false,
+          "trapTag": "OPPOSITE_TRAP",
+          "roast": "兩文都多用感嘆反問增強氣勢！"
+        }
+      ],
+      "questionType": "cross_passage",
+      "excerpt": {
+        "text": "古之學者必有師。",
+        "source": "指定文言篇章《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L4_B1",
+      "nodeId": "CHIN_U07_VOCAB_FUNC",
+      "pointIds": [
+        "CHIN_U07_VOCAB_FUNC"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 4,
+      "order": 62,
+      "isBoss": true,
+      "expectedTimeSec": 35,
+      "stem": "L4 小 Boss：「吾從而師之」「恥學於師」「或師焉」三個「師」字詞性依次為？",
+      "stemParts": {
+        "tone": "終極Boss：",
+        "body": "辨析「從而師之」「恥學於師」「或師焉」",
+        "ask": "三個「師」字詞性變化！"
+      },
+      "hint": "逐句拆：「師之」帶賓語＝意動；「於師」介詞賓語＝名詞；「或師焉」＝動詞從師。",
+      "conceptNote": "「師之」＝意動（以之為師）；「於師」＝名詞（向老師）；「或師焉」＝動詞（拜師學習）。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "意動（以之為師）／名詞／動詞（從師）",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "名詞／動詞（學習）／意動（以之為師）",
+          "isCorrect": false,
+          "trapTag": "ORDER_TRAP",
+          "roast": "次序調亂咗，第一個係意動「師之」！"
+        },
+        {
+          "id": "C",
+          "text": "三者皆為名詞「老師」",
+          "isCorrect": false,
+          "trapTag": "POS_TRAP",
+          "roast": "「師之」同「或師焉」已活用作動詞！"
+        },
+        {
+          "id": "D",
+          "text": "使動／名詞／形容詞",
+          "isCorrect": false,
+          "trapTag": "CONFUSED_TRAP",
+          "roast": "並無使動或形容詞用法呀！"
+        }
+      ],
+      "questionType": "comprehension_theme",
+      "excerpt": {
+        "text": "句讀之不知，惑之不解，或師焉，或不焉，",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L4_B2",
+      "nodeId": "CHIN_U07_RHETORIC",
+      "pointIds": [
+        "CHIN_U07_RHETORIC"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 4,
+      "order": 63,
+      "isBoss": true,
+      "expectedTimeSec": 35,
+      "stem": "L4 小 Boss：分析此句如何以反襯同語氣詞營造辛辣諷刺效果。",
+      "stemParts": {
+        "tone": "終極Boss：",
+        "body": "「百工之人，君子不齒，今其智乃反不能及」",
+        "ask": "點樣營造辛辣反諷效果？"
+      },
+      "hint": "留意「君子不齒」嘅高姿態 vs 「乃反不能及」嘅現實落差，加「其可怪也歟」感嘆。",
+      "conceptNote": "先寫士大夫輕蔑百工，再以「乃反」急轉指其見識反遜於百工，配「其可怪也歟」將諷刺推向頂峰。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "以高傲不齒對照見識反遜，配「乃反」強化諷刺",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "藉讚揚百工醫術高明，勸喻士大夫轉行做工匠",
+          "isCorrect": false,
+          "trapTag": "LITERAL_TRAP",
+          "roast": "係借百工反襯士大夫，唔係勸轉行！"
+        },
+        {
+          "id": "C",
+          "text": "以平淡客觀語氣記錄唐代各行各業的收入差別",
+          "isCorrect": false,
+          "trapTag": "TONE_TRAP",
+          "roast": "「乃反」「其可怪也歟」語氣極強烈！"
+        },
+        {
+          "id": "D",
+          "text": "用比喻把士大夫比作失去牙齒的老人以示同情",
+          "isCorrect": false,
+          "trapTag": "LITERAL_TRAP",
+          "roast": "「不齒」係鄙視，非字面牙齒或同情！"
+        }
+      ],
+      "questionType": "comprehension_theme",
+      "excerpt": {
+        "text": "巫、醫、樂師、百工之人，君子不齒，今其智乃反不能及，其可怪也歟！",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L4_B3",
+      "nodeId": "CHIN_U07_THEME",
+      "pointIds": [
+        "CHIN_U07_THEME"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 4,
+      "order": 64,
+      "isBoss": true,
+      "expectedTimeSec": 35,
+      "stem": "L4 小 Boss：韓愈引用孔子後，進一步提煉出咩核心師生觀？",
+      "stemParts": {
+        "tone": "終極Boss：",
+        "body": "對比《論語》「三人行，必有我師」與《師說》",
+        "ask": "韓愈點樣進一步發揮孔說？"
+      },
+      "hint": "睇緊接「孔子曰」之後「是故……」引出嘅兩句對稱結論！",
+      "conceptNote": "韓愈承接「三人行，則必有我師」，以「是故」推演出師生角色可互換、以聞道先後與術業專攻為準嘅開放師道觀。",
+      "funny": true,
+      "senpaiId": "senpai_gentle_yumi",
+      "options": [
+        {
+          "id": "A",
+          "text": "推演師生相對可互換，以聞道先後與專攻為準",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "修訂孔子說法，認為須三人同行才可互相拜師",
+          "isCorrect": false,
+          "trapTag": "LITERAL_TRAP",
+          "roast": "「三人行」泛指多人同行，非計人數！"
+        },
+        {
+          "id": "C",
+          "text": "指出孔子弟子全皆賢於孔子，故應廢除師長尊嚴",
+          "isCorrect": false,
+          "trapTag": "DISTORT_TRAP",
+          "roast": "係「不必不如」，唔係全勝或廢師道！"
+        },
+        {
+          "id": "D",
+          "text": "強調只有具備儒家六藝專長的人才有資格為師",
+          "isCorrect": false,
+          "trapTag": "NARROW_TRAP",
+          "roast": "「術業有專攻」包含百工各業專長！"
+        }
+      ],
+      "questionType": "cross_passage",
+      "excerpt": {
+        "text": "是故弟子不必不如師，師不必賢於弟子；聞道有先後，術業有專攻，如是而已。",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
+    },
+    {
+      "qId": "Q_U07_L4_B4",
+      "nodeId": "CHIN_U07_STRUCT",
+      "pointIds": [
+        "CHIN_U07_STRUCT"
+      ],
+      "unit": "CHIN_P1A_SHISHUO",
+      "passageId": "PASSAGE_07_SHISHUO",
+      "tier": 4,
+      "order": 65,
+      "isBoss": true,
+      "expectedTimeSec": 35,
+      "stem": "L4 小 Boss：由首段立論、中段破弊立證至末段讚李蟠，體現邊種章法結構？",
+      "stemParts": {
+        "tone": "終極Boss：",
+        "body": "綜觀全文開篇「古之學者必有師」至末段「能行古道」，",
+        "ask": "展現邊種議論文章法？"
+      },
+      "hint": "先立（首段）→ 後破（次段批時弊）→ 再立（三段舉聖人例）→ 呼應收束（四段贈李蟠）。",
+      "conceptNote": "全文「先立後破、破立結合、首尾呼應」：立古道之正、破時俗之弊、樹孔子與李蟠典範，章法嚴密。",
+      "funny": true,
+      "senpaiId": "senpai_strict_chloe",
+      "options": [
+        {
+          "id": "A",
+          "text": "先立後破、破立結合，以古道貫穿首尾呼應",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "text": "純以時間順序記敘韓愈與李蟠相識的經過",
+          "isCorrect": false,
+          "trapTag": "GENRE_TRAP",
+          "roast": "本文係議論文，並非記敘相識經過！"
+        },
+        {
+          "id": "C",
+          "text": "全篇只破不立，單純批判時俗而未提擇師標準",
+          "isCorrect": false,
+          "trapTag": "FACT_TRAP",
+          "roast": "首段即立「道之所存，師之所存」標準！"
+        },
+        {
+          "id": "D",
+          "text": "採用倒敘手法，先寫贈文結果再補敘寫作過程",
+          "isCorrect": false,
+          "trapTag": "STRUCT_TRAP",
+          "roast": "贈文緣起放喺結尾，並非倒敘！"
+        }
+      ],
+      "questionType": "comprehension_theme",
+      "excerpt": {
+        "text": "余嘉其能行古道，作《師說》以貽之。",
+        "source": "韓愈《師說》",
+        "isOriginalText": true
+      }
     }
   ],
   "knowledgeNode": {

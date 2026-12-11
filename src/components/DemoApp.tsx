@@ -43,9 +43,9 @@ interface DemoQ {
 }
 const QUESTIONS = (demoJson as { questions: DemoQ[] }).questions;
 
-const STORE_KEY = 'dse_senpai_demo_v1';
-const BET_STATS_KEY = 'dse_senpai_demo_bet_stats_v1';
-const RUSH_PB_KEY = 'dse_senpai_demo_rush_pb_v1';
+const STORE_KEY = 'dse_senpai_chin2_demo_v1';
+const BET_STATS_KEY = 'dse_senpai_chin2_demo_bet_stats_v1';
+const RUSH_PB_KEY = 'dse_senpai_chin2_demo_rush_pb_v1';
 const ANSWER_AFFECTION = 15;
 const DOUBLE_BET_WRONG_PENALTY = 4;
 const SPAM_PENALTY = 2;

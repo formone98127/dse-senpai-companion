@@ -2,7 +2,7 @@
 // DSE 學姐伴讀遊戲 — 核心自適應引擎與 SM-2 遺忘曲線模組 (Zero-Dependency)
 // ============================================================================
 
-export type Tier = 1 | 2 | 3; // 3: DSE標準題, 2: 起手式拆解題, 1: 急救確認題
+export type Tier = 0 | 1 | 2 | 3 | 4; // 0: 熱身, 1: 基礎, 2: 應用, 3: 進階, 4: 深入
 export type ImplicitGrade = 'SPAM' | 1 | 3 | 4 | 5;
 export type SenpaiMood =
   | 'DEFAULT'         // 預設微笑
@@ -25,6 +25,8 @@ export interface Question {
   qId: string;
   nodeId: string;
   tier: Tier;
+  order?: number;
+  isBoss?: boolean;
   parentQId?: string | null;
   expectedTimeSec: number;
   stem: string;
@@ -138,7 +140,7 @@ const MS_PER_DAY = 24 * 60 * 60 * 1000;
 export function createInitialKnowledgeState(nodeId: string, nowMs = Date.now()): UserKnowledgeState {
   return {
     nodeId,
-    currentTier: 3,
+    currentTier: 0,
     consecutiveFails: 0,
     masteryScore: 0.3,
     trapHistory: {},
@@ -221,43 +223,9 @@ export function processAnswer(
       nextState.trapHistory[trapTag] = (nextState.trapHistory[trapTag] ?? 0) + 1;
     }
 
-    if (input.question.tier === 3) {
-      nextState.srs = updateSM2(nextState.srs, 1, nowMs);
-    }
+    nextState.srs = updateSM2(nextState.srs, 1, nowMs);
 
-    // 1) Tier 3 連錯 2 次 -> 降級去 Tier 2 (起手式拆解)
-    if (nextState.currentTier === 3 && nextState.consecutiveFails >= 2) {
-      nextState.currentTier = 2;
-      nextState.consecutiveFails = 0;
-      return {
-        updatedState: nextState,
-        grade: 1,
-        isCorrect: false,
-        senpaiMood: 'WORRIED_BREAK',
-        affectionDelta: 0,
-        triggerVideoRemedial: false,
-        triggeredTrapTag: trapTag,
-        nextAction: 'ENTER_TIER_2_BREAKDOWN',
-      };
-    }
-
-    // 2) Tier 2 都答錯 -> 降級去 Tier 1 + 強制推急救動畫
-    if (nextState.currentTier === 2) {
-      nextState.currentTier = 1;
-      nextState.consecutiveFails = 0;
-      return {
-        updatedState: nextState,
-        grade: 1,
-        isCorrect: false,
-        senpaiMood: 'ENCOURAGING_VID',
-        affectionDelta: 0,
-        triggerVideoRemedial: true,
-        triggeredTrapTag: trapTag,
-        nextAction: 'WATCH_REMEDIAL_VIDEO',
-      };
-    }
-
-    // 3) Tier 3 第一次錯（未使降級，學姐吐槽伏位）
+    // 漸進模式：答錯記錄伏位並由 tierLadder 控制同級變式鞏固，不硬推深題
     return {
       updatedState: nextState,
       grade: 1,
@@ -273,6 +241,7 @@ export function processAnswer(
   // --- 情況 C：答啱 (grade === 3 | 4 | 5) ---
   nextState.consecutiveFails = 0;
   nextState.masteryScore = Math.min(1, Number((nextState.masteryScore + 0.12).toFixed(2)));
+  nextState.currentTier = input.question.tier;
 
   // 答啱時 grade 必為 3 | 4 | 5（'SPAM' 與 1 只出現於答錯路徑）
   const goodGrade = grade as 3 | 4 | 5;
@@ -284,36 +253,8 @@ export function processAnswer(
   const baseAffectionMap: Record<3 | 4 | 5, number> = { 3: 5, 4: 10, 5: 15 };
   const multiplier = input.isSrsSurpriseCheck ? 2 : 1;
 
-  // 1) Tier 1 (確認題) 答啱 -> 升返去 Tier 2
-  if (nextState.currentTier === 1) {
-    nextState.currentTier = 2;
-    return {
-      updatedState: nextState,
-      grade,
-      isCorrect: true,
-      senpaiMood: 'RELIEVED_SMILE',
-      affectionDelta: 5,
-      triggerVideoRemedial: false,
-      nextAction: 'ENTER_TIER_2_BREAKDOWN',
-    };
-  }
-
-  // 2) Tier 2 (拆解題) 答啱 -> 升返去 Tier 3 重新挑戰原題
-  if (nextState.currentTier === 2) {
-    nextState.currentTier = 3;
-    return {
-      updatedState: nextState,
-      grade,
-      isCorrect: true,
-      senpaiMood: 'HAPPY_SMILE',
-      affectionDelta: 8,
-      triggerVideoRemedial: false,
-      nextAction: 'RETRY_TIER_3',
-    };
-  }
-
-  // 3) Tier 3 (標準題) 答啱 -> 正式更新 SM-2 遺忘曲線
-  nextState.srs = updateSM2(nextState.srs, grade, nowMs);
+  // 正式更新 SM-2 遺忘曲線並發放好感度
+  nextState.srs = updateSM2(nextState.srs, goodGrade, nowMs);
 
   return {
     updatedState: nextState,
@@ -401,7 +342,7 @@ export function buildSessionQueue(
 // 6. LocalStorage 存檔讀寫工具 (Zero-Backend Persistence)
 // ============================================================================
 
-const STORAGE_KEY = 'dse_senpai_chin_profile_v1';
+const STORAGE_KEY = 'dse_senpai_chin2_profile_v1';
 
 export function createDefaultProfile(defaultNodeIds: string[] = ['CHIN_U07_VOCAB_CONTENT']): UserProfile {
   const now = Date.now();

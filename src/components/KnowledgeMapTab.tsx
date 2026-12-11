@@ -2,10 +2,12 @@ import { useMemo, useState } from 'react';
 import {
   allPoints,
   getQuestionsForPoint,
+  getQuestionsForPointUpToTier,
   knowledgeUnits,
   type KnowledgePoint,
 } from '../lib/packsData';
-import type { UserKnowledgeState } from '../lib/engine';
+import type { Tier, UserKnowledgeState } from '../lib/engine';
+import { TIER_CONFIGS } from '../lib/tierLadder';
 
 type FilterMode = 'all' | 'P1A' | 'P1B' | 'P2A' | 'P2B' | 'done';
 
@@ -23,6 +25,7 @@ const SCOPE_LABEL: Record<string, string> = {
 interface Props {
   completedPoints: string[];
   activePointId: string;
+  highestUnlockedTier: Tier;
   knowledgeStates: Record<string, UserKnowledgeState>;
   onSelectPoint: (point: KnowledgePoint) => void;
 }
@@ -30,6 +33,7 @@ interface Props {
 export default function KnowledgeMapTab({
   completedPoints,
   activePointId,
+  highestUnlockedTier,
   knowledgeStates,
   onSelectPoint,
 }: Props) {
@@ -203,6 +207,7 @@ export default function KnowledgeMapTab({
                     <div className="divide-y divide-gray-100">
                       {u.points.map(p => {
                         const qs = getQuestionsForPoint(p.id);
+                        const unlockedQs = getQuestionsForPointUpToTier(p.id, highestUnlockedTier);
                         const hasQuestions = qs.length > 0;
                         const isDone = completedSet.has(p.id);
                         const isActive = p.id === activePointId;
@@ -251,7 +256,9 @@ export default function KnowledgeMapTab({
                                       : 'bg-gray-100 text-gray-400'
                                   }`}
                                 >
-                                  {hasQuestions ? `${qs.length} 題` : 'Phase 2'}
+                                  {hasQuestions
+                                    ? `${unlockedQs.length}/${qs.length} 題 · ≤${TIER_CONFIGS[highestUnlockedTier].code}`
+                                    : 'Phase 2'}
                                 </span>
                               </div>
 

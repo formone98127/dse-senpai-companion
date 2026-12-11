@@ -40,13 +40,12 @@ import {
   DEFAULT_POINT_ID,
   findSenpaiById,
   getAnySenpaiDialogue,
-  getQuestionsForPoint,
+  getQuestionsForPointUpToTier,
   loadCompletedPoints,
   saveCompletedPoints,
   type KnowledgePoint,
 } from '../lib/packsData';
 import {
-  buildDailyQuizSession,
   calcSessionTickets,
   createDefaultSeriousMeta,
   DEBATE_BONUS_AFFECTION,
@@ -58,7 +57,6 @@ import {
   getConceptNoteLead,
   getNextPhotoHook,
   getTrapRoastLine,
-  hasExistingSeriousSave,
   loadSeriousMeta,
   rollMysteryReveal,
   saveSeriousMeta,
@@ -67,11 +65,33 @@ import {
   type MysterySenpaiMeta,
   type SeriousMetaState,
 } from '../lib/seriousGame';
+import {
+  advanceVariantRound,
+  BOSS_CLEAR_BONUS_AFFECTION,
+  BOSS_CLEAR_BONUS_TICKETS,
+  buildTierQuizSession,
+  createDefaultTierLadderState,
+  evaluateBossAndUnlock,
+  getMilestoneReactionLine,
+  getTierProgressInfo,
+  loadTierLadderState,
+  MILESTONE_BONUS_AFFECTION,
+  MILESTONE_BONUS_TICKETS,
+  recordTierAnswer,
+  saveTierLadderState,
+  selectUnlockedTier,
+  TIER_CONFIGS,
+  type DifficultyTier,
+  type TierLadderState,
+} from '../lib/tierLadder';
 
 type Screen = 'home' | 'study' | 'map' | 'senpais' | 'collection';
 
 interface ActiveSession {
   kind: 'daily' | 'point';
+  tier: DifficultyTier;
+  isBossRound: boolean;
+  isVariantDrill: boolean;
   items: DailyQuizItem[];
   newPoint: KnowledgePoint | null;
   isFirstRun?: boolean;
@@ -102,6 +122,13 @@ interface Feedback {
 
 interface SessionSummary {
   kind: 'daily' | 'point';
+  tier: DifficultyTier;
+  isBossRound: boolean;
+  isVariantDrill: boolean;
+  bossPassed?: boolean;
+  unlockedTier?: DifficultyTier | null;
+  bossReason?: string;
+  milestonesHit: number;
   clearedPoint: KnowledgePoint | null;
   passedNewPoint: boolean;
   reviewCount: number;
@@ -109,7 +136,7 @@ interface SessionSummary {
   totalCount: number;
   accuracyPct: number;
   affectionEarned: number;
-  ticketsEarned: 1 | 2;
+  ticketsEarned: number;
   photosEarned: number;
   isFirstPack: boolean;
 }
@@ -163,37 +190,25 @@ function renderSenpaiSprite(senpai: Senpai, mood: SenpaiMood | 'DEFAULT', nightM
 
 export default function App() {
   const [initialBoot] = useState(() => {
-    const fresh = !hasExistingSeriousSave();
     const initProfile = loadUserProfile([DEFAULT_POINT_ID]);
     const initCompleted = loadCompletedPoints();
     const initMeta = loadSeriousMeta();
-    let initSession: ActiveSession | null = null;
-    if (fresh) {
-      const plan = buildDailyQuizSession(initProfile, initCompleted);
-      if (plan.items.length > 0) {
-        initSession = {
-          kind: 'daily',
-          items: plan.items,
-          newPoint: plan.newPoint,
-          isFirstRun: true,
-        };
-      }
-    }
+    const initTierLadder = loadTierLadderState();
     return {
-      fresh,
       initProfile,
       initCompleted,
       initMeta,
-      initSession,
+      initTierLadder,
     };
   });
 
   const [profile, setProfile] = useState<UserProfile>(initialBoot.initProfile);
   const [completedPoints, setCompletedPoints] = useState<string[]>(initialBoot.initCompleted);
   const [seriousMeta, setSeriousMeta] = useState<SeriousMetaState>(initialBoot.initMeta);
-  const [screen, setScreen] = useState<Screen>(initialBoot.initSession ? 'study' : 'home');
+  const [tierLadder, setTierLadder] = useState<TierLadderState>(initialBoot.initTierLadder);
+  const [screen, setScreen] = useState<Screen>('home');
 
-  const [session, setSession] = useState<ActiveSession | null>(initialBoot.initSession);
+  const [session, setSession] = useState<ActiveSession | null>(null);
   const [qIdx, setQIdx] = useState(0);
   const [correctQIds, setCorrectQIds] = useState<string[]>([]);
   const [sessionAffection, setSessionAffection] = useState(0);
@@ -203,8 +218,7 @@ export default function App() {
   const [usedHint, setUsedHint] = useState(false);
   const [spamLock, setSpamLock] = useState(false);
 
-  // Q1 10 秒暖機倒計時 + 8 秒快閃 2 選倒計時
-  const [warmupLeftSec, setWarmupLeftSec] = useState<number>(WARMUP_TARGET_SEC);
+  // 8 秒快閃 2 選倒計時
   const [flashLeftMs, setFlashLeftMs] = useState<number>(FLASH_DURATION_SEC * 1000);
 
   const [canteenOpen, setCanteenOpen] = useState(false);
@@ -231,7 +245,10 @@ export default function App() {
   profileRef.current = profile;
   const seriousMetaRef = useRef<SeriousMetaState>(seriousMeta);
   seriousMetaRef.current = seriousMeta;
+  const tierLadderRef = useRef<TierLadderState>(tierLadder);
+  tierLadderRef.current = tierLadder;
   const photosEarnedInSessionRef = useRef<number>(0);
+  const milestonesInSessionRef = useRef<number>(0);
   const questionsSinceBeatRef = useRef<number>(0);
   const flashTimedOutRef = useRef<boolean>(false);
   const pendingAfterFirstPhotoRef = useRef<{
@@ -246,15 +263,14 @@ export default function App() {
     [profile.selectedSenpaiId, seriousMeta.revealedSenpais]
   );
 
-  // 首頁「今日抽問」預覽計畫
-  const todayPlan = useMemo(
-    () => buildDailyQuizSession(profile, completedPoints),
-    [profile, completedPoints]
+  const activeTierInfo = useMemo(
+    () => getTierProgressInfo(tierLadder, session?.tier ?? tierLadder.currentTier),
+    [tierLadder, session?.tier]
   );
 
   const currentItem: DailyQuizItem | null = session?.items[qIdx] ?? null;
   const currentQ = currentItem?.question ?? null;
-  const activePoint = currentItem?.point ?? session?.newPoint ?? todayPlan.newPoint ?? null;
+  const activePoint = currentItem?.point ?? session?.newPoint ?? null;
   const activePointId = activePoint?.id ?? DEFAULT_POINT_ID;
 
   // 學姐題自動切換舞台為出題學姐
@@ -288,17 +304,20 @@ export default function App() {
     window.setTimeout(() => setToasts(ts => ts.filter(t => t.id !== id)), 2600);
   }, []);
 
-  // 題目切換：重置計時、提示、暖機/快閃倒計時，並觸發 Q3 爆點／Q7 私語提示
+  // 題目切換：重置計時、提示（L1 基礎題自動顯示明確提示）、倒計時與 Boss 提示
   useEffect(() => {
     qStartRef.current = performance.now();
-    setShowHint(false);
+    // L1 基礎題自動展開明確提示（且不計入 usedHint 扣分）
+    setShowHint(Boolean(currentQ?.tier === 1 && currentQ?.hint));
     setUsedHint(false);
     flashTimedOutRef.current = false;
-    setWarmupLeftSec(currentItem?.warmupSec ?? WARMUP_TARGET_SEC);
     setFlashLeftMs((currentItem?.flashSec ?? FLASH_DURATION_SEC) * 1000);
 
     if (screen === 'study' && currentItem) {
-      if (currentItem.slotKind === 'new_spark' && currentItem.q3Spark) {
+      if (currentItem.slotKind === 'boss' && qIdx === 0 && session) {
+        questionsSinceBeatRef.current = 0;
+        pushToast(`👑 ${TIER_CONFIGS[session.tier].code} 小 Boss 戰開始！答啱達標即解鎖下一級`);
+      } else if (currentItem.slotKind === 'new_spark' && currentItem.q3Spark) {
         questionsSinceBeatRef.current = 0;
         pushToast(`${currentItem.q3Spark.badge} · ${stageSenpai.name} 表情切換！`);
       } else if (currentItem.slotKind === 'finale') {
@@ -306,24 +325,7 @@ export default function App() {
         pushToast(`🌙 尾題爆點！答完派獎券＋有機會偶遇神秘學姐`);
       }
     }
-  }, [currentQ?.qId, qIdx, screen, currentItem, stageSenpai.name, pushToast]);
-
-  // Q1 10 秒暖機倒數（柔和提示，不強制判錯）
-  useEffect(() => {
-    if (
-      screen !== 'study' ||
-      currentItem?.slotKind !== 'warmup' ||
-      feedback ||
-      sessionSummary ||
-      firstPhotoToast
-    ) {
-      return;
-    }
-    const timer = window.setInterval(() => {
-      setWarmupLeftSec(prev => (prev > 0 ? prev - 1 : 0));
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [screen, currentItem?.slotKind, qIdx, feedback, sessionSummary, firstPhotoToast]);
+  }, [currentQ?.qId, currentQ?.tier, currentQ?.hint, qIdx, screen, currentItem, session, stageSenpai.name, pushToast]);
 
   // Preload 當前舞台學姐表情圖
   useEffect(() => {
@@ -361,6 +363,25 @@ export default function App() {
     saveSeriousMeta(next);
   }, []);
 
+  const commitTierLadder = useCallback((next: TierLadderState) => {
+    tierLadderRef.current = next;
+    setTierLadder(next);
+    saveTierLadderState(next);
+  }, []);
+
+  const onSelectTier = useCallback(
+    (targetTier: DifficultyTier) => {
+      const cur = tierLadderRef.current;
+      if (targetTier > cur.highestUnlockedTier) {
+        const reqCfg = TIER_CONFIGS[(targetTier - 1) as DifficultyTier];
+        pushToast(`🔒 先通過 ${reqCfg.shortName} 小 Boss 先會解鎖 ${TIER_CONFIGS[targetTier].shortName}！`);
+        return;
+      }
+      commitTierLadder(selectUnlockedTier(cur, targetTier));
+    },
+    [commitTierLadder, pushToast]
+  );
+
   const markPointCompleted = useCallback((pointId: string) => {
     setCompletedPoints(prev => {
       if (prev.includes(pointId)) return prev;
@@ -370,44 +391,56 @@ export default function App() {
     });
   }, []);
 
-  /** 開始「📚 今日抽問」（固定 7 題） */
-  const startDailyQuiz = useCallback(() => {
-    if (feedbackTimer.current) window.clearTimeout(feedbackTimer.current);
-    const plan = buildDailyQuizSession(profileRef.current, completedPoints);
-    if (plan.items.length === 0) {
-      pushToast('暫時未搵到抽問題目，請到知識圖揀選基礎知識點！');
-      return;
-    }
-    photosEarnedInSessionRef.current = 0;
-    questionsSinceBeatRef.current = 0;
-    setSession({
-      kind: 'daily',
-      items: plan.items,
-      newPoint: plan.newPoint,
-      isFirstRun: false,
-    });
-    setQIdx(0);
-    setCorrectQIds([]);
-    setSessionAffection(0);
-    setSessionSummary(null);
-    setFeedback(null);
-    setSpamLock(false);
-    setScreen('study');
-  }, [completedPoints, pushToast]);
+  /** 開始五級漸進回合（3 題普通／變式 OR 4 題小 Boss） */
+  const startTierRound = useCallback(
+    (targetTier?: DifficultyTier) => {
+      if (feedbackTimer.current) window.clearTimeout(feedbackTimer.current);
+      const plan = buildTierQuizSession(tierLadderRef.current, targetTier);
+      if (plan.items.length === 0) {
+        pushToast('暫時未搵到題目，請切換其他已解鎖級別！');
+        return;
+      }
+      photosEarnedInSessionRef.current = 0;
+      milestonesInSessionRef.current = 0;
+      questionsSinceBeatRef.current = 0;
+      setSession({
+        kind: 'daily',
+        tier: plan.tier,
+        isBossRound: plan.isBossRound,
+        isVariantDrill: plan.isVariantDrill,
+        items: plan.items,
+        newPoint: plan.items[0]?.point ?? null,
+        isFirstRun: false,
+      });
+      setQIdx(0);
+      setCorrectQIds([]);
+      setSessionAffection(0);
+      setSessionSummary(null);
+      setFeedback(null);
+      setSpamLock(false);
+      setScreen('study');
+    },
+    [pushToast]
+  );
 
-  /** 從知識地圖指定某點練習 */
+  /** 從知識地圖指定某點練習（僅出已解鎖難度內嘅題目，最多 3 題不造成壓力） */
   const startPointPractice = useCallback(
     (point: KnowledgePoint) => {
-      const qs = getQuestionsForPoint(point.id);
+      const maxTier = tierLadderRef.current.highestUnlockedTier;
+      const qs = getQuestionsForPointUpToTier(point.id, maxTier).slice(0, 3);
       if (qs.length === 0) {
-        pushToast(`🔒「${point.name}」呢個知識點題目稍後推出，先試住其他篇章啦！`);
+        pushToast(`🔒「${point.name}」呢個知識點題目稍後推出，先跟住主畫面 L0–L4 衝關啦！`);
         return;
       }
       if (feedbackTimer.current) window.clearTimeout(feedbackTimer.current);
       photosEarnedInSessionRef.current = 0;
+      milestonesInSessionRef.current = 0;
       questionsSinceBeatRef.current = 0;
       setSession({
         kind: 'point',
+        tier: qs[0].tier,
+        isBossRound: false,
+        isVariantDrill: false,
         items: qs.map((question, idx) => ({
           question,
           point,
@@ -509,7 +542,7 @@ export default function App() {
     [pushToast]
   );
 
-  /** 完局結算：首局必送 2 相＋2 獎券 + 紀錄打勾 + 10% 偶發神秘學姐現身 */
+  /** 完局結算：小 Boss 解鎖下一級／普通回合進度更新＋首局 2 相 2 券＋10% 神秘學姐 */
   const finalizeSession = useCallback(
     (activeSess: ActiveSession, finalCorrectIds: string[], finalAffection: number) => {
       const totalCount = activeSess.items.length;
@@ -528,10 +561,45 @@ export default function App() {
         markPointCompleted(activeSess.newPoint.id);
       }
 
+      // 五級階梯結算：小 Boss 檢核解鎖下一級；普通／變式回合遞增洗牌輪數
+      let bossPassed: boolean | undefined;
+      let unlockedTier: DifficultyTier | null | undefined;
+      let bossReason: string | undefined;
+      let bonusAffectionFromBoss = 0;
+      let bonusTicketsFromBoss = 0;
+
+      if (activeSess.isBossRound) {
+        const evalRes = evaluateBossAndUnlock(
+          tierLadderRef.current,
+          activeSess.tier,
+          correctCount,
+          totalCount
+        );
+        commitTierLadder(evalRes.nextState);
+        bossPassed = evalRes.bossPassed;
+        unlockedTier = evalRes.unlockedTier;
+        bossReason = evalRes.reason;
+        if (evalRes.bossPassed) {
+          bonusAffectionFromBoss = BOSS_CLEAR_BONUS_AFFECTION;
+          bonusTicketsFromBoss = BOSS_CLEAR_BONUS_TICKETS;
+          const bossApplied = applyAffection(
+            profileRef.current,
+            companionSenpai.id,
+            bonusAffectionFromBoss,
+            { suppressToast: true }
+          );
+          commitProfile(bossApplied.profile);
+          photosEarnedInSessionRef.current += bossApplied.newlyUnlocked.length;
+          pushToast(evalRes.reason);
+        }
+      } else {
+        commitTierLadder(advanceVariantRound(tierLadderRef.current, activeSess.tier));
+      }
+
       const curMeta = seriousMetaRef.current;
       const isFirstPack = !curMeta.firstPackGranted && curMeta.dailySessionsCompleted === 0;
 
-      // 首局禮包保底：確保本局至少解鎖 2 張生活照，即刻入相冊
+      // 首局禮包保底：確保本局至少解鎖 2 張最新生活照，即刻入相冊
       let photosEarned = photosEarnedInSessionRef.current;
       if (isFirstPack) {
         const latestProf = profileRef.current;
@@ -576,7 +644,8 @@ export default function App() {
         photosEarned = Math.max(FIRST_PACK_MIN_PHOTOS, photosEarned);
       }
 
-      const ticketsEarned = calcSessionTickets(correctCount, totalCount, isFirstPack);
+      const baseTickets = calcSessionTickets(correctCount, totalCount, isFirstPack);
+      const ticketsEarned = baseTickets + bonusTicketsFromBoss;
       const todayStr = new Date().toISOString().slice(0, 10);
 
       // 偶發神秘現身：未出現過嘅學姐 10% 機會喺完局後現身（persona 卡＋toast）
@@ -598,25 +667,32 @@ export default function App() {
       if (revealed) {
         setMysteryReveal(revealed);
         pushToast(`✨ 神秘學姐 ${revealed.senpai.name} 偶遇現身！已加入伴讀名單`);
-      } else if (isFirstPack) {
-        pushToast(`🎁 首局禮包已送出：📸 ${photosEarned} 張相 ＋ 🎫 ${ticketsEarned} 張獎券！`);
+      } else if (isFirstPack && !bossPassed) {
+        pushToast(`🎁 首局禮包已送出：📸 ${photosEarned} 張最新相 ＋ 🎫 ${ticketsEarned} 張獎券！`);
       }
 
       setSessionSummary({
         kind: activeSess.kind,
+        tier: activeSess.tier,
+        isBossRound: activeSess.isBossRound,
+        isVariantDrill: activeSess.isVariantDrill,
+        bossPassed,
+        unlockedTier,
+        bossReason,
+        milestonesHit: milestonesInSessionRef.current,
         clearedPoint: activeSess.newPoint,
         passedNewPoint,
         reviewCount,
         correctCount,
         totalCount,
         accuracyPct,
-        affectionEarned: finalAffection,
+        affectionEarned: finalAffection + bonusAffectionFromBoss,
         ticketsEarned,
         photosEarned,
         isFirstPack,
       });
     },
-    [markPointCompleted, pushToast, commitProfile, commitSeriousMeta]
+    [markPointCompleted, pushToast, commitProfile, commitSeriousMeta, commitTierLadder, applyAffection, companionSenpai.id]
   );
 
   const advanceAfterFeedback = useCallback(
@@ -660,7 +736,26 @@ export default function App() {
         isSrsSurpriseCheck: isDoubleReview,
       });
 
-      // UI 層前期好感加倍 + 節奏／保鮮花款額外加分（engine.ts 完全不動）
+      // 五級階梯作答紀錄 ＋ 每完成 3 題正回饋節奏（學姐反應／進度推進／小獎勵）
+      let milestoneTriggered = false;
+      let milestoneCount = 0;
+      if (result.grade !== 'SPAM') {
+        const tierRes = recordTierAnswer(
+          tierLadderRef.current,
+          currentQ.tier,
+          currentQ.qId,
+          result.isCorrect,
+          Boolean(session?.isBossRound || currentQ.isBoss)
+        );
+        commitTierLadder(tierRes.nextState);
+        milestoneTriggered = tierRes.milestoneTriggered;
+        milestoneCount = tierRes.milestoneCount;
+        if (milestoneTriggered) {
+          milestonesInSessionRef.current += 1;
+        }
+      }
+
+      // UI 層前期好感加倍 + 節奏／3 題正回饋里程碑額外獎勵
       const curMeta = seriousMetaRef.current;
       const boost = applyEarlyAffectionBoost(
         result.affectionDelta,
@@ -670,18 +765,24 @@ export default function App() {
 
       let extraBonus = 0;
       let bonusLabel: string | undefined;
+      if (milestoneTriggered) {
+        extraBonus += MILESTONE_BONUS_AFFECTION;
+        bonusLabel = `🎉 3題里程碑 +${MILESTONE_BONUS_AFFECTION}♥ +${MILESTONE_BONUS_TICKETS}🎫`;
+      }
       if (result.isCorrect) {
         if (currentItem.variant === 'flash') {
           extraBonus += FLASH_BONUS_AFFECTION;
-          bonusLabel = `⚡ 快閃 +${FLASH_BONUS_AFFECTION}♥`;
+          bonusLabel = bonusLabel ?? `⚡ 快閃 +${FLASH_BONUS_AFFECTION}♥`;
         } else if (currentItem.variant === 'debate') {
           extraBonus += DEBATE_BONUS_AFFECTION;
-          bonusLabel = `⚔️ 站隊 +${DEBATE_BONUS_AFFECTION}♥`;
+          bonusLabel = bonusLabel ?? `⚔️ 站隊 +${DEBATE_BONUS_AFFECTION}♥`;
+        } else if (currentItem.slotKind === 'boss') {
+          bonusLabel = bonusLabel ?? '👑 Boss 雙倍♥';
         } else if (currentItem.slotKind === 'new_spark' && currentItem.q3Spark?.bonusAffection) {
           extraBonus += currentItem.q3Spark.bonusAffection;
-          bonusLabel = `🔥 Combo +${currentItem.q3Spark.bonusAffection}♥`;
+          bonusLabel = bonusLabel ?? `🔥 Combo +${currentItem.q3Spark.bonusAffection}♥`;
         } else if (currentItem.doubleAffection) {
-          bonusLabel = '💕 重溫雙倍♥';
+          bonusLabel = bonusLabel ?? '💕 重溫雙倍♥';
         }
       }
 
@@ -716,7 +817,12 @@ export default function App() {
       nextProfile = applied.profile;
       commitProfile(nextProfile);
 
-      if (applied.newlyUnlocked.length > 0) {
+      if (milestoneTriggered) {
+        questionsSinceBeatRef.current = 0;
+        pushToast(
+          `🎉 完成第 ${milestoneCount * 3} 題里程碑！+${MILESTONE_BONUS_AFFECTION}♥ ＋ 🎫×${MILESTONE_BONUS_TICKETS}`
+        );
+      } else if (applied.newlyUnlocked.length > 0) {
         photosEarnedInSessionRef.current += applied.newlyUnlocked.length;
         questionsSinceBeatRef.current = 0;
       } else {
@@ -731,12 +837,16 @@ export default function App() {
           }
         }
       }
+      if (milestoneTriggered && applied.newlyUnlocked.length > 0) {
+        photosEarnedInSessionRef.current += applied.newlyUnlocked.length;
+      }
 
-      if (result.isCorrect) {
+      if (result.isCorrect || milestoneTriggered) {
         const triggeredFirstCelebration = shouldCelebrateFirstPhoto && applied.newlyUnlocked.length > 0;
         commitSeriousMeta({
           ...curMeta,
-          earlyCorrectCount: boost.nextCorrectCount,
+          raffleTickets: curMeta.raffleTickets + (milestoneTriggered ? MILESTONE_BONUS_TICKETS : 0),
+          earlyCorrectCount: result.isCorrect ? boost.nextCorrectCount : curMeta.earlyCorrectCount,
           firstPhotoCelebrated: curMeta.firstPhotoCelebrated || triggeredFirstCelebration,
         });
       }
@@ -775,6 +885,9 @@ export default function App() {
         } else if (currentItem.variant === 'flash') {
           mood = 'AMAZED_COMBO';
           line = `⚡ 8 秒內秒穿！額外 +${FLASH_BONUS_AFFECTION}♥！`;
+        } else if (milestoneTriggered) {
+          mood = 'AMAZED_COMBO';
+          line = getMilestoneReactionLine(stageSenpai.id, milestoneCount);
         } else if (currentItem.slotKind === 'warmup' && timeSpentSec <= WARMUP_TARGET_SEC) {
           mood = 'AMAZED_COMBO';
         }
@@ -867,8 +980,10 @@ export default function App() {
       applyAffection,
       commitProfile,
       commitSeriousMeta,
+      commitTierLadder,
       advanceAfterFeedback,
       pushToast,
+      session?.isBossRound,
     ]
   );
 
@@ -972,10 +1087,11 @@ export default function App() {
   );
 
   const onReset = () => {
-    if (window.confirm('確定重設所有學習進度、SM-2 狀態、好感度、獎券與打勾紀錄？')) {
+    if (window.confirm('確定重設所有學習進度、五級解鎖紀錄、好感度、獎券與打勾紀錄？')) {
       saveUserProfile(createDefaultProfile([DEFAULT_POINT_ID]));
       saveCompletedPoints([]);
       saveSeriousMeta(createDefaultSeriousMeta());
+      saveTierLadderState(createDefaultTierLadderState());
       window.location.reload();
     }
   };
@@ -1007,6 +1123,10 @@ export default function App() {
 
   const slotBadge = (() => {
     if (!currentItem) return { text: '概念題', cls: 'bg-white/15 text-[#FAF4E8]' };
+    const tCfg = TIER_CONFIGS[currentItem.question.tier];
+    if (currentItem.slotKind === 'boss') {
+      return { text: `👑 ${tCfg.code} 小 Boss`, cls: 'bg-rose-500 text-white double-heart-pulse' };
+    }
     if (currentItem.variant === 'flash') {
       return { text: '⚡ 8秒快閃', cls: 'bg-amber-400 text-[#18161F]' };
     }
@@ -1016,23 +1136,24 @@ export default function App() {
     if (currentItem.variant === 'spot_error') {
       return { text: '🔍 反轉捉錯', cls: 'bg-cyan-400 text-[#14121A]' };
     }
+    if (session?.isVariantDrill) {
+      return { text: `🔄 ${tCfg.code} 變式鞏固`, cls: 'bg-sky-400 text-[#0B172A]' };
+    }
     if (currentItem.slotKind === 'warmup') {
-      return { text: `🔥 暖機 ${warmupLeftSec}s`, cls: 'bg-emerald-400/90 text-[#052E16]' };
+      return { text: `${tCfg.badge} ${tCfg.shortName}`, cls: 'bg-emerald-400/90 text-[#052E16]' };
     }
     if (currentItem.slotKind === 'new_spark') {
-      return { text: '⚡ Q3 爆點', cls: 'bg-rose-500 text-white' };
+      return { text: `🎉 ${tCfg.code} 第3題獎勵`, cls: 'bg-amber-400 text-[#18161F]' };
     }
-    if (currentItem.slotKind === 'review') {
-      return { text: '💕 重溫×2♥', cls: 'bg-rose-500/90 text-white double-heart-pulse' };
-    }
-    if (currentItem.slotKind === 'finale') {
-      return { text: '🌙 尾題爆點', cls: 'bg-indigo-500 text-white' };
-    }
-    return { text: '✨ 今日新點', cls: 'bg-amber-400/90 text-[#18161F]' };
+    return { text: `${tCfg.badge} ${tCfg.shortName}`, cls: 'bg-amber-400/90 text-[#18161F]' };
   })();
 
   const stageDialogueLine = useMemo(() => {
     if (feedback?.line) return feedback.line;
+    if (currentItem?.slotKind === 'boss') {
+      const tCfg = TIER_CONFIGS[currentItem.question.tier];
+      return `👑 ${tCfg.code} 小 Boss 綜合關卡！穩陣答啱即刻解鎖下一級～`;
+    }
     if (currentItem?.slotKind === 'new_spark' && currentItem.q3Spark) {
       return currentItem.q3Spark.line;
     }
@@ -1045,8 +1166,11 @@ export default function App() {
     if (currentItem?.variant === 'spot_error') {
       return `我示範緊呢題，你睇唔睇到邊步悄悄寫錯？`;
     }
-    if (currentItem?.slotKind === 'warmup') {
-      return `熱身第 1 題（${WARMUP_TARGET_SEC} 秒輕鬆起手），直接揀答案！`;
+    if (currentItem?.question.tier === 0) {
+      return `熱身輕鬆答！呢題超直接，答啱即刻推進進度條～`;
+    }
+    if (currentItem?.question.tier === 1) {
+      return `基礎級每題都幫你開定提示，穩穩拿下佢！`;
     }
     return getAnySenpaiDialogue(stageSenpai.id);
   }, [feedback?.line, currentItem, stageSenpai.id]);
@@ -1113,7 +1237,7 @@ export default function App() {
         ))}
       </div>
 
-      {/* ============ 首頁：今日抽問（老玩家預設入口 / 新手完局後開啟） ============ */}
+      {/* ============ 首頁：五級漸進主畫面 ============ */}
       {screen === 'home' && (
         <section className="min-h-0 flex-1 overflow-hidden">
           <DailyHomeScreen
@@ -1121,9 +1245,10 @@ export default function App() {
             level={level}
             affection={progress.affection}
             tickets={seriousMeta.raffleTickets}
-            plan={todayPlan}
+            tierState={tierLadder}
             canteenLine={canteenReaction ? `${canteenReaction.emoji} ${canteenReaction.line}` : null}
-            onStartDailyQuiz={startDailyQuiz}
+            onStartTierRound={startTierRound}
+            onSelectTier={onSelectTier}
             onOpenCanteen={() => setCanteenOpen(true)}
           />
         </section>
@@ -1135,6 +1260,7 @@ export default function App() {
           <KnowledgeMapTab
             completedPoints={completedPoints}
             activePointId={activePointId}
+            highestUnlockedTier={tierLadder.highestUnlockedTier}
             knowledgeStates={profile.knowledgeStates}
             onSelectPoint={startPointPractice}
           />
@@ -1171,14 +1297,16 @@ export default function App() {
 
             <div className="mx-0.5 flex min-w-0 flex-1 flex-col items-center leading-tight">
               <span className="max-w-full truncate text-[10.5px] font-extrabold text-[#FAF4E8]/90">
-                {activePoint?.cacg} {activePoint?.name}
+                {TIER_CONFIGS[session.tier].badge} {TIER_CONFIGS[session.tier].shortName} · 進度 {activeTierInfo.progressDone}/{activeTierInfo.progressGoal}
               </span>
               <div className="mt-0.5 flex items-center gap-1">
                 <span
                   data-testid="quiz-progress-pill"
                   className="rounded-full bg-[#FFB85C]/20 px-1.5 py-0.2 text-[9.5px] font-extrabold text-[#FFD79A]"
                 >
-                  第 {Math.min(qIdx + 1, session.items.length)}/{session.items.length} 題
+                  {session.isBossRound ? 'Boss ' : '第 '}
+                  {Math.min(qIdx + 1, session.items.length)}/{session.items.length}
+                  {session.isBossRound ? '' : ' 題'}
                 </span>
                 <span
                   data-testid="slot-beat-badge"
@@ -1576,8 +1704,18 @@ export default function App() {
               )}
             </section>
 
-            {/* ============ 完局結算卡（首局 2 相 2 券禮包 + 留低鉤進度條 + 明晚 8 點 ×2 預告） ============ */}
-            {sessionSummary && (
+            {/* ============ 完局結算卡（漸進進度條＋3題正回饋里程碑＋小 Boss 解鎖判定） ============ */}
+            {sessionSummary && (() => {
+              const summaryTierInfo = getTierProgressInfo(tierLadder, tierLadder.currentTier);
+              const playedCfg = TIER_CONFIGS[sessionSummary.tier];
+              const nextBtnText = sessionSummary.unlockedTier !== undefined && sessionSummary.unlockedTier !== null
+                ? `🚀 進入 ${TIER_CONFIGS[sessionSummary.unlockedTier].shortName}`
+                : summaryTierInfo.phase === 'boss_ready'
+                  ? `👑 挑戰 ${summaryTierInfo.config.code} 小 Boss`
+                  : summaryTierInfo.phase === 'variant_drill'
+                    ? `🔄 ${summaryTierInfo.config.code} 變式鞏固`
+                    : `🔥 繼續 ${summaryTierInfo.config.shortName}`;
+              return (
               <div
                 data-testid="session-summary-overlay"
                 className="absolute inset-0 z-30 flex items-center justify-center bg-[#0B0914]/82 p-3 backdrop-blur-xs"
@@ -1587,40 +1725,76 @@ export default function App() {
                   className="w-full max-w-[344px] rounded-3xl border border-[#FFB85C]/40 bg-[#FAF4E8] p-3.5 text-center text-[#18161F] shadow-2xl"
                 >
                   <div className="flex items-center justify-center gap-1.5">
-                    <span className="text-xl">{sessionSummary.passedNewPoint ? '🎉' : '📚'}</span>
+                    <span className="text-xl">
+                      {sessionSummary.isBossRound
+                        ? sessionSummary.bossPassed
+                          ? '👑'
+                          : '💪'
+                        : sessionSummary.correctCount === sessionSummary.totalCount
+                          ? '🎉'
+                          : '📚'}
+                    </span>
                     <h2 className="text-[15px] font-black text-[#18161F]">
-                      {sessionSummary.kind === 'daily' ? '今日抽問完成！' : '知識點練習完成！'}
+                      {sessionSummary.isBossRound
+                        ? sessionSummary.bossPassed
+                          ? `${playedCfg.code} 小 Boss 擊破！`
+                          : `${playedCfg.code} 小 Boss 差少少！`
+                        : `${playedCfg.shortName} 回合完成！`}
                     </h2>
                   </div>
+
+                  {/* 小 Boss 解鎖／未達標結果卡 */}
+                  {sessionSummary.isBossRound && sessionSummary.bossReason && (
+                    <div
+                      data-testid="boss-result-banner"
+                      className={`mt-2 rounded-xl border px-2.5 py-1.5 text-[11px] font-black shadow-2xs ${
+                        sessionSummary.bossPassed
+                          ? 'border-emerald-400 bg-emerald-50 text-emerald-900'
+                          : 'border-amber-400 bg-amber-50 text-amber-900'
+                      }`}
+                    >
+                      {sessionSummary.bossReason}
+                    </div>
+                  )}
+
+                  {/* 每完成 3 題正回饋里程碑徽章 */}
+                  {sessionSummary.milestonesHit > 0 && !sessionSummary.isBossRound && (
+                    <div
+                      data-testid="milestone-banner"
+                      className="mt-2 rounded-xl border border-amber-400 bg-gradient-to-r from-amber-100 via-rose-50 to-amber-100 px-2.5 py-1.5 text-[11px] font-black text-amber-900 shadow-2xs"
+                    >
+                      🎉 3 題成功感獎勵達成！額外 +{MILESTONE_BONUS_AFFECTION * sessionSummary.milestonesHit}♥ ＋ 🎫×{MILESTONE_BONUS_TICKETS * sessionSummary.milestonesHit}
+                    </div>
+                  )}
 
                   {/* 首局必送 2 相＋2 獎券禮包徽章 */}
                   {sessionSummary.isFirstPack && (
                     <div
                       data-testid="first-pack-banner"
-                      className="mt-2 rounded-xl border border-amber-400 bg-gradient-to-r from-amber-100 via-rose-50 to-amber-100 px-2.5 py-1.5 text-[11px] font-black text-amber-900 shadow-2xs"
+                      className="mt-1.5 rounded-xl border border-rose-300 bg-rose-50 px-2.5 py-1 text-[10.5px] font-black text-rose-800"
                     >
-                      🎁 首局禮包：必送 📸 2 相 ＋ 🎫 {sessionSummary.ticketsEarned} 獎券已入袋！
+                      🎁 首局見面禮：📸 {sessionSummary.photosEarned} 張最新私藏相 ＋ 🎫 {sessionSummary.ticketsEarned} 獎券已入袋！
                     </div>
                   )}
 
-                  {/* 今日清咗邊個點 */}
+                  {/* 本級進度條 ＋ 最近 N 題命中率對照解鎖門檻 */}
                   <div className="mt-2 rounded-xl border border-emerald-200 bg-emerald-50/90 px-2.5 py-1.5 text-left">
-                    <div className="flex items-center justify-between text-[10px] font-extrabold text-emerald-700">
+                    <div className="flex items-center justify-between text-[10px] font-extrabold text-emerald-800">
                       <span>
-                        {sessionSummary.clearedPoint
-                          ? sessionSummary.passedNewPoint
-                            ? '✅ 今日清咗概念點'
-                            : '📌 今日練習概念點'
-                          : '🔄 全知識點混抽重溫'}
+                        {summaryTierInfo.config.badge} {summaryTierInfo.config.shortName} · 進度 {summaryTierInfo.progressDone}/{summaryTierInfo.progressGoal}
                       </span>
                       <span data-testid="summary-accuracy" className="text-amber-800">
-                        答對 {sessionSummary.correctCount}/{sessionSummary.totalCount}（{sessionSummary.accuracyPct}%）
+                        本回 {sessionSummary.correctCount}/{sessionSummary.totalCount}（{sessionSummary.accuracyPct}%）
                       </span>
                     </div>
-                    <div className="mt-0.5 truncate text-[11.5px] font-black text-gray-900">
-                      {sessionSummary.clearedPoint
-                        ? `${sessionSummary.clearedPoint.cacg} ${sessionSummary.clearedPoint.name}`
-                        : `完成 ${sessionSummary.totalCount} 題記憶重溫`}
+                    <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-emerald-200/80">
+                      <div
+                        className="h-full rounded-full bg-emerald-500 transition-all"
+                        style={{ width: `${Math.max(8, summaryTierInfo.progressPct)}%` }}
+                      />
+                    </div>
+                    <div className="mt-1 text-[10px] font-bold text-gray-700">
+                      🔓 {summaryTierInfo.unlockConditionText}
                     </div>
                   </div>
 
@@ -1659,7 +1833,7 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* ⑤ 留低鉤：下一張相差 N♥ 進度條 + 聽晚 8 點後好感 ×2 預告 */}
+                  {/* 留低鉤：下一張相差 N♥ 進度條 */}
                   <div className="mt-2 space-y-1.5 rounded-xl border border-rose-200/80 bg-white/85 px-2.5 py-2 text-left">
                     {nextPhotoHook ? (
                       <div data-testid="summary-next-photo-hook">
@@ -1684,13 +1858,6 @@ export default function App() {
                         🏆 已解鎖 {companionSenpai.name} 全部相片！
                       </div>
                     )}
-                    <div
-                      data-testid="summary-tomorrow-hook"
-                      className="flex items-center gap-1 rounded-lg bg-indigo-50 px-2 py-1 text-[10.5px] font-extrabold text-indigo-800"
-                    >
-                      <span>🌙</span>
-                      <span>聽晚 8 點後完成今日抽問：好感 ×2</span>
-                    </div>
                   </div>
 
                   {/* 小賣部剛買完貨嘅搞笑台詞預覽 */}
@@ -1704,24 +1871,28 @@ export default function App() {
                     </div>
                   )}
 
-                  {/* 操作掣：小賣部 + 再抽 + 進入主頁 */}
+                  {/* 操作掣：小賣部 + 下一組／小 Boss + 返回首頁 */}
                   <div className="mt-2.5 flex flex-col gap-1.5">
                     <button
                       type="button"
-                      data-testid="settlement-canteen-btn"
-                      onClick={() => setCanteenOpen(true)}
-                      className="w-full rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 py-2 text-xs font-black text-white shadow-sm active:scale-[0.98]"
+                      data-testid="settlement-again-btn"
+                      onClick={() => startTierRound(tierLadder.currentTier)}
+                      className={`w-full rounded-xl py-2.5 text-xs font-black text-white shadow-sm active:scale-[0.98] ${
+                        summaryTierInfo.phase === 'boss_ready'
+                          ? 'bg-gradient-to-r from-rose-500 to-amber-500'
+                          : 'bg-gradient-to-r from-emerald-500 to-teal-500'
+                      }`}
                     >
-                      🏪 去學姐小賣部換港味（🎫×{seriousMeta.raffleTickets}）
+                      {nextBtnText}
                     </button>
                     <div className="grid grid-cols-2 gap-1.5">
                       <button
                         type="button"
-                        data-testid="settlement-again-btn"
-                        onClick={startDailyQuiz}
-                        className="rounded-xl bg-emerald-500 py-2 text-xs font-bold text-white shadow-2xs active:scale-[0.98]"
+                        data-testid="settlement-canteen-btn"
+                        onClick={() => setCanteenOpen(true)}
+                        className="rounded-xl bg-amber-500 py-2 text-xs font-bold text-white shadow-2xs active:scale-[0.98]"
                       >
-                        🔄 再抽一局
+                        🏪 小賣部（🎫×{seriousMeta.raffleTickets}）
                       </button>
                       <button
                         type="button"
@@ -1732,13 +1903,14 @@ export default function App() {
                         }}
                         className="rounded-xl border border-gray-300 bg-white py-2 text-xs font-bold text-gray-800 active:scale-[0.98]"
                       >
-                        🏠 {sessionSummary.isFirstPack ? '進入主頁' : '返回首頁'}
+                        🏠 返回主頁
                       </button>
                     </div>
                   </div>
                 </div>
               </div>
-            )}
+              );
+            })()}
           </div>
         </>
       )}
@@ -1769,7 +1941,11 @@ export default function App() {
               </button>
             </div>
             <div className="min-h-0 flex-1 overflow-hidden">
-              <CollectionTab profile={profile} onToggleStar={onToggleStar} />
+              <CollectionTab
+                profile={profile}
+                revealedSenpais={seriousMeta.revealedSenpais}
+                onToggleStar={onToggleStar}
+              />
             </div>
           </div>
         </section>

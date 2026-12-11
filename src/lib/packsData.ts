@@ -50,6 +50,8 @@ export interface QuestionExcerpt {
 }
 
 export interface PointQuestion extends Omit<Question, 'options'> {
+  order: number;
+  isBoss?: boolean;
   pointIds: string[];
   unit: string;
   senpaiId?: string | null;
@@ -142,7 +144,9 @@ export const pointById: Record<string, KnowledgePoint> = Object.fromEntries(
   allPoints.map(p => [p.id, p])
 );
 
-export const allPackQuestions: PointQuestion[] = unitPacks.flatMap(p => p.questions);
+export const allPackQuestions: PointQuestion[] = unitPacks
+  .flatMap(p => p.questions)
+  .sort((a, b) => (a.tier - b.tier) || ((a.order ?? 0) - (b.order ?? 0)));
 
 const questionsByPrimaryPoint: Record<string, PointQuestion[]> = {};
 const questionsByAnyPoint: Record<string, PointQuestion[]> = {};
@@ -157,11 +161,25 @@ for (const q of allPackQuestions) {
   (questionsByUnit[q.unit] ??= []).push(q);
 }
 
-/** 取得該知識點的練習題（優先回傳主考點 3 題，其次跨點關聯題） */
+/** 取得該知識點的練習題（依 tier 與 order 由淺入深排序） */
 export function getQuestionsForPoint(pointId: string): PointQuestion[] {
   const primary = questionsByPrimaryPoint[pointId] ?? [];
-  if (primary.length > 0) return primary;
-  return questionsByAnyPoint[pointId] ?? [];
+  const list = primary.length > 0 ? primary : (questionsByAnyPoint[pointId] ?? []);
+  return [...list].sort((a, b) => (a.tier - b.tier) || ((a.order ?? 0) - (b.order ?? 0)));
+}
+
+/** 取得指定難度層級（L0–L4）全部題目（依 order 排序） */
+export function getQuestionsForTier(tier: Tier): PointQuestion[] {
+  return allPackQuestions
+    .filter(q => q.tier === tier)
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+}
+
+/** 取得該知識點於已解鎖最高難度內的練習題（避免硬推未解鎖深題） */
+export function getQuestionsForPointUpToTier(pointId: string, maxTier: Tier): PointQuestion[] {
+  const qs = getQuestionsForPoint(pointId);
+  const allowed = qs.filter(q => q.tier <= maxTier);
+  return allowed.length > 0 ? allowed : qs.slice(0, 3);
 }
 
 /** 取得該點或同單位指定 Tier 的補底／拆解題（供降維狀態機切換） */
@@ -189,8 +207,8 @@ export const DEFAULT_POINT_ID = playablePoints[0]?.id ?? 'CHIN_U07_VOCAB_CONTENT
 // 完成知識點打勾紀錄 (localStorage)
 // ============================================================================
 
-// 中文版獨立存檔 key（避免污染同網域其他版本）
-export const COMPLETED_POINTS_STORAGE_KEY = 'dse_senpai_chin_completed_points_v1';
+// 中文漸進版（/dse-senpai-chin2）獨立存檔 key，避免與舊站衝突
+export const COMPLETED_POINTS_STORAGE_KEY = 'dse_senpai_chin2_completed_points_v1';
 
 export function loadCompletedPoints(): string[] {
   if (typeof window === 'undefined') return [];
@@ -222,32 +240,32 @@ export function findSenpaiById(id?: string | null): Senpai | undefined {
 
 const EXTRA_SENPAI_LINES: Record<string, { default: string; correct: string; amazed: string; wrong: string; spam: string }> = {
   senpai_night_mina: {
-    default: '開盞枱燈靜心睇題，呢個知識點我陪你慢慢搞掂。',
+    default: '開盞枱燈靜心睇題，呢個文言重點我陪你慢慢搞掂。',
     correct: '嗯，步步穩陣，深夜溫書都有好回報。',
-    amazed: '咁快就準確計出嚟？唔錯，你可以早少少瞓啦。',
-    wrong: '唔使急，停一秒睇清楚條式嘅正負號同條件。',
-    spam: '亂撳唔會幫你早啲收隊，靜返落嚟再計。',
+    amazed: '咁快就睇穿字詞本義？唔錯，你可以早少少瞓啦。',
+    wrong: '唔使急，停一秒睇清楚原文上下文同加點字。',
+    spam: '亂撳唔會幫你早啲收隊，靜返落嚟再睇題。',
   },
   senpai_visual_sora: {
-    default: '鏡頭對準！喺個腦畫返幅草圖，呢題一望即穿～',
-    correct: '構圖滿分！思路清晰到好似黃金比例咁靚！',
-    amazed: '秒殺級視角！你簡直同我一樣一眼睇穿晒成幅圖！',
-    wrong: '畫多兩筆草圖先～角度差少少就會中伏㗎啦！',
-    spam: '喂喂咪盲撳，擺好個姿態睇清題目先出手！',
+    default: '鏡頭對準！喺個腦重現原文畫面，呢題一望即穿～',
+    correct: '畫面感滿分！文意脈絡清晰到好似黃金比例咁靚！',
+    amazed: '秒殺級視角！你簡直同我一樣一眼睇穿篇文結構！',
+    wrong: '重睇一次引文先～焦點偏咗少少就會中伏㗎啦！',
+    spam: '喂喂咪盲撳，對準焦距睇清題目先出手！',
   },
   senpai_system_rachel: {
-    default: '按步驟拆清條件同公式，呢個知識點可以零失誤拿下。',
-    correct: '邏輯嚴密，步驟同答案完全吻合，已記入系統。',
-    amazed: '運算效率同準確率俱佳，接近 5** 標準表現。',
-    wrong: '檢查返邊界條件同符號轉換，錯誤往往藏喺小細節。',
+    default: '按步驟拆清字義同句式，呢個知識點可以零失誤拿下。',
+    correct: '邏輯嚴密，語境同答案完全吻合，已記入系統。',
+    amazed: '判讀效率同準確率俱佳，接近 5** 標準表現。',
+    wrong: '檢查返古今異義同句式標誌，錯誤往往藏喺小細節。',
     spam: '作答時間低於閾值，請冷靜審題避免無效猜測。',
   },
   senpai_hype_tasha: {
-    default: 'Yo！熱好身就衝爆呢個知識點啦，Let’s go！',
-    correct: 'Nice shot！！手熱起上嚟咪停低，繼續連擊！',
+    default: 'Yo！熱好身就衝爆呢一關啦，Let’s go！',
+    correct: 'Nice shot！！手感火熱咪停低，繼續連擊！',
     amazed: '神速全中！！呢個節奏簡直係全場 MVP 呀！',
     wrong: '唔緊要！當熱身失誤，深呼吸再上一定掂！',
-    spam: '嘩慢少少慢少少！衝刺都要望清楚跑道呀！',
+    spam: '嘩慢少少慢少少！衝刺都要望清楚題目呀！',
   },
   senpai_mind_vivi: {
     default: '深呼吸…我已經睇穿出題人想喺邊度設伏，跟直覺細心睇。',

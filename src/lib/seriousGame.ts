@@ -19,11 +19,11 @@ import specialModesJson from '../../data/chin_special_modes.json';
 // 1. 認真版專屬遊戲進度存檔（獨立 key，與 /demo 互不干擾）
 // ============================================================================
 
-export const PROFILE_STORAGE_KEY = 'dse_senpai_chin_profile_v1';
-export const SERIOUS_META_STORAGE_KEY = 'dse_senpai_chin_serious_meta_v1';
-export const FORCE_VARIANTS_STORAGE_KEY = 'dse_senpai_chin_force_variants_v1';
-export const FORCE_Q3_SPARK_STORAGE_KEY = 'dse_senpai_chin_force_q3_spark_v1';
-export const FORCE_MYSTERY_STORAGE_KEY = 'dse_senpai_chin_force_mystery_v1';
+export const PROFILE_STORAGE_KEY = 'dse_senpai_chin2_profile_v1';
+export const SERIOUS_META_STORAGE_KEY = 'dse_senpai_chin2_serious_meta_v1';
+export const FORCE_VARIANTS_STORAGE_KEY = 'dse_senpai_chin2_force_variants_v1';
+export const FORCE_Q3_SPARK_STORAGE_KEY = 'dse_senpai_chin2_force_q3_spark_v1';
+export const FORCE_MYSTERY_STORAGE_KEY = 'dse_senpai_chin2_force_mystery_v1';
 
 export const DAILY_SESSION_SIZE = 7;
 export const WARMUP_TARGET_SEC = 10;
@@ -180,7 +180,7 @@ export const SPOT_ERROR_BANK: SpotErrorChallenge[] = rawSpecialModes.spotErrors 
 // ============================================================================
 
 export type DailyItemRole = 'new' | 'due_review' | 'random_review';
-export type QuizSlotKind = 'warmup' | 'new' | 'new_spark' | 'review' | 'finale';
+export type QuizSlotKind = 'warmup' | 'new' | 'new_spark' | 'review' | 'finale' | 'boss';
 export type SpecialVariantKind = 'normal' | 'flash' | 'debate' | 'spot_error';
 export type Q3SparkKind = 'taunt' | 'combo_boost';
 
@@ -327,6 +327,7 @@ function buildDebateQuestion(debate: DebateChallenge, fallbackPoint: KnowledgePo
     pointIds: [pt.id],
     unit: pt.unitId,
     tier: 3,
+    order: 900,
     expectedTimeSec: 18,
     stem: `雙學姐爭拗：${debate.topic} 你撐邊個？`,
     stemParts: {
@@ -364,6 +365,7 @@ function buildSpotErrorQuestion(spot: SpotErrorChallenge, fallbackPoint: Knowled
     pointIds: [pt.id],
     unit: pt.unitId,
     tier: 3,
+    order: 901,
     expectedTimeSec: 20,
     stem: spot.prompt,
     hint: spot.conceptNote,
@@ -722,20 +724,13 @@ export function calcSessionTickets(correctCount: number, totalCount: number, isF
 // ============================================================================
 
 const TRAP_TAG_KEYWORD_ROASTS: ReadonlyArray<readonly [RegExp, string]> = [
-  [/SIGN|FLIP|NEG|MINUS/i, '正負號又反轉漏睇啦！'],
-  [/ZERO|DIV|DENOM/i, '小心除以零會漏根呀！'],
-  [/BRACKET|EXPAND|MIDDLE/i, '拆括號漏咗中間項啦！'],
-  [/VERTEX|AXIS|SHIFT/i, '頂點式括號內要反號呀！'],
-  [/DELTA|DISC|ROOT/i, '判別式符號睇清楚啲！'],
-  [/FACTOR|REM/i, '令除式等於零先代數！'],
-  [/DIRECT|INVERSE|PARTIAL|JOINT|VAR/i, '變分常數同關係撈亂咗！'],
-  [/SLOPE|PERP|PAR|LINE|INCLIN/i, '斜率公式同符號記漏啦！'],
-  [/ARC|CHORD|CIRCLE|CYCLIC|SEMI|ANG/i, '圓定理對準同一段弧呀！'],
-  [/LOCUS|DIST/i, '畫幅草圖睇清軌跡兩邊！'],
-  [/TRIG|CAST|QUADRANT|SIN|COS|TAN/i, '用 CAST 睇齊兩個象限！'],
-  [/SORT|MEDIAN|IQR|RANGE|SD|VAR|BOX/i, '離差數據要先由細排到大！'],
-  [/SAMPLE|MISUSE|AXIS|SURVEY|BIAS/i, '睇穿統計圖截軸陷阱呀！'],
-  [/COUNTER|PROOF|MODEL|DOMAIN/i, '搵一個反例就推翻到啦！'],
+  [/LITERAL|MODERN_MEANING/i, '古今異義唔好照字面直譯！'],
+  [/WORD_ORDER|VOICE|TYPE/i, '認準文言句式再還原語序！'],
+  [/METHOD|GENRE|STRUCT/i, '手法同結構認實原文證據！'],
+  [/OPPOSITE|REVERSE/i, '意思啱啱反轉咗，再睇真啲！'],
+  [/MIXUP|MOOD|PRONOUN/i, '虛詞語氣要夾埋句尾字睇！'],
+  [/POS|CONFUSED|COGNATE/i, '留意詞類活用，唔好硬套本義！'],
+  [/TYPO|SHAPE|FILL/i, '睇準原文用字，咪手快寫錯！'],
   [/DEBATE/i, '站錯隊啦！睇真邊邊講得啱！'],
   [/SPOT/i, '呢步冇錯，再捕實邊步出事！'],
 ];
@@ -893,8 +888,8 @@ export const MYSTERY_SENPAI_META: Record<string, MysterySenpaiMeta> = {
   senpai_visual_sora: {
     id: 'senpai_visual_sora',
     personaTag: '名模視覺系',
-    personaLine: '視覺圖解學姐 · 擅長用草圖一眼拆穿幾何同坐標伏位',
-    revealGreeting: '哈囉！啱啱留意到你清概念嘅速度幾有型～以後圖像題交俾我同你畫穿佢！',
+    personaLine: '視覺圖解學姐 · 擅長用意象畫面一眼拆穿篇章結構伏位',
+    revealGreeting: '哈囉！啱啱留意到你衝關嘅節奏幾有型～以後篇章意象題交俾我同你拆穿佢！',
     accentColor: '#38BDF8',
   },
   senpai_system_rachel: {

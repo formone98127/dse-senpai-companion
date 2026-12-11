@@ -1,17 +1,23 @@
 import { useState } from 'react';
 import MathText from './MathText';
-import { activeSenpais, galleryPath, pack, type GalleryUnlock } from '../lib/gameData';
+import { activeSenpais, upcomingSenpais, galleryPath, pack, type GalleryUnlock } from '../lib/gameData';
 import type { UserProfile } from '../lib/engine';
 
 interface Props {
   profile: UserProfile;
+  revealedSenpais?: Record<string, boolean>;
   onToggleStar: (id: string) => void;
 }
 
-export default function CollectionTab({ profile, onToggleStar }: Props) {
+export default function CollectionTab({ profile, revealedSenpais = {}, onToggleStar }: Props) {
   const [subTab, setSubTab] = useState<'gallery' | 'notes'>('gallery');
   const [lightbox, setLightbox] = useState<GalleryUnlock | null>(null);
   const [starOnly, setStarOnly] = useState(false);
+
+  const visibleSenpais = [
+    ...activeSenpais,
+    ...upcomingSenpais.filter(s => Boolean(revealedSenpais[s.id])),
+  ];
 
   const isGalleryUnlocked = (senpaiId: string, requiredAffection: number, galleryId: string) => {
     const p = profile.senpaiProgress[senpaiId];
@@ -54,7 +60,7 @@ export default function CollectionTab({ profile, onToggleStar }: Props) {
       <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-4 pt-3">
         {subTab === 'gallery' && (
           <div className="space-y-4">
-            {activeSenpais.map(s => {
+            {visibleSenpais.map(s => {
               const aff = profile.senpaiProgress[s.id]?.affection ?? 0;
               const items = s.unlockables ?? [];
               const openCount = items.filter(u => isGalleryUnlocked(s.id, u.requiredAffection, u.gallery.id)).length;

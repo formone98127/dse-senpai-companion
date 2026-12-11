@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你知道嗎？四格說服卡｜HKDSE 數學保底十八招（1080×1350）</title>
+<style>
+:root{
+  --cream:#faf6ec;
+  --cream-deep:#f2e9d3;
+  --ink:#1c2a22;
+  --ink-soft:#3c5045;
+  --muted:#8fa699;
+  --line:#e3ddcd;
+  --board:#0d1912;
+  --board-deep:#07100b;
+  --board-card:#13241a;
+  --board-line:#243a2e;
+  --chalk:#f4efe4;
+  --gold:#b8860b;
+  --gold-bg:#fdf3dd;
+  --gold2:#e8b04b;
+  --gold-soft:rgba(232,176,75,.16);
+  --jade:#1a7a55;
+  --jade-bg:#e4f3ec;
+  --jade2:#4fd1a5;
+  --jade-soft:rgba(79,209,165,.14);
+  --red:#b3392f;
+  --red2:#ee6f63;
+  --red-soft:rgba(238,111,99,.16);
+  --serif:"Noto Serif HK","Noto Serif TC","Source Han Serif TC","PMingLiU",Georgia,serif;
+  --sans:"Noto Sans HK","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --scale:1;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{
+  width:100%;
+  height:100%;
+  background:#060c09;
+  color:var(--chalk);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden;
+}
+sup{font-size:.6em;line-height:0;vertical-align:super}
+
+/* =========================================================
+   WEB GALLERY SHELL (hidden automatically in 1080x1350 capture)
+   ========================================================= */
+.app{
+  position:relative;
+  width:100vw;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+.topbar{
+  height:56px;
+  padding:0 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  background:rgba(8,16,11,.92);
+  border-bottom:1px solid rgba(232,176,75,.18);
+  flex-shrink:0;
+  z-index:30;
+}
+.topbar-brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:14px;
+  font-weight:700;
+  color:var(--chalk);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.topbar-brand .badge{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.12em;
+  color:var(--gold2);
+  border:1px solid rgba(232,176,75,.4);
+  border-radius:99px;
+  padding:2px 10px;
+}
+.topbar-controls{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.tab-btn{
+  appearance:none;
+  border:1px solid rgba(244,239,228,.18);
+  background:rgba(244,239,228,.05);
+  color:#bfd1c6;
+  font-family:var(--sans);
+  font-size:13px;
+  font-weight:700;
+  padding:6px 12px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:all .16s ease;
+}
+.tab-btn:hover{
+  border-color:rgba(232,176,75,.55);
+  color:var(--chalk);
+}
+.tab-btn.active{
+  background:var(--gold2);
+  border-color:var(--gold2);
+  color:#151208;
+}
+.key-hint{
+  font-size:12px;
+  color:var(--muted);
+  margin-left:8px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.key-hint kbd{
+  font-family:var(--sans);
+  font-size:11px;
+  padding:2px 6px;
+  border-radius:5px;
+  border:1px solid rgba(244,239,228,.22);
+  background:rgba(244,239,228,.06);
+  color:var(--chalk);
+}
+
+/* =========================================================
+   HORIZONTAL CSS SCROLL-SNAP CAROUSEL
+   ========================================================= */
+.stage-wrap{
+  position:relative;
+  flex:1;
+  min-height:0;
+  width:100%;
+}
+
+.carousel{
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:row;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+.carousel::-webkit-scrollbar{display:none}
+
+.slide{
+  flex:0 0 100%;
+  width:100%;
+  height:100%;
+  scroll-snap-align:center;
+  scroll-snap-stop:always;
+  display:grid;
+  place-items:center;
+  padding:18px 64px;
+}
+
+.card-shell{
+  position:relative;
+  width:calc(1080px * var(--scale));
+  height:calc(1350px * var(--scale));
+  flex-shrink:0;
+  border-radius:calc(24px * var(--scale));
+  overflow:hidden;
+  box-shadow:0 28px 80px rgba(0,0,0,.62), 0 0 0 1px rgba(232,176,75,.16);
+}
+
+.nav-arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  border:1px solid rgba(232,176,75,.34);
+  background:rgba(10,20,14,.84);
+  color:var(--chalk);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  z-index:25;
+  transition:all .16s ease;
+  backdrop-filter:blur(6px);
+}
+.nav-arrow:hover:not(:disabled){
+  background:var(--gold2);
+  border-color:var(--gold2);
+  color:#151208;
+}
+.nav-arrow:disabled{
+  opacity:.24;
+  cursor:default;
+}
+.nav-arrow.prev{left:14px}
+.nav-arrow.next{right:14px}
+.nav-arrow svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+
+/* Exact 1080x1350 capture mode (viewport 1080x1350 or ?capture=1) */
+body.capture-mode .carousel{
+  scroll-behavior:auto !important;
+  scroll-snap-type:none !important;
+}
+body.capture-mode .topbar,
+body.capture-mode .nav-arrow{
+  display:none !important;
+}
+body.capture-mode .slide{
+  padding:0 !important;
+}
+body.capture-mode .card-shell{
+  width:1080px !important;
+  height:1350px !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+body.capture-mode .card{
+  transform:none !important;
+}
+
+@media (max-width:720px){
+  .topbar{padding:0 12px}
+  .topbar-brand .title-text,
+  .key-hint{display:none}
+  .slide{padding:12px 14px}
+  .nav-arrow{width:38px;height:38px}
+  .nav-arrow.prev{left:6px}
+  .nav-arrow.next{right:6px}
+}
+
+/* =========================================================
+   THE 1080 x 1350 CARD CANVAS (4:5 IG CAROUSEL)
+   Safe area >= 72px on every edge (actual padding: 80px 84px 76px)
+   ========================================================= */
+.card{
+  position:absolute;
+  top:0;
+  left:0;
+  width:1080px;
+  height:1350px;
+  transform:scale(var(--scale));
+  transform-origin:top left;
+  overflow:hidden;
+  background:var(--board);
+  color:var(--chalk);
+}
+
+/* Card-specific lighting atmospheres */
+.card[data-theme="gold"]{
+  background:
+    radial-gradient(760px 560px at 84% 12%, rgba(232,176,75,.15) 0%, transparent 62%),
+    radial-gradient(740px 620px at 14% 92%, rgba(26,122,85,.20) 0%, transparent 62%),
+    linear-gradient(180deg, #0d1a12 0%, #09130d 100%);
+}
+.card[data-theme="mystery"]{
+  background:
+    radial-gradient(680px 520px at 50% 34%, rgba(232,176,75,.14) 0%, transparent 64%),
+    radial-gradient(640px 540px at 86% 90%, rgba(79,209,165,.12) 0%, transparent 60%),
+    linear-gradient(180deg, #0c1811 0%, #08110c 100%);
+}
+.card[data-theme="jade"]{
+  background:
+    radial-gradient(740px 540px at 82% 16%, rgba(79,209,165,.16) 0%, transparent 62%),
+    radial-gradient(680px 560px at 16% 86%, rgba(232,176,75,.12) 0%, transparent 62%),
+    linear-gradient(180deg, #0c1a14 0%, #08120e 100%);
+}
+.card[data-theme="alert"]{
+  background:
+    radial-gradient(720px 460px at 22% 18%, rgba(238,111,99,.18) 0%, transparent 62%),
+    radial-gradient(760px 560px at 84% 64%, rgba(79,209,165,.13) 0%, transparent 60%),
+    linear-gradient(180deg, #121815 0%, #0a140f 100%);
+}
+
+/* Subtle architectural math grid */
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.24;
+  background-image:
+    linear-gradient(var(--board-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--board-line) 1px, transparent 1px);
+  background-size:90px 90px;
+  -webkit-mask-image:radial-gradient(ellipse 74% 64% at 50% 42%, #000 18%, transparent 80%);
+  mask-image:radial-gradient(ellipse 74% 64% at 50% 42%, #000 18%, transparent 80%);
+  pointer-events:none;
+}
+
+/* Fine brass editorial hairline frame (decorative, outside safe box) */
+.card::after{
+  content:"";
+  position:absolute;
+  inset:38px;
+  border:1.5px solid rgba(232,176,75,.18);
+  border-radius:26px;
+  pointer-events:none;
+}
+
+/* Subtle watermark index number */
+.wm-index{
+  position:absolute;
+  top:96px;
+  right:84px;
+  font-family:var(--serif);
+  font-size:210px;
+  font-weight:900;
+  line-height:1;
+  color:rgba(244,239,228,.035);
+  letter-spacing:-.04em;
+  pointer-events:none;
+  user-select:none;
+}
+
+/* SAFE CONTAINER: strictly >= 72px margin on ALL 4 sides */
+.card-safe{
+  position:relative;
+  z-index:2;
+  width:100%;
+  height:100%;
+  padding:80px 84px 76px;
+  display:flex;
+  flex-direction:column;
+}
+
+/* =========================================================
+   1. TOP BAR: SERIES TAG + PROGRESS INDICATOR (1/4 .. 4/4)
+   ========================================================= */
+.card-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  padding-bottom:22px;
+  border-bottom:1px solid rgba(244,239,228,.12);
+}
+.series-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:21px;
+  font-weight:700;
+  letter-spacing:.12em;
+  color:#cfdcd4;
+}
+.series-dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--gold2);
+  box-shadow:0 0 12px rgba(232,176,75,.7);
+  flex-shrink:0;
+}
+.card[data-theme="jade"] .series-dot{background:var(--jade2);box-shadow:0 0 12px rgba(79,209,165,.7)}
+.card[data-theme="alert"] .series-dot{background:var(--red2);box-shadow:0 0 12px rgba(238,111,99,.7)}
+
+.progress-wrap{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+.progress-dots{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.pdot{
+  width:24px;
+  height:6px;
+  border-radius:99px;
+  background:rgba(244,239,228,.18);
+}
+.pdot.done{background:rgba(232,176,75,.48)}
+.pdot.active{width:46px;background:var(--gold2)}
+.card[data-theme="jade"] .pdot.active{background:var(--jade2)}
+.card[data-theme="alert"] .pdot.active{background:var(--red2)}
+.progress-num{
+  font-family:var(--serif);
+  font-size:24px;
+  font-weight:800;
+  letter-spacing:.06em;
+  color:var(--gold2);
+  font-variant-numeric:tabular-nums;
+}
+.card[data-theme="jade"] .progress-num{color:var(--jade2)}
+.card[data-theme="alert"] .progress-num{color:var(--red2)}
+
+/* =========================================================
+   2. TITLE BLOCK: SUBLABEL + 「你知道嗎？」
+   ========================================================= */
+.q-head{
+  margin-top:34px;
+}
+.q-sub{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:.22em;
+  color:var(--gold2);
+  margin-bottom:10px;
+}
+.q-sub::before{
+  content:"";
+  display:inline-block;
+  width:28px;
+  height:2.5px;
+  background:currentColor;
+  border-radius:2px;
+}
+.card[data-theme="jade"] .q-sub{color:var(--jade2)}
+.card[data-theme="alert"] .q-sub{color:var(--red2)}
+
+.q-title{
+  font-family:var(--serif);
+  font-size:64px;
+  font-weight:900;
+  line-height:1.14;
+  letter-spacing:.03em;
+  color:var(--chalk);
+}
+
+/* =========================================================
+   3. MONUMENTAL HERO NUMBER STAGE (Cards 1-3)
+   ========================================================= */
+.hero-stat{
+  margin-top:34px;
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  line-height:.95;
+}
+.hero-num{
+  font-family:var(--serif);
+  font-size:212px;
+  font-weight:900;
+  letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg, #fff5dc 0%, #e8b04b 64%, #c48d28 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 12px 28px rgba(232,176,75,.22));
+}
+.hero-unit{
+  font-family:var(--serif);
+  font-size:108px;
+  font-weight:900;
+  color:var(--gold2);
+  line-height:1;
+}
+.hero-unit.word{
+  font-size:66px;
+  letter-spacing:.06em;
+  margin-left:4px;
+}
+.card[data-theme="jade"] .hero-num{
+  background:linear-gradient(180deg, #eafff7 0%, #4fd1a5 62%, #1fa376 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  filter:drop-shadow(0 12px 28px rgba(79,209,165,.22));
+}
+.card[data-theme="jade"] .hero-unit{color:var(--jade2)}
+
+/* =========================================================
+   4. BESPOKE EDITORIAL DATA VISUALIZATIONS (Cards 1-3)
+   ========================================================= */
+.viz-panel{
+  margin-top:38px;
+  background:rgba(19,36,26,.72);
+  border:1px solid rgba(232,176,75,.22);
+  border-radius:22px;
+  padding:26px 30px;
+}
+.card[data-theme="jade"] .viz-panel{
+  border-color:rgba(79,209,165,.24);
+}
+.viz-label-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:16px;
+  font-size:21px;
+  font-weight:700;
+  color:#bdd0c5;
+}
+.viz-label-row .accent{
+  color:var(--gold2);
+  font-weight:800;
+}
+.card[data-theme="jade"] .viz-label-row .accent{color:var(--jade2)}
+
+/* Card 1 Viz: 15 uniform years + 7 identical question slots */
+.years-15{
+  display:grid;
+  grid-template-columns:repeat(15,1fr);
+  gap:8px;
+  margin-bottom:18px;
+}
+.y-bar{
+  height:14px;
+  border-radius:4px;
+  background:linear-gradient(180deg, #f3c873 0%, #c9922c 100%);
+  box-shadow:0 0 10px rgba(232,176,75,.28);
+}
+.slots-7{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:12px;
+}
+.slot-card{
+  background:rgba(11,22,16,.9);
+  border:1.5px solid rgba(232,176,75,.45);
+  border-radius:12px;
+  padding:14px 6px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+}
+.slot-card .sn{
+  font-family:var(--serif);
+  font-size:28px;
+  font-weight:900;
+  color:var(--gold2);
+  line-height:1.1;
+}
+.slot-card .st{
+  font-size:15px;
+  font-weight:700;
+  color:#9bb2a4;
+}
+
+/* Card 2 Viz: 15-session mystery grid (14 lit + 1 empty) */
+.grid-15{
+  display:grid;
+  grid-template-columns:repeat(15,1fr);
+  gap:9px;
+}
+.tile-yr{
+  height:74px;
+  border-radius:11px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  background:linear-gradient(180deg, rgba(232,176,75,.28) 0%, rgba(232,176,75,.12) 100%);
+  border:1.5px solid rgba(232,176,75,.68);
+  color:#fff2d1;
+  font-family:var(--serif);
+  font-size:24px;
+  font-weight:900;
+}
+.tile-yr.miss{
+  background:rgba(244,239,228,.04);
+  border:1.5px dashed rgba(244,239,228,.22);
+  color:rgba(244,239,228,.28);
+}
+.viz-caption{
+  margin-top:14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:19px;
+  color:#9bb2a4;
+}
+.viz-caption .mystery-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:5px 14px;
+  border-radius:99px;
+  background:rgba(232,176,75,.14);
+  border:1px solid rgba(232,176,75,.42);
+  color:var(--gold2);
+  font-size:18px;
+  font-weight:800;
+}
+.viz-caption .mystery-pill svg{
+  width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
+}
+
+/* Card 3 Viz: Abstract MC Bubble Strip (8+ hits per exam, unnamed topic) */
+.mc-strip{
+  display:grid;
+  grid-template-columns:repeat(8,1fr);
+  gap:11px;
+}
+.mc-col{
+  background:rgba(9,19,14,.9);
+  border:1.5px solid rgba(79,209,165,.38);
+  border-radius:12px;
+  padding:12px 8px 11px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+}
+.mc-bubbles{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:6px;
+}
+.mc-b{
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  border:1.5px solid rgba(207,227,214,.28);
+  background:transparent;
+}
+.mc-b.hit{
+  background:var(--jade2);
+  border-color:var(--jade2);
+  box-shadow:0 0 10px rgba(79,209,165,.6);
+}
+.mc-tag{
+  font-size:14px;
+  font-weight:800;
+  color:var(--jade2);
+  letter-spacing:.04em;
+}
+.mc-col.plus{
+  border-style:dashed;
+  border-color:rgba(232,176,75,.6);
+  background:rgba(232,176,75,.08);
+  justify-content:center;
+}
+.mc-plus-sign{
+  font-family:var(--serif);
+  font-size:32px;
+  font-weight:900;
+  color:var(--gold2);
+  line-height:1;
+}
+.mc-plus-sub{
+  font-size:14px;
+  font-weight:800;
+  color:var(--gold2);
+}
+
+/* =========================================================
+   5. EDITORIAL TWO-LINE COPY BLOCK (一句 → 落點)
+   ========================================================= */
+.copy-block{
+  margin-top:44px;
+  display:flex;
+  flex-direction:column;
+  gap:26px;
+}
+.copy-fact{
+  font-size:37px;
+  font-weight:700;
+  line-height:1.48;
+  color:#f5f1e6;
+  letter-spacing:.01em;
+}
+.copy-fact strong{
+  color:var(--gold2);
+  font-weight:900;
+  white-space:nowrap;
+}
+.nowrap{white-space:nowrap}
+.card[data-theme="jade"] .copy-fact strong{color:var(--jade2)}
+.card[data-theme="alert"] .copy-fact strong{color:var(--red2)}
+
+.copy-punch{
+  padding:22px 28px;
+  border-left:6px solid var(--gold2);
+  border-radius:0 18px 18px 0;
+  background:linear-gradient(90deg, rgba(232,176,75,.12) 0%, rgba(232,176,75,.03) 100%);
+  font-family:var(--serif);
+  font-size:36px;
+  font-weight:900;
+  line-height:1.42;
+  color:var(--cream);
+  letter-spacing:.02em;
+}
+.card[data-theme="jade"] .copy-punch{
+  border-left-color:var(--jade2);
+  background:linear-gradient(90deg, rgba(79,209,165,.13) 0%, rgba(79,209,165,.03) 100%);
+}
+.copy-punch em{
+  font-style:normal;
+  color:var(--gold2);
+}
+.card[data-theme="jade"] .copy-punch em{color:var(--jade2)}
+
+/* =========================================================
+   6. CARD 4 SPECIAL: 16% + 100-DOT GRID + SAFETY BAR + CTA
+   ========================================================= */
+.card-4 .q-head{margin-top:28px}
+.card-4 .q-title{font-size:60px}
+
+.stat4-split{
+  margin-top:28px;
+  display:grid;
+  grid-template-columns:368px 1fr;
+  gap:28px;
+  align-items:center;
+}
+.stat4-num-wrap{
+  display:flex;
+  align-items:baseline;
+  gap:6px;
+  line-height:.92;
+}
+.stat4-num{
+  font-family:var(--serif);
+  font-size:190px;
+  font-weight:900;
+  letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg, #ffdcd8 0%, #ee6f63 62%, #c14438 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 12px 26px rgba(238,111,99,.25));
+}
+.stat4-pct{
+  font-family:var(--serif);
+  font-size:100px;
+  font-weight:900;
+  color:var(--red2);
+}
+
+.pop-box{
+  background:rgba(19,34,27,.76);
+  border:1px solid rgba(238,111,99,.28);
+  border-radius:20px;
+  padding:20px 22px 18px;
+}
+.pop-grid{
+  display:grid;
+  grid-template-columns:repeat(20,1fr);
+  gap:8px;
+}
+.pop-dot{
+  width:100%;
+  aspect-ratio:1/1;
+  border-radius:50%;
+  background:rgba(207,227,214,.22);
+}
+.pop-dot.fail{
+  background:var(--red2);
+  box-shadow:0 0 8px rgba(238,111,99,.7);
+}
+.pop-cap{
+  margin-top:14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:17.5px;
+  font-weight:700;
+  color:#bfd1c6;
+}
+.pop-cap .bad{color:var(--red2);font-weight:800}
+
+.card-4 .copy-block{
+  margin-top:32px;
+  gap:18px;
+}
+.card-4 .copy-fact{
+  font-size:35px;
+  line-height:1.44;
+}
+.card-4 .copy-punch{
+  padding:20px 26px;
+  border-left-color:var(--jade2);
+  background:linear-gradient(90deg, rgba(79,209,165,.14) 0%, rgba(79,209,165,.03) 100%);
+  font-size:33px;
+  line-height:1.4;
+}
+.card-4 .copy-punch em{color:var(--jade2);white-space:nowrap}
+
+/* Floating cut-off vs safety zone 3-zone schematic bar */
+.safety-viz{
+  margin-top:28px;
+  background:rgba(15,28,21,.84);
+  border:1px solid rgba(244,239,228,.14);
+  border-radius:18px;
+  padding:20px 24px 18px;
+}
+.safety-track{
+  display:grid;
+  grid-template-columns:31fr 37fr 32fr;
+  gap:6px;
+  height:46px;
+}
+.sz{
+  border-radius:9px;
+  display:grid;
+  place-items:center;
+  font-size:16.5px;
+  font-weight:900;
+  white-space:nowrap;
+  padding:0 10px;
+}
+.sz-low{
+  background:rgba(244,239,228,.06);
+  border:1px solid rgba(244,239,228,.12);
+  color:#8da397;
+}
+.sz-float{
+  background:repeating-linear-gradient(-45deg, rgba(238,111,99,.42) 0 8px, rgba(232,176,75,.34) 8px 16px);
+  border:1.5px solid var(--gold2);
+  color:#fff6e2;
+}
+.sz-safe{
+  background:linear-gradient(90deg, #1a7a55, #4fd1a5);
+  border:1.5px solid #c9ffea;
+  color:#071b12;
+  box-shadow:0 0 18px rgba(79,209,165,.24);
+}
+.safety-ticks{
+  margin-top:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:17px;
+  color:#b4c7bc;
+  font-weight:700;
+}
+.safety-ticks .est{color:var(--gold2)}
+.safety-ticks .tgt{color:var(--jade2)}
+
+/* High-contrast Cream/Gold CTA Card */
+.cta-panel{
+  margin-top:32px;
+  background:linear-gradient(135deg, var(--cream) 0%, var(--cream-deep) 100%);
+  color:var(--ink);
+  border:2px solid var(--gold2);
+  border-radius:22px;
+  padding:26px 30px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  box-shadow:0 16px 40px rgba(0,0,0,.35);
+}
+.cta-left{
+  flex:1;
+  min-width:0;
+}
+.cta-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:var(--jade-bg);
+  color:var(--jade);
+  font-size:17px;
+  font-weight:800;
+  padding:5px 14px;
+  border-radius:99px;
+  margin-bottom:10px;
+}
+.cta-headline{
+  font-family:var(--serif);
+  font-size:40px;
+  font-weight:900;
+  line-height:1.22;
+  color:var(--ink);
+}
+.cta-headline .price{
+  color:var(--gold);
+  margin-left:4px;
+  white-space:nowrap;
+}
+.cta-sub{
+  margin-top:8px;
+  font-size:22px;
+  font-weight:700;
+  color:var(--ink-soft);
+  line-height:1.38;
+}
+.cta-url{
+  margin-top:14px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(28,42,34,.08);
+  border:1px solid rgba(28,42,34,.18);
+  border-radius:10px;
+  padding:7px 15px;
+  font-size:17.5px;
+  font-weight:700;
+  color:var(--ink);
+}
+.cta-url svg{
+  width:17px;height:17px;stroke:var(--jade);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;
+}
+
+.qr-box{
+  width:150px;
+  flex-shrink:0;
+  background:#fff;
+  border:1.5px solid rgba(28,42,34,.18);
+  border-radius:16px;
+  padding:11px 11px 9px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+}
+.qr-svg{
+  width:118px;
+  height:118px;
+  display:block;
+}
+.qr-label{
+  font-size:15px;
+  font-weight:800;
+  color:var(--ink);
+  letter-spacing:.04em;
+}
+
+/* =========================================================
+   7. CARD FOOTER: COURSE BRIDGE + SWIPE CUE + SOURCE FOOTNOTE
+   ========================================================= */
+.card-foot{
+  margin-top:auto;
+  padding-top:20px;
+  border-top:1px solid rgba(244,239,228,.14);
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.foot-bridge{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.course-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  font-size:22px;
+  font-weight:800;
+  color:var(--gold2);
+}
+.card[data-theme="jade"] .course-tag{color:var(--jade2)}
+.course-tag svg{
+  width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;
+}
+
+.swipe-cue{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 18px;
+  border-radius:99px;
+  border:1px solid rgba(244,239,228,.24);
+  background:rgba(244,239,228,.06);
+  font-size:19px;
+  font-weight:700;
+  color:var(--chalk);
+  white-space:nowrap;
+}
+.swipe-cue svg{
+  width:18px;height:18px;stroke:var(--gold2);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;
+}
+.card[data-theme="jade"] .swipe-cue svg{stroke:var(--jade2)}
+
+.source-note{
+  font-size:17px;
+  line-height:1.45;
+  color:var(--muted);
+}
+.card-4 .card-foot{
+  padding-top:14px;
+  gap:0;
+}
+.card-4 .source-note{
+  font-size:16.5px;
+  line-height:1.42;
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Web Preview Toolbar (auto-hidden at 1080x1350 capture viewport) -->
+  <header class="topbar" aria-label="卡片導覽">
+    <div class="topbar-brand">
+      <span class="badge">1080×1350 IG 輪播</span>
+      <span class="title-text">「你知道嗎？」四格說服卡｜HKDSE 數學保底十八招</span>
+    </div>
+    <div class="topbar-controls">
+      <button class="tab-btn active" type="button" data-go="0">1 / 4</button>
+      <button class="tab-btn" type="button" data-go="1">2 / 4</button>
+      <button class="tab-btn" type="button" data-go="2">3 / 4</button>
+      <button class="tab-btn" type="button" data-go="3">4 / 4</button>
+      <span class="key-hint"><kbd>←</kbd><kbd>→</kbd> 切換</span>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <button class="nav-arrow prev" id="btnPrev" type="button" aria-label="上一張卡">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="nav-arrow next" id="btnNext" type="button" aria-label="下一張卡">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+
+    <div class="carousel" id="carousel" tabindex="0" role="region" aria-label="「你知道嗎？」四格說服卡輪播">
+
+      <!-- =======================================================
+           CARD 1 / 4 : 100%
+           ======================================================= -->
+      <div class="slide" id="slide-1">
+        <div class="card-shell">
+          <article class="card card-1" data-card="1" data-theme="gold" aria-label="第 1 張卡：100%">
+            <div class="wm-index" aria-hidden="true">01</div>
+            <div class="card-safe">
+
+              <div class="card-top">
+                <div class="series-pill">
+                  <span class="series-dot" aria-hidden="true"></span>
+                  <span>HKDSE 數學必修・保底十八招</span>
+                </div>
+                <div class="progress-wrap" aria-label="進度 第 1 張，共 4 張">
+                  <div class="progress-dots" aria-hidden="true">
+                    <span class="pdot active"></span>
+                    <span class="pdot"></span>
+                    <span class="pdot"></span>
+                    <span class="pdot"></span>
+                  </div>
+                  <span class="progress-num">1 / 4</span>
+                </div>
+              </div>
+
+              <div class="q-head">
+                <div class="q-sub">第 1 個數字</div>
+                <h1 class="q-title">你知道嗎？</h1>
+              </div>
+
+              <div class="hero-stat" aria-label="百分之百">
+                <span class="hero-num">100</span><span class="hero-unit">%</span>
+              </div>
+
+              <div class="viz-panel" aria-label="15 屆卷一甲部(1)均為固定 7 題格式示意">
+                <div class="viz-label-row">
+                  <span>卷一甲部(1)・歷屆格式一致性</span>
+                  <span class="accent">15 屆全同・每屆 7 題</span>
+                </div>
+                <div class="years-15" aria-hidden="true">
+                  <span class="y-bar"></span><span class="y-bar"></span><span class="y-bar"></span><span class="y-bar"></span><span class="y-bar"></span>
+                  <span class="y-bar"></span><span class="y-bar"></span><span class="y-bar"></span><span class="y-bar"></span><span class="y-bar"></span>
+                  <span class="y-bar"></span><span class="y-bar"></span><span class="y-bar"></span><span class="y-bar"></span><span class="y-bar"></span>
+                </div>
+                <div class="slots-7" aria-hidden="true">
+                  <div class="slot-card"><span class="sn">01</span><span class="st">甲部(1)</span></div>
+                  <div class="slot-card"><span class="sn">02</span><span class="st">甲部(1)</span></div>
+                  <div class="slot-card"><span class="sn">03</span><span class="st">甲部(1)</span></div>
+                  <div class="slot-card"><span class="sn">04</span><span class="st">甲部(1)</span></div>
+                  <div class="slot-card"><span class="sn">05</span><span class="st">甲部(1)</span></div>
+                  <div class="slot-card"><span class="sn">06</span><span class="st">甲部(1)</span></div>
+                  <div class="slot-card"><span class="sn">07</span><span class="st">甲部(1)</span></div>
+                </div>
+              </div>
+
+              <div class="copy-block">
+                <p class="copy-fact"><strong>15 屆</strong>，卷一甲部(1) 年年都係同一個格式——<strong>7 題</strong>。</p>
+                <p class="copy-punch">你以為年年新題？<em>其實係同一副牌。</em></p>
+              </div>
+
+              <footer class="card-foot">
+                <div class="foot-bridge">
+                  <span class="course-tag">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15 9 22 10 17 15 18 22 12 18.5 6 22 7 15 2 10 9 9 12 2"/></svg>
+                    <span>18 招專攻年年重複嘅底分盤</span>
+                  </span>
+                  <span class="swipe-cue">
+                    <span>向右滑睇第 2 個數字</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+                  </span>
+                </div>
+                <p class="source-note">資料來源：2012–2025 歷屆試題庫（2,754 條）機器統計；以卷一甲部(1) 共 15 屆格式整理。</p>
+              </footer>
+
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- =======================================================
+           CARD 2 / 4 : 93%
+           ======================================================= -->
+      <div class="slide" id="slide-2">
+        <div class="card-shell">
+          <article class="card card-2" data-card="2" data-theme="mystery" aria-label="第 2 張卡：93%">
+            <div class="wm-index" aria-hidden="true">02</div>
+            <div class="card-safe">
+
+              <div class="card-top">
+                <div class="series-pill">
+                  <span class="series-dot" aria-hidden="true"></span>
+                  <span>HKDSE 數學必修・保底十八招</span>
+                </div>
+                <div class="progress-wrap" aria-label="進度 第 2 張，共 4 張">
+                  <div class="progress-dots" aria-hidden="true">
+                    <span class="pdot done"></span>
+                    <span class="pdot active"></span>
+                    <span class="pdot"></span>
+                    <span class="pdot"></span>
+                  </div>
+                  <span class="progress-num">2 / 4</span>
+                </div>
+              </div>
+
+              <div class="q-head">
+                <div class="q-sub">第 2 個數字</div>
+                <h2 class="q-title">你知道嗎？</h2>
+              </div>
+
+              <div class="hero-stat" aria-label="百分之九十三">
+                <span class="hero-num">93</span><span class="hero-unit">%</span>
+              </div>
+
+              <div class="viz-panel" aria-label="15 屆當中有 14 屆出現同一條題型示意">
+                <div class="viz-label-row">
+                  <span>卷一甲部(1)・歷屆出現紀錄</span>
+                  <span class="accent">14 / 15 屆出現</span>
+                </div>
+                <div class="grid-15" aria-hidden="true">
+                  <div class="tile-yr">?</div>
+                  <div class="tile-yr">?</div>
+                  <div class="tile-yr">?</div>
+                  <div class="tile-yr">?</div>
+                  <div class="tile-yr">?</div>
+                  <div class="tile-yr">?</div>
+                  <div class="tile-yr">?</div>
+                  <div class="tile-yr">?</div>
+                  <div class="tile-yr">?</div>
+                  <div class="tile-yr">?</div>
+                  <div class="tile-yr">?</div>
+                  <div class="tile-yr">?</div>
+                  <div class="tile-yr">?</div>
+                  <div class="tile-yr">?</div>
+                  <div class="tile-yr miss">—</div>
+                </div>
+                <div class="viz-caption">
+                  <span>近乎年年準時報到</span>
+                  <span class="mystery-pill">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    <span>邊一條？課程揭曉</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="copy-block">
+                <p class="copy-fact">有條題，<strong>15 屆入面考咗 14 屆</strong>——<strong>93%</strong> 年份都出。</p>
+                <p class="copy-punch">你唔知係邊條，<em>就係你每年失分嘅位。</em></p>
+              </div>
+
+              <footer class="card-foot">
+                <div class="foot-bridge">
+                  <span class="course-tag">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .8c0 1.7-2.5 2-2.5 3.7"/><line x1="12" y1="17.2" x2="12.01" y2="17.2"/></svg>
+                    <span>「保底十八招」直接拎齊核心套路</span>
+                  </span>
+                  <span class="swipe-cue">
+                    <span>向右滑睇第 3 個數字</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+                  </span>
+                </div>
+                <p class="source-note">資料來源：2012–2025 歷屆試題庫（2,754 條）機器統計；以卷一甲部(1) 共 15 屆出現屆數計算。</p>
+              </footer>
+
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- =======================================================
+           CARD 3 / 4 : 127 次
+           ======================================================= -->
+      <div class="slide" id="slide-3">
+        <div class="card-shell">
+          <article class="card card-3" data-card="3" data-theme="jade" aria-label="第 3 張卡：127 次">
+            <div class="wm-index" aria-hidden="true">03</div>
+            <div class="card-safe">
+
+              <div class="card-top">
+                <div class="series-pill">
+                  <span class="series-dot" aria-hidden="true"></span>
+                  <span>HKDSE 數學必修・保底十八招</span>
+                </div>
+                <div class="progress-wrap" aria-label="進度 第 3 張，共 4 張">
+                  <div class="progress-dots" aria-hidden="true">
+                    <span class="pdot done"></span>
+                    <span class="pdot done"></span>
+                    <span class="pdot active"></span>
+                    <span class="pdot"></span>
+                  </div>
+                  <span class="progress-num">3 / 4</span>
+                </div>
+              </div>
+
+              <div class="q-head">
+                <div class="q-sub">第 3 個數字</div>
+                <h2 class="q-title">你知道嗎？</h2>
+              </div>
+
+              <div class="hero-stat" aria-label="一百二十七次">
+                <span class="hero-num">127</span><span class="hero-unit word">次</span>
+              </div>
+
+              <div class="viz-panel" aria-label="卷二單一題型平均每屆出現 8 次以上示意">
+                <div class="viz-label-row">
+                  <span>卷二（MC）・單一神秘題型</span>
+                  <span class="accent">平均每屆 8 次以上</span>
+                </div>
+                <div class="mc-strip" aria-hidden="true">
+                  <div class="mc-col">
+                    <div class="mc-bubbles"><span class="mc-b hit"></span><span class="mc-b"></span><span class="mc-b"></span><span class="mc-b"></span></div>
+                    <span class="mc-tag">MC</span>
+                  </div>
+                  <div class="mc-col">
+                    <div class="mc-bubbles"><span class="mc-b"></span><span class="mc-b hit"></span><span class="mc-b"></span><span class="mc-b"></span></div>
+                    <span class="mc-tag">MC</span>
+                  </div>
+                  <div class="mc-col">
+                    <div class="mc-bubbles"><span class="mc-b"></span><span class="mc-b"></span><span class="mc-b hit"></span><span class="mc-b"></span></div>
+                    <span class="mc-tag">MC</span>
+                  </div>
+                  <div class="mc-col">
+                    <div class="mc-bubbles"><span class="mc-b"></span><span class="mc-b"></span><span class="mc-b"></span><span class="mc-b hit"></span></div>
+                    <span class="mc-tag">MC</span>
+                  </div>
+                  <div class="mc-col">
+                    <div class="mc-bubbles"><span class="mc-b hit"></span><span class="mc-b"></span><span class="mc-b"></span><span class="mc-b"></span></div>
+                    <span class="mc-tag">MC</span>
+                  </div>
+                  <div class="mc-col">
+                    <div class="mc-bubbles"><span class="mc-b"></span><span class="mc-b hit"></span><span class="mc-b"></span><span class="mc-b"></span></div>
+                    <span class="mc-tag">MC</span>
+                  </div>
+                  <div class="mc-col">
+                    <div class="mc-bubbles"><span class="mc-b"></span><span class="mc-b"></span><span class="mc-b hit"></span><span class="mc-b"></span></div>
+                    <span class="mc-tag">MC</span>
+                  </div>
+                  <div class="mc-col plus">
+                    <span class="mc-plus-sign">8+</span>
+                    <span class="mc-plus-sub">每屆</span>
+                  </div>
+                </div>
+                <div class="viz-caption">
+                  <span>熟一招，卷二即刻連執多條選擇題</span>
+                  <span class="mystery-pill">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    <span>累計 127 次・未公開</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="copy-block">
+                <p class="copy-fact">卷二某一個題型，歷屆累計出現 <strong>127 次</strong>——<br>平均每屆 <strong>8 次以上</strong>。</p>
+                <p class="copy-punch">一個題型，<em>可以佔你幾條 MC。</em></p>
+              </div>
+
+              <footer class="card-foot">
+                <div class="foot-bridge">
+                  <span class="course-tag">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>先鎖定高頻題型，再用 $298 診斷定位</span>
+                  </span>
+                  <span class="swipe-cue">
+                    <span>最後一張：安全線</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+                  </span>
+                </div>
+                <p class="source-note">資料來源：2012–2025 歷屆試題庫（2,754 條）機器統計；卷二歷屆題型累計出現次數計算。</p>
+              </footer>
+
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- =======================================================
+           CARD 4 / 4 : 16% + SAFETY ZONE + CTA
+           ======================================================= -->
+      <div class="slide" id="slide-4">
+        <div class="card-shell">
+          <article class="card card-4" data-card="4" data-theme="alert" aria-label="第 4 張卡：16% 與 $298 診斷">
+            <div class="wm-index" aria-hidden="true">04</div>
+            <div class="card-safe">
+
+              <div class="card-top">
+                <div class="series-pill">
+                  <span class="series-dot" aria-hidden="true"></span>
+                  <span>HKDSE 數學必修・保底十八招</span>
+                </div>
+                <div class="progress-wrap" aria-label="進度 第 4 張，共 4 張">
+                  <div class="progress-dots" aria-hidden="true">
+                    <span class="pdot done"></span>
+                    <span class="pdot done"></span>
+                    <span class="pdot done"></span>
+                    <span class="pdot active"></span>
+                  </div>
+                  <span class="progress-num">4 / 4</span>
+                </div>
+              </div>
+
+              <div class="q-head">
+                <div class="q-sub">第 4 個數字</div>
+                <h2 class="q-title">你知道嗎？</h2>
+              </div>
+
+              <div class="stat4-split">
+                <div class="stat4-num-wrap" aria-label="百分之十六">
+                  <span class="stat4-num">16</span><span class="stat4-pct">%</span>
+                </div>
+                <div class="pop-box" aria-label="每 100 名日校考生約 16 名未達 Level 2">
+                  <div class="pop-grid" id="popGrid" aria-hidden="true"></div>
+                  <div class="pop-cap">
+                    <span>每 100 個考生</span>
+                    <span class="bad">約 16 個未達 Level 2</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="copy-block">
+                <p class="copy-fact">每 100 個考生，有 <strong>16 個</strong>數學攞唔到 Level 2。</p>
+                <p class="copy-punch">合格線年年浮動，所以我哋目標擺到 <em>52%–55%</em>。</p>
+              </div>
+
+              <div class="safety-viz" aria-label="坊間估算合格線 31% 至 49% 與課程目標 52% 至 55% 對比">
+                <div class="safety-track">
+                  <div class="sz sz-low">未達門檻 &lt;31%</div>
+                  <div class="sz sz-float">歷屆浮動 31%–49%</div>
+                  <div class="sz sz-safe">目標 52%–55%</div>
+                </div>
+                <div class="safety-ticks">
+                  <span class="est">坊間估算合格線：31%–49%（近年 31%–36%，官方不公布）</span>
+                  <span class="tgt">留足緩衝安全區</span>
+                </div>
+              </div>
+
+              <div class="cta-panel" role="region" aria-label="行動呼籲：$298 診斷">
+                <div class="cta-left">
+                  <div class="cta-kicker">保底十八招・起點評估</div>
+                  <div class="cta-headline">想知係邊 18 招？<span class="price">$298 診斷</span></div>
+                  <div class="cta-sub">睇你嘅子女距離安全線幾遠</div>
+                  <div class="cta-url">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    <span>報名網址：________________（連結佔位）</span>
+                  </div>
+                </div>
+                <div class="qr-box" aria-label="QR 碼佔位">
+                  <svg class="qr-svg" viewBox="0 0 110 110" aria-hidden="true">
+                    <rect x="0" y="0" width="110" height="110" fill="#ffffff"/>
+                    <!-- Top-left finder -->
+                    <rect x="6" y="6" width="28" height="28" rx="3" fill="none" stroke="#1c2a22" stroke-width="5"/>
+                    <rect x="14" y="14" width="12" height="12" rx="1.5" fill="#1c2a22"/>
+                    <!-- Top-right finder -->
+                    <rect x="76" y="6" width="28" height="28" rx="3" fill="none" stroke="#1c2a22" stroke-width="5"/>
+                    <rect x="84" y="14" width="12" height="12" rx="1.5" fill="#1c2a22"/>
+                    <!-- Bottom-left finder -->
+                    <rect x="6" y="76" width="28" height="28" rx="3" fill="none" stroke="#1c2a22" stroke-width="5"/>
+                    <rect x="14" y="84" width="12" height="12" rx="1.5" fill="#1c2a22"/>
+                    <!-- Placeholder matrix modules -->
+                    <rect x="44" y="8" width="8" height="8" fill="#1c2a22"/>
+                    <rect x="58" y="8" width="8" height="8" fill="#1c2a22"/>
+                    <rect x="44" y="22" width="14" height="8" fill="#1c2a22"/>
+                    <rect x="8" y="44" width="8" height="8" fill="#1c2a22"/>
+                    <rect x="22" y="44" width="12" height="8" fill="#1c2a22"/>
+                    <rect x="8" y="58" width="16" height="8" fill="#1c2a22"/>
+                    <rect x="42" y="42" width="26" height="26" rx="4" fill="#fdf3dd" stroke="#b8860b" stroke-width="2.5"/>
+                    <text x="55" y="60" text-anchor="middle" font-size="14" font-weight="900" fill="#b8860b" font-family="Noto Sans HK, sans-serif">QR</text>
+                    <rect x="76" y="44" width="8" height="14" fill="#1c2a22"/>
+                    <rect x="92" y="44" width="10" height="8" fill="#1c2a22"/>
+                    <rect x="88" y="58" width="14" height="8" fill="#1c2a22"/>
+                    <rect x="44" y="76" width="8" height="10" fill="#1c2a22"/>
+                    <rect x="58" y="76" width="12" height="8" fill="#1c2a22"/>
+                    <rect x="76" y="76" width="10" height="10" fill="#1c2a22"/>
+                    <rect x="94" y="76" width="8" height="14" fill="#1c2a22"/>
+                    <rect x="44" y="94" width="14" height="8" fill="#1c2a22"/>
+                    <rect x="66" y="92" width="8" height="10" fill="#1c2a22"/>
+                    <rect x="82" y="94" width="20" height="8" fill="#1c2a22"/>
+                  </svg>
+                  <span class="qr-label">掃碼預約診斷</span>
+                </div>
+              </div>
+
+              <footer class="card-foot">
+                <p class="source-note">資料來源：考評局 2025/2026 公開試統計（日校考生 83.6%／83.8% 達 Level 2 或以上）；合格線屬坊間買卷估算 31%–49%（近年 31%–36%），考評局從不公布官方 cut-off；52%–55% 為課程訓練目標，唔保證合格。</p>
+              </footer>
+
+            </div>
+          </article>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  // Populate 100-dot grid on Card 4 (first 16 dots highlighted as non-Level-2)
+  const popGrid = document.getElementById("popGrid");
+  if(popGrid){
+    const frag = document.createDocumentFragment();
+    for(let i = 0; i < 100; i++){
+      const dot = document.createElement("span");
+      dot.className = i < 16 ? "pop-dot fail" : "pop-dot";
+      frag.appendChild(dot);
+    }
+    popGrid.appendChild(frag);
+  }
+
+  const carousel = document.getElementById("carousel");
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+  const btnPrev = document.getElementById("btnPrev");
+  const btnNext = document.getElementById("btnNext");
+  let activeIndex = 0;
+
+  const params = new URLSearchParams(window.location.search);
+  const forceCapture = params.get("capture") === "1";
+
+  function applyScale(){
+    const isExact1080 = window.innerWidth === 1080 && window.innerHeight === 1350;
+    const capture = forceCapture || isExact1080;
+    document.body.classList.toggle("capture-mode", capture);
+
+    if(capture){
+      document.documentElement.style.setProperty("--scale", "1");
+      return;
+    }
+
+    const padX = window.innerWidth <= 720 ? 28 : 128;
+    const padY = window.innerWidth <= 720 ? 80 : 92;
+    const availW = Math.max(260, window.innerWidth - padX);
+    const availH = Math.max(320, window.innerHeight - padY);
+    const scale = Math.min(1, availW / 1080, availH / 1350);
+    document.documentElement.style.setProperty("--scale", scale.toFixed(4));
+  }
+
+  function syncUI(idx){
+    activeIndex = Math.max(0, Math.min(slides.length - 1, idx));
+    tabBtns.forEach((b, k) => b.classList.toggle("active", k === activeIndex));
+    btnPrev.disabled = activeIndex === 0;
+    btnNext.disabled = activeIndex === slides.length - 1;
+  }
+
+  function goTo(idx, instant){
+    const target = Math.max(0, Math.min(slides.length - 1, idx));
+    syncUI(target);
+    const left = target * carousel.clientWidth;
+    if(instant){
+      const prevBehavior = carousel.style.scrollBehavior;
+      carousel.style.scrollBehavior = "auto";
+      carousel.scrollLeft = left;
+      carousel.style.scrollBehavior = prevBehavior;
+    } else {
+      carousel.scrollTo({ left, behavior: "smooth" });
+    }
+  }
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener("click", () => goTo(Number(btn.dataset.go), false));
+  });
+  btnPrev.addEventListener("click", () => goTo(activeIndex - 1, false));
+  btnNext.addEventListener("click", () => goTo(activeIndex + 1, false));
+
+  let scrollTimer = null;
+  carousel.addEventListener("scroll", () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      if(carousel.clientWidth > 0){
+        const idx = Math.round(carousel.scrollLeft / carousel.clientWidth);
+        syncUI(idx);
+      }
+    }, 60);
+  }, { passive: true });
+
+  window.addEventListener("keydown", e => {
+    if(e.key === "ArrowRight"){
+      e.preventDefault();
+      goTo(activeIndex + 1, false);
+    } else if(e.key === "ArrowLeft"){
+      e.preventDefault();
+      goTo(activeIndex - 1, false);
+    } else if(e.key >= "1" && e.key <= "4"){
+      e.preventDefault();
+      goTo(Number(e.key) - 1, false);
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    applyScale();
+    goTo(activeIndex, true);
+  });
+
+  // Expose helper for automated capture & QA
+  window.__dyk = {
+    go(idx){ goTo(idx, true); },
+    current(){ return activeIndex; }
+  };
+
+  applyScale();
+  const initialCard = parseInt(params.get("card") || "1", 10);
+  if(initialCard >= 1 && initialCard <= 4){
+    goTo(initialCard - 1, true);
+  } else {
+    syncUI(0);
+  }
+})();
+</script>
+</body>
+</html>

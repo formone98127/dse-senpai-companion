@@ -22,56 +22,47 @@ export default function MysteryRevealModal({
       aria-label="神秘學姐現身"
       data-testid="mystery-reveal-modal"
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-gray-950/70 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0914]/84 p-4 backdrop-blur-xs"
     >
       <div
         onClick={e => e.stopPropagation()}
-        className="reveal-card-enter w-full max-w-xs overflow-hidden rounded-3xl border-2 bg-white shadow-2xl"
+        className="reveal-card-enter max-h-[90dvh] w-full max-w-sm overflow-y-auto rounded-3xl border-2 bg-[#1A1626] text-[#FAF4E8] shadow-2xl"
         style={{ borderColor: meta.accentColor }}
       >
-        {/* 頂部立繪預覽 */}
-        <div
-          className="relative h-48 w-full overflow-hidden"
-          style={{
-            background: `linear-gradient(180deg, ${senpai.badgeBg ?? '#FEF3C7'} 0%, #FFFFFF 100%)`,
-          }}
-        >
+        <div className="relative h-56 w-full overflow-hidden bg-[#14121A]">
           <img
             src={src}
             alt={senpai.name}
             className="h-full w-full object-cover"
             style={{ objectPosition: pos }}
           />
-          <div className="absolute inset-x-0 top-2.5 flex items-center justify-center gap-1.5">
-            <span className="rounded-full bg-gray-900/85 px-2.5 py-0.5 text-[10px] font-black text-amber-300 shadow">
-              ✨ 神秘學姐偶遇現身
+          <div className="stage-fullbleed-scrim pointer-events-none absolute inset-0" />
+          <div className="absolute inset-x-3 top-3 flex flex-wrap items-center justify-center gap-1.5">
+            <span className="type-label rounded-full bg-[#14121A]/88 px-3 py-1 font-black text-[#FCD34D] shadow">
+              神秘學姐偶遇現身
             </span>
-            <span
-              className="rounded-full px-2.5 py-0.5 text-[10px] font-black text-gray-950 shadow"
-              style={{ backgroundColor: meta.accentColor }}
-            >
+            <span className="type-label rounded-full bg-[#FBBF24] px-3 py-1 font-black text-[#14121A] shadow">
               {meta.personaTag}
             </span>
           </div>
         </div>
 
-        {/* Persona 介紹卡內容 */}
-        <div className="px-5 pb-4 pt-3 text-center">
-          <div className="flex items-baseline justify-center gap-1.5">
-            <h2 className="text-xl font-black text-gray-900">{senpai.name}</h2>
-            <span className="text-xs font-bold text-gray-500">{senpai.title}</span>
+        <div className="px-5 pb-5 pt-4 text-center">
+          <div className="flex flex-wrap items-baseline justify-center gap-2">
+            <h2 className="type-title font-black text-[#FAF4E8]">{senpai.name}</h2>
+            <span className="type-meta font-bold text-[#D6D0C6]">{senpai.title}</span>
           </div>
-          <p className="mt-1 text-[11px] font-semibold text-gray-600">{meta.personaLine}</p>
-          <div className="mt-2.5 rounded-2xl bg-amber-50/90 px-3 py-2 text-left text-xs leading-snug text-gray-800">
+          <p className="type-meta mt-1.5 font-semibold text-[#E2DDD5]">{meta.personaLine}</p>
+          <div className="type-body-compact mt-3 rounded-2xl border border-white/15 bg-[#251F33] px-4 py-3 text-left text-[#FAF4E8]">
             「{meta.revealGreeting}」
           </div>
           <button
             type="button"
             data-testid="mystery-reveal-close"
             onClick={onClose}
-            className="mt-3.5 w-full rounded-xl bg-gray-900 py-2.5 text-xs font-black text-amber-300 shadow active:scale-[0.98]"
+            className="type-body mt-4 min-h-[50px] w-full rounded-2xl bg-[#FBBF24] px-4 py-2.5 font-black text-[#14121A] shadow active:scale-[0.98]"
           >
-            ✨ 歡迎加入伴讀名單
+            歡迎加入伴讀名單
           </button>
         </div>
       </div>

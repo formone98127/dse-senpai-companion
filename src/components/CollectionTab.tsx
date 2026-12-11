@@ -2,6 +2,7 @@ import { useState } from 'react';
 import MathText from './MathText';
 import { activeSenpais, upcomingSenpais, galleryPath, pack, type GalleryUnlock } from '../lib/gameData';
 import type { UserProfile } from '../lib/engine';
+import { IconHeart, IconLock, IconStar } from './uiIcons';
 
 interface Props {
   profile: UserProfile;
@@ -27,63 +28,88 @@ export default function CollectionTab({ profile, revealedSenpais = {}, onToggleS
   const isNoteUnlocked = (noteId: string) =>
     Object.values(profile.senpaiProgress).some(p => p.unlockedCheatSheetIds.includes(noteId));
 
-  const notes = pack.cheatSheets.filter(n => (starOnly ? profile.starredCheatSheets.includes(n.id) : true));
+  const notes = pack.cheatSheets.filter(n =>
+    starOnly ? profile.starredCheatSheets.includes(n.id) : true
+  );
 
   return (
-    <div className="flex h-full flex-col overflow-hidden">
-      <div className="flex items-center gap-2 px-4 pt-2">
+    <div className="flex h-full flex-col overflow-hidden bg-[#FDF8F3] text-[#18161F]">
+      <div className="flex flex-wrap items-center gap-2 px-4 pt-2.5">
         <button
           type="button"
           onClick={() => setSubTab('gallery')}
-          className={`rounded-full px-4 py-1.5 text-sm font-bold ${subTab === 'gallery' ? 'bg-amber-500 text-white' : 'bg-white text-gray-600 border'}`}
+          className={`type-meta min-h-[44px] min-w-[44px] rounded-full px-4 font-bold transition ${
+            subTab === 'gallery'
+              ? 'bg-[#92400E] text-white'
+              : 'border border-stone-300 bg-white text-[#1F2937]'
+          }`}
         >
-          📸 生活照圖鑑
+          生活照圖鑑
         </button>
         <button
           type="button"
           onClick={() => setSubTab('notes')}
-          className={`rounded-full px-4 py-1.5 text-sm font-bold ${subTab === 'notes' ? 'bg-amber-500 text-white' : 'bg-white text-gray-600 border'}`}
+          className={`type-meta min-h-[44px] min-w-[44px] rounded-full px-4 font-bold transition ${
+            subTab === 'notes'
+              ? 'bg-[#92400E] text-white'
+              : 'border border-stone-300 bg-white text-[#1F2937]'
+          }`}
         >
-          📝 手寫秘笈
+          手寫秘笈
         </button>
         {subTab === 'notes' && (
           <button
             type="button"
             onClick={() => setStarOnly(v => !v)}
-            className={`ml-auto rounded-full px-3 py-1.5 text-xs font-bold ${starOnly ? 'bg-rose-500 text-white' : 'bg-white text-rose-400 border border-rose-300'}`}
+            className={`type-label ml-auto inline-flex min-h-[44px] min-w-[44px] items-center gap-1 rounded-full px-3.5 font-bold transition ${
+              starOnly
+                ? 'bg-[#BE123C] text-white'
+                : 'border border-[#BE123C] bg-white text-[#9F1239]'
+            }`}
           >
-            ⭐ 考前必睇
+            <IconStar size={14} filled={starOnly} />
+            <span>必睇</span>
           </button>
         )}
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-4 pt-3">
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-5 pt-3">
         {subTab === 'gallery' && (
-          <div className="space-y-4">
+          <div className="space-y-5">
             {visibleSenpais.map(s => {
               const aff = profile.senpaiProgress[s.id]?.affection ?? 0;
               const items = s.unlockables ?? [];
-              const openCount = items.filter(u => isGalleryUnlocked(s.id, u.requiredAffection, u.gallery.id)).length;
+              const openCount = items.filter(u =>
+                isGalleryUnlocked(s.id, u.requiredAffection, u.gallery.id)
+              ).length;
               return (
                 <div key={s.id}>
-                  <div className="mb-2 flex items-baseline justify-between">
-                    <h3 className="text-sm font-bold text-gray-800">
-                      {s.name} <span className="text-xs font-normal text-rose-500">{aff} ♥</span>
-                    </h3>
-                    <span className="text-[11px] font-semibold tabular-nums text-gray-500">
+                  <div className="mb-2.5 flex items-baseline justify-between">
+                    <h2 className="type-body flex items-center gap-2 font-black text-[#18161F]">
+                      <span>{s.name}</span>
+                      <span className="type-meta inline-flex items-center gap-1 font-bold text-[#9F1239]">
+                        <IconHeart size={14} className="text-[#BE123C]" />
+                        <span>{aff}</span>
+                      </span>
+                    </h2>
+                    <span className="type-meta font-bold tabular-nums text-[#4B5563]">
                       {openCount}/{items.length}
                     </span>
                   </div>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-2 gap-3">
                     {items.map(u => {
-                      const unlocked = isGalleryUnlocked(s.id, u.requiredAffection, u.gallery.id);
+                      const unlocked = isGalleryUnlocked(
+                        s.id,
+                        u.requiredAffection,
+                        u.gallery.id
+                      );
                       return (
                         <button
                           key={u.gallery.id}
                           type="button"
                           disabled={!unlocked}
                           onClick={() => setLightbox(u.gallery)}
-                          className="relative overflow-hidden rounded-xl border border-gray-200 bg-white"
+                          className="relative overflow-hidden rounded-2xl border border-stone-200 bg-[#1A1622] text-left"
                           style={{ aspectRatio: '3 / 4' }}
                         >
                           <img
@@ -91,18 +117,23 @@ export default function CollectionTab({ profile, revealedSenpais = {}, onToggleS
                             alt={u.gallery.title}
                             loading="lazy"
                             decoding="async"
-                            className={`h-full w-full object-cover ${unlocked ? '' : 'scale-110 blur-md brightness-50'}`}
+                            className={`h-full w-full object-cover ${
+                              unlocked ? '' : 'scale-110 blur-md brightness-50'
+                            }`}
                           />
                           {!unlocked && (
-                            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-0.5 bg-black/25 px-1 text-center">
-                              <span className="text-base leading-none">🔒</span>
-                              <span className="rounded-full bg-black/65 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-amber-300">
-                                {u.requiredAffection} ♥
+                            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-black/35 px-2 text-center">
+                              <IconLock size={20} className="text-[#FAF4E8]" />
+                              <span className="type-label inline-flex items-center gap-1 rounded-full bg-[#14121A]/85 px-2.5 py-0.5 font-extrabold tabular-nums text-[#FCD34D]">
+                                <IconHeart size={12} className="text-[#FB7185]" />
+                                <span>{u.requiredAffection}</span>
                               </span>
                             </div>
                           )}
-                          <div className="absolute inset-x-0 bottom-0 bg-black/55 px-1.5 py-1 text-left">
-                            <p className="truncate text-[10px] font-bold text-white">{u.gallery.title}</p>
+                          <div className="absolute inset-x-0 bottom-0 bg-[#14121A]/85 px-2.5 py-2">
+                            <p className="type-label font-bold text-[#FAF4E8]">
+                              {u.gallery.title}
+                            </p>
                           </div>
                         </button>
                       );
@@ -115,48 +146,67 @@ export default function CollectionTab({ profile, revealedSenpais = {}, onToggleS
         )}
 
         {subTab === 'notes' && (
-          <div className="space-y-3">
+          <div className="space-y-3.5">
             {notes.map(n => {
               const unlocked = isNoteUnlocked(n.id);
               const starred = profile.starredCheatSheets.includes(n.id);
               return (
-                <div key={n.id} className={`grid-paper relative rounded-xl border-2 p-3 shadow ${unlocked ? 'border-amber-300' : 'border-gray-300 opacity-60'}`}>
+                <div
+                  key={n.id}
+                  className={`grid-paper relative rounded-2xl border-2 p-4 shadow-sm ${
+                    unlocked ? 'border-amber-400' : 'border-stone-300'
+                  }`}
+                >
                   <div className="flex items-start gap-2">
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-sm font-bold text-gray-800">{n.title}</h3>
-                      <p className="mb-2 text-[10px] text-gray-500">{n.subtitle}</p>
+                      <h2 className="type-body font-black text-[#18161F]">{n.title}</h2>
+                      <p className="type-meta mb-2.5 mt-0.5 text-[#4B5563]">{n.subtitle}</p>
                       {unlocked ? (
                         <>
-                          <div className="space-y-1">
+                          <div className="space-y-2">
                             {n.formulas.map(f => (
-                              <div key={f.label} className="flex items-baseline gap-2 rounded bg-white/60 px-2 py-1">
-                                <span className="w-[46%] shrink-0 text-[11px] leading-tight text-gray-600">{f.label}</span>
-                                <span className="overflow-x-auto text-sm">
-                                  <MathText text={f.content ?? f.latex ?? ''} className="hl-marker" />
-                                </span>
+                              <div
+                                key={f.label}
+                                className="rounded-xl bg-white/85 px-3 py-2"
+                              >
+                                <div className="type-label font-bold text-[#4B5563]">
+                                  {f.label}
+                                </div>
+                                <div className="type-body-compact mt-0.5 font-semibold text-[#18161F]">
+                                  <MathText
+                                    text={f.content ?? f.latex ?? ''}
+                                    className="hl-marker"
+                                  />
+                                </div>
                               </div>
                             ))}
                           </div>
-                          <div className="mt-2 space-y-1.5">
+                          <div className="mt-2.5 space-y-2">
                             {n.trapNotes.map((t, i) => (
-                              <div key={i} className="trap-sticky rounded-md px-2 py-1.5 text-[11px] leading-snug text-red-700">
+                              <div
+                                key={i}
+                                className="trap-sticky type-meta rounded-xl px-3 py-2 font-semibold text-[#991B1B]"
+                              >
                                 <MathText text={t} />
                               </div>
                             ))}
                           </div>
                         </>
                       ) : (
-                        <p className="py-4 text-center text-xs text-gray-400">🔒 好感度 Lv.2 解鎖（答對約 5 題）</p>
+                        <p className="type-meta flex items-center justify-center gap-1.5 py-4 text-center font-bold text-[#4B5563]">
+                          <IconLock size={15} />
+                          <span>好感度 Lv.2 解鎖（答對約 5 題）</span>
+                        </p>
                       )}
                     </div>
                     {unlocked && (
                       <button
                         type="button"
                         onClick={() => onToggleStar(n.id)}
-                        className="shrink-0 text-lg leading-none"
-                        aria-label="star"
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-amber-300 bg-white text-[#B45309]"
+                        aria-label={starred ? '取消收藏秘笈' : '收藏秘笈'}
                       >
-                        {starred ? '⭐' : '☆'}
+                        <IconStar size={20} filled={starred} />
                       </button>
                     )}
                   </div>
@@ -168,11 +218,27 @@ export default function CollectionTab({ profile, revealedSenpais = {}, onToggleS
       </div>
 
       {lightbox && (
-        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/85 p-6" onClick={() => setLightbox(null)}>
-          <img src={galleryPath(lightbox.image)} alt={lightbox.title} className="max-h-[65%] w-auto rounded-2xl" />
-          <h3 className="mt-4 text-base font-bold text-white">{lightbox.title}</h3>
-          <p className="mt-2 max-w-xs text-center text-sm leading-relaxed text-amber-100">📖 {lightbox.diary}</p>
-          <button type="button" className="mt-5 rounded-full bg-white/20 px-6 py-2 text-sm text-white" onClick={() => setLightbox(null)}>
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightbox.title}
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0B0914]/92 p-5"
+          onClick={() => setLightbox(null)}
+        >
+          <img
+            src={galleryPath(lightbox.image)}
+            alt={lightbox.title}
+            className="max-h-[60dvh] w-auto rounded-2xl shadow-2xl"
+          />
+          <h3 className="type-title mt-4 font-black text-[#FAF4E8]">{lightbox.title}</h3>
+          <p className="type-body mt-2 max-w-sm text-center text-[#FEF3C7]">
+            {lightbox.diary}
+          </p>
+          <button
+            type="button"
+            className="type-body-compact mt-5 min-h-[48px] min-w-[120px] rounded-full bg-[#FBBF24] px-6 py-2.5 font-black text-[#14121A]"
+            onClick={() => setLightbox(null)}
+          >
             關閉
           </button>
         </div>

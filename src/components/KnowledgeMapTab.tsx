@@ -8,16 +8,22 @@ import {
 } from '../lib/packsData';
 import type { Tier, UserKnowledgeState } from '../lib/engine';
 import { TIER_CONFIGS } from '../lib/tierLadder';
+import {
+  IconCheck,
+  IconChevronDown,
+  IconChevronRight,
+  IconLock,
+  IconSearch,
+} from './uiIcons';
 
 type FilterMode = 'all' | 'P1A' | 'P1B' | 'P2A' | 'P2B' | 'done';
 
-// 單位 → 卷別（P1A/P1B/P2A/P2B）
 const uScopeById: Record<string, string> = Object.fromEntries(
   knowledgeUnits.map(u => [u.id, u.paperScope ?? 'P1A'])
 );
 const SCOPE_LABEL: Record<string, string> = {
   P1A: '卷一甲·範文',
-  P1B: '卷一乙·閱讀能力',
+  P1B: '卷一乙·閱讀',
   P2A: '卷二甲·實用寫作',
   P2B: '卷二乙·語文運用',
 };
@@ -48,7 +54,7 @@ export default function KnowledgeMapTab({
     let playable = 0;
     let done = 0;
     for (const p of allPoints) {
-      scope[(uScopeById[p.unitId] ?? 'P1A')] = (scope[(uScopeById[p.unitId] ?? 'P1A')] ?? 0) + 1;
+      scope[uScopeById[p.unitId] ?? 'P1A'] = (scope[uScopeById[p.unitId] ?? 'P1A'] ?? 0) + 1;
       playable++;
       if (completedSet.has(p.id)) done++;
     }
@@ -61,7 +67,6 @@ export default function KnowledgeMapTab({
       done,
       playable,
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [completedSet]);
 
   const normalizedQuery = query.trim().toLowerCase();
@@ -71,8 +76,12 @@ export default function KnowledgeMapTab({
       .map(u => {
         const pts = u.points.filter(p => {
           const scope = uScopeById[u.id];
-          if ((filter === 'P1A' || filter === 'P1B' || filter === 'P2A' || filter === 'P2B') && scope !== filter)
+          if (
+            (filter === 'P1A' || filter === 'P1B' || filter === 'P2A' || filter === 'P2B') &&
+            scope !== filter
+          ) {
             return false;
+          }
           if (filter === 'done' && !completedSet.has(p.id)) return false;
           if (normalizedQuery) {
             const hay = `${p.name} ${p.cacg} ${p.id} ${u.name}`.toLowerCase();
@@ -92,45 +101,48 @@ export default function KnowledgeMapTab({
   const progressPct = counts.playable > 0 ? Math.round((counts.done / counts.playable) * 100) : 0;
 
   return (
-    <div className="flex h-full flex-col overflow-hidden bg-[#FDF8F3]">
+    <div className="flex h-full flex-col overflow-hidden bg-[#FDF8F3] text-[#18161F]">
       {/* 頂部總覽卡 */}
-      <div className="shrink-0 border-b border-amber-200/70 bg-white/95 px-3.5 pb-2.5 pt-3 shadow-xs">
-        <div className="flex items-center justify-between gap-2">
-          <div>
-            <h1 className="text-base font-extrabold text-gray-900">🗺️ DSE 中文科知識地圖</h1>
-            <p className="text-[11px] text-gray-500">
-              {counts.all} 個知識點 · 18 單位 · 指定文言篇章＋閱讀＋寫作
+      <div className="safe-top-pad shrink-0 border-b border-stone-200 bg-white px-4 pb-3 pt-3 shadow-2xs">
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h1 className="type-title font-black text-[#18161F]">中文科知識地圖</h1>
+            <p className="type-meta mt-0.5 text-[#4B5563]">
+              {counts.all} 知識點 · 18 單位
             </p>
           </div>
-          <div className="rounded-xl bg-emerald-50 px-2.5 py-1 text-right">
-            <div className="text-xs font-extrabold text-emerald-700">
-              ✅ {counts.done} / {counts.playable}
+          <div className="shrink-0 rounded-2xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-right">
+            <div className="type-body-compact font-black tabular-nums text-[#065F46]">
+              {counts.done}/{counts.playable}
             </div>
-            <div className="text-[10px] font-semibold text-emerald-600">{progressPct}% 完成</div>
+            <div className="type-label font-bold text-[#047857]">{progressPct}% 完成</div>
           </div>
         </div>
 
-        {/* 進度條 */}
-        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-amber-100">
+        <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-amber-100">
           <div
-            className="h-full rounded-full bg-emerald-500 transition-all duration-300"
+            className="h-full rounded-full bg-[#059669] transition-all duration-300"
             style={{ width: `${progressPct}%` }}
           />
         </div>
 
-        {/* 搜尋欄 */}
-        <div className="mt-2">
+        {/* 搜尋欄（16px 防自動縮放，高度 ≥44px） */}
+        <div className="relative mt-2.5">
+          <IconSearch
+            size={18}
+            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#4B5563]"
+          />
           <input
             type="text"
             value={query}
             onChange={e => setQuery(e.target.value)}
-            placeholder="搜尋知識點（如 小學、語譯、師說、修辭）…"
-            className="w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs text-gray-800 outline-none focus:border-amber-400 focus:bg-white"
+            placeholder="搜尋知識點（如 師說、語譯、修辭）"
+            className="type-body-compact min-h-[44px] w-full rounded-xl border border-stone-300 bg-[#FAF7F2] pl-10 pr-3 text-[#18161F] placeholder:text-[#6B7280] outline-none focus:border-[#92400E] focus:bg-white"
           />
         </div>
 
-        {/* 篩選徽章列 */}
-        <div className="mt-2 flex gap-1.5 overflow-x-auto pb-0.5">
+        {/* 篩選列（2 排整齊換行，零水平溢位，每粒 ≥44×44px，字級 ≥13px） */}
+        <div className="mt-2.5 grid grid-cols-3 gap-1.5">
           {(
             [
               ['all', `全部 ${counts.all}`],
@@ -145,10 +157,10 @@ export default function KnowledgeMapTab({
               key={key}
               type="button"
               onClick={() => setFilter(key)}
-              className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold transition ${
+              className={`type-label min-h-[44px] rounded-xl px-2 font-bold transition ${
                 filter === key
-                  ? 'bg-amber-500 text-white shadow-xs'
-                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  ? 'bg-[#92400E] text-white shadow-xs'
+                  : 'border border-stone-300 bg-stone-100 text-[#1F2937]'
               }`}
             >
               {label}
@@ -157,54 +169,59 @@ export default function KnowledgeMapTab({
         </div>
       </div>
 
-      {/* 20 單位知識點列表 */}
-      <div className="min-h-0 flex-1 overflow-y-auto px-3 py-2.5">
+      {/* 單位知識點列表 */}
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
         {filteredUnits.length === 0 ? (
-          <div className="mt-10 rounded-2xl border border-dashed border-gray-300 bg-white p-6 text-center text-xs text-gray-500">
-            暫時未有符合條件嘅知識點，試下切換篩選或清除搜尋字眼啦～
+          <div className="type-body mt-8 rounded-2xl border border-dashed border-stone-300 bg-white p-6 text-center text-[#4B5563]">
+            未搵到符合條件嘅知識點，請切換篩選或清除搜尋。
           </div>
         ) : (
-          <div className="space-y-2.5 pb-4">
+          <div className="space-y-3 pb-4">
             {filteredUnits.map(u => {
-              const isCollapsed = filter === 'all' && !normalizedQuery && Boolean(collapsedUnits[u.id]);
+              const isCollapsed =
+                filter === 'all' && !normalizedQuery && Boolean(collapsedUnits[u.id]);
               const unitDone = u.points.filter(p => completedSet.has(p.id)).length;
               const unitPlayable = u.points.filter(p => getQuestionsForPoint(p.id).length > 0).length;
 
               return (
                 <div
                   key={u.id}
-                  className="overflow-hidden rounded-2xl border border-gray-200/90 bg-white shadow-xs"
+                  className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs"
                 >
                   <button
                     type="button"
                     onClick={() => toggleUnit(u.id)}
-                    className="flex w-full items-center justify-between gap-2 bg-amber-50/60 px-3 py-2.5 text-left"
+                    className="flex min-h-[54px] w-full items-center justify-between gap-2 bg-[#FEF3C7]/60 px-3.5 py-2.5 text-left"
                   >
-                    <div className="flex min-w-0 items-center gap-2">
-                      <span className="shrink-0 rounded-lg bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-800">
+                    <div className="flex min-w-0 flex-wrap items-center gap-2">
+                      <span className="type-label shrink-0 rounded-lg bg-[#92400E] px-2 py-0.5 font-extrabold text-white">
                         U{String(u.unitNumber).padStart(2, '0')}
                       </span>
-                      <span className="truncate text-xs font-extrabold text-gray-800">{u.name}</span>
-                      <span className="shrink-0 rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-700">
+                      <span className="type-body-compact font-black text-[#18161F]">{u.name}</span>
+                      <span className="type-label shrink-0 rounded-full bg-amber-100 px-2 py-0.5 font-bold text-[#92400E]">
                         {SCOPE_LABEL[uScopeById[u.id] ?? 'P1A']}
                       </span>
                     </div>
-                    <div className="flex shrink-0 items-center gap-1.5 text-[10px] font-bold text-gray-500">
+                    <div className="flex shrink-0 items-center gap-1.5">
                       {unitPlayable > 0 ? (
-                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-emerald-700">
-                          {unitDone}/{unitPlayable} 題點
+                        <span className="type-label rounded-full bg-emerald-100 px-2.5 py-0.5 font-bold text-[#065F46]">
+                          {unitDone}/{unitPlayable}
                         </span>
                       ) : (
-                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-slate-500">
-                          即將推出
+                        <span className="type-label rounded-full bg-stone-200 px-2.5 py-0.5 font-bold text-[#374151]">
+                          待開放
                         </span>
                       )}
-                      <span>{isCollapsed ? '▸' : '▾'}</span>
+                      {isCollapsed ? (
+                        <IconChevronRight size={18} className="text-[#374151]" />
+                      ) : (
+                        <IconChevronDown size={18} className="text-[#374151]" />
+                      )}
                     </div>
                   </button>
 
                   {!isCollapsed && (
-                    <div className="divide-y divide-gray-100">
+                    <div className="divide-y divide-stone-100">
                       {u.points.map(p => {
                         const qs = getQuestionsForPoint(p.id);
                         const unlockedQs = getQuestionsForPointUpToTier(p.id, highestUnlockedTier);
@@ -219,62 +236,61 @@ export default function KnowledgeMapTab({
                             type="button"
                             data-point-id={p.id}
                             onClick={() => onSelectPoint(p)}
-                            className={`flex w-full items-start gap-2.5 px-3 py-2.5 text-left transition active:bg-amber-50 ${
+                            className={`flex min-h-[60px] w-full items-start gap-3 px-3.5 py-3 text-left transition active:bg-amber-50 ${
                               isActive
-                                ? 'bg-amber-50/70'
+                                ? 'bg-amber-50/80'
                                 : hasQuestions
-                                  ? 'hover:bg-gray-50'
-                                  : 'bg-gray-50/50 opacity-75'
+                                  ? 'bg-white'
+                                  : 'bg-stone-50/70'
                             }`}
                           >
-                            {/* 完成打勾狀態 */}
                             <span
                               aria-label={isDone ? '已完成' : hasQuestions ? '可練習' : '即將推出'}
-                              className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                              className={`mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
                                 isDone
-                                  ? 'bg-emerald-500 text-white'
+                                  ? 'bg-[#059669] text-white'
                                   : hasQuestions
-                                    ? 'border-2 border-amber-400 bg-white text-amber-500'
-                                    : 'border border-gray-300 bg-gray-100 text-gray-400'
+                                    ? 'border-2 border-[#B45309] bg-white text-[#B45309]'
+                                    : 'border border-stone-300 bg-stone-200 text-[#4B5563]'
                               }`}
                             >
-                              {isDone ? '✓' : hasQuestions ? '•' : '🔒'}
+                              {isDone ? (
+                                <IconCheck size={14} />
+                              ) : hasQuestions ? (
+                                <span className="h-2 w-2 rounded-full bg-[#B45309]" />
+                              ) : (
+                                <IconLock size={12} />
+                              )}
                             </span>
 
                             <div className="min-w-0 flex-1">
-                              <div className="flex items-start justify-between gap-2">
-                                <span className="text-xs font-bold leading-snug text-gray-900">
-                                  <span className="mr-1 font-mono text-[10px] text-gray-400">
-                                    {p.cacg}
-                                  </span>
-                                  {p.name}
+                              <div className="type-body-compact font-bold text-[#18161F]">
+                                {p.name}
+                              </div>
+
+                              <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                                <span
+                                  className={`type-label rounded-md px-2 py-0.5 font-extrabold ${
+                                    p.levelTier === 'star'
+                                      ? 'bg-violet-100 text-[#5B21B6]'
+                                      : 'bg-emerald-100 text-[#065F46]'
+                                  }`}
+                                >
+                                  {p.levelTier === 'star' ? '奪星' : '核心'}
                                 </span>
                                 <span
-                                  className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                                  className={`type-label rounded-full px-2 py-0.5 font-bold ${
                                     hasQuestions
-                                      ? 'bg-sky-50 text-sky-700'
-                                      : 'bg-gray-100 text-gray-400'
+                                      ? 'bg-sky-100 text-[#075985]'
+                                      : 'bg-stone-200 text-[#374151]'
                                   }`}
                                 >
                                   {hasQuestions
-                                    ? `${unlockedQs.length}/${qs.length} 題 · ≤${TIER_CONFIGS[highestUnlockedTier].code}`
-                                    : 'Phase 2'}
-                                </span>
-                              </div>
-
-                              {/* 徽章列：levelTier（core／star）＋作答狀態 */}
-                              <div className="mt-1 flex flex-wrap items-center gap-1">
-                                <span
-                                  className={`rounded-md px-1.5 py-0.5 text-[9px] font-extrabold ${
-                                    p.levelTier === 'star'
-                                      ? 'bg-violet-100 text-violet-700'
-                                      : 'bg-emerald-100 text-emerald-700'
-                                  }`}
-                                >
-                                  {p.levelTier === 'star' ? '⭐ 奪星' : '✦ 核心'}
+                                    ? `${unlockedQs.length}/${qs.length} 題 · ${TIER_CONFIGS[highestUnlockedTier].code}`
+                                    : '即將推出'}
                                 </span>
                                 {typeof mastery === 'number' && hasQuestions && (
-                                  <span className="ml-auto text-[9px] font-semibold text-gray-400">
+                                  <span className="type-label ml-auto font-bold text-[#374151]">
                                     熟練 {Math.round(mastery * 100)}%
                                   </span>
                                 )}

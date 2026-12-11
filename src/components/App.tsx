@@ -7,6 +7,22 @@ import SenpaisTab from './SenpaisTab';
 import CollectionTab from './CollectionTab';
 import KnowledgeMapTab from './KnowledgeMapTab';
 import {
+  IconBolt,
+  IconBulb,
+  IconCheck,
+  IconChevronLeft,
+  IconCollection,
+  IconCrown,
+  IconHeart,
+  IconMap,
+  IconReset,
+  IconSenpais,
+  IconShop,
+  IconToday,
+  senpaiAccentOnDark,
+  stripUiEmoji,
+} from './uiIcons';
+import {
   SenpaiCanteenSheet,
   CanteenEmojiPop,
   ExamEveLetterModal,
@@ -22,7 +38,6 @@ import {
   createDefaultProfile,
   createInitialKnowledgeState,
   calculateSenpaiLevel,
-  LEVEL_THRESHOLDS,
   type UserProfile,
   type EngineResult,
   type SenpaiMood,
@@ -284,7 +299,6 @@ export default function App() {
     unlockedCheatSheetIds: [],
   };
   const level = calculateSenpaiLevel(progress.affection);
-  const nextTh = LEVEL_THRESHOLDS.find(t => t.minAffection > progress.affection);
 
   // 根據當前題目節奏設定預設表情（Q3 挑釁／Combo 自動變臉）
   const idleMood: SenpaiMood | 'DEFAULT' = useMemo(() => {
@@ -1125,70 +1139,79 @@ export default function App() {
     if (!currentItem) return { text: '概念題', cls: 'bg-white/15 text-[#FAF4E8]' };
     const tCfg = TIER_CONFIGS[currentItem.question.tier];
     if (currentItem.slotKind === 'boss') {
-      return { text: `👑 ${tCfg.code} 小 Boss`, cls: 'bg-rose-500 text-white double-heart-pulse' };
+      return { text: `${tCfg.code} 小關卡`, cls: 'bg-[#BE123C] text-white double-heart-pulse' };
     }
     if (currentItem.variant === 'flash') {
-      return { text: '⚡ 8秒快閃', cls: 'bg-amber-400 text-[#18161F]' };
+      return { text: '8秒快閃', cls: 'bg-[#FBBF24] text-[#14121A]' };
     }
     if (currentItem.variant === 'debate') {
-      return { text: '⚔️ 雙姐爭拗', cls: 'bg-fuchsia-500 text-white' };
+      return { text: '雙姐爭拗', cls: 'bg-[#A21CAF] text-white' };
     }
     if (currentItem.variant === 'spot_error') {
-      return { text: '🔍 反轉捉錯', cls: 'bg-cyan-400 text-[#14121A]' };
+      return { text: '反轉捉錯', cls: 'bg-[#67E8F9] text-[#083344]' };
     }
     if (session?.isVariantDrill) {
-      return { text: `🔄 ${tCfg.code} 變式鞏固`, cls: 'bg-sky-400 text-[#0B172A]' };
+      return { text: `${tCfg.code} 變式鞏固`, cls: 'bg-[#7DD3FC] text-[#0C4A6E]' };
     }
     if (currentItem.slotKind === 'warmup') {
-      return { text: `${tCfg.badge} ${tCfg.shortName}`, cls: 'bg-emerald-400/90 text-[#052E16]' };
+      return { text: tCfg.shortName, cls: 'bg-[#6EE7B7] text-[#064E3B]' };
     }
     if (currentItem.slotKind === 'new_spark') {
-      return { text: `🎉 ${tCfg.code} 第3題獎勵`, cls: 'bg-amber-400 text-[#18161F]' };
+      return { text: `${tCfg.code} 第3題獎勵`, cls: 'bg-[#FBBF24] text-[#14121A]' };
     }
-    return { text: `${tCfg.badge} ${tCfg.shortName}`, cls: 'bg-amber-400/90 text-[#18161F]' };
+    return { text: tCfg.shortName, cls: 'bg-[#FBBF24] text-[#14121A]' };
   })();
 
   const stageDialogueLine = useMemo(() => {
-    if (feedback?.line) return feedback.line;
+    if (feedback?.line) return stripUiEmoji(feedback.line);
     if (currentItem?.slotKind === 'boss') {
       const tCfg = TIER_CONFIGS[currentItem.question.tier];
-      return `👑 ${tCfg.code} 小 Boss 綜合關卡！穩陣答啱即刻解鎖下一級～`;
+      return `${tCfg.code} 小關卡！穩陣答啱即解鎖下一級！`;
     }
     if (currentItem?.slotKind === 'new_spark' && currentItem.q3Spark) {
-      return currentItem.q3Spark.line;
+      return stripUiEmoji(currentItem.q3Spark.line);
     }
     if (currentItem?.slotKind === 'finale' && currentItem.finaleWhisper) {
-      return currentItem.finaleWhisper;
+      return stripUiEmoji(currentItem.finaleWhisper);
     }
     if (currentItem?.variant === 'flash') {
-      return `⚡ 8 秒快閃 2 選！答啱額外 +${FLASH_BONUS_AFFECTION}♥！`;
+      return `8 秒快閃 2 選！答啱額外 +${FLASH_BONUS_AFFECTION} 好感！`;
     }
     if (currentItem?.variant === 'spot_error') {
-      return `我示範緊呢題，你睇唔睇到邊步悄悄寫錯？`;
+      return `我示範緊呢題，睇唔睇到邊步寫錯？`;
     }
     if (currentItem?.question.tier === 0) {
-      return `熱身輕鬆答！呢題超直接，答啱即刻推進進度條～`;
+      return `熱身輕鬆答，答啱即刻推進進度條！`;
     }
     if (currentItem?.question.tier === 1) {
-      return `基礎級每題都幫你開定提示，穩穩拿下佢！`;
+      return `基礎題已開定提示，穩穩拿下佢！`;
     }
-    return getAnySenpaiDialogue(stageSenpai.id);
+    const raw = stripUiEmoji(getAnySenpaiDialogue(stageSenpai.id));
+    // 長選項（如 L4 四選一）待機對白濃縮至第一句，確保學姐面部完全露出
+    const firstClause = raw.split(/[。！？]/)[0]?.trim();
+    if (firstClause && firstClause.length >= 6 && raw.length > 18) {
+      return `${firstClause}！`;
+    }
+    return raw;
   }, [feedback?.line, currentItem, stageSenpai.id]);
 
   const options = currentQ?.options ?? [];
-  // 長選項（語譯／篇章理解 >12 字）自動轉 1x4 單欄，避免撐爆 2x2
-  const hasLongOption = options.some(o => (o.text?.length ?? 0) > 12);
+  // 長選項（>10 字）自動轉單欄，避免 16px+ 正文擠迫或截斷
+  const hasLongOption = options.some(o => (o.text?.length ?? 0) > 10);
+  const isDenseOptions = hasLongOption && options.length >= 4;
   const optionsGridCls = hasLongOption
-    ? 'grid-cols-1 gap-1.5'
+    ? isDenseOptions
+      ? 'grid-cols-1 gap-1.5'
+      : 'grid-cols-1 gap-2'
     : options.length === 2
       ? 'grid-cols-2 gap-2'
       : options.length === 3
-        ? 'grid-cols-1 gap-1.5'
-        : 'grid-cols-2 gap-1.5';
-  const affectionPct = nextTh ? Math.min(100, (progress.affection / nextTh.minAffection) * 100) : 100;
+        ? 'grid-cols-1 gap-2'
+        : 'grid-cols-2 gap-2';
   const showWrongNotePanel = Boolean(feedback && !feedback.isCorrect && feedback.conceptNote);
   const isLastQuestion = Boolean(session && qIdx + 1 >= session.items.length);
   const isNightStudy = screen === 'study';
+  const isDarkNavScreen = screen === 'home' || screen === 'study';
   const hideNavForFirstRun = Boolean(isNightStudy && session?.isFirstRun && !sessionSummary);
   const nextPhotoHook = useMemo(
     () => getNextPhotoHook(companionSenpai, progress),
@@ -1211,28 +1234,19 @@ export default function App() {
     <div
       data-testid={isNightStudy ? 'night-study-stage' : 'app-root'}
       className={`relative mx-auto flex h-[100dvh] w-full max-w-md flex-col overflow-hidden ${
-        isNightStudy ? 'night-study-root bg-[#14121A] text-[#F8F4EC]' : 'bg-[#FDF8F3] text-gray-900'
+        isDarkNavScreen ? 'night-study-root bg-[#14121A] text-[#FAF4E8]' : 'bg-[#FDF8F3] text-[#18161F]'
       } ${feedback?.isCorrect && !canteenOpen && !firstPhotoToast ? 'cursor-pointer' : ''}`}
       onClick={feedback?.isCorrect && !canteenOpen && !firstPhotoToast ? continueAfterFeedback : undefined}
     >
-      {/* 夜書房景深暖光斑（零 CSS blur） */}
-      {isNightStudy && (
-        <div className="desk-bokeh-layer" aria-hidden="true">
-          <div className="desk-bokeh-orb desk-bokeh-orb--1" />
-          <div className="desk-bokeh-orb desk-bokeh-orb--2" />
-          <div className="desk-bokeh-orb desk-bokeh-orb--3" />
-        </div>
-      )}
-
-      {/* Toasts（貼實頂部狀態列下緣單行輕量提示，不遮選項亦不擋五官） */}
-      <div className="pointer-events-none absolute inset-x-0 top-11 z-40 flex flex-col items-center px-3">
+      {/* Toasts（貼實頂部 HUD 下緣，字級 ≥13px，高對比） */}
+      <div className="pointer-events-none absolute inset-x-0 top-14 z-40 flex flex-col items-center px-3">
         {toasts.map(t => (
           <div
             key={t.id}
             data-testid="app-toast"
-            className="toast-enter max-w-full truncate rounded-full border border-[#FFB85C]/35 bg-[#1B1726]/92 px-3 py-0.5 text-center text-[10.5px] font-bold leading-tight text-[#FAF4E8] shadow-lg"
+            className="toast-enter type-label max-w-full rounded-2xl border border-[#FCD34D]/45 bg-[#161320]/94 px-3.5 py-1.5 text-center font-bold text-[#FAF4E8] shadow-xl backdrop-blur-md"
           >
-            {t.text}
+            {stripUiEmoji(t.text)}
           </div>
         ))}
       </div>
@@ -1246,7 +1260,7 @@ export default function App() {
             affection={progress.affection}
             tickets={seriousMeta.raffleTickets}
             tierState={tierLadder}
-            canteenLine={canteenReaction ? `${canteenReaction.emoji} ${canteenReaction.line}` : null}
+            canteenLine={canteenReaction ? canteenReaction.line : null}
             onStartTierRound={startTierRound}
             onSelectTier={onSelectTier}
             onOpenCanteen={() => setCanteenOpen(true)}
@@ -1267,17 +1281,61 @@ export default function App() {
         </section>
       )}
 
-      {/* ============ 夜書房抽問答題舞台 ============ */}
+      {/* ============ 夜書房答題舞台（滿版立繪背景層 + 半透明深色內容面板） ============ */}
       {screen === 'study' && session && (
-        <>
-          {/* 頂部毛玻璃狀態列（44px 固定高度） */}
-          <header className="night-top-hud relative z-20 flex h-11 shrink-0 items-center gap-1.5 px-3">
+        <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-[#14121A] text-[#FAF4E8]">
+          {/* 第 0 層：滿版學姐立繪背景層（霸佔整個答題畫面 ≥90% 屏高，自動裁切保留上半身與面部） */}
+          <div
+            data-testid={
+              currentItem?.variant === 'debate'
+                ? 'variant-debate'
+                : currentItem?.variant === 'flash'
+                  ? 'variant-flash'
+                  : currentItem?.variant === 'spot_error'
+                    ? 'variant-spot-error'
+                    : 'stage-normal'
+            }
+            className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+          >
+            {debateInfo ? (
+              <div className="relative grid h-full w-full grid-cols-2 gap-0.5 bg-[#14121A]">
+                <div className="relative h-full overflow-hidden">
+                  {renderSenpaiSprite(
+                    debateInfo.senpaiA,
+                    feedback?.debateReactions?.moodA ?? 'TEASING_TRAP',
+                    true
+                  )}
+                  <div className="stage-fullbleed-scrim absolute inset-0" />
+                </div>
+                <div className="relative h-full overflow-hidden">
+                  {renderSenpaiSprite(
+                    debateInfo.senpaiB,
+                    feedback?.debateReactions?.moodB ?? 'AMAZED_COMBO',
+                    true
+                  )}
+                  <div className="stage-fullbleed-scrim absolute inset-0" />
+                </div>
+              </div>
+            ) : (
+              <div
+                className="relative h-full w-full transition-transform duration-200"
+                style={isDenseOptions ? { transform: 'translateY(-6%)' } : undefined}
+              >
+                {renderSenpaiSprite(stageSenpai, currentMood, true)}
+                <div className="stage-warm-lamp absolute inset-0" />
+                <div className="stage-fullbleed-scrim absolute inset-0" />
+              </div>
+            )}
+          </div>
+
+          {/* 第 1 層：合併頂部 HUD（高度 48px ≤ 48px，返回＋關卡進度＋等級愛心） */}
+          <header className="senpai-hud-bar safe-top-pad relative z-20 flex h-12 shrink-0 items-center justify-between gap-2 px-2.5">
             {session.isFirstRun && !sessionSummary ? (
               <span
                 data-testid="first-run-night-badge"
-                className="shrink-0 rounded-full border border-[#FFB85C]/40 bg-[#FFB85C]/15 px-2 py-0.5 text-[10px] font-extrabold text-[#FFD79A]"
+                className="type-meta shrink-0 rounded-full border border-[#FCD34D]/45 bg-[#FCD34D]/15 px-3 py-1 font-extrabold text-[#FCD34D]"
               >
-                🌙 夜書房
+                夜書房
               </span>
             ) : (
               <button
@@ -1289,139 +1347,83 @@ export default function App() {
                   setSessionSummary(null);
                   setScreen(session.kind === 'daily' ? 'home' : 'map');
                 }}
-                className="shrink-0 rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[11px] font-bold text-[#FAF4E8]"
+                aria-label={session.kind === 'daily' ? '返回主頁' : '返回知識地圖'}
+                className="type-meta inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-0.5 rounded-full border border-white/18 bg-white/10 px-3 font-bold text-[#FAF4E8] transition active:scale-95"
               >
-                ← {session.kind === 'daily' ? '首頁' : '知識圖'}
+                <IconChevronLeft size={16} />
+                <span>返回</span>
               </button>
             )}
 
-            <div className="mx-0.5 flex min-w-0 flex-1 flex-col items-center leading-tight">
-              <span className="max-w-full truncate text-[10.5px] font-extrabold text-[#FAF4E8]/90">
-                {TIER_CONFIGS[session.tier].badge} {TIER_CONFIGS[session.tier].shortName} · 進度 {activeTierInfo.progressDone}/{activeTierInfo.progressGoal}
+            <div className="flex min-w-0 items-center justify-center gap-1.5">
+              <span
+                data-testid="quiz-progress-pill"
+                className="type-meta shrink-0 rounded-full border border-[#FCD34D]/40 bg-[#FCD34D]/15 px-2.5 py-0.5 font-black tabular-nums text-[#FCD34D]"
+              >
+                {`${TIER_CONFIGS[session.tier].code} · ${Math.min(qIdx + 1, session.items.length)}/${session.items.length}`}
               </span>
-              <div className="mt-0.5 flex items-center gap-1">
-                <span
-                  data-testid="quiz-progress-pill"
-                  className="rounded-full bg-[#FFB85C]/20 px-1.5 py-0.2 text-[9.5px] font-extrabold text-[#FFD79A]"
-                >
-                  {session.isBossRound ? 'Boss ' : '第 '}
-                  {Math.min(qIdx + 1, session.items.length)}/{session.items.length}
-                  {session.isBossRound ? '' : ' 題'}
+              <span
+                data-testid="slot-beat-badge"
+                className={`type-label hidden shrink-0 rounded-full px-2.5 py-0.5 font-extrabold sm:inline-flex ${slotBadge.cls}`}
+              >
+                {slotBadge.text}
+              </span>
+              {profile.comboCount >= 2 && (
+                <span className="type-label shrink-0 rounded-full bg-[#C2410C] px-2 py-0.5 font-extrabold tabular-nums text-white">
+                  {`連擊 ${profile.comboCount}`}
                 </span>
-                <span
-                  data-testid="slot-beat-badge"
-                  className={`rounded-full px-1.5 py-0.2 text-[9.5px] font-extrabold ${slotBadge.cls}`}
-                >
-                  {slotBadge.text}
-                </span>
-                {profile.comboCount >= 2 && (
-                  <span className="rounded-full bg-orange-500/25 px-1.5 py-0.2 text-[9px] font-bold text-orange-300">
-                    🔥{profile.comboCount}
-                  </span>
-                )}
-              </div>
+              )}
             </div>
 
-            <div className="flex w-[68px] shrink-0 flex-col items-end leading-tight">
-              <span className="text-[10px] font-bold text-rose-300">
-                Lv.{level} · {progress.affection}♥
+            <div className="type-meta flex shrink-0 items-center gap-1.5 font-extrabold tabular-nums">
+              <span className="text-[#FAF4E8]">{`Lv.${level}`}</span>
+              <span className="inline-flex items-center gap-0.5 text-[#FDA4AF]">
+                <IconHeart size={14} className="text-[#FB7185]" />
+                <span>{String(progress.affection)}</span>
               </span>
-              <div className="mt-0.5 h-1.5 w-full overflow-hidden rounded-full bg-white/15">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-rose-400 to-amber-300 transition-all"
-                  style={{ width: `${affectionPct}%` }}
-                />
-              </div>
             </div>
           </header>
 
-          {/* 主答題區（剩餘 100dvh 空間，保證 390×844 與 375×667 零捲動） */}
-          <div className="relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden">
-            {/* 學姐舞台（單人立繪 OR 雙學姐爭拗對峙） */}
-            <section
-              data-testid={
-                currentItem?.variant === 'debate'
-                  ? 'variant-debate'
-                  : currentItem?.variant === 'flash'
-                    ? 'variant-flash'
-                    : currentItem?.variant === 'spot_error'
-                      ? 'variant-spot-error'
-                      : 'stage-normal'
-              }
-              className="relative min-h-[126px] flex-1 overflow-hidden"
-            >
+          {/* 第 2 層：角色標籤＋開放面部視窗（確保 844 與 640 高度均完整露臉） */}
+          <div className="relative z-10 flex min-h-[116px] flex-1 flex-col justify-between px-3 pt-2">
+            {/* 左上學姐名牌 ＋ 右上加成徽章 */}
+            <div className="flex items-start justify-between gap-2">
               {debateInfo ? (
-                /* ⚔️ 雙學姐爭拗站隊舞台（左右分鏡，零新圖） */
-                <div className="relative grid h-full w-full grid-cols-2 gap-0.5 bg-[#14121A]">
-                  <div className="relative h-full overflow-hidden">
-                    {renderSenpaiSprite(
-                      debateInfo.senpaiA,
-                      feedback?.debateReactions?.moodA ?? 'TEASING_TRAP',
-                      true
-                    )}
-                    <div className="stage-vignette pointer-events-none absolute inset-0" />
-                    <span
-                      className="absolute left-2 top-1.5 z-10 rounded-full px-2 py-0.5 text-[9.5px] font-black text-[#14121A] shadow"
-                      style={{ backgroundColor: debateInfo.senpaiA.themeColor ?? '#FFB85C' }}
-                    >
-                      A · {debateInfo.senpaiA.name}
-                    </span>
-                    <div className="im-bubble absolute inset-x-1.5 bottom-1.5 z-10 rounded-xl px-2 py-1 text-[10px] font-semibold leading-tight text-[#FAF4E8]">
-                      <MathText text={debateInfo.d.senpaiA.claim} />
-                    </div>
-                  </div>
-                  <div className="relative h-full overflow-hidden">
-                    {renderSenpaiSprite(
-                      debateInfo.senpaiB,
-                      feedback?.debateReactions?.moodB ?? 'AMAZED_COMBO',
-                      true
-                    )}
-                    <div className="stage-vignette pointer-events-none absolute inset-0" />
-                    <span
-                      className="absolute right-2 top-1.5 z-10 rounded-full px-2 py-0.5 text-[9.5px] font-black text-[#14121A] shadow"
-                      style={{ backgroundColor: debateInfo.senpaiB.themeColor ?? '#38BDF8' }}
-                    >
-                      B · {debateInfo.senpaiB.name}
-                    </span>
-                    <div className="im-bubble absolute inset-x-1.5 bottom-1.5 z-10 rounded-xl px-2 py-1 text-[10px] font-semibold leading-tight text-[#FAF4E8]">
-                      <MathText text={debateInfo.d.senpaiB.claim} />
-                    </div>
-                  </div>
-                  <span className="pointer-events-none absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#FFB85C] bg-[#14121A]/90 px-2 py-0.5 text-[11px] font-black text-[#FFB85C] shadow-lg">
-                    VS
-                  </span>
-                </div>
-              ) : (
-                /* 單人夜書房舞台 */
                 <>
-                  {renderSenpaiSprite(stageSenpai, currentMood, true)}
-                  <div className="stage-warm-lamp pointer-events-none absolute inset-0" />
-                  <div className="stage-vignette pointer-events-none absolute inset-0" />
-
-                  {/* 舞台學姐名牌 */}
-                  <div className="absolute left-3 top-1.5 z-10 flex items-center gap-1 rounded-full border border-white/15 bg-[#14121A]/75 px-2 py-0.5 text-[10px] font-extrabold text-[#FAF4E8]">
-                    <span>{featuredSenpai ? '💬 出題' : '🌙 伴讀'}</span>
-                    <span style={{ color: stageSenpai.themeColor ?? '#FFB85C' }}>
+                  <span className="type-label rounded-full border border-white/18 bg-[#12101A]/86 px-3 py-1 font-extrabold text-[#FCD34D]">
+                    A · {debateInfo.senpaiA.name}
+                  </span>
+                  <span className="type-label rounded-full border border-white/18 bg-[#12101A]/86 px-3 py-1 font-extrabold text-[#7DD3FC]">
+                    B · {debateInfo.senpaiB.name}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <div className="type-label inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#12101A]/82 px-3 py-1 font-extrabold text-[#FAF4E8] backdrop-blur-md">
+                    <span style={{ color: senpaiAccentOnDark(stageSenpai.id) }}>
                       {stageSenpai.name}
                     </span>
+                    <span className="text-[#E2DDD5]">
+                      {featuredSenpai ? '出題' : '伴讀'}
+                    </span>
                   </div>
 
-                  {/* 右上徽章：重溫雙倍♥ / Q3 爆點 / 新手×2 */}
-                  <div className="absolute right-3 top-1.5 z-10 flex items-center gap-1">
+                  <div className="flex items-center gap-1.5">
                     {currentItem?.doubleAffection && (
                       <span
                         data-testid="double-heart-badge"
-                        className="double-heart-pulse rounded-full bg-rose-500 px-2 py-0.5 text-[9.5px] font-black text-white shadow"
+                        className="type-label double-heart-pulse inline-flex items-center gap-1 rounded-full bg-[#BE123C] px-2.5 py-1 font-black text-white shadow"
                       >
-                        💕 雙倍♥
+                        <IconHeart size={13} />
+                        <span>雙倍</span>
                       </span>
                     )}
                     {currentItem?.slotKind === 'new_spark' && currentItem.q3Spark && (
                       <span
                         data-testid="q3-spark-badge"
-                        className="spark-banner-in rounded-full bg-amber-400 px-2 py-0.5 text-[9.5px] font-black text-[#18161F] shadow"
+                        className="type-label spark-banner-in rounded-full bg-[#FBBF24] px-2.5 py-1 font-black text-[#14121A] shadow"
                       >
-                        {currentItem.q3Spark.badge}
+                        {stripUiEmoji(currentItem.q3Spark.badge)}
                       </span>
                     )}
                     {seriousMeta.earlyCorrectCount < EARLY_BOOST_CORRECT_LIMIT &&
@@ -1429,60 +1431,82 @@ export default function App() {
                       currentItem?.slotKind !== 'new_spark' && (
                         <span
                           data-testid="early-boost-badge"
-                          className="rounded-full bg-amber-500/95 px-2 py-0.5 text-[9.5px] font-black text-[#18161F] shadow"
+                          className="type-label inline-flex items-center gap-1 rounded-full bg-[#FBBF24] px-2.5 py-1 font-black text-[#14121A] shadow"
                         >
-                          ⚡ 新手+{EARLY_BOOST_BONUS}♥ · 剩 {EARLY_BOOST_CORRECT_LIMIT - seriousMeta.earlyCorrectCount}
+                          <IconBolt size={13} />
+                          <span>{`新手 +${EARLY_BOOST_BONUS} · 剩 ${EARLY_BOOST_CORRECT_LIMIT - seriousMeta.earlyCorrectCount}`}</span>
                         </span>
                       )}
                   </div>
-
-                  {/* IM 私訊風對話氣泡（答錯顯示 ≤18 字 trapTag 吐槽） */}
-                  <div
-                    data-testid="senpai-dialogue-bubble"
-                    className={`im-bubble absolute inset-x-3 bottom-1.5 z-10 rounded-2xl px-3 py-1.5 ${
-                      feedback?.result.grade === 'SPAM' ? 'spam-jitter' : ''
-                    }`}
-                  >
-                    <p
-                      data-testid={feedback && !feedback.isCorrect ? 'wrong-roast-line' : 'stage-dialogue-line'}
-                      className="line-clamp-2 text-[11.5px] font-semibold leading-snug text-[#FAF4E8]"
-                    >
-                      <MathText text={stageDialogueLine} />
-                    </p>
-                  </div>
                 </>
               )}
+            </div>
 
-              {/* 好感度飄字 */}
-              {floatText && (
-                <span
-                  key={floatText.id}
-                  className={`affection-float pointer-events-none absolute right-4 top-8 z-30 text-sm font-black drop-shadow ${
-                    floatText.delta > 0 ? 'text-rose-400' : 'text-gray-300'
-                  }`}
+            {/* 好感度飄字 */}
+            {floatText && (
+              <span
+                key={floatText.id}
+                className={`affection-float type-body pointer-events-none absolute right-4 top-12 z-30 rounded-full bg-[#14121A]/85 px-3 py-0.5 font-black shadow-lg ${
+                  floatText.delta > 0 ? 'text-[#FDA4AF]' : 'text-[#E2DDD5]'
+                }`}
+              >
+                {floatText.delta > 0
+                  ? `+${floatText.delta} 好感${floatText.tag ? ` · ${stripUiEmoji(floatText.tag)}` : floatText.boosted ? ` (+${EARLY_BOOST_BONUS})` : ''}`
+                  : `${floatText.delta} 好感`}
+              </span>
+            )}
+
+            {/* 雙姐爭拗立場氣泡 */}
+            {debateInfo && (
+              <div className="mb-2 grid grid-cols-2 gap-2">
+                <div className="senpai-dialogue-bubble type-meta rounded-2xl px-3 py-2 font-semibold text-[#FAF4E8]">
+                  <MathText text={debateInfo.d.senpaiA.claim} />
+                </div>
+                <div className="senpai-dialogue-bubble type-meta rounded-2xl px-3 py-2 font-semibold text-[#FAF4E8]">
+                  <MathText text={debateInfo.d.senpaiB.claim} />
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* 第 3 層：對話氣泡 + 半透明深色題目面板 + 選項區（層疊於立繪下方，8px 網格） */}
+          <div
+            className={`relative z-10 flex max-h-[76%] min-h-0 shrink-0 flex-col px-3 pb-2.5 ${
+              isDenseOptions ? 'gap-1.5' : 'gap-2'
+            }`}
+          >
+            {/* 單人對話氣泡（貼近學姐肩位，字號 16px 起） */}
+            {!debateInfo && (
+              <div
+                data-testid="senpai-dialogue-bubble"
+                className={`senpai-dialogue-bubble shrink-0 rounded-2xl px-3.5 ${
+                  isDenseOptions ? 'py-1.5' : 'py-2'
+                } ${feedback?.result.grade === 'SPAM' ? 'spam-jitter' : ''}`}
+              >
+                <p
+                  data-testid={feedback && !feedback.isCorrect ? 'wrong-roast-line' : 'stage-dialogue-line'}
+                  className={`${isDenseOptions ? 'type-body-compact' : 'type-body'} font-semibold text-[#FAF4E8]`}
                 >
-                  {floatText.delta > 0
-                    ? `+${floatText.delta} ♥${floatText.tag ? ` ${floatText.tag}` : floatText.boosted ? ` (+${EARLY_BOOST_BONUS})` : ''}`
-                    : `${floatText.delta} ♥`}
-                </span>
-              )}
-            </section>
+                  <MathText text={stageDialogueLine} />
+                </p>
+              </div>
+            )}
 
             {/* 8 秒快閃計時條 */}
             {currentItem?.variant === 'flash' && (
-              <div className="shrink-0 px-3 pt-1">
-                <div className="flex items-center justify-between text-[10px] font-black">
-                  <span className={flashDanger ? 'text-rose-400' : 'text-amber-300'}>
-                    ⚡ 8 秒快閃 2 選 · 答啱 +{FLASH_BONUS_AFFECTION}♥
+              <div className="senpai-glass-panel shrink-0 rounded-2xl px-3.5 py-2">
+                <div className="type-label flex items-center justify-between font-black">
+                  <span className={flashDanger ? 'text-[#FDA4AF]' : 'text-[#FCD34D]'}>
+                    8 秒快閃 2 選 · 答啱 +{FLASH_BONUS_AFFECTION} 好感
                   </span>
                   <span
                     data-testid="flash-timer"
-                    className={`tabular-nums ${flashDanger ? 'text-rose-400' : 'text-[#FAF4E8]'}`}
+                    className={`tabular-nums ${flashDanger ? 'text-[#FDA4AF]' : 'text-[#FAF4E8]'}`}
                   >
                     {(flashLeftMs / 1000).toFixed(1)}s
                   </span>
                 </div>
-                <div className="mt-0.5 h-1.5 w-full overflow-hidden rounded-full bg-white/15">
+                <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-white/15">
                   <div
                     className={`h-full rounded-full transition-all duration-100 ${
                       flashDanger ? 'rush-gold-track--danger' : 'rush-gold-track'
@@ -1493,158 +1517,149 @@ export default function App() {
               </div>
             )}
 
-            {/* 試卷米紙題目卡區 */}
-            <section className="flex max-h-[36%] min-h-0 shrink-0 flex-col px-3 py-1.5">
-              <div className="exam-paper flex min-h-[70px] max-h-full flex-col overflow-hidden rounded-2xl p-2.5">
-                <div className="relative z-10 mb-1 flex shrink-0 items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    {currentItem?.variant === 'debate' && (
-                      <span className="rounded-full bg-fuchsia-100 px-2 py-0.5 text-[10px] font-black text-fuchsia-700">
-                        ⚔️ 雙學姐爭拗站隊 · +{DEBATE_BONUS_AFFECTION}♥
-                      </span>
-                    )}
-                    {currentItem?.variant === 'spot_error' && (
-                      <span className="rounded-full bg-cyan-100 px-2 py-0.5 text-[10px] font-black text-cyan-800">
-                        🔍 反轉捉學姐錯 · 指出邊步錯
-                      </span>
-                    )}
-                    {currentItem?.variant === 'flash' && (
-                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-black text-amber-800">
-                        ⚡ 快閃 2 選
-                      </span>
-                    )}
-                    {currentItem?.variant === 'normal' && featuredSenpai && (
-                      <span
-                        className="rounded-full px-2 py-0.5 text-[10px] font-bold"
-                        style={{
-                          background: featuredSenpai.badgeBg ?? '#FEF3C7',
-                          color: featuredSenpai.themeColor ?? '#B45309',
-                        }}
-                      >
-                        ✨ {featuredSenpai.name} 題
-                      </span>
-                    )}
-                    {currentItem?.variant === 'normal' && !featuredSenpai && (
-                      <span className="text-[10px] font-extrabold text-amber-800">
-                        {currentItem?.slotKind === 'warmup' ? '⚡ 10秒暖機題' : '📝 概念快問'}
-                      </span>
+            {/* 半透明深色題目內容面板（高對比 ≥7:1，正文 16–20px，行高 1.55） */}
+            <section
+              className={`senpai-glass-panel flex min-h-0 shrink flex-col rounded-2xl ${
+                isDenseOptions ? 'px-3.5 py-2.5' : 'px-4 py-3'
+              }`}
+            >
+              {/* 頂列：題型標籤 ＋ 提示掣（≥44×44px） */}
+              <div className="mb-1 flex shrink-0 items-center justify-between gap-2">
+                <span className="type-meta inline-flex items-center gap-1.5 font-extrabold text-[#FCD34D]">
+                  {currentItem?.slotKind === 'boss' && <IconCrown size={15} />}
+                  {currentItem?.variant === 'debate'
+                    ? `雙姐爭拗 · +${DEBATE_BONUS_AFFECTION} 好感`
+                    : currentItem?.variant === 'spot_error'
+                      ? '反轉捉錯 · 指出錯處'
+                      : currentItem?.variant === 'flash'
+                        ? '快閃 2 選'
+                        : featuredSenpai
+                          ? `${featuredSenpai.name} 出題 · ${activeTierInfo.progressDone}/${activeTierInfo.progressGoal}`
+                          : `${TIER_CONFIGS[session.tier].shortName} · ${activeTierInfo.progressDone}/${activeTierInfo.progressGoal}`}
+                </span>
+
+                {currentQ?.hint && !showWrongNotePanel && currentItem?.variant === 'normal' && (
+                  <button
+                    type="button"
+                    data-testid="hint-toggle-btn"
+                    onClick={e => {
+                      e.stopPropagation();
+                      if (!showHint) setUsedHint(true);
+                      setShowHint(v => !v);
+                    }}
+                    className="type-meta -my-2 inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-full border border-[#FCD34D]/45 bg-[#FCD34D]/14 px-3 font-extrabold text-[#FCD34D] transition active:scale-95"
+                  >
+                    <IconBulb size={15} />
+                    <span>{showHint ? '收起提示' : '提示'}</span>
+                  </button>
+                )}
+              </div>
+
+              {/* 題幹與原文引文（極長文言於小屏可自然滾動，絕不截斷字） */}
+              <div className="min-h-0 flex-1 overflow-y-auto">
+                {currentQ?.excerpt && (
+                  <div
+                    data-testid="excerpt-box"
+                    className={`rounded-xl border-l-4 border-[#FCD34D] bg-white/[0.08] px-3 ${
+                      isDenseOptions ? 'mb-1.5 py-1.5' : 'mb-2 py-2'
+                    }`}
+                  >
+                    <div className="type-body-compact font-medium text-[#FFF8EB]">
+                      <MathText text={currentQ.excerpt.text} />
+                    </div>
+                    {currentQ.excerpt.source && (
+                      <div className="type-meta mt-0.5 text-right font-semibold text-[#FCD34D]">
+                        {`—— ${currentQ.excerpt.source}`}
+                      </div>
                     )}
                   </div>
-                  {currentQ?.hint && !showWrongNotePanel && currentItem?.variant === 'normal' && (
-                    <button
-                      type="button"
-                      onClick={e => {
-                        e.stopPropagation();
-                        if (!showHint) setUsedHint(true);
-                        setShowHint(v => !v);
-                      }}
-                      className="rounded-full bg-amber-200/80 px-2 py-0.5 text-[10px] font-bold text-amber-900"
-                    >
-                      💡 提示
-                    </button>
-                  )}
-                </div>
+                )}
 
-                {/* 題幹內容（反轉捉錯展示步驟 / 爭拗展示雙反應 / 一般題固形式三段） */}
-                <div className="relative z-10 min-h-0 flex-1 overflow-x-auto overflow-y-auto text-[13px] leading-snug text-[#18161F]">
-                  {currentQ?.excerpt && (
-                    <div
-                      data-testid="excerpt-box"
-                      className="chi-excerpt mb-1.5 rounded-xl border border-amber-700/25 bg-[#FBF6EC] px-2.5 py-1.5"
-                    >
-                      <div className="text-[12.5px] leading-relaxed text-[#3A3428]">
-                        <MathText text={currentQ.excerpt.text} />
-                      </div>
-                      {currentQ.excerpt.source && (
-                        <div className="mt-0.5 text-right text-[10px] font-semibold text-amber-800/80">
-                          —— {currentQ.excerpt.source}
-                        </div>
-                      )}
-                    </div>
-                  )}
-                  {currentItem?.variant === 'spot_error' && currentItem.spotError ? (
-                    <div className="space-y-1">
-                      <p className="text-[12.5px] font-extrabold text-[#18161F]">
-                        <MathText text={currentItem.spotError.prompt} />
-                      </p>
-                      <div className="space-y-0.5 rounded-xl bg-amber-950/5 px-2 py-1 text-[11.5px]">
-                        {currentItem.spotError.steps.map(st => (
-                          <div key={st.id} className="flex items-baseline gap-1.5">
-                            <span className="shrink-0 font-black text-amber-800">{st.label}：</span>
-                            <span className="min-w-0 font-semibold text-gray-900">
-                              <MathText text={st.expr} />
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ) : currentItem?.variant === 'debate' && debateInfo ? (
-                    feedback?.debateReactions ? (
-                      <div data-testid="debate-dual-reaction" className="space-y-1 text-[11.5px]">
-                        <div className="rounded-lg bg-emerald-100/80 px-2 py-1 font-bold text-emerald-900">
-                          {feedback.debateReactions.nameA}：
-                          <MathText text={feedback.debateReactions.lineA} />
-                        </div>
-                        <div className="rounded-lg bg-amber-100/80 px-2 py-1 font-bold text-amber-900">
-                          {feedback.debateReactions.nameB}：
-                          <MathText text={feedback.debateReactions.lineB} />
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="space-y-0.5">
-                        <p className="text-[13px] font-black text-[#18161F]">
-                          議題：<MathText text={debateInfo.d.topic} />
-                        </p>
-                        <p className="text-[11.5px] font-semibold text-gray-700">
-                          兩位學姐講法相反，你撐邊個？（撐啱兩邊都有反應＋{DEBATE_BONUS_AFFECTION}♥）
-                        </p>
-                      </div>
-                    )
-                  ) : currentQ?.stemParts ? (
-                    <p>
-                      <span className="font-black text-amber-800">{currentQ.stemParts.tone}</span>
-                      <MathText text={currentQ.stemParts.body} />
-                      <span className="font-extrabold text-[#18161F]">
-                        <MathText text={currentQ.stemParts.ask} />
-                      </span>
+                {currentItem?.variant === 'spot_error' && currentItem.spotError ? (
+                  <div className="space-y-2">
+                    <p className="type-body font-extrabold text-[#FAF4E8]">
+                      <MathText text={currentItem.spotError.prompt} />
                     </p>
+                    <div className="space-y-1.5 rounded-xl bg-white/[0.07] px-3 py-2">
+                      {currentItem.spotError.steps.map(st => (
+                        <div key={st.id} className="type-body-compact flex items-baseline gap-2">
+                          <span className="shrink-0 font-black text-[#FCD34D]">{st.label}：</span>
+                          <span className="min-w-0 font-semibold text-[#FAF4E8]">
+                            <MathText text={st.expr} />
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : currentItem?.variant === 'debate' && debateInfo ? (
+                  feedback?.debateReactions ? (
+                    <div data-testid="debate-dual-reaction" className="space-y-1.5">
+                      <div className="type-meta rounded-xl bg-[#065F46]/70 px-3 py-2 font-bold text-[#ECFDF5]">
+                        {feedback.debateReactions.nameA}：
+                        <MathText text={feedback.debateReactions.lineA} />
+                      </div>
+                      <div className="type-meta rounded-xl bg-[#78350F]/70 px-3 py-2 font-bold text-[#FEF3C7]">
+                        {feedback.debateReactions.nameB}：
+                        <MathText text={feedback.debateReactions.lineB} />
+                      </div>
+                    </div>
                   ) : (
+                    <div className="space-y-1">
+                      <p className="type-body font-black text-[#FAF4E8]">
+                        議題：<MathText text={debateInfo.d.topic} />
+                      </p>
+                      <p className="type-meta font-semibold text-[#E2DDD5]">
+                        兩位學姐講法相反，你撐邊個？
+                      </p>
+                    </div>
+                  )
+                ) : currentQ?.stemParts ? (
+                  <p className="type-body font-medium text-[#FAF4E8]">
+                    <span className="font-black text-[#FCD34D]">{currentQ.stemParts.tone}</span>
+                    <MathText text={currentQ.stemParts.body} />
+                    <span className="font-extrabold text-white">
+                      <MathText text={currentQ.stemParts.ask} />
+                    </span>
+                  </p>
+                ) : (
+                  <p className="type-body font-semibold text-[#FAF4E8]">
                     <MathText text={currentQ?.stem ?? ''} />
-                  )}
-                </div>
+                  </p>
+                )}
 
                 {showHint && currentQ?.hint && !showWrongNotePanel && (
-                  <div className="relative z-10 mt-1 max-h-12 shrink-0 overflow-y-auto rounded-lg bg-amber-200/50 px-2 py-1 text-[10.5px] leading-snug text-amber-950">
-                    💡 <MathText text={currentQ.hint} />
+                  <div className="type-meta mt-2 rounded-xl border border-[#FCD34D]/35 bg-[#78350F]/45 px-3 py-2 font-semibold text-[#FEF3C7]">
+                    提示：<MathText text={currentQ.hint} />
                   </div>
                 )}
               </div>
             </section>
 
-            {/* 選項答題區 OR 答錯後「學姐解伏 conceptNote」卡片（原位替換，保證零捲動） */}
-            <section className="flex min-h-0 shrink-0 flex-col justify-center px-3 pb-3 pt-1">
+            {/* 選項區 OR 答錯後學姐解伏卡 */}
+            <section className="flex shrink-0 flex-col">
               {showWrongNotePanel && feedback ? (
                 <div
                   data-testid="concept-note-card"
-                  className="flex min-h-0 flex-col justify-between gap-1.5 rounded-2xl border border-[#FFB85C]/55 bg-[#201B2D] p-2.5 text-[#FAF4E8] shadow-lg"
+                  className="senpai-glass-panel flex flex-col gap-2.5 rounded-2xl border-[#FCD34D]/50 px-4 py-3 text-[#FAF4E8]"
                 >
-                  <div className="min-h-0 space-y-1 overflow-y-auto">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="rounded-full bg-[#FFB85C] px-2 py-0.5 text-[10px] font-black text-[#18161F]">
-                        💡 {feedback.conceptLead}
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="type-label rounded-full bg-[#FBBF24] px-3 py-0.5 font-black text-[#14121A]">
+                        {stripUiEmoji(feedback.conceptLead ?? '學姐提點')}
                       </span>
                       {feedback.correctOptionId && (
-                        <span className="text-[10.5px] font-extrabold text-emerald-300">
-                          ✅ 正解：{feedback.correctOptionId}
+                        <span className="type-label inline-flex items-center gap-1 font-extrabold text-[#6EE7B7]">
+                          <IconCheck size={14} />
+                          <span>正解：{feedback.correctOptionId}</span>
                         </span>
                       )}
                     </div>
                     {feedback.correctOptionText && (
-                      <div className="rounded-xl bg-emerald-500/15 px-2.5 py-1 text-[11.5px] font-bold leading-snug text-emerald-200">
+                      <div className="type-body-compact rounded-xl bg-[#065F46]/65 px-3 py-1.5 font-bold text-[#ECFDF5]">
                         <MathText text={feedback.correctOptionText} />
                       </div>
                     )}
-                    <p className="text-[11.5px] font-medium leading-snug text-[#FAF4E8]/90">
+                    <p className="type-body-compact font-medium text-[#FAF4E8]">
                       <MathText text={feedback.conceptNote ?? ''} />
                     </p>
                   </div>
@@ -1655,9 +1670,9 @@ export default function App() {
                       e.stopPropagation();
                       continueAfterFeedback();
                     }}
-                    className="w-full shrink-0 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#FFB85C] py-2 text-xs font-black text-[#18161F] shadow active:scale-[0.98]"
+                    className="type-body min-h-[48px] w-full shrink-0 rounded-xl bg-gradient-to-r from-[#FBBF24] to-[#F59E0B] px-4 py-2.5 font-black text-[#14121A] shadow active:scale-[0.98]"
                   >
-                    {isLastQuestion ? '明白，睇今日結算 →' : '明白，下一題 →'}
+                    {isLastQuestion ? '明白，睇今日結算' : '明白，下一題'}
                   </button>
                 </div>
               ) : (
@@ -1677,18 +1692,26 @@ export default function App() {
                             e.stopPropagation();
                             onAnswer(o.id);
                           }}
-                          className={`paper-option flex min-h-[42px] max-h-[72px] items-center justify-start gap-2 rounded-xl px-2.5 py-1.5 text-left text-[13px] font-bold leading-tight ${
+                          className={`senpai-option-card type-body-compact flex items-center justify-start gap-2.5 rounded-2xl text-left font-bold ${
+                            isDenseOptions ? 'min-h-[45px] px-3 py-1.5' : 'min-h-[52px] px-3.5 py-2.5'
+                          } ${
                             revealCorrect
                               ? o.isCorrect
-                                ? 'paper-option--highlight border-emerald-500 ring-1 ring-emerald-400'
-                                : 'paper-option--wrong border-rose-400'
+                                ? 'senpai-option-card--correct'
+                                : 'senpai-option-card--wrong'
                               : ''
-                          } ${spamLock ? 'opacity-50' : ''}`}
+                          } ${spamLock ? 'opacity-60' : ''}`}
                         >
-                          <span className="relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#18161F]/10 text-[10.5px] font-black text-[#18161F]">
+                          <span
+                            className={`type-label flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-black ${
+                              revealCorrect
+                                ? 'bg-white/20 text-white'
+                                : 'bg-[#FBBF24]/20 text-[#FCD34D]'
+                            }`}
+                          >
                             {o.id}
                           </span>
-                          <span className="relative z-10 min-w-0 flex-1 line-clamp-2">
+                          <span className="min-w-0 flex-1">
                             <MathText text={o.text} />
                           </span>
                         </button>
@@ -1696,156 +1719,152 @@ export default function App() {
                     })}
                   </div>
                   {spamLock && (
-                    <p className="mt-1 shrink-0 text-center text-[10.5px] font-bold text-rose-400">
-                      ⏳ 亂撳鎖定中…學姐監場 1.5 秒
+                    <p className="type-label mt-1.5 text-center font-bold text-[#FDA4AF]">
+                      亂撳鎖定中，睇真題目先出手
                     </p>
                   )}
                 </>
               )}
             </section>
+          </div>
 
-            {/* ============ 完局結算卡（漸進進度條＋3題正回饋里程碑＋小 Boss 解鎖判定） ============ */}
-            {sessionSummary && (() => {
-              const summaryTierInfo = getTierProgressInfo(tierLadder, tierLadder.currentTier);
-              const playedCfg = TIER_CONFIGS[sessionSummary.tier];
-              const nextBtnText = sessionSummary.unlockedTier !== undefined && sessionSummary.unlockedTier !== null
-                ? `🚀 進入 ${TIER_CONFIGS[sessionSummary.unlockedTier].shortName}`
+          {/* ============ 完局結算卡（流體大數字＋清晰進度＋高對比按鈕） ============ */}
+          {sessionSummary && (() => {
+            const summaryTierInfo = getTierProgressInfo(tierLadder, tierLadder.currentTier);
+            const playedCfg = TIER_CONFIGS[sessionSummary.tier];
+            const nextBtnText =
+              sessionSummary.unlockedTier !== undefined && sessionSummary.unlockedTier !== null
+                ? `進入 ${TIER_CONFIGS[sessionSummary.unlockedTier].shortName}`
                 : summaryTierInfo.phase === 'boss_ready'
-                  ? `👑 挑戰 ${summaryTierInfo.config.code} 小 Boss`
+                  ? `挑戰 ${summaryTierInfo.config.code} 小關卡`
                   : summaryTierInfo.phase === 'variant_drill'
-                    ? `🔄 ${summaryTierInfo.config.code} 變式鞏固`
-                    : `🔥 繼續 ${summaryTierInfo.config.shortName}`;
-              return (
+                    ? `${summaryTierInfo.config.code} 變式鞏固`
+                    : `繼續 ${summaryTierInfo.config.shortName}`;
+            return (
               <div
                 data-testid="session-summary-overlay"
-                className="absolute inset-0 z-30 flex items-center justify-center bg-[#0B0914]/82 p-3 backdrop-blur-xs"
+                className="absolute inset-0 z-30 flex items-center justify-center bg-[#0B0914]/86 p-3 backdrop-blur-sm"
               >
                 <div
                   data-testid="session-summary-card"
-                  className="w-full max-w-[344px] rounded-3xl border border-[#FFB85C]/40 bg-[#FAF4E8] p-3.5 text-center text-[#18161F] shadow-2xl"
+                  className="max-h-[90dvh] w-full max-w-[380px] overflow-y-auto rounded-3xl border border-[#FCD34D]/40 bg-[#1B1726] p-4 text-center text-[#FAF4E8] shadow-2xl"
                 >
-                  <div className="flex items-center justify-center gap-1.5">
-                    <span className="text-xl">
-                      {sessionSummary.isBossRound
-                        ? sessionSummary.bossPassed
-                          ? '👑'
-                          : '💪'
-                        : sessionSummary.correctCount === sessionSummary.totalCount
-                          ? '🎉'
-                          : '📚'}
+                  <h2 className="type-title font-black text-[#FAF4E8]">
+                    {sessionSummary.isBossRound
+                      ? sessionSummary.bossPassed
+                        ? `${playedCfg.code} 小關卡擊破`
+                        : `${playedCfg.code} 小關卡差少少`
+                      : `${playedCfg.shortName} 回合完成`}
+                  </h2>
+
+                  {/* 大數字命中率 */}
+                  <div className="mt-1 flex items-baseline justify-center gap-2">
+                    <span
+                      data-testid="summary-accuracy"
+                      className="type-display font-black text-[#FCD34D]"
+                    >
+                      {sessionSummary.accuracyPct}%
                     </span>
-                    <h2 className="text-[15px] font-black text-[#18161F]">
-                      {sessionSummary.isBossRound
-                        ? sessionSummary.bossPassed
-                          ? `${playedCfg.code} 小 Boss 擊破！`
-                          : `${playedCfg.code} 小 Boss 差少少！`
-                        : `${playedCfg.shortName} 回合完成！`}
-                    </h2>
+                    <span className="type-body-compact font-bold tabular-nums text-[#E2DDD5]">
+                      {sessionSummary.correctCount}/{sessionSummary.totalCount} 題答啱
+                    </span>
                   </div>
 
-                  {/* 小 Boss 解鎖／未達標結果卡 */}
+                  {/* 小關卡結果橫幅 */}
                   {sessionSummary.isBossRound && sessionSummary.bossReason && (
                     <div
                       data-testid="boss-result-banner"
-                      className={`mt-2 rounded-xl border px-2.5 py-1.5 text-[11px] font-black shadow-2xs ${
+                      className={`type-meta mt-2.5 rounded-2xl border px-3 py-2 font-bold ${
                         sessionSummary.bossPassed
-                          ? 'border-emerald-400 bg-emerald-50 text-emerald-900'
-                          : 'border-amber-400 bg-amber-50 text-amber-900'
+                          ? 'border-emerald-400/50 bg-[#065F46]/65 text-[#ECFDF5]'
+                          : 'border-[#FCD34D]/45 bg-[#78350F]/55 text-[#FEF3C7]'
                       }`}
                     >
-                      {sessionSummary.bossReason}
+                      {stripUiEmoji(sessionSummary.bossReason)}
                     </div>
                   )}
 
-                  {/* 每完成 3 題正回饋里程碑徽章 */}
+                  {/* 3 題正回饋里程碑 */}
                   {sessionSummary.milestonesHit > 0 && !sessionSummary.isBossRound && (
                     <div
                       data-testid="milestone-banner"
-                      className="mt-2 rounded-xl border border-amber-400 bg-gradient-to-r from-amber-100 via-rose-50 to-amber-100 px-2.5 py-1.5 text-[11px] font-black text-amber-900 shadow-2xs"
+                      className="type-meta mt-2.5 rounded-2xl border border-[#FCD34D]/45 bg-[#78350F]/50 px-3 py-2 font-bold text-[#FEF3C7]"
                     >
-                      🎉 3 題成功感獎勵達成！額外 +{MILESTONE_BONUS_AFFECTION * sessionSummary.milestonesHit}♥ ＋ 🎫×{MILESTONE_BONUS_TICKETS * sessionSummary.milestonesHit}
+                      3 題里程碑達成：額外 +{MILESTONE_BONUS_AFFECTION * sessionSummary.milestonesHit} 好感、+{MILESTONE_BONUS_TICKETS * sessionSummary.milestonesHit} 獎券
                     </div>
                   )}
 
-                  {/* 首局必送 2 相＋2 獎券禮包徽章 */}
+                  {/* 首局見面禮 */}
                   {sessionSummary.isFirstPack && (
                     <div
                       data-testid="first-pack-banner"
-                      className="mt-1.5 rounded-xl border border-rose-300 bg-rose-50 px-2.5 py-1 text-[10.5px] font-black text-rose-800"
+                      className="type-meta mt-2 rounded-2xl border border-rose-400/45 bg-[#881337]/60 px-3 py-2 font-bold text-[#FFE4E6]"
                     >
-                      🎁 首局見面禮：📸 {sessionSummary.photosEarned} 張最新私藏相 ＋ 🎫 {sessionSummary.ticketsEarned} 獎券已入袋！
+                      首局見面禮：{sessionSummary.photosEarned} 張私藏相 ＋ {sessionSummary.ticketsEarned} 獎券已入袋
                     </div>
                   )}
 
-                  {/* 本級進度條 ＋ 最近 N 題命中率對照解鎖門檻 */}
-                  <div className="mt-2 rounded-xl border border-emerald-200 bg-emerald-50/90 px-2.5 py-1.5 text-left">
-                    <div className="flex items-center justify-between text-[10px] font-extrabold text-emerald-800">
-                      <span>
-                        {summaryTierInfo.config.badge} {summaryTierInfo.config.shortName} · 進度 {summaryTierInfo.progressDone}/{summaryTierInfo.progressGoal}
-                      </span>
-                      <span data-testid="summary-accuracy" className="text-amber-800">
-                        本回 {sessionSummary.correctCount}/{sessionSummary.totalCount}（{sessionSummary.accuracyPct}%）
+                  {/* 本級進度條與解鎖條件 */}
+                  <div className="mt-3 rounded-2xl border border-white/15 bg-[#241E32] px-3.5 py-2.5 text-left">
+                    <div className="type-label flex items-center justify-between font-extrabold text-[#6EE7B7]">
+                      <span>{summaryTierInfo.config.shortName}</span>
+                      <span className="tabular-nums">
+                        進度 {summaryTierInfo.progressDone}/{summaryTierInfo.progressGoal}
                       </span>
                     </div>
-                    <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-emerald-200/80">
+                    <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-white/15">
                       <div
-                        className="h-full rounded-full bg-emerald-500 transition-all"
+                        className="h-full rounded-full bg-emerald-400 transition-all"
                         style={{ width: `${Math.max(8, summaryTierInfo.progressPct)}%` }}
                       />
                     </div>
-                    <div className="mt-1 text-[10px] font-bold text-gray-700">
-                      🔓 {summaryTierInfo.unlockConditionText}
-                    </div>
+                    <p className="type-label mt-1.5 font-semibold text-[#E2DDD5]">
+                      {stripUiEmoji(summaryTierInfo.unlockConditionText)}
+                    </p>
                   </div>
 
-                  {/* 獎勵 3 格：相片 / 好感度 / 獎券 */}
-                  <div className="mt-2 grid grid-cols-3 gap-1.5">
-                    <div className="rounded-xl bg-amber-100/70 px-2 py-1.5">
-                      <div className="text-[9.5px] font-bold text-amber-800">獲得相片</div>
+                  {/* 獎勵 3 格 */}
+                  <div className="mt-3 grid grid-cols-3 gap-2">
+                    <div className="rounded-2xl border border-white/12 bg-[#251F33] px-2 py-2.5">
+                      <div className="type-label font-bold text-[#FCD34D]">相片</div>
                       <div
                         data-testid="summary-photos-earned"
-                        className="mt-0.5 text-[13px] font-black text-amber-950"
+                        className="type-title mt-0.5 font-black tabular-nums text-[#FAF4E8]"
                       >
-                        📸 {sessionSummary.photosEarned} 相
+                        {sessionSummary.photosEarned}
                       </div>
-                      <div className="text-[9px] font-semibold text-amber-800/80">已收進圖鑑</div>
+                      <div className="type-label text-[#D6D0C6]">已收圖鑑</div>
                     </div>
-                    <div className="rounded-xl bg-rose-100/70 px-2 py-1.5">
-                      <div className="text-[9.5px] font-bold text-rose-700">好感度</div>
-                      <div className="mt-0.5 text-[13px] font-black text-rose-700">
-                        +{sessionSummary.affectionEarned} ♥
+                    <div className="rounded-2xl border border-white/12 bg-[#251F33] px-2 py-2.5">
+                      <div className="type-label font-bold text-[#FDA4AF]">好感</div>
+                      <div className="type-title mt-0.5 font-black tabular-nums text-[#FAF4E8]">
+                        +{sessionSummary.affectionEarned}
                       </div>
-                      <div className="text-[9px] font-semibold text-rose-600/80">
-                        {companionSenpai.name}
-                      </div>
+                      <div className="type-label text-[#D6D0C6]">{companionSenpai.name}</div>
                     </div>
-                    <div className="rounded-xl bg-orange-100/75 px-2 py-1.5">
-                      <div className="text-[9.5px] font-bold text-orange-800">獎券獎勵</div>
+                    <div className="rounded-2xl border border-white/12 bg-[#251F33] px-2 py-2.5">
+                      <div className="type-label font-bold text-[#FDBA74]">獎券</div>
                       <div
                         data-testid="summary-tickets-earned"
-                        className="mt-0.5 text-[13px] font-black text-orange-800"
+                        className="type-title mt-0.5 font-black tabular-nums text-[#FAF4E8]"
                       >
-                        +{sessionSummary.ticketsEarned} 🎫
+                        +{sessionSummary.ticketsEarned}
                       </div>
-                      <div className="text-[9px] font-semibold text-orange-800/80">
-                        現有 {seriousMeta.raffleTickets} 張
-                      </div>
+                      <div className="type-label text-[#D6D0C6]">現有 {seriousMeta.raffleTickets}</div>
                     </div>
                   </div>
 
-                  {/* 留低鉤：下一張相差 N♥ 進度條 */}
-                  <div className="mt-2 space-y-1.5 rounded-xl border border-rose-200/80 bg-white/85 px-2.5 py-2 text-left">
+                  {/* 下一張相差 N 好感 */}
+                  <div className="mt-3 rounded-2xl border border-white/12 bg-[#241E32] px-3.5 py-2.5 text-left">
                     {nextPhotoHook ? (
                       <div data-testid="summary-next-photo-hook">
-                        <div className="flex items-center justify-between text-[10.5px] font-extrabold text-gray-800">
-                          <span>📸 下一張相差 {nextPhotoHook.neededAffection}♥</span>
-                          <span className="truncate pl-2 text-[9.5px] font-bold text-rose-500">
-                            「{nextPhotoHook.nextTitle}」
-                          </span>
+                        <div className="type-label flex items-center justify-between gap-2 font-extrabold text-[#FAF4E8]">
+                          <span>下一張相差 {nextPhotoHook.neededAffection} 好感</span>
+                          <span className="text-[#FDA4AF]">{nextPhotoHook.nextTitle}</span>
                         </div>
-                        <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-rose-100">
+                        <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-white/15">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-rose-400 via-amber-400 to-rose-500 transition-all"
+                            className="h-full rounded-full bg-gradient-to-r from-[#FB7185] to-[#FBBF24] transition-all"
                             style={{ width: `${nextPhotoHook.progressPct}%` }}
                           />
                         </div>
@@ -1853,46 +1872,46 @@ export default function App() {
                     ) : (
                       <div
                         data-testid="summary-next-photo-hook"
-                        className="text-[10.5px] font-extrabold text-emerald-700"
+                        className="type-meta font-extrabold text-[#6EE7B7]"
                       >
-                        🏆 已解鎖 {companionSenpai.name} 全部相片！
+                        已解鎖 {companionSenpai.name} 全部相片
                       </div>
                     )}
                   </div>
 
-                  {/* 小賣部剛買完貨嘅搞笑台詞預覽 */}
                   {canteenReaction && (
                     <div
                       data-testid="summary-canteen-reaction"
-                      className="mt-1.5 rounded-xl border border-amber-200 bg-amber-50 px-2.5 py-1 text-left text-[10.5px] font-semibold leading-snug text-gray-800"
+                      className="type-meta mt-2.5 rounded-2xl border border-[#FCD34D]/30 bg-[#2A2238] px-3 py-2 text-left text-[#FAF4E8]"
                     >
-                      {canteenReaction.emoji} <span className="font-black">{companionSenpai.name}：</span>
-                      {canteenReaction.line}
+                      <span className="font-black text-[#FCD34D]">{companionSenpai.name}：</span>
+                      {stripUiEmoji(canteenReaction.line)}
                     </div>
                   )}
 
-                  {/* 操作掣：小賣部 + 下一組／小 Boss + 返回首頁 */}
-                  <div className="mt-2.5 flex flex-col gap-1.5">
+                  {/* 操作掣（全部 ≥ 48px 高，對比 ≥ 6:1） */}
+                  <div className="mt-3.5 flex flex-col gap-2">
                     <button
                       type="button"
                       data-testid="settlement-again-btn"
                       onClick={() => startTierRound(tierLadder.currentTier)}
-                      className={`w-full rounded-xl py-2.5 text-xs font-black text-white shadow-sm active:scale-[0.98] ${
+                      className={`type-body min-h-[50px] w-full rounded-2xl px-4 py-2.5 font-black shadow-sm active:scale-[0.98] ${
                         summaryTierInfo.phase === 'boss_ready'
-                          ? 'bg-gradient-to-r from-rose-500 to-amber-500'
-                          : 'bg-gradient-to-r from-emerald-500 to-teal-500'
+                          ? 'bg-gradient-to-r from-[#BE123C] to-[#9F1239] text-white'
+                          : 'bg-gradient-to-r from-[#FBBF24] to-[#F59E0B] text-[#14121A]'
                       }`}
                     >
                       {nextBtnText}
                     </button>
-                    <div className="grid grid-cols-2 gap-1.5">
+                    <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
                         data-testid="settlement-canteen-btn"
                         onClick={() => setCanteenOpen(true)}
-                        className="rounded-xl bg-amber-500 py-2 text-xs font-bold text-white shadow-2xs active:scale-[0.98]"
+                        className="type-body-compact inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-2xl border border-[#FCD34D]/45 bg-[#2A2338] px-3 py-2 font-bold text-[#FCD34D] active:scale-[0.98]"
                       >
-                        🏪 小賣部（🎫×{seriousMeta.raffleTickets}）
+                        <IconShop size={16} />
+                        <span>小賣部 ({seriousMeta.raffleTickets})</span>
                       </button>
                       <button
                         type="button"
@@ -1901,18 +1920,17 @@ export default function App() {
                           setSessionSummary(null);
                           setScreen('home');
                         }}
-                        className="rounded-xl border border-gray-300 bg-white py-2 text-xs font-bold text-gray-800 active:scale-[0.98]"
+                        className="type-body-compact min-h-[48px] rounded-2xl border border-white/20 bg-white/10 px-3 py-2 font-bold text-[#FAF4E8] active:scale-[0.98]"
                       >
-                        🏠 返回主頁
+                        返回主頁
                       </button>
                     </div>
                   </div>
                 </div>
               </div>
-              );
-            })()}
-          </div>
-        </>
+            );
+          })()}
+        </div>
       )}
 
       {/* ============ 學姐一覽 ============ */}
@@ -1930,14 +1948,16 @@ export default function App() {
       {/* ============ 圖鑑 ============ */}
       {screen === 'collection' && (
         <section className="min-h-0 flex-1 overflow-hidden">
-          <div className="flex h-full flex-col overflow-hidden">
-            <div className="flex shrink-0 items-center justify-end px-3 pt-2">
+          <div className="flex h-full flex-col overflow-hidden bg-[#FDF8F3] text-[#18161F]">
+            <div className="flex shrink-0 items-center justify-between px-4 pt-2.5">
+              <h1 className="type-title font-black text-[#18161F]">收藏圖鑑</h1>
               <button
                 type="button"
                 onClick={onReset}
-                className="rounded-full border border-gray-200 bg-white px-2.5 py-1 text-[10px] font-bold text-gray-500"
+                className="type-label inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3.5 font-bold text-[#374151] active:scale-95"
               >
-                ↺ 重設進度
+                <IconReset size={15} />
+                <span>重設</span>
               </button>
             </div>
             <div className="min-h-0 flex-1 overflow-hidden">
@@ -1951,21 +1971,24 @@ export default function App() {
         </section>
       )}
 
-      {/* ============ 底部導覽列（新手首局完局前隱藏，完局先開主頁） ============ */}
+      {/* ============ 底部導覽列（SVG 圖示＋≥13px 標籤，每鍵觸控區 ≥44×44px） ============ */}
       {!hideNavForFirstRun && (
         <nav
-          className={`flex h-13 shrink-0 items-stretch ${
-            isNightStudy ? 'pencil-case-nav' : 'border-t border-gray-200 bg-white'
+          aria-label="主導覽"
+          className={`safe-bottom-pad flex min-h-[56px] shrink-0 items-stretch ${
+            isDarkNavScreen
+              ? 'border-t border-white/12 bg-[#14111D]'
+              : 'border-t border-stone-200 bg-white'
           }`}
         >
           {(
             [
-              ['home', '📚 今日'],
-              ['map', '🗺️ 知識圖'],
-              ['senpais', '👩‍🏫 學姐'],
-              ['collection', '🎁 圖鑑'],
+              ['home', '今日', IconToday],
+              ['map', '知識圖', IconMap],
+              ['senpais', '學姐', IconSenpais],
+              ['collection', '圖鑑', IconCollection],
             ] as const
-          ).map(([key, label]) => {
+          ).map(([key, label, Icon]) => {
             const isActive =
               screen === key ||
               (screen === 'study' &&
@@ -1981,17 +2004,26 @@ export default function App() {
                   setFeedback(null);
                   setScreen(key);
                 }}
-                className={`flex flex-1 flex-col items-center justify-center text-xs font-bold ${
-                  isNightStudy
+                className={`relative flex min-h-[54px] flex-1 flex-col items-center justify-center gap-0.5 px-1 transition ${
+                  isDarkNavScreen
                     ? isActive
-                      ? 'text-[#FFB85C]'
-                      : 'text-[#FAF4E8]/55'
+                      ? 'text-[#FCD34D]'
+                      : 'text-[#D6D0C6]'
                     : isActive
-                      ? 'text-amber-600'
-                      : 'text-gray-400'
+                      ? 'text-[#92400E]'
+                      : 'text-[#4B5563]'
                 }`}
               >
-                {label}
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-x-5 top-0 h-0.5 rounded-full ${
+                      isDarkNavScreen ? 'bg-[#FCD34D]' : 'bg-[#92400E]'
+                    }`}
+                  />
+                )}
+                <Icon size={20} />
+                <span className="type-label font-bold">{label}</span>
               </button>
             );
           })}

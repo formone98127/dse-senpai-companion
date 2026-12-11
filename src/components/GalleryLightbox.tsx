@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { galleryPath } from '../lib/gameData';
+import { IconChevronLeft, IconChevronRight, IconClose } from './uiIcons';
 
 export interface LightboxPhoto {
   id: string;
@@ -156,13 +157,13 @@ export default function GalleryLightbox({
       onTouchEnd={handleTouchEnd}
       onTouchCancel={handleTouchCancel}
     >
-      {/* 頂列：學姐名稱標籤 + 關閉 X 掣 */}
-      <div className="flex shrink-0 items-center justify-between px-4 pb-2 pt-4">
+      {/* 頂列：學姐名稱標籤 + 關閉掣（≥44×44px） */}
+      <div className="safe-top-pad flex shrink-0 items-center justify-between px-4 pb-2 pt-4">
         <div className="min-w-0">
           {current.senpaiName && (
             <span
               data-testid="lightbox-senpai"
-              className="inline-block rounded-full border border-[#FFB85C]/35 bg-[#1A1622]/85 px-2.5 py-0.5 text-[11px] font-bold text-[#FFB85C]"
+              className="type-label inline-block rounded-full border border-[#FCD34D]/40 bg-[#1A1622]/90 px-3 py-1 font-bold text-[#FCD34D]"
             >
               {current.senpaiName}
             </span>
@@ -176,13 +177,13 @@ export default function GalleryLightbox({
             e.stopPropagation();
             onClose();
           }}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-lg font-bold text-white transition hover:bg-white/20 active:scale-95"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/12 text-white transition hover:bg-white/20 active:scale-95"
         >
-          ✕
+          <IconClose size={20} />
         </button>
       </div>
 
-      {/* 中央全屏相片區 + 左右半透明 chevron 掣 */}
+      {/* 中央全屏相片區 + 左右半透明按鈕（44×44px） */}
       <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-3 py-1">
         <button
           type="button"
@@ -193,13 +194,13 @@ export default function GalleryLightbox({
             e.stopPropagation();
             goPrev();
           }}
-          className={`absolute left-2.5 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/45 pb-0.5 text-2xl leading-none text-white transition ${
+          className={`absolute left-2.5 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white transition ${
             hasPrev
-              ? 'cursor-pointer hover:bg-black/70 active:scale-95'
-              : 'cursor-default opacity-25'
+              ? 'cursor-pointer hover:bg-black/80 active:scale-95'
+              : 'cursor-default opacity-35'
           }`}
         >
-          ‹
+          <IconChevronLeft size={22} />
         </button>
 
         <img
@@ -225,38 +226,38 @@ export default function GalleryLightbox({
             e.stopPropagation();
             goNext();
           }}
-          className={`absolute right-2.5 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/45 pb-0.5 text-2xl leading-none text-white transition ${
+          className={`absolute right-2.5 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white transition ${
             hasNext
-              ? 'cursor-pointer hover:bg-black/70 active:scale-95'
-              : 'cursor-default opacity-25'
+              ? 'cursor-pointer hover:bg-black/80 active:scale-95'
+              : 'cursor-default opacity-35'
           }`}
         >
-          ›
+          <IconChevronRight size={22} />
         </button>
       </div>
 
-      {/* 底部文案區：標題＋日記（如有）＋第 X / N 張 */}
+      {/* 底部文案區 */}
       <div
-        className="shrink-0 px-5 pb-6 pt-3 text-center"
+        className="safe-bottom-pad shrink-0 px-5 pb-6 pt-3 text-center"
         onClick={e => e.stopPropagation()}
       >
         <h3
           data-testid="lightbox-title"
-          className="text-base font-bold leading-snug text-[#FAF4E8]"
+          className="type-title font-bold text-[#FAF4E8]"
         >
           {current.title}
         </h3>
         {current.diary && (
           <p
             data-testid="lightbox-diary"
-            className="mx-auto mt-1.5 max-w-sm text-xs leading-relaxed text-[#F8F4EC]/85"
+            className="type-body-compact mx-auto mt-1.5 max-w-sm text-[#FEF3C7]"
           >
-            📖 {current.diary}
+            {current.diary}
           </p>
         )}
         <p
           data-testid="lightbox-counter"
-          className="mt-2.5 text-xs font-semibold tabular-nums text-[#FFB85C]"
+          className="type-meta mt-2.5 font-semibold tabular-nums text-[#FCD34D]"
         >
           第 {index + 1} / {items.length} 張
         </p>

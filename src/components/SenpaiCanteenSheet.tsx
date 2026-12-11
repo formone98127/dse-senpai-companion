@@ -1,5 +1,6 @@
 import type { Senpai } from '../lib/gameData';
 import type { SenpaiMood } from '../lib/engine';
+import { IconCheck, IconClose, IconTicket } from './uiIcons';
 
 export type CanteenItemId =
   | 'lemon_tea'
@@ -343,12 +344,12 @@ export function SenpaiCanteenSheet({
   const currentTitle = getUnlockedTitle(spent);
   const nextMilestone = getNextMilestone(spent);
   const progressPct = Math.min(100, Math.round((spent / EXAM_EVE_LETTER_THRESHOLD) * 100));
-  const senpaiDisplayName = isUnrevealedMystery ? '❓ 神秘學姐' : senpai.name;
+  const senpaiDisplayName = isUnrevealedMystery ? '神秘學姐' : senpai.name;
 
   return (
     <div
       data-testid="canteen-backdrop"
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#0B0910]/76"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#0B0910]/82"
       onClick={e => {
         e.stopPropagation();
         onClose();
@@ -360,30 +361,28 @@ export function SenpaiCanteenSheet({
         aria-label="學姐小賣部"
         data-testid="canteen-sheet"
         onClick={e => e.stopPropagation()}
-        className="sheet-enter mx-auto flex max-h-[calc(100dvh-16px)] w-full max-w-md flex-col overflow-hidden rounded-t-3xl border-t border-[#FFB85C]/35 bg-[#1A1622] px-3 pb-3 pt-2.5 text-[#FAF4E8] shadow-[0_-14px_36px_rgba(0,0,0,0.72)]"
+        className="sheet-enter safe-bottom-pad mx-auto flex max-h-[calc(100dvh-16px)] w-full max-w-md flex-col overflow-hidden rounded-t-3xl border-t border-[#FCD34D]/35 bg-[#1A1622] px-4 pb-4 pt-3 text-[#FAF4E8] shadow-[0_-14px_36px_rgba(0,0,0,0.72)]"
       >
         {/* 頂部手把 */}
-        <div className="mx-auto mb-2 h-1 w-10 shrink-0 rounded-full bg-white/20" />
+        <div className="mx-auto mb-2.5 h-1 w-10 shrink-0 rounded-full bg-white/25" />
 
         {/* 標題列 */}
-        <div className="mb-2 flex shrink-0 items-start justify-between gap-2">
+        <div className="mb-3 flex shrink-0 items-start justify-between gap-2">
           <div className="min-w-0">
-            <div className="flex items-center gap-1.5">
-              <h2 className="text-sm font-black tracking-tight text-[#FAF4E8]">
-                🏪 學姐小賣部
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="type-title font-black tracking-tight text-[#FAF4E8]">
+                學姐小賣部
               </h2>
               <span
                 data-testid="canteen-ticket-count"
-                className="ticket-stub inline-flex items-center px-2 py-0.5 text-[10px] font-black leading-none tabular-nums"
+                className="type-label inline-flex items-center gap-1 rounded-full bg-[#FBBF24] px-2.5 py-0.5 font-black tabular-nums text-[#14121A]"
               >
-                <span className="[filter:drop-shadow(0_1px_1px_rgba(20,18,26,0.85))]">🎫</span>×{tickets}
-              </span>
-              <span className="rounded-full border border-[#FFB85C]/30 bg-[#FFB85C]/12 px-1.5 py-0.5 text-[9px] font-bold text-[#FFD79A]">
-                12 款港味
+                <IconTicket size={14} />
+                <span>×{tickets}</span>
               </span>
             </div>
-            <p className="mt-0.5 text-[10.5px] text-[#F8F4EC]/65">
-              當值：{senpaiDisplayName} · 平 1 券 / 中 2 券 / 貴 3 券 · 零數值影響
+            <p className="type-meta mt-1 text-[#D6D0C6]">
+              當值：{senpaiDisplayName} · 1 至 3 券兌換 · 純趣味獎勵
             </p>
           </div>
           <button
@@ -391,16 +390,16 @@ export function SenpaiCanteenSheet({
             data-testid="canteen-close-btn"
             onClick={onClose}
             aria-label="關閉小賣部"
-            className="shrink-0 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-bold text-[#F8F4EC]/75 active:scale-[0.98]"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[#FAF4E8] active:scale-95"
           >
-            ✕
+            <IconClose size={20} />
           </button>
         </div>
 
-        {/* 12 件貨：2 欄 Grid */}
+        {/* 12 件貨：2 欄 Grid（每格 ≥64px 高，字級 ≥13px，高對比） */}
         <div
           data-testid="canteen-grid"
-          className="grid min-h-0 flex-1 grid-cols-2 gap-1.5 overflow-y-auto pr-0.5"
+          className="grid min-h-0 flex-1 grid-cols-2 gap-2 overflow-y-auto pr-0.5"
         >
           {CANTEEN_ITEMS.map(item => {
             const canAfford = tickets >= item.cost;
@@ -416,38 +415,28 @@ export function SenpaiCanteenSheet({
                 data-tier={item.tier}
                 data-affordable={canAfford ? 'true' : 'false'}
                 onClick={() => onBuy(item)}
-                className={`flex flex-col justify-between rounded-xl border px-2 py-1.5 text-left transition active:scale-[0.98] ${
+                className={`flex min-h-[72px] flex-col justify-between rounded-2xl border px-3 py-2.5 text-left transition active:scale-[0.98] ${
                   canAfford
-                    ? `border-white/15 bg-[#231D2E] ${tierStyle.hoverClass}`
-                    : 'border-white/8 bg-[#1E1928]/65 opacity-65'
+                    ? `border-white/18 bg-[#251F33] ${tierStyle.hoverClass}`
+                    : 'border-white/10 bg-[#1F1A2A]'
                 }`}
               >
-                <div className="flex items-start justify-between gap-1">
-                  <div className="flex min-w-0 items-center gap-1.5">
-                    <span
-                      aria-hidden="true"
-                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#14121A]/85 text-sm leading-none"
-                    >
-                      {item.emoji}
-                    </span>
-                    <span className="truncate text-[11.5px] font-black leading-tight text-[#FAF4E8]">
-                      {item.name}
-                    </span>
-                  </div>
+                <div className="flex items-start justify-between gap-1.5">
+                  <span className="type-body-compact font-black text-[#FAF4E8]">
+                    {item.name}
+                  </span>
                   <span
                     data-testid={`canteen-price-${item.id}`}
-                    className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[9.5px] font-black leading-none tabular-nums ${
+                    className={`type-label shrink-0 rounded-lg border px-2 py-0.5 font-black tabular-nums ${
                       canAfford
                         ? tierStyle.pillClass
-                        : 'border-white/12 bg-white/5 text-[#F8F4EC]/50'
+                        : 'border-white/15 bg-white/8 text-[#D6D0C6]'
                     }`}
                   >
                     {item.cost}券
                   </span>
                 </div>
-                <p className="mt-1 truncate text-[9.5px] leading-tight text-[#F8F4EC]/60">
-                  {item.subtitle}
-                </p>
+                <p className="type-label mt-1 text-[#D6D0C6]">{item.subtitle}</p>
               </button>
             );
           })}
@@ -456,29 +445,27 @@ export function SenpaiCanteenSheet({
         {/* 溫書印仔簿（10 / 25 / 45 張累積） */}
         <div
           data-testid="stamp-book"
-          className="mt-2 shrink-0 rounded-2xl border border-[#FFB85C]/25 bg-[#14121A]/85 px-2.5 py-2"
+          className="mt-3 shrink-0 rounded-2xl border border-[#FCD34D]/30 bg-[#14121A] px-3.5 py-3"
         >
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-black text-[#FFB85C]">📒 溫書印仔簿</span>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="type-meta font-black text-[#FCD34D]">溫書印仔簿</span>
             <span
               data-testid="stamp-spent-count"
-              className="text-[10.5px] font-bold tabular-nums text-[#F8F4EC]/80"
+              className="type-label font-bold tabular-nums text-[#E2DDD5]"
             >
-              累積消費 {spent}/{EXAM_EVE_LETTER_THRESHOLD} 張
+              累積 {spent}/{EXAM_EVE_LETTER_THRESHOLD} 張
               {currentTitle ? ` · ${currentTitle.title}` : ''}
             </span>
           </div>
 
-          {/* 進度條 */}
-          <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+          <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/15">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FFB85C] transition-[width] duration-300"
+              className="h-full rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FCD34D] transition-[width] duration-300"
               style={{ width: `${progressPct}%` }}
             />
           </div>
 
-          {/* 三個印仔門檻（10 / 25 / 45） */}
-          <div className="mt-1.5 grid grid-cols-3 gap-1.5">
+          <div className="mt-2 grid grid-cols-3 gap-2">
             {STAMP_MILESTONES.map(m => {
               const unlocked = spent >= m.threshold;
               const isLetterTier = m.threshold === EXAM_EVE_LETTER_THRESHOLD;
@@ -487,42 +474,36 @@ export function SenpaiCanteenSheet({
                   key={m.threshold}
                   data-testid={`stamp-tier-${m.threshold}`}
                   data-unlocked={unlocked ? 'true' : 'false'}
-                  className={`flex flex-col items-center rounded-xl border px-1.5 py-1 text-center ${
+                  className={`flex flex-col items-center justify-center rounded-xl border px-2 py-2 text-center ${
                     unlocked
-                      ? 'border-[#FFB85C]/60 bg-[#FFB85C]/15 text-[#FAF4E8]'
-                      : 'border-white/10 bg-white/[0.03] text-[#F8F4EC]/45'
+                      ? 'border-[#FCD34D]/60 bg-[#FCD34D]/15 text-[#FAF4E8]'
+                      : 'border-white/12 bg-white/[0.04] text-[#D6D0C6]'
                   }`}
                 >
-                  <span className="text-[10px] font-black tabular-nums">
-                    {unlocked ? '✓ ' : ''}
-                    {m.threshold} 張
+                  <span className="type-label inline-flex items-center gap-1 font-black tabular-nums">
+                    {unlocked && <IconCheck size={13} className="text-[#6EE7B7]" />}
+                    <span>{m.threshold} 張</span>
                   </span>
-                  <span className="mt-0.5 truncate text-[9.5px] font-bold leading-tight">
-                    {m.title}
-                  </span>
-                  {isLetterTier && (
-                    unlocked ? (
-                      <button
-                        type="button"
-                        data-testid="reopen-exam-letter-btn"
-                        onClick={onOpenLetter}
-                        className="mt-0.5 rounded-full bg-[#FFB85C] px-1.5 py-0.5 text-[8.5px] font-black leading-none text-[#14121A] active:scale-[0.98]"
-                      >
-                        💌 睇打氣信
-                      </button>
-                    ) : (
-                      <span className="mt-0.5 text-[8.5px] text-[#F8F4EC]/45">+ 考前一夜信</span>
-                    )
+                  <span className="type-label mt-0.5 font-bold">{m.title}</span>
+                  {isLetterTier && unlocked && (
+                    <button
+                      type="button"
+                      data-testid="reopen-exam-letter-btn"
+                      onClick={onOpenLetter}
+                      className="type-label mt-1.5 min-h-[44px] w-full rounded-lg bg-[#FBBF24] px-2 font-black text-[#14121A] active:scale-95"
+                    >
+                      睇打氣信
+                    </button>
                   )}
                 </div>
               );
             })}
           </div>
 
-          <p className="mt-1 text-center text-[9.5px] text-[#F8F4EC]/55">
+          <p className="type-label mt-2 text-center text-[#D6D0C6]">
             {nextMilestone
-              ? `再消費 ${nextMilestone.threshold - spent} 張解鎖稱號「${nextMilestone.title}」`
-              : '🎉 全部溫書印仔已集齊！祝你 DSE 旗開得勝！'}
+              ? `再消費 ${nextMilestone.threshold - spent} 張解鎖「${nextMilestone.title}」`
+              : '全部溫書印仔已集齊，祝你 DSE 旗開得勝'}
           </p>
         </div>
       </div>
@@ -536,20 +517,17 @@ interface CanteenEmojiPopProps {
   popKey: number;
 }
 
-/** 買完貨品後於畫面彈出該件貨嘅 emoji 大圖短暫顯示（純 CSS/emoji，唔使新圖） */
-export function CanteenEmojiPop({ emoji, itemName, popKey }: CanteenEmojiPopProps) {
+/** 買完貨品後於畫面彈出送達提示 */
+export function CanteenEmojiPop({ itemName, popKey }: CanteenEmojiPopProps) {
   return (
     <div
       key={popKey}
       data-testid="canteen-emoji-pop"
       aria-hidden="true"
-      className="canteen-emoji-pop pointer-events-none absolute bottom-[78px] right-4 z-30 flex flex-col items-center"
+      className="canteen-emoji-pop pointer-events-none absolute bottom-[84px] right-4 z-30 flex flex-col items-center"
     >
-      <span className="text-[64px] leading-none drop-shadow-[0_10px_22px_rgba(0,0,0,0.72)]">
-        {emoji}
-      </span>
-      <span className="mt-1 rounded-full border border-[#FFB85C]/60 bg-[#14121A]/92 px-2.5 py-0.5 text-[11px] font-black tracking-wide text-[#FFD79A] shadow-lg">
-        {itemName} 送達！
+      <span className="type-body-compact rounded-full border border-[#FCD34D]/60 bg-[#14121A]/95 px-4 py-1.5 font-black text-[#FCD34D] shadow-xl">
+        {itemName} 已送達
       </span>
     </div>
   );
@@ -570,7 +548,7 @@ export function ExamEveLetterModal({ open, onClose }: ExamEveLetterModalProps) {
       aria-modal="true"
       aria-label="考前一夜打氣信"
       data-testid="exam-eve-letter-modal"
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-[#0B0910]/90 p-5"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-[#0B0910]/90 p-4"
       onClick={e => {
         e.stopPropagation();
         onClose();
@@ -578,35 +556,35 @@ export function ExamEveLetterModal({ open, onClose }: ExamEveLetterModalProps) {
     >
       <div
         onClick={e => e.stopPropagation()}
-        className="exam-paper sheet-enter relative w-full max-w-sm rounded-2xl px-6 py-6 text-[#18161F]"
+        className="exam-paper sheet-enter relative max-h-[90dvh] w-full max-w-sm overflow-y-auto rounded-2xl px-5 py-5 text-[#18161F]"
       >
         <div className="relative z-[1]">
-          <div className="flex items-center justify-between border-b border-[#18161F]/15 pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#18161F]/15 pb-3">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-widest text-[#92400E]">
+              <p className="type-label font-black tracking-wider text-[#92400E]">
                 5** 之魂 · 特別來信
               </p>
-              <h2 className="mt-0.5 text-lg font-black tracking-tight text-[#18161F]">
-                💌 考前一夜
+              <h2 className="type-title mt-0.5 font-black tracking-tight text-[#18161F]">
+                考前一夜
               </h2>
             </div>
-            <span className="rounded-full border border-[#D97706]/40 bg-[#FEF3C7] px-2.5 py-0.5 text-[10px] font-black text-[#92400E]">
+            <span className="type-label rounded-full border border-[#92400E]/40 bg-[#FEF3C7] px-3 py-1 font-black text-[#92400E]">
               {EXAM_EVE_LETTER_THRESHOLD} 張印仔達成
             </span>
           </div>
 
-          <div className="mt-4 space-y-3 text-[13.5px] leading-relaxed text-[#292524]">
+          <div className="type-reading mt-4 space-y-3 text-[#1F2937]">
             <p className="font-bold text-[#18161F]">致 熬過無數個深夜嘅你：</p>
             <p>
               行到呢一步，你喺小賣部買過嘅每一杯茶走、每一粒魚蛋、每一碗凌晨三點嘅杯麵，都見證住你冇放棄過自己。
             </p>
             <p>
-              聽日入到考場，唔好再諗仲有邊課未溫完——深呼吸，睇清楚每一個正負號，將平日練熟嘅節奏慢慢寫出嚟就夠。
+              聽日入到考場，唔好再諗仲有邊課未溫完——深呼吸，睇清楚每一個關鍵字詞，將平日練熟嘅節奏慢慢寫出嚟就夠。
             </p>
             <p>
               Yumi 幫你準備好微笑，Chloe 幫你擋晒伏位，Kiki 幫你計好最佳節奏。今晚早啲熄燈瞓覺，聽日我哋考場見！
             </p>
-            <p className="pt-1 text-right text-xs font-extrabold text-[#78350F]">
+            <p className="type-meta pt-1 text-right font-extrabold text-[#78350F]">
               —— 全體 DSE 學姐 上
             </p>
           </div>
@@ -615,9 +593,9 @@ export function ExamEveLetterModal({ open, onClose }: ExamEveLetterModalProps) {
             type="button"
             data-testid="exam-eve-letter-close"
             onClick={onClose}
-            className="mt-5 w-full rounded-xl bg-[#1A1622] py-2.5 text-xs font-black text-[#FFB85C] shadow active:scale-[0.98]"
+            className="type-body mt-5 min-h-[48px] w-full rounded-xl bg-[#1A1622] px-4 py-2.5 font-black text-[#FCD34D] shadow active:scale-[0.98]"
           >
-            收好信件，繼續加油 ✨
+            收好信件，繼續加油
           </button>
         </div>
       </div>

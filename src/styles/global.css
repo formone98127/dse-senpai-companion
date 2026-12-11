@@ -1,10 +1,145 @@
 @import "tailwindcss";
 
+@theme {
+  --text-display: clamp(34px, 11vw, 56px);
+  --text-title: clamp(20px, 5.6vw, 26px);
+  --text-body: clamp(16px, 4.6vw, 20px);
+  --text-body-compact: clamp(16px, 4.2vw, 18px);
+  --text-meta: clamp(13px, 3.6vw, 15px);
+  --text-label: clamp(13px, 3.4vw, 14px);
+}
+
+:root {
+  --fs-display: clamp(34px, 11vw, 56px);
+  --fs-title: clamp(20px, 5.6vw, 26px);
+  --fs-body: clamp(16px, 4.6vw, 20px);
+  --fs-body-compact: clamp(16px, 4.2vw, 18px);
+  --fs-meta: clamp(13px, 3.6vw, 15px);
+  --fs-label: clamp(13px, 3.4vw, 14px);
+
+  --lh-body: 1.55;
+  --lh-reading: 1.65;
+  --lh-meta: 1.45;
+
+  --surface-glass-hud: rgba(16, 14, 24, 0.82);
+  --surface-glass-bubble: rgba(18, 16, 26, 0.84);
+  --surface-glass-panel: rgba(18, 16, 26, 0.86);
+  --surface-glass-card: rgba(28, 24, 40, 0.90);
+  --surface-glass-border: rgba(255, 208, 138, 0.28);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
 html, body {
   margin: 0;
   padding: 0;
-  background: #fdf8f3;
+  background: #14121A;
+  color: #FAF4E8;
   overscroll-behavior: none;
+  font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 流體字級工具類（全站最低 13px，正文 16px 起，中文行高 1.5–1.65） */
+.type-display {
+  font-size: var(--fs-display);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.type-title {
+  font-size: var(--fs-title);
+  line-height: 1.35;
+}
+.type-body {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+.type-body-compact {
+  font-size: var(--fs-body-compact);
+  line-height: 1.5;
+}
+.type-reading {
+  font-size: var(--fs-body);
+  line-height: var(--lh-reading);
+}
+.type-meta {
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+}
+.type-label {
+  font-size: var(--fs-label);
+  line-height: 1.35;
+}
+
+/* 分層半透明深色面板（opacity >= 0.82 + backdrop-filter，最壞情況覆蓋亮底對比 >= 7:1） */
+.senpai-hud-bar {
+  background: var(--surface-glass-hud);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.senpai-glass-panel {
+  background: var(--surface-glass-panel);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--surface-glass-border);
+  box-shadow: 0 12px 32px rgba(8, 6, 14, 0.52);
+}
+
+.senpai-dialogue-bubble {
+  position: relative;
+  background: var(--surface-glass-bubble);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 200, 120, 0.44);
+  box-shadow: 0 8px 24px rgba(8, 6, 16, 0.50);
+}
+
+.senpai-option-card {
+  position: relative;
+  background: var(--surface-glass-card);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #FAF4E8;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 4px 14px rgba(8, 6, 14, 0.38);
+  transition: transform 100ms ease-out, border-color 150ms ease-out, background-color 150ms ease-out;
+}
+.senpai-option-card:active:not(:disabled) {
+  transform: scale(0.985);
+}
+.senpai-option-card--correct {
+  background: rgba(6, 95, 70, 0.92);
+  border-color: #34D399;
+  color: #FFFFFF;
+}
+.senpai-option-card--wrong {
+  background: rgba(159, 18, 57, 0.90);
+  border-color: #FB7185;
+  color: #FFFFFF;
+}
+
+/* 滿版立繪漸層遮罩：保留上半部五官通透，下半部自然壓暗托起面板 */
+.stage-fullbleed-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(16, 14, 24, 0.52) 0%,
+    rgba(16, 14, 24, 0.04) 16%,
+    rgba(16, 14, 24, 0.04) 44%,
+    rgba(16, 14, 24, 0.68) 68%,
+    rgba(16, 14, 24, 0.94) 100%
+  );
+}
+
+.safe-top-pad {
+  padding-top: var(--safe-top);
+}
+.safe-bottom-pad {
+  padding-bottom: var(--safe-bottom);
 }
 
 /* DemoApp 夜溫書房全域底色（不影響正式版 App.tsx） */
@@ -149,21 +284,11 @@ body:has(.night-study-root) {
 .sprite-closeup-fg {
   animation: spriteFade 240ms ease-out;
   position: absolute;
-  left: 50%;
-  top: 4%;
-  transform: translateX(-50%);
-  width: 62%;
-  height: 90%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: var(--sprite-pos, 50% 60%);
-  -webkit-mask-image:
-    linear-gradient(90deg, transparent 0%, black 18%, black 82%, transparent 100%),
-    linear-gradient(180deg, black 82%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(90deg, transparent 0%, black 18%, black 82%, transparent 100%),
-    linear-gradient(180deg, black 82%, transparent 100%);
-  mask-composite: intersect;
+  object-position: var(--sprite-pos, 50% 35%);
 }
 
 /* =========================================================
@@ -239,11 +364,11 @@ body:has(.night-study-root) {
 
 /* 3. IM 私訊風氣泡（blur 處 #2） */
 .im-bubble {
-  background: rgba(20, 18, 26, 0.72);
+  background: rgba(18, 16, 26, 0.84);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 184, 92, 0.44);
-  box-shadow: 0 6px 20px rgba(10, 8, 16, 0.45);
+  border: 1px solid rgba(255, 198, 124, 0.44);
+  box-shadow: 0 6px 20px rgba(10, 8, 16, 0.48);
 }
 
 /* 4. 試卷米紙卡片：#FAF4E8 + feTurbulence 紙紋 (≤5%) + 橫格 (opacity ≤ 0.06) + -0.4deg 微斜 + 深影 */
@@ -279,10 +404,10 @@ body:has(.night-study-root) {
 .mint-tape {
   display: inline-flex;
   align-items: center;
-  background: rgba(110, 231, 183, 0.85);
+  background: rgba(110, 231, 183, 0.90);
   color: #064E3B;
   padding: 2px 10px 2px 8px;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.02em;
   clip-path: polygon(4% 0%, 96% 2%, 100% 94%, 1% 100%, 0% 52%);
@@ -292,10 +417,10 @@ body:has(.night-study-root) {
 .sky-tape {
   display: inline-flex;
   align-items: center;
-  background: rgba(125, 211, 252, 0.82);
+  background: rgba(125, 211, 252, 0.88);
   color: #0C4A6E;
   padding: 2px 10px 2px 8px;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.02em;
   clip-path: polygon(3% 2%, 98% 0%, 99% 96%, 0% 98%, 2% 46%);

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>數學長期唔合格？｜18 招穩拿 Level 2</title>
+<title>數學唔合格，可能係太勤力｜18 招穩拿 Level 2</title>
 <style>
 :root{
   --cream:#faf6ec; --ink:#1c2a22; --muted:#5d6f64; --line:#e3ddcd;
@@ -22,9 +22,10 @@ section{padding:56px 0}
 header{background:linear-gradient(180deg,#f6efdd,var(--cream));padding:64px 0 56px;text-align:center}
 .kicker{display:inline-block;background:var(--gold-bg);color:var(--gold);font-weight:700;font-size:13px;padding:5px 14px;border-radius:99px;margin-bottom:18px}
 h1{font-family:var(--serif);font-size:clamp(26px,5vw,42px);line-height:1.4}
-h1 .bad{color:var(--red)}
+h1 b,h1 .bad{color:var(--red)}
 h1 .good{color:var(--jade)}
-.herosub{margin:18px auto 26px;font-size:16px;color:#3a4a3f;max-width:560px}
+.herolead{margin:14px auto 0;font-size:18px;font-weight:700;color:var(--ink);max-width:580px}
+.herosub{margin:12px auto 26px;font-size:16px;color:#3a4a3f;max-width:560px}
 .herosub b{color:var(--ink)}
 .btn{display:inline-block;padding:15px 32px;border-radius:10px;font-size:17px;font-weight:800;text-decoration:none;min-height:50px;transition:transform .15s}
 .btn-main{background:var(--gold);color:#fff;box-shadow:0 6px 22px rgba(184,134,11,.35)}
@@ -80,8 +81,11 @@ input[type=range]{flex:1;min-width:200px;accent-color:var(--gold);height:34px}
 .tl .pct{font-family:var(--serif);font-weight:800;color:var(--jade);white-space:nowrap}
 .tl .row.key{background:var(--gold-bg);border-radius:10px;padding:14px 16px;border-bottom:none;margin:4px 0}
 .tl .row.fin{background:var(--jade-bg);border-radius:10px;padding:14px 16px;border-bottom:none;margin:4px 0}
+.ico{display:inline-block;width:13px;height:13px;vertical-align:-0.15em;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .kit{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.kit span{background:var(--cream);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:13.5px;color:#37453b}
+.kit span{display:inline-flex;align-items:center;gap:6px;background:var(--cream);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:13.5px;color:#37453b}
+.kit .ico{vertical-align:0}
+.plan.star .pn .ico{color:var(--gold)}
 
 .price{background:var(--cream)}
 .anchor{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:24px;text-align:center}
@@ -123,16 +127,17 @@ footer{background:#0a1310;color:#7d9186;padding:28px 20px;text-align:center;font
 <header>
   <div class="wrap">
     <span class="kicker">HKDSE 數學・中五中六保底生</span>
-    <h1>數學長期<span class="bad">唔合格</span>？<br>唔係唔夠勤力，<span class="good">係方法錯咗</span>。</h1>
+    <h1>數學唔合格，可能係<b>太勤力</b>。</h1>
+    <p class="herolead">唔係懶——係一直用最勤力嘅方法溫晒 160 個課題，卻得唔到分。</p>
     <p class="herosub">拆解 <b>2,754 條歷屆試題</b>，只剩 <b>18 條年年重複嘅套路</b>。背熟固定步驟，穩袋「步驟分」，<b>6 星期推上 48–54% Level 2 安全線</b>。</p>
-    <a class="btn btn-main" href="#plans">$298 試（診斷＋頭 3 招）</a><a class="btn btn-line" href="#mech">點解得？</a>
-    <div class="ticks"><span>紙筆實戰，唔係齋撳手機</span><span>每日 10 分鐘</span><span>前後測報告</span></div>
+    <a class="btn btn-main" href="#plans">$298 先體驗（診斷＋頭 3 招）</a><a class="btn btn-line" href="#mech">點樣做到？</a>
+    <div class="ticks"><span>紙筆實戰，唔係只顧撳手機</span><span>每日 10 分鐘</span><span>前後測報告</span></div>
   </div>
 </header>
 
 <section class="pain">
   <div class="wrap">
-    <p>補咗兩年，分數唔郁？因為補習教嘅係「考 5<sup>**</sup>」方法——<b>160 個課題由頭啃到尾</b>。</p>
+    <p>勤力補咗兩年、操晒練習，分數冇進展？因為補習教嘅係「考 5<sup>**</sup>」方法——<b>160 個課題由頭死記到尾</b>。</p>
     <p style="margin-top:8px">而你個仔女需要嘅，只係 35–41% 就合格嘅 Level 2。</p>
     <p class="ans">目標唔同，方法就應該完全唔同。</p>
   </div>
@@ -140,7 +145,7 @@ footer{background:#0a1310;color:#7d9186;padding:28px 20px;text-align:center;font
 
 <section class="demo" id="mech">
   <div class="wrap">
-    <div class="tag">點解得</div>
+    <div class="tag">點樣做到</div>
     <h2>改卷係逐行俾「步驟分」嘅——<br>寫啱中間步驟已經有分。</h2>
     <div class="exam">
       <div class="ttl">實例：年年必考嘅指數題（3 分）</div>
@@ -159,7 +164,7 @@ footer{background:#0a1310;color:#7d9186;padding:28px 20px;text-align:center;font
 <section class="safety">
   <div class="wrap">
     <div class="tag">目標</div>
-    <h2>唔追 40% 刀邊，追 48–54% 安全線。</h2>
+    <h2>唔追 40% 勉強過關，追 48–54% 安全線。</h2>
     <div class="box">
       <div class="slider-row">
         <label>子女現時校內：</label>
@@ -185,16 +190,16 @@ footer{background:#0a1310;color:#7d9186;padding:28px 20px;text-align:center;font
       <div class="row"><span class="no">第 1–3 堂</span><span class="d">代數送分招 <small>第一星期就有成功感</small></span><span class="pct">~21%</span></div>
       <div class="row"><span class="no">第 4–5 堂</span><span class="d">圖形數據＋甲部(1)限時實戰</span><span class="pct">~31%</span></div>
       <div class="row"><span class="no">第 6–9 堂</span><span class="d">中級機械搶分招</span><span class="pct">~46%</span></div>
-      <div class="row key"><span class="no">✦ 第 8 堂</span><span class="d"><b>跨過 Level 2 紅線</b></span></div>
-      <div class="row fin"><span class="no">第 10–12 堂</span><span class="d">計數機搶分＋結業模擬考 <small>個人化報告</small></span><span class="pct">48–54% ✅</span></div>
+      <div class="row key"><span class="no"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg> 第 8 堂</span><span class="d"><b>跨過 Level 2 紅線</b></span></div>
+      <div class="row fin"><span class="no">第 10–12 堂</span><span class="d">計數機搶分＋結業模擬考 <small>個人化報告</small></span><span class="pct">48–54% <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 13 9.5 18.5 20 6.5"/></svg></span></div>
     </div>
-    <div class="kit"><span>📖 印刷講義</span><span>✍️ 12 份工作紙</span><span>📱 互動訓練系統</span><span>🎬 35 秒靜音微片</span><span>📊 結業報告</span></div>
+    <div class="kit"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>印刷講義</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>12 份工作紙</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>互動訓練系統</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><polygon points="10 9 15 12 10 15"/></svg>35 秒靜音微片</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>結業報告</span></div>
   </div>
 </section>
 
 <section class="price" id="plans">
   <div class="wrap">
-    <div class="tag">計條數</div>
+    <div class="tag">成本對比</div>
     <div class="anchor">
       <p class="big">補習一年 <span class="vs">$18,000–28,000</span>　·　呢個課程 <span class="vs">$880</span></p>
       <p class="fnote" style="text-align:center">平均每堂 $73。重考一年嘅時間同學費，仲貴。</p>
@@ -207,9 +212,9 @@ footer{background:#0a1310;color:#7d9186;padding:28px 20px;text-align:center;font
         <a class="btn btn-line" href="#">開始診斷</a>
       </div>
       <div class="plan star">
-        <div class="pn">★ 12 堂全套</div>
+        <div class="pn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2.5 14.9 8.6 21.6 9.5 16.7 14.1 17.9 20.8 12 17.5 6.1 20.8 7.3 14.1 2.4 9.5 9.1 8.6"/></svg> 12 堂全套</div>
         <div class="pr">$880<span class="old">$1,280</span><small>早鳥</small></div>
-        <ul><li>18 招全覆蓋＋全套教材</li><li>互動系統＋每日自動排程</li><li>前測＋模擬考＋報告</li><li>頭 2 堂唔啱全額退款</li></ul>
+        <ul><li>18 招全覆蓋＋全套教材</li><li>互動系統＋每日自動排程</li><li>前測＋模擬考＋報告</li><li>頭 2 堂唔合適全額退款</li></ul>
         <a class="btn btn-main" href="#">鎖定早鳥價</a>
       </div>
       <div class="plan">
@@ -234,7 +239,7 @@ footer{background:#0a1310;color:#7d9186;padding:28px 20px;text-align:center;font
   <div class="wrap">
     <div class="tag">FAQ</div>
     <details><summary>個仔好懶，會唔會擺喺度唔用？</summary><div class="a">唔肯溫通常係「一打開就唔識」嘅挫敗逃避。頭三堂教最快見效嘅送分招，每日只做 10 分鐘，第一個星期就嘗到「做得到」嘅感覺。</div></details>
-    <details><summary>會唔會齋撳手機，考場唔識寫？</summary><div class="a">唔會。每堂規定一半時間合埋手機、紙筆工作紙由頭寫到尾，再逐行對照步驟分。</div></details>
+    <details><summary>會唔會只顧撳手機，考場唔識寫？</summary><div class="a">唔會。每堂規定一半時間合埋手機、紙筆工作紙由頭寫到尾，再逐行對照步驟分。</div></details>
     <details><summary>底子好差追唔追上？</summary><div class="a">呢套正正為 20–35 分學生設計：每招拆到最基本動作，錯兩次自動出提示。唔肯定就先做 $298 診斷。</div></details>
     <details><summary>中五定中六報好？</summary><div class="a">中五報＝時間充裕壓力細；中六 Mock 前報＝4–6 星期保底搶救，先守 Level 2 再溫其他科。</div></details>
   </div>

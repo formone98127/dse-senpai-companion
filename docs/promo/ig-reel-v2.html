@@ -687,7 +687,7 @@ sup{font-size:.58em;line-height:0;vertical-align:super}
 #b5 .t{
   font-family:var(--serif);
   font-weight:900;
-  font-size:138px;
+  font-size:100px;
   line-height:1.26;
   color:var(--chalk);
   opacity:0;
@@ -696,6 +696,7 @@ sup{font-size:.58em;line-height:0;vertical-align:super}
 #b5.show .t{animation:riseIn .55s cubic-bezier(.22,1,.36,1) .2s forwards}
 #b5 .t em{
   font-style:normal;
+  font-size:138px;
   color:var(--gold2);
 }
 
@@ -812,15 +813,15 @@ sup{font-size:.58em;line-height:0;vertical-align:super}
   <section class="beat" id="b1">
     <div class="wrap">
       <div class="kicker">HKDSE 數學・保底生必睇</div>
-      <div class="big">數學長期<br><span class="hl">唔合格</span>？</div>
-      <div class="sub">唔係唔夠勤力<span class="cur" aria-hidden="true"></span></div>
+      <div class="big">數學唔合格，<br>可能係<span class="hl">太勤力</span></div>
+      <div class="sub">唔係懶，係方向錯咗<span class="cur" aria-hidden="true"></span></div>
     </div>
   </section>
 
   <!-- BEAT 2: Reframing -->
   <section class="beat" id="b2">
     <div class="wrap">
-      <div class="kicker">唔係天份問題</div>
+      <div class="kicker">方向錯喺邊？</div>
       <div class="strike-box">「溫晒成個考綱」</div>
       <div class="arrow-down" aria-hidden="true">↓</div>
       <div class="yes">係用緊 <em>考 5<sup>**</sup> 嘅方法</em></div>
@@ -877,7 +878,7 @@ sup{font-size:.58em;line-height:0;vertical-align:super}
   <section class="beat" id="b4">
     <div class="wrap">
       <div class="kicker">目標定位</div>
-      <div class="cap">唔追刀邊，追<em>安全線</em></div>
+      <div class="cap">唔追貼線，追<em>安全線</em></div>
 
       <div class="score-hero">
         <span class="lbl">模擬得分</span>
@@ -909,9 +910,9 @@ sup{font-size:.58em;line-height:0;vertical-align:super}
   <section class="beat" id="b5">
     <div class="wrap">
       <div class="kicker">6 星期・18 條固定招式</div>
-      <div class="t">唔使天份<br><em>穩拿 Level 2</em></div>
+      <div class="t">唔使操晒成個考綱<br><em>穩拿 Level 2</em></div>
       <div class="cta-wrap">
-        <div id="cta">$298 試吓</div>
+        <div id="cta">$298 先體驗</div>
       </div>
       <div class="url">詳情睇簡介連結</div>
       <div class="honest">唔保證合格——保證有系統</div>
@@ -1134,7 +1135,7 @@ sup{font-size:.58em;line-height:0;vertical-align:super}
     timers.push(setTimeout(() => {
       setMorphState(3, false);
       triggerFlash();
-      showBadge("+1A ✓", true);
+      showBadge("+1A", true);
       setScore(3);
       $("mp3").classList.add("lit","ans");
       setCue("第 3 步：<b>負次方搬落分母變正</b> → 穩袋 3/3 分");
@@ -1161,7 +1162,7 @@ sup{font-size:.58em;line-height:0;vertical-align:super}
     if(rounded >= 48){
       numEl.classList.add("safe");
       zoneEl.classList.add("safe");
-      zoneEl.textContent = "安全線 ✓";
+      zoneEl.textContent = "安全線";
     } else if(rounded >= 36){
       numEl.classList.add("lv2");
       zoneEl.classList.add("lv2");

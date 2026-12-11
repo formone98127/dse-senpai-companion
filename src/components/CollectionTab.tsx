@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import MathText from './MathText';
-import { activeSenpais, upcomingSenpais, galleryPath, pack, type GalleryUnlock } from '../lib/gameData';
+import GalleryLightbox, { type LightboxPhoto } from './GalleryLightbox';
+import { activeSenpais, upcomingSenpais, galleryPath, pack } from '../lib/gameData';
 import type { UserProfile } from '../lib/engine';
 import { IconHeart, IconLock, IconStar } from './uiIcons';
 
@@ -12,19 +13,46 @@ interface Props {
 
 export default function CollectionTab({ profile, revealedSenpais = {}, onToggleStar }: Props) {
   const [subTab, setSubTab] = useState<'gallery' | 'notes'>('gallery');
-  const [lightbox, setLightbox] = useState<GalleryUnlock | null>(null);
+  const [lightboxId, setLightboxId] = useState<string | null>(null);
   const [starOnly, setStarOnly] = useState(false);
 
-  const visibleSenpais = [
-    ...activeSenpais,
-    ...upcomingSenpais.filter(s => Boolean(revealedSenpais[s.id])),
-  ];
+  const visibleSenpais = useMemo(
+    () => [
+      ...activeSenpais,
+      ...upcomingSenpais.filter(s => Boolean(revealedSenpais[s.id])),
+    ],
+    [revealedSenpais]
+  );
 
-  const isGalleryUnlocked = (senpaiId: string, requiredAffection: number, galleryId: string) => {
-    const p = profile.senpaiProgress[senpaiId];
-    if (!p) return false;
-    return p.affection >= requiredAffection || p.unlockedGalleryIds.includes(galleryId);
-  };
+  const isGalleryUnlocked = useCallback(
+    (senpaiId: string, requiredAffection: number, galleryId: string) => {
+      const p = profile.senpaiProgress[senpaiId];
+      if (!p) return false;
+      return p.affection >= requiredAffection || p.unlockedGalleryIds.includes(galleryId);
+    },
+    [profile.senpaiProgress]
+  );
+
+  const unlockedPhotos = useMemo<LightboxPhoto[]>(
+    () =>
+      visibleSenpais.flatMap(s =>
+        (s.unlockables ?? [])
+          .filter(u => isGalleryUnlocked(s.id, u.requiredAffection, u.gallery.id))
+          .map(u => ({
+            id: u.gallery.id,
+            title: u.gallery.title,
+            image: u.gallery.image,
+            diary: u.gallery.diary,
+            senpaiName: s.name,
+          }))
+      ),
+    [visibleSenpais, isGalleryUnlocked]
+  );
+
+  const lightboxIndex = useMemo(
+    () => (lightboxId ? unlockedPhotos.findIndex(item => item.id === lightboxId) : -1),
+    [lightboxId, unlockedPhotos]
+  );
   const isNoteUnlocked = (noteId: string) =>
     Object.values(profile.senpaiProgress).some(p => p.unlockedCheatSheetIds.includes(noteId));
 
@@ -108,7 +136,9 @@ export default function CollectionTab({ profile, revealedSenpais = {}, onToggleS
                           key={u.gallery.id}
                           type="button"
                           disabled={!unlocked}
-                          onClick={() => setLightbox(u.gallery)}
+                          data-testid={`gallery-card-${u.gallery.id}`}
+                          data-unlocked={unlocked ? 'true' : 'false'}
+                          onClick={() => setLightboxId(u.gallery.id)}
                           className="relative overflow-hidden rounded-2xl border border-stone-200 bg-[#1A1622] text-left"
                           style={{ aspectRatio: '3 / 4' }}
                         >
@@ -217,31 +247,16 @@ export default function CollectionTab({ profile, revealedSenpais = {}, onToggleS
         )}
       </div>
 
-      {lightbox && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightbox.title}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0B0914]/92 p-5"
-          onClick={() => setLightbox(null)}
-        >
-          <img
-            src={galleryPath(lightbox.image)}
-            alt={lightbox.title}
-            className="max-h-[60dvh] w-auto rounded-2xl shadow-2xl"
-          />
-          <h3 className="type-title mt-4 font-black text-[#FAF4E8]">{lightbox.title}</h3>
-          <p className="type-body mt-2 max-w-sm text-center text-[#FEF3C7]">
-            {lightbox.diary}
-          </p>
-          <button
-            type="button"
-            className="type-body-compact mt-5 min-h-[48px] min-w-[120px] rounded-full bg-[#FBBF24] px-6 py-2.5 font-black text-[#14121A]"
-            onClick={() => setLightbox(null)}
-          >
-            關閉
-          </button>
-        </div>
+      {lightboxIndex >= 0 && (
+        <GalleryLightbox
+          items={unlockedPhotos}
+          index={lightboxIndex}
+          onIndexChange={nextIdx => {
+            const next = unlockedPhotos[nextIdx];
+            if (next) setLightboxId(next.id);
+          }}
+          onClose={() => setLightboxId(null)}
+        />
       )}
     </div>
   );

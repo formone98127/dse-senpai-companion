@@ -27,6 +27,14 @@
   --surface-glass-card: rgba(28, 24, 40, 0.90);
   --surface-glass-border: rgba(255, 208, 138, 0.28);
 
+  /* 答錯專用紅色系 & 正解綠色系 tokens（只限答題回饋） */
+  --wrong-card-bg: rgba(224, 82, 82, 0.14);
+  --wrong-option-bg: rgba(224, 82, 82, 0.18);
+  --wrong-border: #E05252;
+  --wrong-title: #FF8A80;
+  --correct-option-bg: rgba(26, 122, 85, 0.88);
+  --correct-border: #34D399;
+
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
@@ -98,6 +106,18 @@ html, body {
   border: 1px solid rgba(255, 200, 120, 0.44);
   box-shadow: 0 8px 24px rgba(8, 6, 16, 0.50);
 }
+.senpai-dialogue-bubble--wrong {
+  border-color: var(--wrong-border);
+  box-shadow: 0 8px 24px rgba(120, 24, 24, 0.36);
+}
+
+.wrong-feedback-card {
+  background-color: var(--wrong-card-bg);
+  -webkit-backdrop-filter: blur(16px) brightness(0.36);
+  backdrop-filter: blur(16px) brightness(0.36);
+  border: 1px solid var(--wrong-border);
+  box-shadow: 0 12px 32px rgba(8, 6, 14, 0.56), inset 0 1px 0 rgba(255, 138, 128, 0.18);
+}
 
 .senpai-option-card {
   position: relative;
@@ -113,14 +133,43 @@ html, body {
   transform: scale(0.985);
 }
 .senpai-option-card--correct {
-  background: rgba(6, 95, 70, 0.92);
-  border-color: #34D399;
+  background-color: var(--correct-option-bg);
+  border-color: var(--correct-border);
   color: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(26, 122, 85, 0.38);
 }
 .senpai-option-card--wrong {
-  background: rgba(159, 18, 57, 0.90);
-  border-color: #FB7185;
-  color: #FFFFFF;
+  background-color: var(--wrong-option-bg);
+  -webkit-backdrop-filter: blur(12px) brightness(0.36);
+  backdrop-filter: blur(12px) brightness(0.36);
+  border-color: var(--wrong-border);
+  color: var(--wrong-title);
+  box-shadow: 0 4px 16px rgba(224, 82, 82, 0.28);
+  animation: wrongOptionShake 220ms ease-in-out;
+}
+
+@keyframes wrongOptionShake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-6px); }
+  45%      { transform: translateX(6px); }
+  72%      { transform: translateX(-4px); }
+  88%      { transform: translateX(2px); }
+}
+
+/* 圖鑑 lightbox 換圖過場（translateX + opacity，220ms） */
+@keyframes lightboxSlideFromRight {
+  from { opacity: 0; transform: translateX(36px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes lightboxSlideFromLeft {
+  from { opacity: 0; transform: translateX(-36px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.lightbox-slide-next {
+  animation: lightboxSlideFromRight 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.lightbox-slide-prev {
+  animation: lightboxSlideFromLeft 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* 滿版立繪漸層遮罩：保留上半部五官通透，下半部自然壓暗托起面板 */
@@ -775,7 +824,10 @@ body:has(.night-study-root) {
   .canteen-emoji-pop,
   .first-photo-backdrop,
   .first-photo-card,
-  .first-photo-glow {
+  .first-photo-glow,
+  .senpai-option-card--wrong,
+  .lightbox-slide-next,
+  .lightbox-slide-prev {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }

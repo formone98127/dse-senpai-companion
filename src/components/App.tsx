@@ -13,6 +13,7 @@ import {
   IconChevronLeft,
   IconCollection,
   IconCrown,
+  IconErrorCircle,
   IconHeart,
   IconMap,
   IconReset,
@@ -1209,6 +1210,7 @@ export default function App() {
         ? 'grid-cols-1 gap-2'
         : 'grid-cols-2 gap-2';
   const showWrongNotePanel = Boolean(feedback && !feedback.isCorrect && feedback.conceptNote);
+  const isWrongFeedback = Boolean(feedback && !feedback.isCorrect);
   const isLastQuestion = Boolean(session && qIdx + 1 >= session.items.length);
   const isNightStudy = screen === 'study';
   const isDarkNavScreen = screen === 'home' || screen === 'study';
@@ -1385,7 +1387,11 @@ export default function App() {
           </header>
 
           {/* 第 2 層：角色標籤＋開放面部視窗（確保 844 與 640 高度均完整露臉） */}
-          <div className="relative z-10 flex min-h-[116px] flex-1 flex-col justify-between px-3 pt-2">
+          <div
+            className={`relative z-10 flex flex-1 flex-col justify-between px-3 pt-2 ${
+              showWrongNotePanel ? 'min-h-[52px]' : 'min-h-[116px]'
+            }`}
+          >
             {/* 左上學姐名牌 ＋ 右上加成徽章 */}
             <div className="flex items-start justify-between gap-2">
               {debateInfo ? (
@@ -1471,8 +1477,12 @@ export default function App() {
 
           {/* 第 3 層：對話氣泡 + 半透明深色題目面板 + 選項區（層疊於立繪下方，8px 網格） */}
           <div
-            className={`relative z-10 flex max-h-[76%] min-h-0 shrink-0 flex-col px-3 pb-2.5 ${
-              isDenseOptions ? 'gap-1.5' : 'gap-2'
+            className={`relative z-10 flex min-h-0 flex-col px-3 pb-2.5 ${
+              showWrongNotePanel
+                ? 'shrink overflow-hidden gap-1.5'
+                : isDenseOptions
+                  ? 'max-h-[76%] shrink-0 gap-1.5'
+                  : 'max-h-[76%] shrink-0 gap-2'
             }`}
           >
             {/* 單人對話氣泡（貼近學姐肩位，字號 16px 起） */}
@@ -1480,14 +1490,26 @@ export default function App() {
               <div
                 data-testid="senpai-dialogue-bubble"
                 className={`senpai-dialogue-bubble shrink-0 rounded-2xl px-3.5 ${
-                  isDenseOptions ? 'py-1.5' : 'py-2'
-                } ${feedback?.result.grade === 'SPAM' ? 'spam-jitter' : ''}`}
+                  isDenseOptions || showWrongNotePanel ? 'py-1.5' : 'py-2'
+                } ${isWrongFeedback ? 'senpai-dialogue-bubble--wrong' : ''} ${
+                  feedback?.result.grade === 'SPAM' ? 'spam-jitter' : ''
+                }`}
               >
                 <p
-                  data-testid={feedback && !feedback.isCorrect ? 'wrong-roast-line' : 'stage-dialogue-line'}
-                  className={`${isDenseOptions ? 'type-body-compact' : 'type-body'} font-semibold text-[#FAF4E8]`}
+                  data-testid={isWrongFeedback ? 'wrong-roast-line' : 'stage-dialogue-line'}
+                  className={`${
+                    isDenseOptions || showWrongNotePanel ? 'type-body-compact' : 'type-body'
+                  } flex items-center gap-2 font-semibold text-[#FAF4E8]`}
                 >
-                  <MathText text={stageDialogueLine} />
+                  {isWrongFeedback && !showWrongNotePanel && (
+                    <span className="type-label inline-flex shrink-0 items-center gap-1 rounded-full border border-[#E05252]/65 bg-[#E05252]/20 px-2 py-0.5 font-black text-[#FF8A80]">
+                      <IconErrorCircle size={15} className="text-[#FF8A80]" />
+                      <span>答錯</span>
+                    </span>
+                  )}
+                  <span className="min-w-0 flex-1">
+                    <MathText text={stageDialogueLine} />
+                  </span>
                 </p>
               </div>
             )}
@@ -1517,12 +1539,20 @@ export default function App() {
               </div>
             )}
 
-            {/* 半透明深色題目內容面板（高對比 ≥7:1，正文 16–20px，行高 1.55） */}
-            <section
-              className={`senpai-glass-panel flex min-h-0 shrink flex-col rounded-2xl ${
-                isDenseOptions ? 'px-3.5 py-2.5' : 'px-4 py-3'
-              }`}
+            {/* 題目＋選項容器（答錯時保留紅錯／綠正選項與下方紅色提示卡同屏顯示，小屏可內部平滑滾動且零水平捲動） */}
+            <div
+              className={
+                showWrongNotePanel
+                  ? '-mx-1.5 flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto overflow-x-hidden px-1.5'
+                  : 'contents'
+              }
             >
+              {/* 半透明深色題目內容面板（高對比 ≥7:1，正文 16–20px，行高 1.55） */}
+              <section
+                className={`senpai-glass-panel flex flex-col rounded-2xl ${
+                  showWrongNotePanel ? 'shrink-0 px-3.5 py-2' : 'min-h-0 shrink'
+                } ${!showWrongNotePanel ? (isDenseOptions ? 'px-3.5 py-2.5' : 'px-4 py-3') : ''}`}
+              >
               {/* 頂列：題型標籤 ＋ 提示掣（≥44×44px） */}
               <div className="mb-1 flex shrink-0 items-center justify-between gap-2">
                 <span className="type-meta inline-flex items-center gap-1.5 font-extrabold text-[#FCD34D]">
@@ -1635,30 +1665,117 @@ export default function App() {
               </div>
             </section>
 
-            {/* 選項區 OR 答錯後學姐解伏卡 */}
+            {/* 選項區（答錯時同時標示選錯選項紅色震動＋正確選項綠色正解） */}
             <section className="flex shrink-0 flex-col">
-              {showWrongNotePanel && feedback ? (
+              <div className={`grid ${optionsGridCls}`}>
+                {options.map(o => {
+                  const isSel = feedback?.selectedId === o.id;
+                  const isCorrectReveal = Boolean(feedback && o.isCorrect);
+                  const isWrongSelected = Boolean(feedback && isSel && !o.isCorrect);
+                  const isOtherMuted = Boolean(feedback && !isCorrectReveal && !isWrongSelected);
+                  return (
+                    <button
+                      key={o.id}
+                      type="button"
+                      data-option-id={o.id}
+                      data-correct={o.isCorrect ? 'true' : 'false'}
+                      data-state={
+                        isWrongSelected ? 'wrong' : isCorrectReveal ? 'correct' : 'idle'
+                      }
+                      disabled={!!feedback || spamLock || !!sessionSummary}
+                      onClick={e => {
+                        e.stopPropagation();
+                        onAnswer(o.id);
+                      }}
+                      className={`senpai-option-card type-body-compact flex items-center justify-start gap-2 rounded-2xl text-left font-bold ${
+                        isDenseOptions || showWrongNotePanel
+                          ? 'min-h-[45px] px-3 py-1.5'
+                          : 'min-h-[52px] px-3.5 py-2.5'
+                      } ${
+                        isCorrectReveal
+                          ? 'correct senpai-option-card--correct'
+                          : isWrongSelected
+                            ? 'wrong senpai-option-card--wrong'
+                            : ''
+                      } ${spamLock || isOtherMuted ? 'opacity-55' : ''}`}
+                    >
+                      <span
+                        className={`type-label flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-black ${
+                          isCorrectReveal
+                            ? 'bg-white/20 text-white'
+                            : isWrongSelected
+                              ? 'border border-[#E05252]/65 bg-[#E05252]/25 text-[#FFD6D2]'
+                              : 'bg-[#FBBF24]/20 text-[#FCD34D]'
+                        }`}
+                      >
+                        {o.id}
+                      </span>
+                      <span
+                        className={`min-w-0 flex-1 ${
+                          isWrongSelected ? 'line-through decoration-[#E05252]/65 decoration-[1.5px]' : ''
+                        }`}
+                      >
+                        <MathText text={o.text} />
+                      </span>
+                      {isWrongSelected && (
+                        <span
+                          data-testid="wrong-option-badge"
+                          className="inline-flex shrink-0 items-center gap-0.5 text-[#FF8A80]"
+                          aria-label="答錯選項"
+                        >
+                          <IconErrorCircle size={18} />
+                        </span>
+                      )}
+                      {isCorrectReveal && (
+                        <span
+                          data-testid="correct-option-badge"
+                          className="type-label inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap rounded-full border border-[#6EE7B7]/60 bg-[#0D4A33] px-2 py-0.5 font-extrabold text-[#ECFDF5]"
+                        >
+                          <span aria-hidden="true">✓</span>
+                          <span>正解</span>
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+              {spamLock && (
+                <p className="type-label mt-1.5 text-center font-bold text-[#FF8A80]">
+                  亂撳鎖定中，睇真題目先出手
+                </p>
+              )}
+            </section>
+            </div>
+
+            {/* 答錯後紅色提示卡（含 inline SVG ✕ 圓圈圖示＋「答錯」標題＋原本金色 CTA） */}
+            {showWrongNotePanel && feedback && (
+              <div className="shrink-0 rounded-2xl bg-[#161320]/90 shadow-xl">
                 <div
                   data-testid="concept-note-card"
-                  className="senpai-glass-panel flex flex-col gap-2.5 rounded-2xl border-[#FCD34D]/50 px-4 py-3 text-[#FAF4E8]"
+                  data-state="wrong"
+                  className="wrong-feedback-card flex flex-col gap-2 rounded-2xl px-4 py-2.5 text-[#FAF4E8]"
                 >
-                  <div className="space-y-2">
+                  <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="type-label rounded-full bg-[#FBBF24] px-3 py-0.5 font-black text-[#14121A]">
-                        {stripUiEmoji(feedback.conceptLead ?? '學姐提點')}
-                      </span>
+                      <div className="inline-flex items-center gap-1.5">
+                        <IconErrorCircle size={19} className="text-[#FF8A80]" />
+                        <span
+                          data-testid="wrong-feedback-title"
+                          className="type-body-compact font-black text-[#FF8A80]"
+                        >
+                          答錯
+                        </span>
+                        <span className="type-label rounded-full border border-[#E05252]/55 bg-[#E05252]/20 px-2.5 py-0.5 font-bold text-[#FFD6D2]">
+                          {stripUiEmoji(feedback.conceptLead ?? '學姐提點')}
+                        </span>
+                      </div>
                       {feedback.correctOptionId && (
-                        <span className="type-label inline-flex items-center gap-1 font-extrabold text-[#6EE7B7]">
+                        <span className="type-label inline-flex items-center gap-1 rounded-full border border-[#34D399]/60 bg-[#1A7A55]/90 px-2.5 py-0.5 font-extrabold text-white">
                           <IconCheck size={14} />
-                          <span>正解：{feedback.correctOptionId}</span>
+                          <span>正解 {feedback.correctOptionId}</span>
                         </span>
                       )}
                     </div>
-                    {feedback.correctOptionText && (
-                      <div className="type-body-compact rounded-xl bg-[#065F46]/65 px-3 py-1.5 font-bold text-[#ECFDF5]">
-                        <MathText text={feedback.correctOptionText} />
-                      </div>
-                    )}
                     <p className="type-body-compact font-medium text-[#FAF4E8]">
                       <MathText text={feedback.conceptNote ?? ''} />
                     </p>
@@ -1670,62 +1787,13 @@ export default function App() {
                       e.stopPropagation();
                       continueAfterFeedback();
                     }}
-                    className="type-body min-h-[48px] w-full shrink-0 rounded-xl bg-gradient-to-r from-[#FBBF24] to-[#F59E0B] px-4 py-2.5 font-black text-[#14121A] shadow active:scale-[0.98]"
+                    className="type-body min-h-[48px] w-full shrink-0 rounded-xl bg-gradient-to-r from-[#FBBF24] to-[#F59E0B] px-4 py-2 font-black text-[#14121A] shadow active:scale-[0.98]"
                   >
                     {isLastQuestion ? '明白，睇今日結算' : '明白，下一題'}
                   </button>
                 </div>
-              ) : (
-                <>
-                  <div className={`grid ${optionsGridCls}`}>
-                    {options.map(o => {
-                      const isSel = feedback?.selectedId === o.id;
-                      const revealCorrect = feedback && (o.isCorrect || isSel);
-                      return (
-                        <button
-                          key={o.id}
-                          type="button"
-                          data-option-id={o.id}
-                          data-correct={o.isCorrect ? 'true' : 'false'}
-                          disabled={!!feedback || spamLock || !!sessionSummary}
-                          onClick={e => {
-                            e.stopPropagation();
-                            onAnswer(o.id);
-                          }}
-                          className={`senpai-option-card type-body-compact flex items-center justify-start gap-2.5 rounded-2xl text-left font-bold ${
-                            isDenseOptions ? 'min-h-[45px] px-3 py-1.5' : 'min-h-[52px] px-3.5 py-2.5'
-                          } ${
-                            revealCorrect
-                              ? o.isCorrect
-                                ? 'senpai-option-card--correct'
-                                : 'senpai-option-card--wrong'
-                              : ''
-                          } ${spamLock ? 'opacity-60' : ''}`}
-                        >
-                          <span
-                            className={`type-label flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-black ${
-                              revealCorrect
-                                ? 'bg-white/20 text-white'
-                                : 'bg-[#FBBF24]/20 text-[#FCD34D]'
-                            }`}
-                          >
-                            {o.id}
-                          </span>
-                          <span className="min-w-0 flex-1">
-                            <MathText text={o.text} />
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                  {spamLock && (
-                    <p className="type-label mt-1.5 text-center font-bold text-[#FDA4AF]">
-                      亂撳鎖定中，睇真題目先出手
-                    </p>
-                  )}
-                </>
-              )}
-            </section>
+              </div>
+            )}
           </div>
 
           {/* ============ 完局結算卡（流體大數字＋清晰進度＋高對比按鈕） ============ */}

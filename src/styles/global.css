@@ -885,12 +885,44 @@ body:has(.night-study-root) {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(253, 224, 71, 0.14) 30%,
-    rgba(255, 250, 220, 0.68) 50%,
-    rgba(253, 224, 71, 0.14) 70%,
+    rgba(255, 255, 255, 0.1) 30%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0.1) 70%,
     transparent 100%
   );
   animation: unlockGoldSheen 430ms ease-out 1 both;
+}
+
+.unlock-gold-sheen--rare {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(251, 191, 36, 0.28) 28%,
+    rgba(254, 249, 195, 0.88) 50%,
+    rgba(251, 191, 36, 0.28) 72%,
+    transparent 100%
+  );
+}
+
+/* 普通獎勵寫真框 vs 稀有寫真金色邊框（獨立樣式清晰區分） */
+.reward-normal-border {
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.72);
+}
+
+.reward-rare-gold-border {
+  border: 3px solid #FBBF24;
+  box-shadow:
+    0 0 0 2px rgba(254, 240, 138, 0.72),
+    0 0 30px rgba(251, 191, 36, 0.56),
+    0 20px 56px rgba(0, 0, 0, 0.78);
+}
+
+.reward-rare-gold-card {
+  border: 2.5px solid #F59E0B;
+  box-shadow:
+    0 0 0 1px rgba(254, 240, 138, 0.65),
+    0 6px 18px rgba(217, 119, 6, 0.28);
 }
 
 /* 尊重系統減少動態偏好 */

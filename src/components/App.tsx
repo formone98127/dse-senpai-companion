@@ -51,7 +51,6 @@ import {
   isCloseupSprite,
   spriteObjectPosition,
   spritePath,
-  type GalleryUnlock,
   type Senpai,
 } from '../lib/gameData';
 import { EARLY_BOOST_BONUS, EARLY_BOOST_CORRECT_LIMIT, applyEarlyAffectionBoost } from '../lib/earlyBoost';
@@ -106,6 +105,16 @@ import {
   type DifficultyTier,
   type TierLadderState,
 } from '../lib/tierLadder';
+import {
+  createDefaultRewardBagState,
+  drawTierReward,
+  getAllCollectedGalleryIds,
+  loadRewardBagState,
+  REWARD_TIER_LABELS,
+  saveRewardBagState,
+  type RewardBagState,
+  type RewardTier,
+} from '../lib/rewardBag';
 
 type Screen = 'home' | 'study' | 'map' | 'senpais' | 'collection';
 
@@ -217,11 +226,13 @@ export default function App() {
     const initCompleted = loadCompletedPoints();
     const initMeta = loadSeriousMeta();
     const initTierLadder = loadTierLadderState();
+    const initRewardBag = loadRewardBagState();
     return {
       initProfile,
       initCompleted,
       initMeta,
       initTierLadder,
+      initRewardBag,
     };
   });
 
@@ -229,6 +240,7 @@ export default function App() {
   const [completedPoints, setCompletedPoints] = useState<string[]>(initialBoot.initCompleted);
   const [seriousMeta, setSeriousMeta] = useState<SeriousMetaState>(initialBoot.initMeta);
   const [tierLadder, setTierLadder] = useState<TierLadderState>(initialBoot.initTierLadder);
+  const [rewardBag, setRewardBag] = useState<RewardBagState>(initialBoot.initRewardBag);
   const [screen, setScreen] = useState<Screen>('home');
 
   const [session, setSession] = useState<ActiveSession | null>(null);
@@ -274,9 +286,9 @@ export default function App() {
   seriousMetaRef.current = seriousMeta;
   const tierLadderRef = useRef<TierLadderState>(tierLadder);
   tierLadderRef.current = tierLadder;
-  const shownUnlockIdsRef = useRef<Set<string>>(
-    new Set(initialBoot.initMeta.shownUnlockGalleryIds)
-  );
+  const rewardBagRef = useRef<RewardBagState>(rewardBag);
+  rewardBagRef.current = rewardBag;
+  const shownDrawSeqsRef = useRef<Set<number>>(new Set());
   const photosEarnedInSessionRef = useRef<number>(0);
   const milestonesInSessionRef = useRef<number>(0);
   const questionsSinceBeatRef = useRef<number>(0);
@@ -405,6 +417,12 @@ export default function App() {
     saveTierLadderState(next);
   }, []);
 
+  const commitRewardBag = useCallback((next: RewardBagState) => {
+    rewardBagRef.current = next;
+    setRewardBag(next);
+    saveRewardBagState(next);
+  }, []);
+
   const onSelectTier = useCallback(
     (targetTier: DifficultyTier) => {
       const cur = tierLadderRef.current;
@@ -522,65 +540,81 @@ export default function App() {
     []
   );
 
-  /** 按順序解鎖指定數量（預設 1 張）尚未獲得嘅圖鑑寫真，絕唔重複解鎖 */
-  const unlockNextGalleryPhotos = useCallback(
+  /** 透過分層 Shuffle-Bag 演算法（L0–L4）抽出 1 張寫真獎勵並收進對應學姐圖鑑 */
+  const drawAndUnlockTierPhoto = useCallback(
     (
-      base: UserProfile,
-      senpaiId: string,
-      count = 1
-    ): { profile: UserProfile; newlyUnlocked: GalleryUnlock[] } => {
-      const s = roster.find(x => x.id === senpaiId);
-      if (!s || count <= 0) return { profile: base, newlyUnlocked: [] };
-      const p = base.senpaiProgress[senpaiId] ?? {
+      baseProfile: UserProfile,
+      baseBag: RewardBagState,
+      tier: RewardTier,
+      opts?: { viaPity?: boolean; tierLabel?: string }
+    ): {
+      profile: UserProfile;
+      bagState: RewardBagState;
+      modalItem: GalleryUnlockModalItem;
+    } => {
+      const collectedIds = getAllCollectedGalleryIds(baseProfile);
+      const drawn = drawTierReward(baseBag, tier, collectedIds);
+      const { item } = drawn;
+      const existingProg = baseProfile.senpaiProgress[item.senpaiId] ?? {
         affection: 0,
         level: 1,
         unlockedGalleryIds: [],
         unlockedCheatSheetIds: [],
       };
-      const unlockedGalleryIds = [...p.unlockedGalleryIds];
-      const unlockedCheatSheetIds = [...p.unlockedCheatSheetIds];
-      const newlyUnlocked: GalleryUnlock[] = [];
+      const unlockedGalleryIds = existingProg.unlockedGalleryIds.includes(item.id)
+        ? existingProg.unlockedGalleryIds
+        : [...existingProg.unlockedGalleryIds, item.id];
+      const unlockedCheatSheetIds =
+        item.cheatSheetId && !existingProg.unlockedCheatSheetIds.includes(item.cheatSheetId)
+          ? [...existingProg.unlockedCheatSheetIds, item.cheatSheetId]
+          : existingProg.unlockedCheatSheetIds;
 
-      for (const u of s.unlockables ?? []) {
-        if (newlyUnlocked.length >= count) break;
-        if (!unlockedGalleryIds.includes(u.gallery.id)) {
-          unlockedGalleryIds.push(u.gallery.id);
-          if (u.cheatSheetId && !unlockedCheatSheetIds.includes(u.cheatSheetId)) {
-            unlockedCheatSheetIds.push(u.cheatSheetId);
-          }
-          newlyUnlocked.push(u.gallery);
-        }
-      }
-
-      if (newlyUnlocked.length === 0) {
-        return { profile: base, newlyUnlocked: [] };
-      }
-
-      return {
-        profile: {
-          ...base,
-          senpaiProgress: {
-            ...base.senpaiProgress,
-            [senpaiId]: {
-              ...p,
-              unlockedGalleryIds,
-              unlockedCheatSheetIds,
-            },
+      const nextProfile: UserProfile = {
+        ...baseProfile,
+        senpaiProgress: {
+          ...baseProfile.senpaiProgress,
+          [item.senpaiId]: {
+            ...existingProg,
+            unlockedGalleryIds,
+            unlockedCheatSheetIds,
           },
         },
-        newlyUnlocked,
+      };
+
+      const modalItem: GalleryUnlockModalItem = {
+        senpaiId: item.senpaiId,
+        senpaiName: item.senpaiName,
+        characterKey: item.characterKey,
+        photoNumber: item.photoNumber,
+        photoCode: item.photoCode,
+        photo: item.gallery,
+        isRare: item.isRare,
+        isNew: drawn.isNew,
+        drawSeq: drawn.drawSeq,
+        poolTier: tier,
+        poolLabel: REWARD_TIER_LABELS[tier].label,
+        poolCollected: drawn.poolCollected,
+        poolTotal: drawn.poolTotal,
+        viaPity: opts?.viaPity,
+        tierLabel: opts?.tierLabel,
+      };
+
+      return {
+        profile: nextProfile,
+        bagState: drawn.nextState,
+        modalItem,
       };
     },
     []
   );
 
-  /** 將首次解鎖嘅寫真排入即時彈窗隊列（重複 ID 絕唔再彈；多張依序逐張顯示） */
+  /** 將剛抽出嘅寫真獎勵排入即時彈窗隊列（同一 drawSeq 唔重複；多張依序逐張顯示） */
   const enqueueGalleryUnlocks = useCallback(
     (items: GalleryUnlockModalItem[], baseMeta?: SeriousMetaState): SeriousMetaState => {
       const targetMeta = baseMeta ?? seriousMetaRef.current;
       const fresh = items.filter(item => {
-        if (shownUnlockIdsRef.current.has(item.photo.id)) return false;
-        shownUnlockIdsRef.current.add(item.photo.id);
+        if (shownDrawSeqsRef.current.has(item.drawSeq)) return false;
+        shownDrawSeqsRef.current.add(item.drawSeq);
         return true;
       });
       if (fresh.length === 0) return targetMeta;
@@ -671,20 +705,17 @@ export default function App() {
               companionSenpai.id,
               bonusAffectionFromBoss
             );
-            const bossPhoto = unlockNextGalleryPhotos(nextProf, companionSenpai.id, 1);
-            nextProf = bossPhoto.profile;
+            const bossDraw = drawAndUnlockTierPhoto(
+              nextProf,
+              rewardBagRef.current,
+              activeSess.tier,
+              { tierLabel: `${TIER_CONFIGS[activeSess.tier].code} 小關卡通關` }
+            );
+            nextProf = bossDraw.profile;
             commitProfile(nextProf);
-            if (bossPhoto.newlyUnlocked.length > 0) {
-              photosEarnedInSessionRef.current += bossPhoto.newlyUnlocked.length;
-              curMeta = enqueueGalleryUnlocks(
-                bossPhoto.newlyUnlocked.map(photo => ({
-                  senpaiName: companionSenpai.name,
-                  photo,
-                  tierLabel: `${TIER_CONFIGS[activeSess.tier].code} 小關卡通關`,
-                })),
-                curMeta
-              );
-            }
+            commitRewardBag(bossDraw.bagState);
+            photosEarnedInSessionRef.current += 1;
+            curMeta = enqueueGalleryUnlocks([bossDraw.modalItem], curMeta);
             pushToast(evalRes.reason);
           }
         }
@@ -747,13 +778,13 @@ export default function App() {
       markPointCompleted,
       pushToast,
       commitProfile,
+      commitRewardBag,
       commitSeriousMeta,
       commitTierLadder,
       applyAffectionOnly,
-      unlockNextGalleryPhotos,
+      drawAndUnlockTierPhoto,
       enqueueGalleryUnlocks,
       companionSenpai.id,
-      companionSenpai.name,
     ]
   );
 
@@ -905,20 +936,18 @@ export default function App() {
       nextProfile = applyAffectionOnly(nextProfile, companionSenpai.id, effectiveDelta);
 
       const unlockBatch: GalleryUnlockModalItem[] = [];
-      const activeTierCode = TIER_CONFIGS[currentQ.tier].code;
+      const activeTier: RewardTier = session?.tier ?? currentQ.tier;
+      let nextRewardBag = rewardBagRef.current;
 
       if (progressStep.earnedPhoto) {
-        const photoUnlock = unlockNextGalleryPhotos(nextProfile, companionSenpai.id, 1);
-        nextProfile = photoUnlock.profile;
-        for (const photo of photoUnlock.newlyUnlocked) {
-          photosEarnedInSessionRef.current += 1;
-          unlockBatch.push({
-            senpaiName: companionSenpai.name,
-            photo,
-            viaPity: progressStep.viaPity,
-            tierLabel: `${activeTierCode} 解鎖`,
-          });
-        }
+        const photoDraw = drawAndUnlockTierPhoto(nextProfile, nextRewardBag, activeTier, {
+          viaPity: progressStep.viaPity,
+          tierLabel: REWARD_TIER_LABELS[activeTier].label,
+        });
+        nextProfile = photoDraw.profile;
+        nextRewardBag = photoDraw.bagState;
+        photosEarnedInSessionRef.current += 1;
+        unlockBatch.push(photoDraw.modalItem);
       }
 
       // 若為小 Boss 最後一題，即時檢核是否過關：過關再加送 1 張通關寫真（與進度解鎖同步排隊逐張彈出）
@@ -951,21 +980,21 @@ export default function App() {
         };
         if (evalRes.bossPassed) {
           nextProfile = applyAffectionOnly(nextProfile, companionSenpai.id, bonusAffection);
-          const bossPhoto = unlockNextGalleryPhotos(nextProfile, companionSenpai.id, 1);
-          nextProfile = bossPhoto.profile;
-          for (const photo of bossPhoto.newlyUnlocked) {
-            photosEarnedInSessionRef.current += 1;
-            unlockBatch.push({
-              senpaiName: companionSenpai.name,
-              photo,
-              tierLabel: `${TIER_CONFIGS[session.tier].code} 小關卡通關`,
-            });
-          }
+          const bossDraw = drawAndUnlockTierPhoto(nextProfile, nextRewardBag, session.tier, {
+            tierLabel: `${TIER_CONFIGS[session.tier].code} 小關卡通關`,
+          });
+          nextProfile = bossDraw.profile;
+          nextRewardBag = bossDraw.bagState;
+          photosEarnedInSessionRef.current += 1;
+          unlockBatch.push(bossDraw.modalItem);
           pushToast(evalRes.reason);
         }
       }
 
       commitProfile(nextProfile);
+      if (nextRewardBag !== rewardBagRef.current) {
+        commitRewardBag(nextRewardBag);
+      }
 
       let nextMeta: SeriousMetaState = {
         ...curMeta,
@@ -1111,14 +1140,14 @@ export default function App() {
       correctQIds,
       sessionAffection,
       companionSenpai.id,
-      companionSenpai.name,
       stageSenpai.id,
       stageSenpai.name,
       qIdx,
       applyAffectionOnly,
-      unlockNextGalleryPhotos,
+      drawAndUnlockTierPhoto,
       enqueueGalleryUnlocks,
       commitProfile,
+      commitRewardBag,
       commitSeriousMeta,
       commitTierLadder,
       advanceAfterFeedback,
@@ -1275,6 +1304,7 @@ export default function App() {
       saveCompletedPoints([]);
       saveSeriousMeta(createDefaultSeriousMeta());
       saveTierLadderState(createDefaultTierLadderState());
+      saveRewardBagState(createDefaultRewardBagState());
       window.location.reload();
     }
   };
@@ -2238,6 +2268,8 @@ export default function App() {
             <div className="min-h-0 flex-1 overflow-hidden">
               <CollectionTab
                 profile={profile}
+                currentTier={tierLadder.currentTier}
+                highestUnlockedTier={tierLadder.highestUnlockedTier}
                 revealedSenpais={seriousMeta.revealedSenpais}
                 onToggleStar={onToggleStar}
               />

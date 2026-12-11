@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>保底十八招｜HKDSE 數學 Level 2 系統精修課程</title>
+<style>
+:root{
+  --ink:#0e1512; --board:#122019; --board2:#0c1712;
+  --paper:#f4efe4; --gold:#e8b04b; --gold-dim:#a97f2f;
+  --jade:#4fd1a5; --red:#e05252; --muted:#8ba396;
+  --line:#24382d; --serif:"Noto Serif TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --mono:"Cascadia Mono",Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);line-height:1.7}
+::selection{background:var(--gold);color:var(--ink)}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100vh;display:grid;place-items:center;position:relative;overflow:hidden;
+  background:
+   radial-gradient(1200px 600px at 70% -10%, #1a2e23 0%, transparent 60%),
+   radial-gradient(800px 500px at 10% 110%, #14261c 0%, transparent 55%),
+   var(--board2);}
+/* chalk dust grid */
+.hero::before{content:"";position:absolute;inset:0;opacity:.35;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%);}
+.hero-in{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:96px 24px;text-align:center}
+.kicker{font-family:var(--mono);letter-spacing:.35em;font-size:13px;color:var(--gold);text-transform:uppercase}
+h1{font-family:var(--serif);font-weight:900;font-size:clamp(40px,7vw,84px);line-height:1.15;margin:18px 0 10px}
+h1 .num{color:var(--gold);font-variant-numeric:tabular-nums}
+.sub{font-size:clamp(16px,2vw,20px);color:#cfdcd2;max-width:640px;margin:0 auto 34px}
+.sub b{color:var(--jade)}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:16px 34px;border-radius:6px;font-size:17px;font-weight:700;
+  text-decoration:none;cursor:pointer;border:1px solid transparent;min-height:48px;transition:transform .18s,box-shadow .18s}
+.btn-gold{background:var(--gold);color:#1a1305;box-shadow:0 6px 30px rgba(232,176,75,.35)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(232,176,75,.5)}
+.btn-ghost{border-color:var(--line);color:var(--paper)}
+.btn-ghost:hover{border-color:var(--gold-dim);transform:translateY(-2px)}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:12px;letter-spacing:.3em;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- SECTIONS ---------- */
+section{padding:90px 24px}
+.wrap{max-width:1080px;margin:0 auto}
+.tag{font-family:var(--mono);color:var(--gold);font-size:13px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:8px}
+h2{font-family:var(--serif);font-size:clamp(28px,4vw,44px);margin-bottom:14px}
+.lead{color:#c7d5cb;max-width:680px;margin-bottom:40px}
+
+/* safety bar */
+.safety{background:var(--board);border-block:1px solid var(--line)}
+.bar-track{height:56px;border-radius:8px;background:#0a1410;border:1px solid var(--line);position:relative;overflow:hidden;margin:36px 0 10px}
+.bar-zone{position:absolute;top:0;bottom:0;display:grid;place-items:center;font-size:13px;color:#0e1512;font-weight:700}
+.z1{left:0;width:41%;background:repeating-linear-gradient(-45deg,#3a2424 0 10px,#332020 10px 20px);color:#e8b0b0}
+.z2{left:41%;width:9%;background:#4a3a1e;color:#e8b04b}
+.z3{left:50%;width:50%;background:linear-gradient(90deg,#1d4735,#276b4d);color:#baf0d9}
+.bar-cursor{position:absolute;top:-10px;bottom:-10px;width:3px;background:var(--paper);left:52%;box-shadow:0 0 14px rgba(255,255,255,.7)}
+.bar-cursor::after{content:"你而家喺度";position:absolute;top:2px;left:12px;font-size:12px;color:var(--paper);white-space:nowrap}
+.bar-labels{display:flex;font-size:13px;color:var(--muted)}
+.bar-labels span:nth-child(2){margin-left:auto}
+.fig-note{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* ---------- DEMO ---------- */
+.demo{background:var(--board2)}
+.stage{background:#0b1a12;border:1px solid var(--line);border-radius:14px;padding:34px;position:relative;overflow:hidden}
+.stage::after{content:"";position:absolute;inset:12px;border:1px dashed #23392c;border-radius:8px;pointer-events:none}
+.stage-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.stage-head .mv{font-family:var(--serif);font-size:22px;color:var(--gold)}
+.stage-head .mk{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.board{min-height:130px;display:flex;justify-content:center;align-items:center;font-family:var(--serif);font-size:clamp(26px,4.5vw,40px)}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .18em}
+.frac .top{padding:0 .3em .1em;border-bottom:2px solid var(--paper)}
+.frac .bot{padding:.1em .3em 0}
+.tok{display:inline-block;transition:transform .55s cubic-bezier(.22,1,.36,1),color .55s,opacity .4s;will-change:transform}
+.tok.neg{color:var(--red)}
+.tok.hot{color:var(--gold)}
+.tok.done-fly{transform:translateY(-26px) scale(.72);opacity:0}
+.tok.flip{animation:flipX .55s ease}
+@keyframes flipX{50%{transform:rotateY(90deg) translateY(-10px)}}
+.tok.move-down{transform:translateY(34px)}
+.pm-badge{position:absolute;top:20px;right:26px;font-family:var(--mono);font-weight:800;font-size:22px;
+  color:var(--gold);opacity:0;transform:translateY(10px) scale(.8);transition:all .3s}
+.pm-badge.show{opacity:1;transform:translateY(0) scale(1)}
+.combo{position:absolute;top:56px;right:30px;font-family:var(--mono);font-size:13px;color:var(--jade)}
+.combo span{display:inline-block;animation:pop .3s ease}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.4)}100%{transform:scale(1)}}
+.turn-prompt{text-align:center;font-size:15px;color:#c7d5cb;margin:16px 0 18px;min-height:24px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{background:#10231a;border:1px solid var(--line);border-radius:8px;padding:16px 14px;cursor:pointer;
+  font-size:15px;text-align:left;transition:border-color .15s,transform .15s;color:var(--paper);min-height:64px}
+.opt:hover{border-color:var(--gold-dim);transform:translateY(-2px)}
+.opt.right{border-color:var(--jade);background:#12331f}
+.opt.wrong{border-color:var(--red);background:#331c1c;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.opt .lab{font-family:var(--mono);color:var(--muted);font-size:12px;display:block;margin-bottom:4px}
+.roast{font-size:13px;color:var(--red);margin-top:10px;min-height:20px;text-align:center}
+.demo-note{font-size:13px;color:var(--muted);margin-top:16px;text-align:center}
+
+/* ---------- MOVES ---------- */
+.moves-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.move{background:var(--board);border:1px solid var(--line);border-radius:10px;padding:20px;transition:transform .2s,border-color .2s;position:relative}
+.move:hover{transform:translateY(-3px);border-color:var(--gold-dim)}
+.move .id{font-family:var(--mono);color:var(--gold);font-size:12px}
+.move .nm{font-family:var(--serif);font-size:20px;margin:4px 0 8px}
+.move .sig{font-size:13.5px;color:var(--muted)}
+.move .mk2{position:absolute;top:18px;right:16px;font-family:var(--mono);font-size:11px;color:var(--jade)}
+
+/* ---------- COURSE ---------- */
+.modules{display:grid;gap:18px}
+.mod{background:var(--board);border:1px solid var(--line);border-radius:12px;padding:26px;display:grid;grid-template-columns:130px 1fr;gap:22px}
+@media (max-width:720px){.mod{grid-template-columns:1fr}}
+.mod .mn{font-family:var(--serif);color:var(--gold);font-size:24px;line-height:1.3}
+.mod .mn small{display:block;font-size:12px;color:var(--muted);font-family:var(--sans);letter-spacing:.1em}
+.mod ul{list-style:none}
+.mod li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px;display:flex;gap:10px;flex-wrap:wrap}
+.mod li:last-child{border:none}
+.mod li .ls{font-family:var(--mono);color:var(--gold);font-size:12px;min-width:74px}
+.mod li .pct{margin-left:auto;font-family:var(--mono);color:var(--jade);font-size:13px}
+.mod .goal{margin-top:10px;font-size:13.5px;color:#c7d5cb;border-left:2px solid var(--gold);padding-left:10px}
+
+/* ---------- MEDIA / ASSETS ---------- */
+.assets{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.asset{border:1px solid var(--line);border-radius:10px;padding:22px;background:var(--board)}
+.asset h3{font-family:var(--serif);font-size:19px;color:var(--gold);margin-bottom:6px}
+.asset p{font-size:14px;color:#c7d5cb}
+.asset .gen{font-family:var(--mono);font-size:12px;color:var(--jade);margin-top:10px}
+
+/* ---------- PRICING ---------- */
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:12px;padding:30px;background:var(--board);display:flex;flex-direction:column}
+.plan.hero-plan{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 18px 60px rgba(232,176,75,.15)}
+.plan .pn{font-family:var(--serif);font-size:21px;margin-bottom:2px}
+.plan .pd{font-size:13.5px;color:var(--muted);margin-bottom:16px}
+.plan .pr{font-family:var(--serif);font-size:34px;color:var(--gold)}
+.plan .pr small{font-size:14px;color:var(--muted)}
+.plan ul{list-style:none;margin:18px 0 26px;flex:1}
+.plan li{font-size:14.5px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.plan .btn{width:100%;text-align:center}
+
+/* ---------- FOOTER ---------- */
+footer{border-top:1px solid var(--line);padding:40px 24px;text-align:center;color:var(--muted);font-size:13px}
+footer .fine{max-width:640px;margin:10px auto 0;font-size:12px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-in">
+    <div class="kicker">HKDSE 數學必修部分</div>
+    <h1>唔使天份。<br>背熟<span class="num">十八招</span>，穩拿 Level 2。</h1>
+    <p class="sub">考評局年年出同一批套路題。我哋將 2,754 條歷年真題拆解成 <b>18 條固定招式</b>——睇見信號、背住步驟、攞齊 M 分。<b>12 堂系統精修課程</b>，安全線 48–54%，比合格線高成 7 個百分點。</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="#demo">▶ 即場試玩「步驟連招」</a>
+      <a class="btn btn-ghost" href="#course">睇 12 堂課綱</a>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</div>
+
+<!-- SAFETY BAR -->
+<section class="safety">
+  <div class="wrap">
+    <div class="tag">Strategy</div>
+    <h2>目標唔係「識數學」，係跨過呢條線</h2>
+    <p class="lead">歷年 Level 2 臨界線只係 35–41%。我哋唔同你追 5**，我哋只要你穩穩陣陣企喺 48–54%——就算臨場失手跌 15%，一樣合格。</p>
+    <div class="bar-track">
+      <div class="bar-zone z1">危險區 &lt;41%</div>
+      <div class="bar-zone z2">Level 2</div>
+      <div class="bar-zone z3">安全區 48–54%（我哋嘅目標）</div>
+      <div class="bar-cursor" style="left:29%"></div>
+    </div>
+    <div class="bar-labels"><span>0%</span><span>保底生典型起點 20–35%</span><span>60%</span></div>
+    <p class="fig-note">圖示為課程定位示意；實際門檻以考評局公佈為準。</p>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="demo" id="demo">
+  <div class="wrap">
+    <div class="tag">Live Demo</div>
+    <h2>產品核心：60fps 步驟連招</h2>
+    <p class="lead">唔係揀 A/B/C/D 答案——係逐步「出招」。揀啱下一步，公式會平滑變形，即時袋 1M 步驟分。錯兩次自動降維提示；呢個係網頁宣傳版，正式課程入面係完整 18 招 × 810 條題。</p>
+    <div class="stage">
+      <div class="stage-head">
+        <span class="mv">第一招・指數三步斬</span>
+        <span class="mk">2012 卷一 甲部(1) 題型</span>
+      </div>
+      <div class="pm-badge" id="badge">+1M</div>
+      <div class="combo" id="combo"></div>
+      <div class="board" id="board"></div>
+      <div class="turn-prompt" id="prompt"></div>
+      <div class="opts" id="opts"></div>
+      <div class="roast" id="roast"></div>
+    </div>
+    <p class="demo-note">🈴 口訣：「括號先乘次，乘加除就減，負數搬落樓！」—— 正式版有 SDXL 奧義卡同無旁白動畫急救片。</p>
+  </div>
+</section>
+
+<!-- MOVES -->
+<section id="moves">
+  <div class="wrap">
+    <div class="tag">The 18 Moves</div>
+    <h2>十八招武林招式表</h2>
+    <p class="lead">由 2012–2025 歷年真題實測頻次揀出嚟——只背呢 18 招（考綱 167 個知識點嘅 13%），已鎖定過半總分。每招有：判題信號、固定 3–4 步、M/A 分節點、考評局公佈嘅高頻伏位。</p>
+    <div class="moves-grid" id="movesGrid"></div>
+  </div>
+</section>
+
+<!-- COURSE -->
+<section class="demo" id="course">
+  <div class="wrap">
+    <div class="tag">Curriculum</div>
+    <h2>4 模組 × 12 堂系統精修</h2>
+    <p class="lead">每堂 60 分鐘：30 分鐘導學＋App 互動步驟接龍，30 分鐘紙筆工作紙實戰同 M 分自核。每日 10 分鐘手機道場，遺忘曲線自動排溫習。第 8 堂正式突破 Level 2 紅線。</p>
+    <div class="modules" id="mods"></div>
+  </div>
+</section>
+
+<!-- ASSETS -->
+<section id="assets">
+  <div class="wrap">
+    <div class="tag">Promotion Kit</div>
+    <h2>宣傳素材生產線</h2>
+    <p class="lead">全部素材由本地 RTX 3080 一晚批次生成，零外包成本，校園安全白名單過濾。</p>
+    <div class="assets">
+      <div class="asset"><h3>🖼️ 十八招奧義卡</h3><p>每招一張視覺記憶錨點 SDXL 插畫（例：負號墜落分母地牢）。IG 輪播貼文＋課程教材封面兩用。</p><div class="gen">SDXL · 54 candidates → 18 精選 · ~27 分鐘</div></div>
+      <div class="asset"><h3>📱 豎屏急救微片</h3><p>35 秒 60fps Manim 連續變形解題片，無旁白、大字幕。IG Reels／YouTube Shorts 洗版神器，天然帶課程 link。</p><div class="gen">Manim 720p60 · 18 條 · ~2 小時</div></div>
+      <div class="asset"><h3>👾 Boss 立繪＋破防圖</h3><p>6 隻題型 Boss（變分雙頭蛇、圓方程機關獸…）滿血/破防兩態。宣傳海報＋遊戲內獎勵共用。</p><div class="gen">SDXL · 12 精選 · ~18 分鐘</div></div>
+      <div class="asset"><h3>📊 「你喺邊條線？」互動圖卡</h3><p>家長群瘋傳嘅一分鐘測試：答 5 條題即刻睇到自己企喺安全線定危險區，結尾 CTA 課程。</p><div class="gen">Web 互動 · 本頁 demo 同款引擎</div></div>
+      <div class="asset"><h3>🧾 前後測成績報告樣板</h3><p>《個人化結業報告》樣板 PDF——B2B 學校／補習社採購最具說服力嘅一頁。</p><div class="gen">PDF 管線 · 單一數據源自動建置</div></div>
+      <div class="asset"><h3>🏫 課室投影行步模式</h3><p>無旁白動畫投上白板，導師逐步撳掣講解——學校 demo 嘅殺手鐧，官網呢頁就係活廣告。</p><div class="gen">同 demo 引擎 · 0 額外成本</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="demo">
+  <div class="wrap">
+    <div class="tag">Enrol</div>
+    <h2>報名</h2>
+    <p class="lead">三個入口，同一套 12 堂系統。</p>
+    <div class="compare">
+      <div class="plan">
+        <div class="pn">診斷體驗卷</div><div class="pd">30 分鐘摸底＋起點評估卡＋頭 3 招試玩</div>
+        <div class="pr">$298</div>
+        <ul><li>入學診斷前測</li><li>Level 2 安全線定位報告</li><li>App 頭 3 招完整訓練</li></ul>
+        <a class="btn btn-ghost" href="#">開始診斷</a>
+      </div>
+      <div class="plan hero-plan">
+        <div class="pn">12 堂系統精修</div><div class="pd">標準 6 週班（可 4 週急救／12 週校本）</div>
+        <div class="pr">$880–1,280<small>／期</small></div>
+        <ul><li>4 模組 × 12 堂，紙筆教材套全套</li><li>互動道場 App 全 18 招＋810 條題</li><li>3 次階段測＋結業雙卷模擬考</li><li>個人化結業報告＋弱招處方</li></ul>
+        <a class="btn btn-gold" href="#">查詢報名</a>
+      </div>
+      <div class="plan">
+        <div class="pn">學校／補習社授權</div><div class="pd">B2B 班級授權・課後補底撥款採購規格</div>
+        <div class="pr">按班議價</div>
+        <ul><li>導師白板投影行步模式</li><li>全班成績儀表板</li><li>印刷級工作紙無限複印授權</li></ul>
+        <a class="btn btn-ghost" href="#">索取學校方案</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>《保底十八招》HKDSE 數學必修 Level 2 系統精修課程</div>
+  <p class="fine">本頁為課程宣傳概念原型。題型頻次分析基於公開歷屆試題結構；正式課程題目 100% 原創同構變式。Level 2 門檻以香港考試及評核局公佈為準。</p>
+</footer>
+
+<script>
+/* ---------- 18 moves data ---------- */
+const MOVES=[
+["M01","指數三步斬","「化簡…並以正指數表示」","P1A1 13次"],
+["M02","主項搬屋術","「令 x 成為公式的主項」","P1A1 13次"],
+["M03","因式兩連擊","(a) 因式分解… (b) 由此…","P1A1 14次"],
+["M04","不等式夾心陣","「解複合不等式…最大/最小整數」","P1A1 11+"],
+["M05","百分數三價鏈","成本・標價・折扣・盈利","P1A1 13次"],
+["M06","聯立設 xy","買賣數量／比例／價錢差","P1A1 13次"],
+["M07","坐標翻轉鏡","平移／反射／旋轉 90°","P1A1 8次"],
+["M08","概率列陣圖","「隨機抽出…求概率」","P2 26次"],
+["M09","基礎統計三寶","平均・中位・眾數・標準差","P2 43次"],
+["M10","變分雙 k 陣","「一部分隨 x 正變…」","P1A2 14次"],
+["M11","多項式三連招","整除／餘數／實根數目","P1A2 9次"],
+["M12","求積相似比","圓錐／球／扇形／相似比","P1A2 16次"],
+["M13","直線圓心掃描","圓方程／垂直直線／截距","P2 74次"],
+["M14","統計圖表讀數流","幹葉圖／框線圖 IQR","P1A2 11+"],
+["M15","代數試數秒殺術","恆等式・代數化簡 MC","P2 40+"],
+["M16","CMPLX 複數直撳","乙部複數（年年必出）","P2 13次"],
+["M17","BASE-N 進制拆位","二進制／十六進制","P2 必出"],
+["M18","Δ 雷達與二次 Prog","沒有實根／相切／交點","P2 23+"],
+];
+document.getElementById("movesGrid").innerHTML=MOVES.map(m=>
+ `<div class="move"><span class="id">${m[0]}</span><span class="mk2">${m[3]}</span>
+  <div class="nm">${m[1]}</div><div class="sig">見到即出招：${m[2]}</div></div>`).join("");
+
+/* ---------- modules ---------- */
+const MODS=[
+["模組一","代數基本盤","極速建立成功感",
+ [["L1","指數三步斬・主項搬屋術","~8%"],["L2","因式兩連擊・不等式夾心陣","~14%"],["L3","百分數・聯立＋<b>階段測驗 1</b>","~21%"]]],
+["模組二","圖形數據盤","鎖定全甲部(1) 30+ 分",
+ [["L4","坐標翻轉鏡・概率列陣圖","~25%"],["L5","統計三寶＋<b>甲部(1) 35 分限時實戰</b>","~31%"]]],
+["模組三","機械搶分盤","衝破 40% 紅線",
+ [["L6","變分雙 k 陣","~35%"],["L7","多項式三連招","~39%"],["L8","求積相似比・統計圖表","~43% ▲過線"],["L9","圓心掃描＋<b>階段測驗 3</b>","~46%"]]],
+["模組四","黑科技＋結業","穩入 48–54% 安全區",
+ [["L10","試數秒殺・Δ 雷達","~50%"],["L11","CMPLX・BASE-N","~53%"],["L12","<b>結業雙卷模擬考＋報告</b>","48–54% ✅"]]],
+];
+document.getElementById("mods").innerHTML=MODS.map(g=>
+ `<div class="mod"><div class="mn">${g[0]}<small>${g[1]}</small></div>
+  <div><ul>${g[3].map(r=>`<li><span class="ls">${r[0]}</span><span>${r[1]}</span><span class="pct">${r[2]}</span></li>`).join("")}</ul>
+  <div class="goal">${g[2]}</div></div></div>`).join("");
+
+/* ---------- step-combo demo ---------- */
+const board=document.getElementById("board"),
+ prompt=document.getElementById("prompt"),
+ optsEl=document.getElementById("opts"),
+ roast=document.getElementById("roast"),
+ badge=document.getElementById("badge"),
+ combo=document.getElementById("combo");
+let step=0, streak=0;
+const STEPS=[
+ {prompt:"第 1 步（1M）：括號外面有次方，先做邊招？",
+  html:`<span class="tok m">(</span><span class="tok m neg">m<sup>-4</sup></span><span class="tok m">)<sup>3</sup></span>
+        <span class="tok n">n<sup>8</sup></span>
+        <span class="frac"><span class="top"></span><span class="bot"><span class="tok n">n<sup>3</sup></span></span></span>`,
+  answer:0,
+  opts:["括號內外次方相乘：(m⁻⁴)³ = m⁻¹²","括號內外次方相加：m⁻⁴⁺³ = m⁻¹","直接約分 n"],
+  roastWrong:"括號次方係相乘，唔係相加呀！",
+  morph:()=>{ /* (m^-4)^3 -> m^-12 */ }},
+ {prompt:"第 2 步（1M）：同底嘅 n，點合併？",
+  html:`<span class="tok m neg">m<sup>-12</sup></span>
+        <span class="tok n">n<sup>8</sup></span>
+        <span class="frac"><span class="top"></span><span class="bot"><span class="tok n">n<sup>3</sup></span></span></span>`,
+  answer:0,
+  opts:["分子分母同底：n⁸⁻³ = n⁵","n⁸ × n³ = n¹¹","約唔到，照抄"],
+  roastWrong:"除法係指數相減，唔係相乘！",
+  morph:()=>{}},
+ {prompt:"第 3 步（1A）：負次方 m⁻¹² 最後點處置？",
+  html:`<span class="tok m neg">m<sup>-12</sup></span>
+        <span class="tok n">n<sup>5</sup></span>`,
+  answer:1,
+  opts:["照寫 m⁻¹² 當答案","負數搬落樓：m⁻¹² 變分母 → n⁵/m¹²","負號直接刪咗佢"],
+  roastWrong:"題目要求正指數——負號唔可以就咁吞咗！",
+  morph:()=>{}},
+];
+const FINAL=`<span class="frac"><span class="top"><span class="tok n">n<sup>5</sup></span></span>
+ <span class="bot"><span class="tok m hot">m<sup>12</sup></span></span></span>`;
+function render(){
+ const s=STEPS[step];
+ board.innerHTML=s.html; prompt.textContent=s.prompt; roast.textContent="";
+ optsEl.innerHTML=s.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="lab">招式牌 ${["甲","乙","丙"][i]}</span>${o}</button>`).join("");
+ optsEl.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>pick(+b.dataset.i,b)));
+}
+function pick(i,btn){
+ const s=STEPS[step];
+ if(i===s.answer){
+  btn.classList.add("right"); streak++;
+  combo.innerHTML="COMBO ×"+streak;
+  badge.textContent = step<2?"+1M":"CRITICAL +1A";
+  badge.classList.add("show");
+  /* visual morph: fly out consumed tokens */
+  board.querySelectorAll(".tok").forEach(t=>{ if(!t.classList.contains("hot")) t.classList.add("flip"); });
+  setTimeout(()=>{ badge.classList.remove("show");
+   step++;
+   if(step<STEPS.length) render();
+   else { board.innerHTML=FINAL; prompt.textContent="過關！攞齊 2M＋1A。呢個就係考評局評卷參考嘅計分方式。"; optsEl.innerHTML=""; }
+  },620);
+ }else{
+  btn.classList.add("wrong"); roast.textContent="學姐：「"+s.roastWrong+"」";
+  streak=0; combo.innerHTML="";
+ }
+}
+render();
+</script>
+</body>
+</html>

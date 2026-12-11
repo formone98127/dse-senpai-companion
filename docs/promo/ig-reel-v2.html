@@ -276,8 +276,8 @@ sup{font-size:.58em;line-height:0;vertical-align:super}
 
 #b2 .target{
   font-family:var(--serif);
-  font-size:56px;
-  line-height:1.5;
+  font-size:52px;
+  line-height:1.48;
   color:#dcebe1;
   opacity:0;
   transform:translateY(26px);
@@ -290,6 +290,15 @@ sup{font-size:.58em;line-height:0;vertical-align:super}
   border-radius:12px;
   background:rgba(79,209,165,.14);
 }
+#b2 .target-sub{
+  margin-top:24px;
+  font-size:32px;
+  font-weight:700;
+  color:var(--muted);
+  opacity:0;
+  transform:translateY(18px);
+}
+#b2.show .target-sub{animation:riseIn .5s cubic-bezier(.22,1,.36,1) 1.92s forwards}
 
 /* =========================================================
    BEAT 3: Product Proof (Blackboard Card + Token Morphing)
@@ -574,31 +583,35 @@ sup{font-size:.58em;line-height:0;vertical-align:super}
 .zone{
   position:absolute;top:0;bottom:0;
   display:grid;place-items:center;
-  font-size:32px;font-weight:800;
+  font-size:30px;font-weight:800;
   letter-spacing:.03em;
+  text-align:center;
+  line-height:1.15;
 }
-/* 0..36% out of 75% => 48% width */
+/* 0..41% out of 75% => 54.67% width */
 .z1{
-  left:0;width:48%;
+  left:0;width:54.67%;
   background:repeating-linear-gradient(-45deg,#3d2020 0 20px,#331a1a 20px 40px);
   color:#f0b6b1;
   border-right:2px dashed rgba(244,239,228,.28);
 }
-/* 36..48% out of 75% => 16% width */
+/* 41..50% out of 75% => 12% width */
 .z2{
-  left:48%;width:16%;
+  left:54.67%;width:12%;
   background:#4d3a18;
   color:var(--gold2);
+  font-size:21px;
   border-right:2.5px solid rgba(79,209,165,.55);
 }
-/* 48..75% out of 75% => 36% width; right-shifted so 52% cursor clears text */
+/* 50..75% out of 75% => 33.33% width; right-shifted so 52% cursor clears text */
 .z3{
-  left:64%;width:36%;
+  left:66.67%;width:33.33%;
   background:linear-gradient(90deg,#194d38,#236b4d);
   color:#d2f7e8;
-  font-size:28px;
+  font-size:26px;
   justify-items:end;
-  padding-right:24px;
+  text-align:right;
+  padding-right:22px;
 }
 
 /* Gold sweeping fill (scaleX only) */
@@ -636,16 +649,26 @@ sup{font-size:.58em;line-height:0;vertical-align:super}
 
 .scale-ticks{
   position:relative;
-  width:880px;height:48px;
+  width:880px;height:44px;
   margin-top:26px;
-  font-size:29px;
+  font-size:24px;
   font-weight:700;
   color:var(--muted);
 }
 .scale-ticks span{position:absolute;top:0;white-space:nowrap}
 .scale-ticks .t0{left:0}
-.scale-ticks .t1{left:49%;transform:translateX(-50%);color:var(--gold2)}
+.scale-ticks .t1{left:45%;transform:translateX(-50%);color:var(--gold2)}
 .scale-ticks .t2{right:0;color:var(--jade2)}
+.b4-note{
+  margin-top:28px;
+  font-size:25px;
+  font-weight:700;
+  color:var(--muted);
+  text-align:center;
+  opacity:0;
+  transform:translateY(14px);
+}
+#b4.show .b4-note{animation:riseIn .48s ease .55s forwards}
 
 .arrowflow{
   margin-top:68px;
@@ -782,9 +805,9 @@ sup{font-size:.58em;line-height:0;vertical-align:super}
   .beat{transition:opacity .15s linear}
   .pseg.active i{animation:none;transform:scaleX(1)}
   #b1.show .kicker,#b1.show .big,#b1.show .sub,
-  #b2.show .kicker,#b2.show .strike-box,#b2.show .arrow-down,#b2.show .yes,#b2.show .target,
+  #b2.show .kicker,#b2.show .strike-box,#b2.show .arrow-down,#b2.show .yes,#b2.show .target,#b2.show .target-sub,
   #b3.show .kicker,#b3.show .board-card,#b3.show .subcap,
-  #b4.show .kicker,#b4.show .cap,#b4.show .score-hero,#b4.show .bar-shell,
+  #b4.show .kicker,#b4.show .cap,#b4.show .score-hero,#b4.show .bar-shell,#b4.show .b4-note,
   #b5.show .kicker,#b5.show .t,#b5.show .cta-wrap,#b5.show .url,#b5.show .honest{
     animation:none;opacity:1;transform:none;
   }
@@ -826,7 +849,8 @@ sup{font-size:.58em;line-height:0;vertical-align:super}
       <div class="arrow-down" aria-hidden="true">↓</div>
       <div class="yes">係用緊 <em>考 5<sup>**</sup> 嘅方法</em></div>
       <div class="divider" aria-hidden="true"></div>
-      <div class="target">追一個 <b>35–41%</b> 就合格嘅 Level 2</div>
+      <div class="target">追一個歷屆坊間估算 <b>31%–49%</b><br>嘅 Level 2</div>
+      <div class="target-sub">近年 31%–36%・考評局從不公布官方 cut-off</div>
     </div>
   </section>
 
@@ -883,14 +907,14 @@ sup{font-size:.58em;line-height:0;vertical-align:super}
       <div class="score-hero">
         <span class="lbl">模擬得分</span>
         <span class="num" id="b4-num">28%</span>
-        <span class="tag-zone" id="b4-zone">唔合格</span>
+        <span class="tag-zone" id="b4-zone">危險區</span>
       </div>
 
       <div class="bar-shell">
         <div id="bar">
-          <div class="zone z1">唔合格</div>
-          <div class="zone z2">LV2</div>
-          <div class="zone z3">安全線 48–54%</div>
+          <div class="zone z1">危險區 &lt;41%</div>
+          <div class="zone z2">合格區<br>41–50%</div>
+          <div class="zone z3">安全區<br>52–55%</div>
           <div id="fill"></div>
         </div>
         <div id="cursor" aria-hidden="true"></div>
@@ -898,11 +922,12 @@ sup{font-size:.58em;line-height:0;vertical-align:super}
 
       <div class="scale-ticks">
         <span class="t0">0%</span>
-        <span class="t1">35–41% 門檻</span>
-        <span class="t2">48–54% 安全區</span>
+        <span class="t1">歷屆估算 31%–49%（近年 31–36%）</span>
+        <span class="t2">安全區 52%–55%</span>
       </div>
 
-      <div class="arrowflow" id="af"><span>→</span><span>6 星期推你上安全線</span></div>
+      <div class="arrowflow" id="af"><span>→</span><span>6 星期推上底線 50%・安全區</span></div>
+      <div class="b4-note">坊間買卷統計估算，非考評局官方標準（官方不公布）</div>
     </div>
   </section>
 
@@ -910,7 +935,7 @@ sup{font-size:.58em;line-height:0;vertical-align:super}
   <section class="beat" id="b5">
     <div class="wrap">
       <div class="kicker">6 星期・18 條固定招式</div>
-      <div class="t">唔使操晒成個考綱<br><em>穩拿 Level 2</em></div>
+      <div class="t">唔使操晒成個考綱<br><em>瞄準 Level 2</em></div>
       <div class="cta-wrap">
         <div id="cta">$298 先體驗</div>
       </div>
@@ -1159,16 +1184,20 @@ sup{font-size:.58em;line-height:0;vertical-align:super}
 
     numEl.classList.remove("lv2","safe");
     zoneEl.classList.remove("lv2","safe");
-    if(rounded >= 48){
+    if(rounded >= 52){
       numEl.classList.add("safe");
       zoneEl.classList.add("safe");
-      zoneEl.textContent = "安全線";
-    } else if(rounded >= 36){
+      zoneEl.textContent = "安全區";
+    } else if(rounded >= 50){
+      numEl.classList.add("safe");
+      zoneEl.classList.add("safe");
+      zoneEl.textContent = "底線 50%";
+    } else if(rounded >= 41){
       numEl.classList.add("lv2");
       zoneEl.classList.add("lv2");
-      zoneEl.textContent = "LV2 門檻";
+      zoneEl.textContent = "合格區";
     } else {
-      zoneEl.textContent = "唔合格";
+      zoneEl.textContent = "危險區";
     }
   }
 

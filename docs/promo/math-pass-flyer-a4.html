@@ -53,7 +53,7 @@ body{
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  padding:28px 34px 26px;
+  padding:24px 32px 22px;
   box-shadow:0 8px 30px rgba(0,0,0,.22);
 }
 
@@ -70,26 +70,26 @@ body{
   background:var(--board);
   color:var(--chalk);
   border-radius:12px;
-  padding:18px 24px 16px;
+  padding:13px 20px 12px;
   text-align:center;
   border-bottom:4px solid var(--gold2);
 }
 .hd .kick{
   display:inline-block;
-  font-size:11.5px;
+  font-size:11px;
   font-weight:800;
   letter-spacing:.26em;
   color:var(--gold2);
   border:1px solid rgba(232,176,75,.5);
   border-radius:99px;
   padding:2px 14px;
-  margin-bottom:8px;
+  margin-bottom:5px;
 }
 .hd h1{
   font-family:var(--serif);
-  font-size:29px;
+  font-size:27px;
   font-weight:900;
-  line-height:1.32;
+  line-height:1.28;
   color:var(--chalk);
 }
 .hd h1 .bad{
@@ -104,10 +104,10 @@ body{
   padding-bottom:1px;
 }
 .hd .stat{
-  margin-top:8px;
-  font-size:13px;
+  margin-top:6px;
+  font-size:12.5px;
   color:#dcebe1;
-  line-height:1.45;
+  line-height:1.4;
 }
 .hd .stat b{
   color:var(--gold2);
@@ -130,14 +130,14 @@ body{
 
 h2.sec{
   font-family:var(--serif);
-  font-size:15.5px;
+  font-size:14.5px;
   font-weight:900;
   color:var(--ink);
   display:flex;
   align-items:center;
-  gap:8px;
-  padding-bottom:5px;
-  margin-bottom:9px;
+  gap:7px;
+  padding-bottom:4px;
+  margin-bottom:7px;
   border-bottom:2px solid var(--ink);
 }
 h2.sec .tag{
@@ -157,9 +157,9 @@ h2.sec .tag{
   background:var(--board);
   color:var(--chalk);
   border-radius:10px;
-  padding:14px 16px 13px;
+  padding:11px 14px 10px;
   border:1.5px solid var(--ink);
-  margin-bottom:10px;
+  margin-bottom:8px;
 }
 .exam .cap{
   font-size:11.5px;
@@ -182,7 +182,7 @@ h2.sec .tag{
   align-items:center;
   justify-content:space-between;
   gap:8px;
-  padding:7px 0;
+  padding:5.5px 0;
   border-bottom:1px dashed var(--boardline);
 }
 .exam .steps li:last-child{border-bottom:none}
@@ -231,11 +231,11 @@ h2.sec .tag{
   border:1.5px solid var(--gold);
   border-left:5px solid var(--gold);
   border-radius:8px;
-  padding:10px 12px;
-  font-size:12.5px;
-  line-height:1.55;
+  padding:8px 11px;
+  font-size:12px;
+  line-height:1.48;
   color:var(--ink);
-  margin-bottom:10px;
+  margin-bottom:8px;
 }
 .mech b{color:var(--gold-dark)}
 
@@ -277,14 +277,14 @@ h2.sec .tag{
   background:#fff;
   border:1.5px solid var(--line);
   border-radius:10px;
-  padding:11px 13px 10px;
-  margin-bottom:11px;
+  padding:9px 11px 8px;
+  margin-bottom:8px;
 }
 /* 28% -> 52% marker track above bar (scale 0..75%: 28/75=37.3%, 52/75=69.3%) */
 .marker-track{
   position:relative;
-  height:28px;
-  margin-bottom:4px;
+  height:24px;
+  margin-bottom:3px;
 }
 .m-pin{
   position:absolute;
@@ -328,7 +328,7 @@ h2.sec .tag{
 
 .bar{
   position:relative;
-  height:36px;
+  height:32px;
   border-radius:7px;
   border:1.5px solid var(--ink);
   overflow:hidden;
@@ -341,30 +341,32 @@ h2.sec .tag{
   place-items:center;
   font-size:10.5px;
   font-weight:800;
-  line-height:1.1;
+  line-height:1.08;
   text-align:center;
 }
-/* 0..36% out of 75% => 48% width */
+/* 0..41% out of 75% => 54.67% width; left-aligned so 28% dashed line clears text */
 .bz1{
-  left:0;width:48%;
+  left:0;width:54.67%;
   background:repeating-linear-gradient(-45deg,#f4dbd7 0 6px,#fff 6px 12px);
   color:#7a261f;
   border-right:1.5px dashed var(--ink);
+  justify-items:start;
+  padding-left:10px;
 }
-/* 36..48% out of 75% => 16% width */
+/* 41..50% out of 75% => 12% width */
 .bz2{
-  left:48%;width:16%;
+  left:54.67%;width:12%;
   background:#f7e4b5;
   color:#6b4c05;
   border-right:2px solid var(--ink);
 }
-/* 48..75% out of 75% => 36% width; right-aligned so 52% marker line clears text */
+/* 50..75% out of 75% => 33.33% width; right-aligned so 52% marker line clears text */
 .bz3{
-  left:64%;width:36%;
+  left:66.67%;width:33.33%;
   background:var(--jade-bg);
   color:var(--jade-dark);
   justify-items:end;
-  padding-right:8px;
+  padding-right:6px;
 }
 /* Vertical reference lines for 28% and 52% */
 .bline-start{
@@ -387,10 +389,10 @@ h2.sec .tag{
   margin-top:4px;
 }
 .safety .note{
-  margin-top:5px;
+  margin-top:4px;
   font-size:10.5px;
   color:var(--muted);
-  line-height:1.45;
+  line-height:1.36;
 }
 .safety .note b{color:var(--ink)}
 
@@ -398,24 +400,24 @@ h2.sec .tag{
 .tl{
   display:flex;
   flex-direction:column;
-  gap:2px;
-  margin-bottom:9px;
+  gap:1px;
+  margin-bottom:6px;
 }
 .tl .row{
   display:flex;
   align-items:baseline;
-  gap:7px;
-  padding:4.5px 6px;
+  gap:6px;
+  padding:3.5px 5px;
   border-bottom:1px dashed var(--line);
-  font-size:11.5px;
-  line-height:1.35;
+  font-size:11px;
+  line-height:1.3;
 }
 .tl .row:last-child{border-bottom:none}
 .tl .no{
   font-weight:800;
   color:var(--gold-dark);
-  min-width:66px;
-  font-size:11px;
+  min-width:58px;
+  font-size:10.5px;
   white-space:nowrap;
 }
 .tl .d{flex:1;color:var(--ink)}
@@ -423,7 +425,7 @@ h2.sec .tag{
   font-family:var(--serif);
   font-weight:900;
   color:var(--jade-dark);
-  font-size:11.5px;
+  font-size:10.5px;
   white-space:nowrap;
 }
 .tl .row.key{
@@ -431,8 +433,8 @@ h2.sec .tag{
   border:1.5px solid var(--ink);
   border-left:5px solid var(--ink);
   border-radius:6px;
-  padding:5px 8px;
-  margin:2px 0;
+  padding:4px 7px;
+  margin:1.5px 0;
 }
 .tl .row.key .no{color:var(--ink)}
 .tl .row.key .badge-red{
@@ -448,8 +450,8 @@ h2.sec .tag{
   background:var(--jade-bg);
   border:1.5px solid var(--jade);
   border-radius:6px;
-  padding:5px 8px;
-  margin-top:2px;
+  padding:4px 7px;
+  margin-top:1.5px;
 }
 
 /* Inline SVG icon helper (12px, currentColor, baseline-aligned) */
@@ -494,38 +496,39 @@ h2.sec .tag{
 }
 
 /* =========================================================
-   3. PRICE BAND (3 Cards + Compact Anchor)
+   3. PRICE BAND (3 Cards + Compact Anchor + Fine Print)
    ========================================================= */
 .price-wrap{
   display:flex;
   flex-direction:column;
-  gap:8px;
+  gap:5px;
 }
 .anchor-line{
   text-align:center;
   background:#fff;
   border:1px solid var(--line);
   border-radius:7px;
-  padding:5px 12px;
-  font-size:12px;
+  padding:4.5px 10px;
+  font-size:10.8px;
+  line-height:1.38;
   color:var(--ink);
 }
 .anchor-line b{
   font-family:var(--serif);
-  font-size:13.5px;
+  font-size:11.5px;
   color:var(--gold-dark);
 }
 .price{
   display:grid;
-  grid-template-columns:1fr 1.24fr 1fr;
-  gap:11px;
+  grid-template-columns:0.88fr 1.32fr 1.05fr;
+  gap:9px;
   align-items:stretch;
 }
 .pcard{
   background:#fff;
   border:1.5px solid var(--line);
   border-radius:10px;
-  padding:12px 12px 11px;
+  padding:8px 10px 8px;
   text-align:center;
   display:flex;
   flex-direction:column;
@@ -535,11 +538,11 @@ h2.sec .tag{
   background:var(--gold-bg);
   border:2.5px solid var(--ink);
   position:relative;
-  padding-top:16px;
+  padding-top:12px;
 }
 .pcard .ribbon{
   position:absolute;
-  top:-10px;left:50%;
+  top:-9px;left:50%;
   transform:translateX(-50%);
   display:inline-flex;
   align-items:center;
@@ -548,7 +551,7 @@ h2.sec .tag{
   color:var(--gold2);
   font-size:10.5px;
   font-weight:800;
-  padding:1.5px 11px;
+  padding:1px 10px;
   border-radius:99px;
   white-space:nowrap;
   letter-spacing:.05em;
@@ -557,46 +560,69 @@ h2.sec .tag{
   vertical-align:0;
 }
 .pcard .pn{
-  font-size:13px;
+  font-size:12px;
   font-weight:900;
   color:var(--ink);
 }
 .pcard .pr{
   font-family:var(--serif);
-  font-size:25px;
+  font-size:21px;
   font-weight:900;
   color:var(--gold-dark);
-  line-height:1.2;
-  margin:3px 0 4px;
-}
-.pcard .pr .old{
-  font-family:var(--sans);
-  font-size:12px;
-  font-weight:400;
-  color:var(--muted);
-  text-decoration:line-through;
-  margin-left:5px;
+  line-height:1.15;
+  margin:2px 0 3px;
 }
 .pcard .pd{
-  font-size:11px;
+  font-size:10.5px;
   color:var(--ink);
-  line-height:1.42;
+  line-height:1.34;
+}
+.price-note{
+  text-align:center;
+  font-size:10.5px;
+  color:var(--muted);
+  line-height:1.25;
 }
 
 /* =========================================================
-   4. HONEST GUARANTEE BAND (1 Clean Row)
+   4. PROMINENT PRE-PAYMENT DISCLOSURE BAND (6 Required Terms)
    ========================================================= */
 .guar{
-  background:var(--jade-bg);
-  border:1.5px solid var(--jade);
+  background:#fff;
+  border:2px solid var(--ink);
   border-left:5px solid var(--jade-dark);
   border-radius:8px;
-  padding:8px 13px;
-  font-size:11.5px;
-  line-height:1.48;
+  padding:8px 12px;
   color:var(--ink);
 }
-.guar b{color:var(--jade-dark)}
+.guar-hd{
+  font-size:11.5px;
+  font-weight:900;
+  color:var(--ink);
+  margin-bottom:5px;
+  padding-bottom:3.5px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:8px;
+}
+.guar-hd span.honest{
+  color:var(--jade-dark);
+  font-weight:800;
+}
+.terms-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:3.5px 14px;
+  list-style:none;
+}
+.terms-grid li{
+  font-size:10.5px;
+  line-height:1.36;
+  color:var(--ink);
+}
+.terms-grid li b{color:var(--jade-dark)}
 
 /* =========================================================
    5. FOOTER CONTACT BAND + PURE-CSS QR PLACEHOLDER
@@ -605,10 +631,10 @@ h2.sec .tag{
   background:var(--board);
   color:var(--chalk);
   border-radius:12px;
-  padding:14px 18px;
+  padding:10px 15px;
   display:flex;
   align-items:center;
-  gap:16px;
+  gap:14px;
   border-top:3px solid var(--gold2);
 }
 .ft .info{
@@ -616,41 +642,41 @@ h2.sec .tag{
 }
 .ft .ttl{
   font-family:var(--serif);
-  font-size:15px;
+  font-size:14px;
   font-weight:900;
   color:var(--gold2);
-  margin-bottom:5px;
+  margin-bottom:3px;
 }
 .ft .contact-row{
-  font-size:13px;
+  font-size:12px;
   font-weight:700;
   color:var(--chalk);
-  line-height:1.62;
+  line-height:1.45;
 }
 .ft .contact-row span.dim{
   font-weight:400;
   color:#b6cbbd;
-  font-size:11.5px;
+  font-size:11px;
 }
 .ft .meta{
-  margin-top:5px;
-  font-size:11px;
+  margin-top:3px;
+  font-size:10.5px;
   color:#cfe3d6;
-  line-height:1.45;
+  line-height:1.35;
 }
 .ft .legal{
-  margin-top:4px;
+  margin-top:2px;
   font-size:10.5px;
   color:#9bb3a5;
-  line-height:1.35;
+  line-height:1.3;
 }
 
 /* Clean non-overlapping QR card with pure CSS matrix */
 .qr-card{
-  width:104px;
+  width:96px;
   background:#fff;
   border-radius:9px;
-  padding:8px 8px 6px;
+  padding:6px 6px 5px;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -722,7 +748,7 @@ h2.sec .tag{
   <header class="hd">
     <div class="kick">HKDSE 數學・中五中六保底生</div>
     <h1>數學唔合格，可能係<span class="bad">太勤力</span>。</h1>
-    <div class="stat">拆解 <b>2,754 條歷屆試題</b> → 濃縮成 <b>18 條年年重複套路</b> → 背熟固定步驟，6 星期推上 <b>48–54% 安全線</b></div>
+    <div class="stat">拆解 <b>2,754 條歷屆試題</b> → 濃縮成 <b>18 條年年重複套路</b> → 背熟固定步驟，6 星期目標 <b>底線 50%、安全區 52%–55%</b></div>
   </header>
 
   <!-- 2. TWO-COLUMN MAIN CONTENT -->
@@ -752,11 +778,11 @@ h2.sec .tag{
             <span class="pt ans">+1A 答案分</span>
           </li>
         </ul>
-        <div class="sum">最尾計錯？頭兩步照樣穩袋 <b>3 分攞 2 分（67%）</b>——已經高過合格所需得分率。</div>
+        <div class="sum">最尾計錯？頭兩步照樣穩袋 <b>3 分攞 2 分（67%）</b>——已高過歷屆坊間估算合格得分率。</div>
       </div>
 
       <div class="mech">
-        <b>十八招＝18 條咁樣嘅固定套路。</b>唔再用「考 5<sup>**</sup>」方法，把 160 個課題由頭死記到尾；好似跟食譜煮餸——唔使突然開竅，每堂一半互動拆步驟、一半紙筆實戰。
+        <b>十八招＝18 條固定套路。</b>唔再用「考 5<sup>**</sup>」方法死記 160 個課題；數學得 Level 1 令八大直接入讀機會大打折扣（補救讀 DAE 延伸數學資助前 $38,660–44,600 或重考一年）。每堂一半互動拆步驟、一半紙筆實戰。
       </div>
 
       <div class="flow">
@@ -779,41 +805,41 @@ h2.sec .tag{
 
     <!-- RIGHT COLUMN: Safety Line Bar + 12-Lesson Timeline + Kit Capsules -->
     <div class="col">
-      <h2 class="sec"><span class="tag">目標</span>唔追貼線，追 48–54% 安全線</h2>
+      <h2 class="sec"><span class="tag">目標</span>唔追貼線，追底線 50%・安全區 52%–55%</h2>
 
       <div class="safety">
-        <div class="marker-track" aria-label="由 28% 推進至 52% 安全線">
+        <div class="marker-track" aria-label="由 28% 推進至 52% 安全區">
           <span class="m-pin m-start">現況 28%</span>
           <span class="m-arrow" aria-hidden="true"><svg viewBox="0 0 36 12" fill="none"><line x1="1" y1="6" x2="27" y2="6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><polygon points="25,2 35,6 25,10" fill="currentColor"/></svg></span>
           <span class="m-pin m-end">目標 52%</span>
         </div>
 
         <div class="bar">
-          <div class="bz bz1">唔合格</div>
-          <div class="bz bz2">LV2</div>
-          <div class="bz bz3">安全線 48–54%</div>
+          <div class="bz bz1">危險區 &lt;41%</div>
+          <div class="bz bz2">合格區</div>
+          <div class="bz bz3">安全區<br>52–55%</div>
           <div class="bline-start" aria-hidden="true"></div>
           <div class="bline-end" aria-hidden="true"></div>
         </div>
 
         <div class="bar-ticks">
           <span>0%</span>
-          <span>歷年門檻 35–41%</span>
-          <span>緩衝目標 48–54%</span>
+          <span>歷屆估算 31%–49%</span>
+          <span>安全區 52%–55%</span>
         </div>
 
-        <div class="note">刻意留 <b>7–12 個百分點緩衝</b>，臨場失手扣一成半照樣過線。實際門檻以考評局公佈為準。</div>
+        <div class="note">歷屆坊間估算 <b>31%–49%（近年 31%–36%</b>，官方不公布，非考評局官方標準）。目標<b>底線 50%、安全區 52%–55%</b>，唔保證合格。</div>
       </div>
 
       <h2 class="sec"><span class="tag">路線圖</span>12 堂時間線・6 星期精修</h2>
 
       <div class="tl">
         <div class="row"><span class="no">第 0 堂</span><span class="d">30 分鐘診斷前測＋起點報告</span><span class="pct">摸底</span></div>
-        <div class="row"><span class="no">第 1–3 堂</span><span class="d">代數送分招（第一週即有成功感）</span><span class="pct">~21%</span></div>
-        <div class="row"><span class="no">第 4–5 堂</span><span class="d">圖形數據＋甲部(1)限時實戰</span><span class="pct">~31%</span></div>
-        <div class="row"><span class="no">第 6–9 堂</span><span class="d">中級機械搶分招（變分／圓／統計）</span><span class="pct">~46%</span></div>
-        <div class="row key"><span class="no"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2.5 14.9 8.6 21.6 9.5 16.7 14.1 17.9 20.8 12 17.5 6.1 20.8 7.3 14.1 2.4 9.5 9.1 8.6"/></svg> 第 8 堂</span><span class="d"><b>正式跨過 Level 2 紅線</b></span><span class="badge-red">過關節點</span></div>
-        <div class="row fin"><span class="no">第 10–12 堂</span><span class="d">計數機搶分＋結業雙卷模擬考</span><span class="pct">48–54% <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 13 9.5 18.5 20 6.5"/></svg></span></div>
+        <div class="row"><span class="no">第 1–3 堂</span><span class="d">代數送分招（第一週有成功感）</span><span class="pct">累計預期 ~21%</span></div>
+        <div class="row"><span class="no">第 4–5 堂</span><span class="d">圖形數據＋甲部(1)限時實戰</span><span class="pct">累計預期 ~31%</span></div>
+        <div class="row"><span class="no">第 6–9 堂</span><span class="d">中級機械搶分招（變分／圓／統計）</span><span class="pct">累計預期 ~46%</span></div>
+        <div class="row key"><span class="no"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2.5 14.9 8.6 21.6 9.5 16.7 14.1 17.9 20.8 12 17.5 6.1 20.8 7.3 14.1 2.4 9.5 9.1 8.6"/></svg> 第 8 堂</span><span class="d"><b>跨過近年坊間估算門檻</b></span><span class="badge-red">過關節點</span></div>
+        <div class="row fin"><span class="no">第 10–12 堂</span><span class="d">計數機搶分＋結業雙卷模擬考</span><span class="pct">52%–55% <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 13 9.5 18.5 20 6.5"/></svg></span></div>
       </div>
 
       <div class="kit" aria-label="課程教材套裝">
@@ -844,30 +870,42 @@ h2.sec .tag{
 
   <!-- 3. PRICE BAND (3 Cards) -->
   <section class="price-wrap">
-    <div class="anchor-line">坊間補習一年 <b>$18,000–28,000</b>　｜　本課程 12 堂全套早鳥 <b>$880</b>（平均每堂 <b>$73</b>・重考一年時間同學費仲貴）</div>
+    <div class="anchor-line">連鎖補習社單班年費約 <b>$10,800–12,600</b>；連精讀班及模擬試可達 <b>$18,000+</b>；一對一私補 <b>$15,000–33,000</b><br>本課程 12 堂全套・首屆早鳥價 <b>HK$880</b>（平均每堂 $73）</div>
     <div class="price">
       <div class="pcard">
         <div class="pn">試水溫・診斷體驗</div>
         <div class="pr">$298</div>
-        <div class="pd">30 分鐘診斷＋起點報告<br>頭 3 招體驗（升級可全數扣減）</div>
+        <div class="pd">30 分鐘診斷＋起點報告<br>頭 3 招體驗（升級可扣減）</div>
       </div>
       <div class="pcard star">
-        <div class="ribbon"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2.5 14.9 8.6 21.6 9.5 16.7 14.1 17.9 20.8 12 17.5 6.1 20.8 7.3 14.1 2.4 9.5 9.1 8.6"/></svg>最推薦・早鳥優惠</div>
+        <div class="ribbon"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2.5 14.9 8.6 21.6 9.5 16.7 14.1 17.9 20.8 12 17.5 6.1 20.8 7.3 14.1 2.4 9.5 9.1 8.6"/></svg>最推薦・首屆早鳥</div>
         <div class="pn">12 堂完整全套</div>
-        <div class="pr">$880<span class="old">$1,280</span></div>
-        <div class="pd">18 招全覆蓋＋全套印刷講義及工作紙<br>互動排程系統＋前後測結業報告</div>
+        <div class="pr">HK$880</div>
+        <div class="pd">首屆早鳥價 HK$880（優惠期至 2027 年 1 月 31 日 23:59，其後按標準價 HK$1,280 發售）<br>18 招全覆蓋＋印刷講義工作紙＋互動排程＋前後測報告</div>
       </div>
       <div class="pcard">
         <div class="pn">學校／補習社</div>
         <div class="pr">按班報價</div>
-        <div class="pd">課室白板投影逐步教學模式<br>班級複印授權＋全班進度報告</div>
+        <div class="pd">白板投影＋複印授權＋全班報告<br>可按學校「照顧學習多樣性」電子學習平台名義採購；報價落在 HK$5,001–50,000 區間（2 個口頭報價）</div>
       </div>
     </div>
+    <div class="price-note">優惠期屆滿後真實調價，優惠名額與期限以報名頁為準。</div>
   </section>
 
-  <!-- 4. HONEST GUARANTEE BAND -->
-  <section class="guar">
-    <b>老實講：唔保證合格——保證有系統。</b>頭 2 堂唔合適全額退款；完成課程而模擬考未達 48%，免費延長 30 日跟進至達標。
+  <!-- 4. PROMINENT PRE-PAYMENT DISCLOSURE BAND -->
+  <section class="guar" aria-label="付款前重要條款及服務披露">
+    <div class="guar-hd">
+      <span>付款前重要條款及服務披露（報名前請細閱）</span>
+      <span class="honest">老實講：唔保證合格——保證有系統。</span>
+    </div>
+    <ol class="terms-grid">
+      <li><b>1. 退款時限</b>：開通起計 14 日內、未超過第 2 堂可申請。</li>
+      <li><b>2. 全額退款</b>：不扣行政費；7 個工作天內 FPS／PayMe／原卡退回。</li>
+      <li><b>3. 30 日免費跟進核實</b>：須完成前測＋交齊 12 份紙筆工作紙，以本課程結業模擬卷評分為準（門檻 <b>50%</b>）。</li>
+      <li><b>4. 交付形式</b>：線上互動訓練＋印刷 PDF 講義＋紙筆工作紙，<b>無真人面授、無真人語音</b>。</li>
+      <li><b>5. 門檻與聲明</b>：門檻數字屬坊間估算，非考評局官方標準（官方不公布）；本課程不構成公開試成績保證。</li>
+      <li><b>6. 確認後收款</b>：報名前發《報名確認及條款摘要》，待家長回覆確認後才收款。</li>
+    </ol>
   </section>
 
   <!-- 5. BOTTOM DEEP-GREEN CONTACT BAND + QR -->
@@ -878,7 +916,7 @@ h2.sec .tag{
         WhatsApp：____ ____ <span class="dim">（填聯絡電話）</span>　｜　網站：<span class="dim">（填正式連結）</span>
       </div>
       <div class="meta">中五報讀＝時間充裕壓力細　｜　中六 Mock 前報讀＝4–6 星期保底搶救，先守 Level 2 再溫其他科。</div>
-      <div class="legal">《HKDSE 數學必修 Level 2 保底十八招》與香港考試及評核局並無從屬關係；課程題目全為原創同構變式；「48–54% 安全線」為訓練目標，非合格保證。</div>
+      <div class="legal">《HKDSE 數學必修 Level 2 保底十八招》與香港考試及評核局並無從屬關係；題目全為原創同構變式；「底線 50%、安全區 52%–55%」為訓練目標，唔保證合格。</div>
     </div>
     <div class="qr-card" aria-label="掃碼試玩示範 QR 佔位">
       <div class="qr-matrix" aria-hidden="true"></div>

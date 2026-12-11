@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>數學唔合格，可能係太勤力｜18 招穩拿 Level 2</title>
+<title>數學唔合格，可能係太勤力｜18 招瞄準 Level 2 安全區</title>
 <style>
 :root{
   --cream:#faf6ec; --ink:#1c2a22; --muted:#5d6f64; --line:#e3ddcd;
@@ -62,9 +62,9 @@ sup{font-size:.62em}
 input[type=range]{flex:1;min-width:200px;accent-color:var(--gold);height:34px}
 .cur{font-family:var(--serif);font-size:26px;color:var(--gold);font-weight:800;min-width:80px}
 .bar-track{height:48px;border-radius:10px;background:#f3efe3;border:1px solid var(--line);position:relative;overflow:hidden}
-.bar-zone{position:absolute;top:0;bottom:0;display:grid;place-items:center;font-size:11.5px;font-weight:800}
+.bar-zone{position:absolute;top:0;bottom:0;display:grid;place-items:center;font-size:11.5px;font-weight:800;text-align:center;line-height:1.15;padding:0 3px}
 .z1{left:0;width:41%;background:repeating-linear-gradient(-45deg,#f3d9d5 0 10px,#eed1cc 10px 20px);color:#8a3a32}
-.z2{left:41%;width:9%;background:#f5dfa8;color:#7a5a10}
+.z2{left:41%;width:9%;background:#f5dfa8;color:#7a5a10;font-size:10.5px}
 .z3{left:50%;width:50%;background:linear-gradient(90deg,#d9ecdf,#b9e0c8);color:#155e42}
 .bar-cursor{position:absolute;top:-8px;bottom:-8px;width:3px;background:var(--ink);transition:left .3s}
 .readout{font-size:15px;margin-top:12px;min-height:44px}
@@ -89,6 +89,8 @@ input[type=range]{flex:1;min-width:200px;accent-color:var(--gold);height:34px}
 
 .price{background:var(--cream)}
 .anchor{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:24px;text-align:center}
+.anchor .cmp{font-size:15px;color:var(--ink);margin-bottom:8px;line-height:1.6}
+.anchor .cmp b{white-space:nowrap}
 .anchor .big{font-family:var(--serif);font-size:24px}
 .anchor .big .vs{color:var(--gold);font-weight:900}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:stretch}
@@ -97,11 +99,17 @@ input[type=range]{flex:1;min-width:200px;accent-color:var(--gold);height:34px}
 .plan .pn{font-weight:800;font-size:16px}
 .plan .pr{font-family:var(--serif);font-size:30px;color:var(--gold);font-weight:800;margin:6px 0}
 .plan .pr small{font-size:12.5px;color:var(--muted);font-weight:400}
-.plan .pr .old{font-size:15px;color:#b09c72;text-decoration:line-through;margin-left:6px;font-weight:400}
+.plan .pr-sub{font-size:12.5px;color:#3a4a3f;line-height:1.5;margin:-2px 0 12px}
 .plan ul{list-style:none;margin:0 0 18px;flex:1}
 .plan li{font-size:13.5px;padding:4px 0 4px 20px;position:relative}
 .plan li::before{content:"✓";position:absolute;left:0;color:var(--jade);font-weight:900}
 .plan .btn{width:100%;text-align:center;font-size:15.5px}
+.price-note{text-align:center;font-size:12.5px;color:var(--muted);margin-top:14px}
+.terms{margin-top:22px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:22px 24px}
+.terms h3{font-family:var(--serif);font-size:17px;color:var(--ink);margin-bottom:10px}
+.terms ol{padding-left:20px;display:grid;gap:6px}
+.terms li{font-size:14px;color:var(--ink);line-height:1.6}
+.terms li b{color:var(--jade)}
 
 .guar{background:#fff;text-align:center}
 .guar .g{max-width:560px;margin:18px auto 0;background:var(--jade-bg);border-radius:14px;padding:20px 24px;font-size:15px;text-align:left}
@@ -129,7 +137,7 @@ footer{background:#0a1310;color:#7d9186;padding:28px 20px;text-align:center;font
     <span class="kicker">HKDSE 數學・中五中六保底生</span>
     <h1>數學唔合格，可能係<b>太勤力</b>。</h1>
     <p class="herolead">唔係懶——係一直用最勤力嘅方法溫晒 160 個課題，卻得唔到分。</p>
-    <p class="herosub">拆解 <b>2,754 條歷屆試題</b>，只剩 <b>18 條年年重複嘅套路</b>。背熟固定步驟，穩袋「步驟分」，<b>6 星期推上 48–54% Level 2 安全線</b>。</p>
+    <p class="herosub">拆解 <b>2,754 條歷屆試題</b>，只剩 <b>18 條年年重複嘅套路</b>。背熟固定步驟，穩袋「步驟分」，<b>6 星期以底線 50%、安全區 52%–55% 為目標</b>。</p>
     <a class="btn btn-main" href="#plans">$298 先體驗（診斷＋頭 3 招）</a><a class="btn btn-line" href="#mech">點樣做到？</a>
     <div class="ticks"><span>紙筆實戰，唔係只顧撳手機</span><span>每日 10 分鐘</span><span>前後測報告</span></div>
   </div>
@@ -138,7 +146,8 @@ footer{background:#0a1310;color:#7d9186;padding:28px 20px;text-align:center;font
 <section class="pain">
   <div class="wrap">
     <p>勤力補咗兩年、操晒練習，分數冇進展？因為補習教嘅係「考 5<sup>**</sup>」方法——<b>160 個課題由頭死記到尾</b>。</p>
-    <p style="margin-top:8px">而你個仔女需要嘅，只係 35–41% 就合格嘅 Level 2。</p>
+    <p style="margin-top:8px">數學得 Level 1，八大直接入讀機會大打折扣；補救要讀 DAE 延伸數學（約 1 年、資助前 $38,660–44,600）或重考一年。</p>
+    <p style="margin-top:8px">而你個仔女需要嘅，係跨過歷屆坊間估算 <b>31%–49%（近年 31%–36%，官方不公布）</b>嘅 Level 2 門檻。</p>
     <p class="ans">目標唔同，方法就應該完全唔同。</p>
   </div>
 </section>
@@ -155,7 +164,7 @@ footer{background:#0a1310;color:#7d9186;padding:28px 20px;text-align:center;font
         <li><span class="fr">n<sup>8</sup> ÷ n<sup>3</sup> → n<sup>5</sup></span><span class="pt">+1 步驟分</span></li>
         <li><span class="fr">m<sup>−12</sup> 搬落分母 → m<sup>12</sup></span><span class="pt">+1 答案分</span></li>
       </ul>
-      <p class="sum">最尾計錯？頭兩步照樣袋 <b>3 分攞 2 分</b>——已高過合格所需得分率。</p>
+      <p class="sum">最尾計錯？頭兩步照樣袋 <b>3 分攞 2 分（67%）</b>——已高過歷屆坊間估算合格得分率。</p>
     </div>
     <p class="mnote">十八招＝18 條咁樣嘅固定套路。好似跟食譜煮餸咁：<b>見到信號 → 背住步驟 → 落筆攞分</b>。唔使突然開竅。</p>
   </div>
@@ -164,19 +173,19 @@ footer{background:#0a1310;color:#7d9186;padding:28px 20px;text-align:center;font
 <section class="safety">
   <div class="wrap">
     <div class="tag">目標</div>
-    <h2>唔追 40% 勉強過關，追 48–54% 安全線。</h2>
+    <h2>唔追貼線勉強過關，追底線 50%、安全區 52%–55%。</h2>
     <div class="box">
       <div class="slider-row">
         <label>子女現時校內：</label>
-        <input type="range" id="now" min="15" max="45" value="28" step="1">
+        <input type="range" id="now" min="15" max="55" value="28" step="1">
         <span class="cur"><span id="nowv">28</span>%</span>
       </div>
       <div class="bar-track">
-        <div class="bar-zone z1">唔合格</div><div class="bar-zone z2">LV2</div><div class="bar-zone z3">目標安全線 48–54%</div>
+        <div class="bar-zone z1">危險區 &lt;41%</div><div class="bar-zone z2">合格區<br>41–50%</div><div class="bar-zone z3">安全區 52–55%</div>
         <div class="bar-cursor" id="cursor"></div>
       </div>
       <p class="readout" id="readout"></p>
-      <p class="fnote">留 7–12 個百分點緩衝：臨場失手扣一成半，照樣合格。實際門檻以考評局公佈為準。</p>
+      <p class="fnote">歷屆 Level 2 門檻為坊間考生買卷統計估算（2012–2026 橫跨 31%–49%，近年 31%–36%，2022 年曾高見約 49%），考評局從不公布官方 cut-off，非考評局官方標準。課程目標為底線 50%、安全區 52%–55%，留足容錯緩衝；本課程唔保證合格。</p>
     </div>
   </div>
 </section>
@@ -187,11 +196,11 @@ footer{background:#0a1310;color:#7d9186;padding:28px 20px;text-align:center;font
     <h2>每堂 60 分鐘：一半互動拆步驟，一半紙筆實戰。</h2>
     <div class="tl">
       <div class="row"><span class="no">第 0 堂</span><span class="d">診斷前測 <small>起點報告</small></span></div>
-      <div class="row"><span class="no">第 1–3 堂</span><span class="d">代數送分招 <small>第一星期就有成功感</small></span><span class="pct">~21%</span></div>
-      <div class="row"><span class="no">第 4–5 堂</span><span class="d">圖形數據＋甲部(1)限時實戰</span><span class="pct">~31%</span></div>
-      <div class="row"><span class="no">第 6–9 堂</span><span class="d">中級機械搶分招</span><span class="pct">~46%</span></div>
-      <div class="row key"><span class="no"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg> 第 8 堂</span><span class="d"><b>跨過 Level 2 紅線</b></span></div>
-      <div class="row fin"><span class="no">第 10–12 堂</span><span class="d">計數機搶分＋結業模擬考 <small>個人化報告</small></span><span class="pct">48–54% <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 13 9.5 18.5 20 6.5"/></svg></span></div>
+      <div class="row"><span class="no">第 1–3 堂</span><span class="d">代數送分招 <small>第一星期就有成功感</small></span><span class="pct">累計預期 ~21%</span></div>
+      <div class="row"><span class="no">第 4–5 堂</span><span class="d">圖形數據＋甲部(1)限時實戰</span><span class="pct">累計預期 ~31%</span></div>
+      <div class="row"><span class="no">第 6–9 堂</span><span class="d">中級機械搶分招</span><span class="pct">累計預期 ~46%</span></div>
+      <div class="row key"><span class="no"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg> 第 8 堂</span><span class="d"><b>跨過近年坊間估算 Level 2 門檻</b></span></div>
+      <div class="row fin"><span class="no">第 10–12 堂</span><span class="d">計數機搶分＋結業模擬考 <small>個人化報告（底線 50%）</small></span><span class="pct">52%–55% <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 13 9.5 18.5 20 6.5"/></svg></span></div>
     </div>
     <div class="kit"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>印刷講義</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>12 份工作紙</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>互動訓練系統</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><polygon points="10 9 15 12 10 15"/></svg>35 秒靜音微片</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>結業報告</span></div>
   </div>
@@ -201,8 +210,9 @@ footer{background:#0a1310;color:#7d9186;padding:28px 20px;text-align:center;font
   <div class="wrap">
     <div class="tag">成本對比</div>
     <div class="anchor">
-      <p class="big">補習一年 <span class="vs">$18,000–28,000</span>　·　呢個課程 <span class="vs">$880</span></p>
-      <p class="fnote" style="text-align:center">平均每堂 $73。重考一年嘅時間同學費，仲貴。</p>
+      <p class="cmp">連鎖補習社單班年費約 <b>$10,800–12,600</b>；連精讀班及模擬試可達 <b>$18,000+</b>；一對一私補 <b>$15,000–33,000</b></p>
+      <p class="big">本課程 12 堂全套・首屆早鳥價 <span class="vs">HK$880</span></p>
+      <p class="fnote" style="text-align:center">平均每堂 $73。數學得 Level 1 補救要讀 DAE 延伸數學（約 1 年、資助前 $38,660–44,600）或重考一年，成本與時間落差極大。</p>
     </div>
     <div class="plans">
       <div class="plan">
@@ -213,16 +223,29 @@ footer{background:#0a1310;color:#7d9186;padding:28px 20px;text-align:center;font
       </div>
       <div class="plan star">
         <div class="pn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2.5 14.9 8.6 21.6 9.5 16.7 14.1 17.9 20.8 12 17.5 6.1 20.8 7.3 14.1 2.4 9.5 9.1 8.6"/></svg> 12 堂全套</div>
-        <div class="pr">$880<span class="old">$1,280</span><small>早鳥</small></div>
-        <ul><li>18 招全覆蓋＋全套教材</li><li>互動系統＋每日自動排程</li><li>前測＋模擬考＋報告</li><li>頭 2 堂唔合適全額退款</li></ul>
+        <div class="pr">HK$880</div>
+        <p class="pr-sub"><b>首屆早鳥價 HK$880</b>（優惠期至 2027 年 1 月 31 日 23:59，其後按標準價 HK$1,280 發售）</p>
+        <ul><li>18 招全覆蓋＋全套教材</li><li>互動系統＋每日自動排程</li><li>前測＋模擬考＋報告</li><li>開通起計 14 日內、未超過第 2 堂可全額退款</li></ul>
         <a class="btn btn-main" href="#">鎖定早鳥價</a>
       </div>
       <div class="plan">
         <div class="pn">學校／補習社</div>
         <div class="pr">按班報價</div>
-        <ul><li>白板投影教學模式</li><li>複印授權＋全班報告</li></ul>
+        <ul><li>白板投影教學模式</li><li>複印授權＋全班報告</li><li>可按學校「照顧學習多樣性」電子學習平台名義採購；報價落在 HK$5,001–50,000 區間（2 個口頭報價）</li></ul>
         <a class="btn btn-line" href="#">索取方案</a>
       </div>
+    </div>
+    <p class="price-note">優惠期屆滿後真實調價，優惠名額與期限以報名頁為準。</p>
+    <div class="terms" id="terms">
+      <h3>付款前重要條款及服務披露（報名前請細閱）</h3>
+      <ol>
+        <li><b>退款申請時限</b>：由帳戶開通起計 14 日內，且學習進度未超過第 2 堂。</li>
+        <li><b>全額退款安排</b>：合資格申請一律全額退款、不扣行政費；款項將於確認後 7 個工作天內經 FPS／PayMe／原卡退回。</li>
+        <li><b>未達安全線免費延長 30 日跟進核實條件</b>：須完成入學前測並提交全部 12 份紙筆工作紙，以本課程結業模擬卷評分為準（門檻為 <b>50%</b>）。</li>
+        <li><b>交付形式</b>：線上互動訓練＋印刷 PDF 講義＋紙筆工作紙，<b>無真人面授、無真人語音</b>。</li>
+        <li><b>門檻數字與成績聲明</b>：所有 Level 2 門檻數字屬坊間考生買卷統計估算，非考評局官方標準（考評局從不公布官方 cut-off）；本課程不構成公開試成績保證（唔保證合格）。</li>
+        <li><b>報名前確認程序</b>：報名前會發出《報名確認及條款摘要》，待家長回覆確認後才收款。</li>
+      </ol>
     </div>
   </div>
 </section>
@@ -231,7 +254,7 @@ footer{background:#0a1310;color:#7d9186;padding:28px 20px;text-align:center;font
   <div class="wrap">
     <div class="tag">老實講</div>
     <h2>唔保證合格——保證有系統。</h2>
-    <div class="g"><b>承諾嘅係</b>：合格由靠運氣，變成可量度、可每日執行嘅目標＋留足安全緩衝。學員完成課程而模擬考未達 48%，免費延長 30 日跟進至達標。</div>
+    <div class="g"><b>承諾嘅係</b>：把備試由靠運氣，變成可量度、可每日執行嘅目標（底線 50%、安全區 52%–55%）。學員完成入學前測並提交全部 12 份紙筆工作紙，而本課程結業模擬卷評分未達 <b>50%</b>，免費延長 30 日跟進。</div>
   </div>
 </section>
 
@@ -254,7 +277,7 @@ footer{background:#0a1310;color:#7d9186;padding:28px 20px;text-align:center;font
 </section>
 
 <footer>
-  《HKDSE 數學必修 Level 2 保底十八招・12 堂系統精修課程》｜與香港考試及評核局並無從屬關係。考頻整理基於公開歷屆試題結構；課程題目全為原創同構變式。Level 2 門檻以考評局每年公佈為準；「48–54% 安全線」為課程訓練目標指標，並非合格保證。
+  《HKDSE 數學必修 Level 2 保底十八招・12 堂系統精修課程》｜與香港考試及評核局並無從屬關係。考頻整理基於公開歷屆試題結構；課程題目全為原創同構變式。考評局從不公布官方 Level 2 cut-off，文內門檻數字屬坊間考生買卷統計估算，非考評局官方標準；「底線 50%、安全區 52%–55%」為課程訓練目標指標，不構成公開試成績保證（唔保證合格）。
 </footer>
 
 <script>
@@ -263,11 +286,11 @@ const slider=document.getElementById("now"),nowv=document.getElementById("nowv")
 function upd(){
  const v=+slider.value; nowv.textContent=v; cursor.style.left=v+"%";
  let m;
- if(v<35) m="而家 <b>"+v+"%</b>——唔合格危險區，合格全靠博。";
- else if(v<41) m="而家 <b>"+v+"%</b>——貼住門檻，冇緩衝，一失手就跌。";
- else if(v<48) m="而家 <b>"+v+"%</b>——啱啱過線，緩衝唔夠。";
- else m="而家 <b>"+v+"%</b>——方向正確，課程幫佢鎖穩唔倒退。";
- if(v<48) m+=" 課程目標：<b>推上 48–54%</b>。";
+ if(v<41) m="而家 <b>"+v+"%</b>——處於危險區（&lt;41%）：近年坊間估算門檻 31%–36%，但歷屆曾高見 49%，冇緩衝一失手就跌。";
+ else if(v<50) m="而家 <b>"+v+"%</b>——處於合格區（41–50%）：雖過近年估算，但未達 50% 底線，容錯依然唔夠。";
+ else if(v<52) m="而家 <b>"+v+"%</b>——剛達 50% 底線，再推多幾分就穩入安全區。";
+ else m="而家 <b>"+v+"%</b>——已達安全區（52%–55%），課程幫佢鎖穩步驟分唔倒退。";
+ if(v<52) m+=" 課程目標：<b>底線 50%、推上 52%–55% 安全區</b>（唔保證合格）。";
  readout.innerHTML=m;
 }
 slider.addEventListener("input",upd); upd();

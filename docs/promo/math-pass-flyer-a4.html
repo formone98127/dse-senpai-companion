@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>保底十八招｜HKDSE 數學 Level 2・A4 宣傳單張</title>
+<style>
+:root{
+  --cream:#faf6ec;
+  --ink:#1c2a22;
+  --muted:#4b5e53;
+  --line:#d5cebc;
+  --gold:#b8860b;
+  --gold-dark:#855f04;
+  --gold-bg:#fdf3dd;
+  --jade:#1a7a55;
+  --jade-dark:#11543a;
+  --jade-bg:#e4f3ec;
+  --red:#b3392f;
+  --board:#0e1a12;
+  --chalk:#f4efe4;
+  --gold2:#e8b04b;
+  --jade2:#4fd1a5;
+  --boardline:#2b4134;
+  --serif:"Noto Serif TC","Source Han Serif TC","PMingLiU",Georgia,serif;
+  --sans:"Noto Sans TC","Microsoft JhengHei",sans-serif;
+}
+*{
+  margin:0;padding:0;box-sizing:border-box;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+sup{font-size:.62em;line-height:0;vertical-align:super}
+
+body{
+  background:#d8d5cc;
+  display:grid;
+  place-items:center;
+  min-height:100vh;
+  padding:20px 0;
+  font-family:var(--sans);
+  color:var(--ink);
+}
+
+/* Exact A4 @ 96dpi (794 x 1123 px) */
+.page{
+  width:794px;
+  height:1123px;
+  background:var(--cream);
+  color:var(--ink);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:28px 34px 26px;
+  box-shadow:0 8px 30px rgba(0,0,0,.22);
+}
+
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff;padding:0;display:block;min-height:auto}
+  .page{box-shadow:none;margin:0;width:794px;height:1123px}
+}
+
+/* =========================================================
+   1. HEADER BAND (Deep Green)
+   ========================================================= */
+.hd{
+  background:var(--board);
+  color:var(--chalk);
+  border-radius:12px;
+  padding:18px 24px 16px;
+  text-align:center;
+  border-bottom:4px solid var(--gold2);
+}
+.hd .kick{
+  display:inline-block;
+  font-size:11.5px;
+  font-weight:800;
+  letter-spacing:.26em;
+  color:var(--gold2);
+  border:1px solid rgba(232,176,75,.5);
+  border-radius:99px;
+  padding:2px 14px;
+  margin-bottom:8px;
+}
+.hd h1{
+  font-family:var(--serif);
+  font-size:29px;
+  font-weight:900;
+  line-height:1.32;
+  color:var(--chalk);
+}
+.hd h1 .bad{
+  color:#f09289;
+  text-decoration:underline;
+  text-decoration-thickness:2.5px;
+  text-underline-offset:4px;
+}
+.hd h1 .good{
+  color:var(--jade2);
+  border-bottom:2.5px solid var(--jade2);
+  padding-bottom:1px;
+}
+.hd .stat{
+  margin-top:8px;
+  font-size:13px;
+  color:#dcebe1;
+  line-height:1.45;
+}
+.hd .stat b{
+  color:var(--gold2);
+  font-weight:800;
+}
+
+/* =========================================================
+   2. TWO-COLUMN CORE BODY
+   ========================================================= */
+.cols{
+  display:grid;
+  grid-template-columns:1.06fr 1fr;
+  gap:18px;
+  align-items:stretch;
+}
+.col{
+  display:flex;
+  flex-direction:column;
+}
+
+h2.sec{
+  font-family:var(--serif);
+  font-size:15.5px;
+  font-weight:900;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding-bottom:5px;
+  margin-bottom:9px;
+  border-bottom:2px solid var(--ink);
+}
+h2.sec .tag{
+  display:inline-block;
+  background:var(--gold);
+  color:#fff;
+  font-family:var(--sans);
+  font-size:10.5px;
+  font-weight:800;
+  padding:1px 7px;
+  border-radius:4px;
+  letter-spacing:.06em;
+}
+
+/* Left Column: Blackboard Card + Mechanism + 3-Step Flow */
+.exam{
+  background:var(--board);
+  color:var(--chalk);
+  border-radius:10px;
+  padding:14px 16px 13px;
+  border:1.5px solid var(--ink);
+  margin-bottom:10px;
+}
+.exam .cap{
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--gold2);
+  margin-bottom:4px;
+}
+.exam .qline{
+  font-family:var(--serif);
+  font-size:13px;
+  color:#cfe3d6;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--boardline);
+  margin-bottom:4px;
+}
+.exam .qline b{color:var(--chalk);font-weight:700}
+.exam .steps{list-style:none}
+.exam .steps li{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:7px 0;
+  border-bottom:1px dashed var(--boardline);
+}
+.exam .steps li:last-child{border-bottom:none}
+.exam .sno{
+  display:inline-grid;
+  place-items:center;
+  width:19px;height:19px;
+  border-radius:50%;
+  border:1px solid var(--gold2);
+  color:var(--gold2);
+  font-size:10.5px;
+  font-weight:800;
+  flex-shrink:0;
+}
+.exam .fr{
+  font-family:var(--serif);
+  font-size:17px;
+  font-weight:700;
+  color:var(--chalk);
+  flex:1;
+}
+.exam .pt{
+  font-size:11px;
+  font-weight:800;
+  color:var(--board);
+  background:var(--jade2);
+  padding:2px 8px;
+  border-radius:5px;
+  white-space:nowrap;
+}
+.exam .pt.ans{
+  background:var(--gold2);
+}
+.exam .sum{
+  margin-top:8px;
+  padding-top:8px;
+  border-top:1px solid var(--boardline);
+  font-size:11.5px;
+  line-height:1.48;
+  color:#dcebe1;
+}
+.exam .sum b{color:var(--gold2)}
+
+.mech{
+  background:var(--gold-bg);
+  border:1.5px solid var(--gold);
+  border-left:5px solid var(--gold);
+  border-radius:8px;
+  padding:10px 12px;
+  font-size:12.5px;
+  line-height:1.55;
+  color:var(--ink);
+  margin-bottom:10px;
+}
+.mech b{color:var(--gold-dark)}
+
+.flow{
+  display:flex;
+  align-items:stretch;
+  gap:6px;
+  margin-top:auto;
+}
+.flow .f{
+  flex:1;
+  background:#fff;
+  border:1.5px solid var(--ink);
+  border-radius:8px;
+  padding:9px 6px;
+  text-align:center;
+}
+.flow .f .n{
+  font-family:var(--serif);
+  font-size:13px;
+  font-weight:900;
+  color:var(--ink);
+}
+.flow .f .d{
+  font-size:10.5px;
+  color:var(--muted);
+  margin-top:2px;
+  line-height:1.3;
+}
+.flow .ar{
+  align-self:center;
+  font-size:14px;
+  font-weight:900;
+  color:var(--gold-dark);
+}
+
+/* Right Column: Safety Line Bar + 12-Lesson Timeline + Kit Capsules */
+.safety{
+  background:#fff;
+  border:1.5px solid var(--line);
+  border-radius:10px;
+  padding:11px 13px 10px;
+  margin-bottom:11px;
+}
+/* 28% -> 52% marker track above bar (scale 0..75%: 28/75=37.3%, 52/75=69.3%) */
+.marker-track{
+  position:relative;
+  height:28px;
+  margin-bottom:4px;
+}
+.m-pin{
+  position:absolute;
+  top:0;
+  transform:translateX(-50%);
+  font-size:10.5px;
+  font-weight:800;
+  padding:2px 7px;
+  border-radius:4px;
+  white-space:nowrap;
+  line-height:1.25;
+}
+.m-start{
+  left:37.3%;
+  background:#fff;
+  color:var(--red);
+  border:1.5px solid var(--red);
+}
+.m-end{
+  left:69.3%;
+  background:var(--ink);
+  color:#fff;
+  border:1.5px solid var(--ink);
+}
+.m-arrow{
+  position:absolute;
+  top:5px;
+  left:47.5%;
+  width:11%;
+  height:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--gold-dark);
+}
+.m-arrow svg{
+  width:100%;
+  height:12px;
+  display:block;
+}
+
+.bar{
+  position:relative;
+  height:36px;
+  border-radius:7px;
+  border:1.5px solid var(--ink);
+  overflow:hidden;
+  background:#fff;
+}
+.bz{
+  position:absolute;
+  top:0;bottom:0;
+  display:grid;
+  place-items:center;
+  font-size:10.5px;
+  font-weight:800;
+  line-height:1.1;
+  text-align:center;
+}
+/* 0..36% out of 75% => 48% width */
+.bz1{
+  left:0;width:48%;
+  background:repeating-linear-gradient(-45deg,#f4dbd7 0 6px,#fff 6px 12px);
+  color:#7a261f;
+  border-right:1.5px dashed var(--ink);
+}
+/* 36..48% out of 75% => 16% width */
+.bz2{
+  left:48%;width:16%;
+  background:#f7e4b5;
+  color:#6b4c05;
+  border-right:2px solid var(--ink);
+}
+/* 48..75% out of 75% => 36% width; right-aligned so 52% marker line clears text */
+.bz3{
+  left:64%;width:36%;
+  background:var(--jade-bg);
+  color:var(--jade-dark);
+  justify-items:end;
+  padding-right:8px;
+}
+/* Vertical reference lines for 28% and 52% */
+.bline-start{
+  position:absolute;top:0;bottom:0;
+  left:37.3%;
+  border-left:2px dashed var(--red);
+}
+.bline-end{
+  position:absolute;top:0;bottom:0;
+  left:69.3%;
+  width:3px;
+  background:var(--ink);
+}
+.bar-ticks{
+  display:flex;
+  justify-content:space-between;
+  font-size:10.5px;
+  font-weight:700;
+  color:var(--muted);
+  margin-top:4px;
+}
+.safety .note{
+  margin-top:5px;
+  font-size:10.5px;
+  color:var(--muted);
+  line-height:1.45;
+}
+.safety .note b{color:var(--ink)}
+
+/* 12-Lesson Timeline */
+.tl{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  margin-bottom:9px;
+}
+.tl .row{
+  display:flex;
+  align-items:baseline;
+  gap:7px;
+  padding:4.5px 6px;
+  border-bottom:1px dashed var(--line);
+  font-size:11.5px;
+  line-height:1.35;
+}
+.tl .row:last-child{border-bottom:none}
+.tl .no{
+  font-weight:800;
+  color:var(--gold-dark);
+  min-width:66px;
+  font-size:11px;
+  white-space:nowrap;
+}
+.tl .d{flex:1;color:var(--ink)}
+.tl .pct{
+  font-family:var(--serif);
+  font-weight:900;
+  color:var(--jade-dark);
+  font-size:11.5px;
+  white-space:nowrap;
+}
+.tl .row.key{
+  background:var(--gold-bg);
+  border:1.5px solid var(--ink);
+  border-left:5px solid var(--ink);
+  border-radius:6px;
+  padding:5px 8px;
+  margin:2px 0;
+}
+.tl .row.key .no{color:var(--ink)}
+.tl .row.key .badge-red{
+  font-size:10.5px;
+  font-weight:800;
+  background:var(--ink);
+  color:#fff;
+  padding:1px 6px;
+  border-radius:4px;
+  white-space:nowrap;
+}
+.tl .row.fin{
+  background:var(--jade-bg);
+  border:1.5px solid var(--jade);
+  border-radius:6px;
+  padding:5px 8px;
+  margin-top:2px;
+}
+
+/* Inline SVG icon helper (12px, currentColor, baseline-aligned) */
+.ico{
+  display:inline-block;
+  width:12px;
+  height:12px;
+  vertical-align:-0.15em;
+  flex-shrink:0;
+}
+
+/* Kit Icon Capsules Row (single tidy row) */
+.kit{
+  display:flex;
+  flex-wrap:nowrap;
+  justify-content:space-between;
+  gap:3px;
+  margin-top:auto;
+}
+.kit .cap-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  background:#fff;
+  border:1px solid var(--ink);
+  border-radius:99px;
+  padding:4px 5.5px;
+  font-size:10.5px;
+  font-weight:700;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.kit svg{
+  width:12px;height:12px;
+  flex-shrink:0;
+  display:block;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+/* =========================================================
+   3. PRICE BAND (3 Cards + Compact Anchor)
+   ========================================================= */
+.price-wrap{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.anchor-line{
+  text-align:center;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:7px;
+  padding:5px 12px;
+  font-size:12px;
+  color:var(--ink);
+}
+.anchor-line b{
+  font-family:var(--serif);
+  font-size:13.5px;
+  color:var(--gold-dark);
+}
+.price{
+  display:grid;
+  grid-template-columns:1fr 1.24fr 1fr;
+  gap:11px;
+  align-items:stretch;
+}
+.pcard{
+  background:#fff;
+  border:1.5px solid var(--line);
+  border-radius:10px;
+  padding:12px 12px 11px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.pcard.star{
+  background:var(--gold-bg);
+  border:2.5px solid var(--ink);
+  position:relative;
+  padding-top:16px;
+}
+.pcard .ribbon{
+  position:absolute;
+  top:-10px;left:50%;
+  transform:translateX(-50%);
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  background:var(--ink);
+  color:var(--gold2);
+  font-size:10.5px;
+  font-weight:800;
+  padding:1.5px 11px;
+  border-radius:99px;
+  white-space:nowrap;
+  letter-spacing:.05em;
+}
+.pcard .ribbon .ico{
+  vertical-align:0;
+}
+.pcard .pn{
+  font-size:13px;
+  font-weight:900;
+  color:var(--ink);
+}
+.pcard .pr{
+  font-family:var(--serif);
+  font-size:25px;
+  font-weight:900;
+  color:var(--gold-dark);
+  line-height:1.2;
+  margin:3px 0 4px;
+}
+.pcard .pr .old{
+  font-family:var(--sans);
+  font-size:12px;
+  font-weight:400;
+  color:var(--muted);
+  text-decoration:line-through;
+  margin-left:5px;
+}
+.pcard .pd{
+  font-size:11px;
+  color:var(--ink);
+  line-height:1.42;
+}
+
+/* =========================================================
+   4. HONEST GUARANTEE BAND (1 Clean Row)
+   ========================================================= */
+.guar{
+  background:var(--jade-bg);
+  border:1.5px solid var(--jade);
+  border-left:5px solid var(--jade-dark);
+  border-radius:8px;
+  padding:8px 13px;
+  font-size:11.5px;
+  line-height:1.48;
+  color:var(--ink);
+}
+.guar b{color:var(--jade-dark)}
+
+/* =========================================================
+   5. FOOTER CONTACT BAND + PURE-CSS QR PLACEHOLDER
+   ========================================================= */
+.ft{
+  background:var(--board);
+  color:var(--chalk);
+  border-radius:12px;
+  padding:14px 18px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  border-top:3px solid var(--gold2);
+}
+.ft .info{
+  flex:1;
+}
+.ft .ttl{
+  font-family:var(--serif);
+  font-size:15px;
+  font-weight:900;
+  color:var(--gold2);
+  margin-bottom:5px;
+}
+.ft .contact-row{
+  font-size:13px;
+  font-weight:700;
+  color:var(--chalk);
+  line-height:1.62;
+}
+.ft .contact-row span.dim{
+  font-weight:400;
+  color:#b6cbbd;
+  font-size:11.5px;
+}
+.ft .meta{
+  margin-top:5px;
+  font-size:11px;
+  color:#cfe3d6;
+  line-height:1.45;
+}
+.ft .legal{
+  margin-top:4px;
+  font-size:10.5px;
+  color:#9bb3a5;
+  line-height:1.35;
+}
+
+/* Clean non-overlapping QR card with pure CSS matrix */
+.qr-card{
+  width:104px;
+  background:#fff;
+  border-radius:9px;
+  padding:8px 8px 6px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  flex-shrink:0;
+  border:1.5px solid var(--gold2);
+}
+.qr-matrix{
+  width:74px;
+  height:74px;
+  position:relative;
+  background:
+    /* 3 finder outer frames + inner dots */
+    linear-gradient(#1c2a22,#1c2a22) 0 0 / 20px 3px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 0 17px / 20px 3px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 0 0 / 3px 20px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 17px 0 / 3px 20px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 6px 6px / 8px 8px no-repeat,
+
+    linear-gradient(#1c2a22,#1c2a22) 54px 0 / 20px 3px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 54px 17px / 20px 3px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 54px 0 / 3px 20px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 71px 0 / 3px 20px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 60px 6px / 8px 8px no-repeat,
+
+    linear-gradient(#1c2a22,#1c2a22) 0 54px / 20px 3px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 0 71px / 20px 3px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 0 54px / 3px 20px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 17px 54px / 3px 20px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 6px 60px / 8px 8px no-repeat,
+
+    /* Stylized data modules */
+    linear-gradient(#1c2a22,#1c2a22) 26px 4px / 6px 6px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 38px 4px / 10px 6px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 26px 14px / 12px 5px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 44px 14px / 5px 12px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 4px 26px / 10px 6px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 18px 26px / 6px 14px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 28px 26px / 12px 12px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 48px 28px / 8px 6px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 62px 26px / 10px 6px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 4px 38px / 10px 10px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 28px 44px / 8px 8px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 42px 40px / 14px 6px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 60px 38px / 12px 10px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 26px 56px / 10px 6px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 42px 52px / 6px 12px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 54px 54px / 10px 10px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 26px 66px / 14px 6px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 46px 68px / 8px 6px no-repeat,
+    linear-gradient(#1c2a22,#1c2a22) 62px 66px / 10px 8px no-repeat,
+    #fff;
+}
+.qr-cap{
+  margin-top:5px;
+  font-size:10.5px;
+  font-weight:800;
+  color:var(--ink);
+  text-align:center;
+  line-height:1.15;
+  white-space:nowrap;
+}
+</style>
+</head>
+<body>
+
+<main class="page">
+
+  <!-- 1. TOP DEEP-GREEN HEADER BAND -->
+  <header class="hd">
+    <div class="kick">HKDSE 數學・中五中六保底生</div>
+    <h1>數學長期<span class="bad">唔合格</span>？唔係唔夠聰明，<span class="good">係方法錯咗</span>。</h1>
+    <div class="stat">拆解 <b>2,754 條歷屆試題</b> → 濃縮成 <b>18 條年年重複套路</b> → 背熟固定步驟，6 星期推上 <b>48–54% 安全線</b></div>
+  </header>
+
+  <!-- 2. TWO-COLUMN MAIN CONTENT -->
+  <section class="cols">
+
+    <!-- LEFT COLUMN: Step-Mark Blackboard + Mechanism + 3-Step Flow -->
+    <div class="col">
+      <h2 class="sec"><span class="tag">點解得</span>改卷係逐行俾「步驟分」嘅</h2>
+
+      <div class="exam">
+        <div class="cap">實例：年年必考嘅指數題（3 分）——只需背 3 個動作</div>
+        <div class="qline">題目：化簡 <b>(m<sup>−4</sup>)<sup>3</sup> n<sup>8</sup> ÷ n<sup>3</sup></b>（以正指數表示）</div>
+        <ul class="steps">
+          <li>
+            <span class="sno">1</span>
+            <span class="fr">(m<sup>−4</sup>)<sup>3</sup> → m<sup>−12</sup></span>
+            <span class="pt">+1M 步驟分</span>
+          </li>
+          <li>
+            <span class="sno">2</span>
+            <span class="fr">n<sup>8</sup> ÷ n<sup>3</sup> → n<sup>5</sup></span>
+            <span class="pt">+1M 步驟分</span>
+          </li>
+          <li>
+            <span class="sno">3</span>
+            <span class="fr">m<sup>−12</sup> 搬落分母 → m<sup>12</sup></span>
+            <span class="pt ans">+1A 答案分</span>
+          </li>
+        </ul>
+        <div class="sum">最尾計錯？頭兩步照樣穩袋 <b>3 分攞 2 分（67%）</b>——已經高過合格所需得分率。</div>
+      </div>
+
+      <div class="mech">
+        <b>十八招＝18 條咁樣嘅固定套路。</b>唔再用「考 5<sup>**</sup>」方法由頭硬啃 160 個課題；好似跟食譜煮餸——唔使突然開竅，每堂一半互動拆步驟、一半紙筆實戰。
+      </div>
+
+      <div class="flow">
+        <div class="f">
+          <div class="n">① 見到信號</div>
+          <div class="d">認清題目字眼</div>
+        </div>
+        <div class="ar" aria-hidden="true">→</div>
+        <div class="f">
+          <div class="n">② 背住步驟</div>
+          <div class="d">跟 3–4 步口訣</div>
+        </div>
+        <div class="ar" aria-hidden="true">→</div>
+        <div class="f">
+          <div class="n">③ 落筆攞分</div>
+          <div class="d">寫齊 M 步驟分</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: Safety Line Bar + 12-Lesson Timeline + Kit Capsules -->
+    <div class="col">
+      <h2 class="sec"><span class="tag">目標</span>唔追刀邊，追 48–54% 安全線</h2>
+
+      <div class="safety">
+        <div class="marker-track" aria-label="由 28% 推進至 52% 安全線">
+          <span class="m-pin m-start">現況 28%</span>
+          <span class="m-arrow" aria-hidden="true"><svg viewBox="0 0 36 12" fill="none"><line x1="1" y1="6" x2="27" y2="6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><polygon points="25,2 35,6 25,10" fill="currentColor"/></svg></span>
+          <span class="m-pin m-end">目標 52%</span>
+        </div>
+
+        <div class="bar">
+          <div class="bz bz1">唔合格</div>
+          <div class="bz bz2">LV2</div>
+          <div class="bz bz3">安全線 48–54%</div>
+          <div class="bline-start" aria-hidden="true"></div>
+          <div class="bline-end" aria-hidden="true"></div>
+        </div>
+
+        <div class="bar-ticks">
+          <span>0%</span>
+          <span>歷年門檻 35–41%</span>
+          <span>緩衝目標 48–54%</span>
+        </div>
+
+        <div class="note">刻意留 <b>7–12 個百分點緩衝</b>，臨場失手扣一成半照樣過線。實際門檻以考評局公佈為準。</div>
+      </div>
+
+      <h2 class="sec"><span class="tag">路線圖</span>12 堂時間線・6 星期精修</h2>
+
+      <div class="tl">
+        <div class="row"><span class="no">第 0 堂</span><span class="d">30 分鐘診斷前測＋起點報告</span><span class="pct">摸底</span></div>
+        <div class="row"><span class="no">第 1–3 堂</span><span class="d">代數送分招（第一週即有成功感）</span><span class="pct">~21%</span></div>
+        <div class="row"><span class="no">第 4–5 堂</span><span class="d">圖形數據＋甲部(1)限時實戰</span><span class="pct">~31%</span></div>
+        <div class="row"><span class="no">第 6–9 堂</span><span class="d">中級機械搶分招（變分／圓／統計）</span><span class="pct">~46%</span></div>
+        <div class="row key"><span class="no"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2.5 14.9 8.6 21.6 9.5 16.7 14.1 17.9 20.8 12 17.5 6.1 20.8 7.3 14.1 2.4 9.5 9.1 8.6"/></svg> 第 8 堂</span><span class="d"><b>正式跨過 Level 2 紅線</b></span><span class="badge-red">過關節點</span></div>
+        <div class="row fin"><span class="no">第 10–12 堂</span><span class="d">計數機搶分＋結業雙卷模擬考</span><span class="pct">48–54% <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 13 9.5 18.5 20 6.5"/></svg></span></div>
+      </div>
+
+      <div class="kit" aria-label="課程教材套裝">
+        <span class="cap-pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
+          印刷講義
+        </span>
+        <span class="cap-pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          工作紙
+        </span>
+        <span class="cap-pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          互動系統
+        </span>
+        <span class="cap-pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><polygon points="10 9 15 12 10 15"/></svg>
+          靜音微片
+        </span>
+        <span class="cap-pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          結業報告
+        </span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- 3. PRICE BAND (3 Cards) -->
+  <section class="price-wrap">
+    <div class="anchor-line">坊間補習一年 <b>$18,000–28,000</b>　｜　本課程 12 堂全套早鳥 <b>$880</b>（平均每堂 <b>$73</b>・重考一年時間同學費仲貴）</div>
+    <div class="price">
+      <div class="pcard">
+        <div class="pn">試水溫・診斷體驗</div>
+        <div class="pr">$298</div>
+        <div class="pd">30 分鐘診斷＋起點報告<br>頭 3 招體驗（升級可全數扣減）</div>
+      </div>
+      <div class="pcard star">
+        <div class="ribbon"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2.5 14.9 8.6 21.6 9.5 16.7 14.1 17.9 20.8 12 17.5 6.1 20.8 7.3 14.1 2.4 9.5 9.1 8.6"/></svg>最推薦・早鳥優惠</div>
+        <div class="pn">12 堂完整全套</div>
+        <div class="pr">$880<span class="old">$1,280</span></div>
+        <div class="pd">18 招全覆蓋＋全套印刷講義及工作紙<br>互動排程系統＋前後測結業報告</div>
+      </div>
+      <div class="pcard">
+        <div class="pn">學校／補習社</div>
+        <div class="pr">按班報價</div>
+        <div class="pd">課室白板投影逐步教學模式<br>班級複印授權＋全班進度報告</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. HONEST GUARANTEE BAND -->
+  <section class="guar">
+    <b>老實講：唔保證合格——保證有系統。</b>頭 2 堂唔啱全額退款；完成課程而模擬考未達 48%，免費延長 30 日跟進至達標。
+  </section>
+
+  <!-- 5. BOTTOM DEEP-GREEN CONTACT BAND + QR -->
+  <footer class="ft">
+    <div class="info">
+      <div class="ttl">預約 $298 診斷／查詢 12 堂詳情</div>
+      <div class="contact-row">
+        WhatsApp：____ ____ <span class="dim">（填聯絡電話）</span>　｜　網站：<span class="dim">（填正式連結）</span>
+      </div>
+      <div class="meta">中五報讀＝時間充裕壓力細　｜　中六 Mock 前報讀＝4–6 星期保底搶救，先守 Level 2 再溫其他科。</div>
+      <div class="legal">《HKDSE 數學必修 Level 2 保底十八招》與香港考試及評核局並無從屬關係；課程題目全為原創同構變式；「48–54% 安全線」為訓練目標，非合格保證。</div>
+    </div>
+    <div class="qr-card" aria-label="掃碼試玩示範 QR 佔位">
+      <div class="qr-matrix" aria-hidden="true"></div>
+      <div class="qr-cap">掃碼試玩示範</div>
+    </div>
+  </footer>
+
+</main>
+
+</body>
+</html>

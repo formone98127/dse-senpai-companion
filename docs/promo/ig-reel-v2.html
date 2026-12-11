@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>保底十八招｜IG Reel 動畫（1080×1920）</title>
+<style>
+:root{
+  --cream:#faf6ec;
+  --ink:#1c2a22;
+  --muted:#8ba396;
+  --board:#0e1a12;
+  --board-deep:#08120c;
+  --board-line:#24382d;
+  --chalk:#f4efe4;
+  --gold:#b8860b;
+  --gold2:#e8b04b;
+  --jade:#1a7a55;
+  --jade2:#4fd1a5;
+  --red:#b3392f;
+  --red2:#e86358;
+  --serif:"Noto Serif TC","Source Han Serif TC","PMingLiU",Georgia,serif;
+  --sans:"Noto Sans TC","Microsoft JhengHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{
+  width:100%;height:100%;
+  background:#000;
+  overflow:hidden;
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+}
+sup{font-size:.58em;line-height:0;vertical-align:super}
+
+/* Fixed 1080x1920 (9:16) letterboxed stage */
+#stage{
+  position:fixed;
+  top:50%;left:50%;
+  width:1080px;height:1920px;
+  transform-origin:center center;
+  overflow:hidden;
+  background:
+    radial-gradient(880px 560px at 78% 4%, rgba(34,74,52,.65) 0%, transparent 62%),
+    radial-gradient(760px 640px at 12% 96%, rgba(22,52,36,.72) 0%, transparent 60%),
+    radial-gradient(640px 420px at 50% 48%, rgba(232,176,75,.06) 0%, transparent 70%),
+    var(--board);
+  color:var(--chalk);
+}
+/* Subtle architectural grid */
+#stage::before{
+  content:"";
+  position:absolute;inset:0;
+  opacity:.24;
+  background-image:
+    linear-gradient(var(--board-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--board-line) 1px,transparent 1px);
+  background-size:90px 90px;
+  -webkit-mask-image:radial-gradient(ellipse 68% 58% at 50% 42%,#000 18%,transparent 78%);
+  mask-image:radial-gradient(ellipse 68% 58% at 50% 42%,#000 18%,transparent 78%);
+  pointer-events:none;
+}
+/* Fine brass-gold editorial frame inside safe area */
+#stage::after{
+  content:"";
+  position:absolute;
+  top:72px;left:54px;right:54px;bottom:168px;
+  border:1.5px solid rgba(232,176,75,.16);
+  border-radius:36px;
+  pointer-events:none;
+}
+
+/* Top story-style 5-beat progress bar */
+.progress{
+  position:absolute;
+  top:112px;left:96px;right:96px;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:14px;
+  z-index:20;
+}
+.pseg{
+  height:6px;
+  border-radius:99px;
+  background:rgba(244,239,228,.16);
+  overflow:hidden;
+}
+.pseg i{
+  display:block;
+  width:100%;height:100%;
+  background:var(--gold2);
+  border-radius:99px;
+  transform-origin:left center;
+  transform:scaleX(0);
+  will-change:transform;
+}
+.pseg.done i{transform:scaleX(1);transition:none}
+.pseg.active i{animation:segFill var(--seg-dur,3000ms) linear forwards}
+@keyframes segFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* Watermark positioned >= 200px above bottom to clear IG Reels UI */
+.wm{
+  position:absolute;
+  bottom:216px;left:0;right:0;
+  text-align:center;
+  font-size:30px;
+  font-weight:700;
+  letter-spacing:.1em;
+  color:rgba(207,227,214,.46);
+  z-index:15;
+}
+
+/* Beat containers (opacity-only fade transition) */
+.beat{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:170px 84px 290px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .42s cubic-bezier(.4,0,.2,1);
+  will-change:opacity;
+}
+.beat.show{opacity:1}
+
+/* Shared editorial eyebrow */
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+  padding:12px 30px;
+  border-radius:99px;
+  border:1.5px solid rgba(232,176,75,.42);
+  background:rgba(232,176,75,.1);
+  color:var(--gold2);
+  font-size:32px;
+  font-weight:800;
+  letter-spacing:.22em;
+  margin-bottom:54px;
+}
+
+/* =========================================================
+   BEAT 1: Opening Hook
+   ========================================================= */
+#b1 .wrap{text-align:center;width:100%}
+#b1 .kicker{opacity:0;transform:translateY(22px)}
+#b1.show .kicker{animation:riseIn .5s cubic-bezier(.22,1,.36,1) .05s forwards}
+
+#b1 .big{
+  font-family:var(--serif);
+  font-weight:900;
+  font-size:134px;
+  line-height:1.28;
+  letter-spacing:.02em;
+  color:var(--chalk);
+  opacity:0;
+  transform:translateY(34px);
+}
+#b1.show .big{animation:riseIn .55s cubic-bezier(.22,1,.36,1) .16s forwards}
+#b1 .big .hl{
+  color:var(--red2);
+  position:relative;
+  display:inline-block;
+  padding:0 6px;
+}
+#b1 .big .hl::after{
+  content:"";
+  position:absolute;
+  left:-2%;right:-2%;bottom:4%;
+  height:16px;
+  border-radius:6px;
+  background:var(--red2);
+  transform-origin:left center;
+  transform:scaleX(0);
+  will-change:transform;
+}
+#b1.show .big .hl::after{
+  animation:sweepX .55s cubic-bezier(.22,1,.36,1) .68s forwards;
+}
+
+#b1 .sub{
+  margin-top:86px;
+  font-family:var(--serif);
+  font-size:66px;
+  font-weight:700;
+  color:#cfe3d6;
+  opacity:0;
+  transform:translateY(26px);
+}
+#b1.show .sub{animation:riseIn .5s cubic-bezier(.22,1,.36,1) 1.15s forwards}
+#b1 .sub .cur{
+  display:inline-block;
+  width:7px;height:68px;
+  border-radius:3px;
+  background:var(--gold2);
+  vertical-align:-9px;
+  margin-left:14px;
+  animation:blink .82s steps(1) infinite;
+}
+
+/* =========================================================
+   BEAT 2: Reframing (平反)
+   ========================================================= */
+#b2 .wrap{text-align:center;width:100%}
+#b2 .kicker{opacity:0;transform:translateY(20px)}
+#b2.show .kicker{animation:riseIn .45s cubic-bezier(.22,1,.36,1) .04s forwards}
+
+#b2 .strike-box{
+  display:inline-block;
+  position:relative;
+  font-family:var(--serif);
+  font-size:74px;
+  font-weight:700;
+  color:#d9b8b4;
+  padding:0 18px;
+  opacity:0;
+  transform:translateY(26px);
+}
+#b2.show .strike-box{animation:riseIn .48s cubic-bezier(.22,1,.36,1) .14s forwards}
+#b2 .strike-box::after{
+  content:"";
+  position:absolute;
+  left:-4%;right:-4%;top:53%;
+  height:9px;
+  border-radius:6px;
+  background:var(--red2);
+  transform-origin:left center;
+  transform:scaleX(0) rotate(-1.2deg);
+  will-change:transform;
+}
+#b2.show .strike-box::after{
+  animation:strikeSweep .45s cubic-bezier(.22,1,.36,1) .55s forwards;
+}
+@keyframes strikeSweep{
+  from{transform:scaleX(0) rotate(-1.2deg)}
+  to{transform:scaleX(1) rotate(-1.2deg)}
+}
+
+#b2 .arrow-down{
+  margin:42px auto 34px;
+  font-size:50px;
+  color:var(--gold2);
+  opacity:0;
+  transform:translateY(-14px);
+}
+#b2.show .arrow-down{animation:riseIn .4s ease .85s forwards}
+
+#b2 .yes{
+  font-family:var(--serif);
+  font-weight:900;
+  font-size:94px;
+  line-height:1.34;
+  color:var(--chalk);
+  opacity:0;
+  transform:translateY(28px);
+}
+#b2.show .yes{animation:riseIn .55s cubic-bezier(.22,1,.36,1) .98s forwards}
+#b2 .yes em{
+  font-style:normal;
+  color:var(--gold2);
+  display:inline-block;
+}
+#b2 .yes sup{font-size:.54em;letter-spacing:.04em}
+
+#b2 .divider{
+  width:220px;height:3px;
+  margin:54px auto;
+  background:rgba(232,176,75,.45);
+  border-radius:99px;
+  transform-origin:center;
+  transform:scaleX(0);
+}
+#b2.show .divider{animation:sweepX .45s cubic-bezier(.22,1,.36,1) 1.48s forwards}
+
+#b2 .target{
+  font-family:var(--serif);
+  font-size:56px;
+  line-height:1.5;
+  color:#dcebe1;
+  opacity:0;
+  transform:translateY(26px);
+}
+#b2.show .target{animation:riseIn .55s cubic-bezier(.22,1,.36,1) 1.68s forwards}
+#b2 .target b{
+  color:var(--jade2);
+  font-weight:900;
+  padding:2px 14px;
+  border-radius:12px;
+  background:rgba(79,209,165,.14);
+}
+
+/* =========================================================
+   BEAT 3: Product Proof (Blackboard Card + Token Morphing)
+   ========================================================= */
+#b3{justify-content:center;gap:0}
+#b3 .flash{
+  position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 46%,rgba(232,176,75,.34) 0%,rgba(79,209,165,.12) 34%,transparent 64%);
+  opacity:0;
+  pointer-events:none;
+  will-change:opacity;
+}
+#b3 .flash.zap{animation:flashZap .52s cubic-bezier(.22,1,.36,1)}
+@keyframes flashZap{
+  0%{opacity:0}
+  24%{opacity:1}
+  100%{opacity:0}
+}
+
+#b3 .kicker{
+  margin-bottom:36px;
+  opacity:0;transform:translateY(18px);
+}
+#b3.show .kicker{animation:riseIn .45s cubic-bezier(.22,1,.36,1) .05s forwards}
+
+.board-card{
+  position:relative;
+  width:920px;
+  background:linear-gradient(180deg,#0c1811 0%,var(--board-deep) 100%);
+  border:2.5px solid #2b4436;
+  border-radius:34px;
+  padding:42px 44px 38px;
+  box-shadow:0 36px 90px rgba(0,0,0,.55);
+  opacity:0;
+  transform:translateY(30px) scale(.97);
+  will-change:transform,opacity;
+}
+#b3.show .board-card{
+  animation:cardEnter .58s cubic-bezier(.22,1,.36,1) .12s forwards;
+}
+@keyframes cardEnter{
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+/* Chalk tray accent line at bottom of board card */
+.board-card::after{
+  content:"";
+  position:absolute;
+  left:44px;right:44px;bottom:-3px;
+  height:6px;
+  border-radius:99px;
+  background:linear-gradient(90deg,transparent,rgba(232,176,75,.65),transparent);
+}
+
+.bc-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:24px;
+  border-bottom:1.5px dashed var(--board-line);
+}
+.bc-title{
+  font-family:var(--serif);
+  font-size:34px;
+  font-weight:700;
+  color:var(--gold2);
+}
+.bc-score{
+  font-size:30px;
+  font-weight:800;
+  color:var(--chalk);
+  padding:8px 22px;
+  border-radius:99px;
+  background:rgba(79,209,165,.14);
+  border:1.5px solid rgba(79,209,165,.42);
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1);
+}
+.bc-score b{color:var(--jade2)}
+.bc-score.bump{transform:scale(1.12)}
+
+/* Floating +1M / +1A gold badge */
+.badge-pop{
+  position:absolute;
+  top:126px;right:42px;
+  padding:14px 30px;
+  border-radius:18px;
+  background:var(--gold2);
+  color:#1a1305;
+  font-size:44px;
+  font-weight:900;
+  letter-spacing:.04em;
+  opacity:0;
+  transform:translateY(16px) scale(.55) rotate(-6deg);
+  transition:transform .34s cubic-bezier(.34,1.56,.64,1),opacity .24s ease;
+  will-change:transform,opacity;
+  z-index:5;
+}
+.badge-pop.show{
+  opacity:1;
+  transform:translateY(0) scale(1) rotate(-3deg);
+}
+.badge-pop.final{
+  background:var(--jade2);
+  color:#082015;
+}
+
+/* Continuous 2D formula morph stage */
+#morph-stage{
+  position:relative;
+  width:832px;
+  height:350px;
+  margin:22px auto 14px;
+  font-family:var(--serif);
+  font-size:100px;
+  font-weight:700;
+  color:var(--chalk);
+}
+.tok{
+  position:absolute;
+  left:50%;top:50%;
+  display:inline-block;
+  line-height:1;
+  white-space:nowrap;
+  user-select:none;
+  transition:
+    transform .74s cubic-bezier(.22,1,.36,1),
+    opacity .44s cubic-bezier(.4,0,.2,1),
+    color .45s ease;
+  will-change:transform,opacity;
+}
+.tok.var{font-style:italic}
+.tok.exp{font-size:100px}
+.tok.exp sup{font-size:.56em;vertical-align:baseline;font-style:normal}
+.tok.neg{color:var(--red2)}
+.tok.gold{color:var(--gold2)}
+.tok.jade{color:var(--jade2)}
+
+.fbar{
+  position:absolute;
+  left:50%;top:50%;
+  width:540px;height:6px;
+  border-radius:99px;
+  background:var(--chalk);
+  transform-origin:center center;
+  transition:
+    transform .68s cubic-bezier(.22,1,.36,1),
+    opacity .38s ease;
+  will-change:transform,opacity;
+}
+
+/* Step action readout & 3 step pills inside blackboard card */
+.step-cue{
+  text-align:center;
+  font-size:38px;
+  font-weight:700;
+  color:#d9eae0;
+  min-height:56px;
+  margin-top:6px;
+  transition:opacity .25s ease,transform .32s cubic-bezier(.22,1,.36,1);
+}
+.step-cue b{color:var(--gold2)}
+.step-cue.swap{opacity:0;transform:translateY(10px)}
+
+.mark-strip{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-top:28px;
+  padding-top:26px;
+  border-top:1.5px dashed var(--board-line);
+}
+.mpill{
+  text-align:center;
+  padding:16px 12px;
+  border-radius:16px;
+  background:rgba(255,255,255,.04);
+  border:1.5px solid var(--board-line);
+  color:#6c8477;
+  font-size:28px;
+  font-weight:800;
+  transform:scale(.96);
+  transition:transform .34s cubic-bezier(.34,1.56,.64,1),opacity .3s ease,background-color .3s ease,border-color .3s ease,color .3s ease;
+  will-change:transform;
+}
+.mpill strong{display:block;font-size:36px;margin-bottom:4px}
+.mpill.lit{
+  background:rgba(232,176,75,.16);
+  border-color:var(--gold2);
+  color:var(--chalk);
+  transform:scale(1);
+}
+.mpill.lit strong{color:var(--gold2)}
+.mpill.lit.ans{
+  background:rgba(79,209,165,.18);
+  border-color:var(--jade2);
+}
+.mpill.lit.ans strong{color:var(--jade2)}
+
+#b3 .subcap{
+  margin-top:52px;
+  text-align:center;
+  font-size:44px;
+  line-height:1.45;
+  color:#dcebe1;
+  max-width:880px;
+  opacity:0;
+  transform:translateY(22px);
+}
+#b3.show .subcap{animation:riseIn .5s cubic-bezier(.22,1,.36,1) .4s forwards}
+#b3 .subcap b{color:var(--jade2);font-weight:900}
+
+/* =========================================================
+   BEAT 4: Safety Line Scan (transform-only bar & cursor)
+   ========================================================= */
+#b4 .wrap{width:100%;display:flex;flex-direction:column;align-items:center}
+#b4 .kicker{opacity:0;transform:translateY(18px);margin-bottom:36px}
+#b4.show .kicker{animation:riseIn .45s cubic-bezier(.22,1,.36,1) .04s forwards}
+
+#b4 .cap{
+  font-family:var(--serif);
+  font-weight:900;
+  font-size:80px;
+  line-height:1.3;
+  text-align:center;
+  color:var(--chalk);
+  opacity:0;
+  transform:translateY(26px);
+}
+#b4.show .cap{animation:riseIn .5s cubic-bezier(.22,1,.36,1) .14s forwards}
+#b4 .cap em{font-style:normal;color:var(--jade2)}
+
+/* Large synchronized numeric readout */
+.score-hero{
+  margin:64px 0 46px;
+  display:flex;
+  align-items:baseline;
+  gap:22px;
+  opacity:0;
+  transform:translateY(20px);
+}
+#b4.show .score-hero{animation:riseIn .45s ease .28s forwards}
+.score-hero .lbl{font-size:40px;font-weight:700;color:var(--muted)}
+.score-hero .num{
+  font-family:var(--serif);
+  font-weight:900;
+  font-size:132px;
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+  color:var(--red2);
+  transition:color .28s ease;
+}
+.score-hero .num.lv2{color:var(--gold2)}
+.score-hero .num.safe{color:var(--jade2)}
+.score-hero .tag-zone{
+  font-size:32px;
+  font-weight:800;
+  padding:10px 22px;
+  border-radius:12px;
+  background:rgba(232,99,88,.18);
+  color:var(--red2);
+  transition:background-color .28s ease,color .28s ease;
+}
+.score-hero .tag-zone.lv2{background:rgba(232,176,75,.2);color:var(--gold2)}
+.score-hero .tag-zone.safe{background:rgba(79,209,165,.2);color:var(--jade2)}
+
+/* 880px bar track (scale 0%..75%) */
+.bar-shell{
+  position:relative;
+  width:880px;
+  opacity:0;
+  transform:translateY(24px);
+}
+#b4.show .bar-shell{animation:riseIn .5s cubic-bezier(.22,1,.36,1) .34s forwards}
+
+#bar{
+  position:relative;
+  width:880px;height:126px;
+  border-radius:24px;
+  background:#09130d;
+  border:3.5px solid #2e4839;
+  overflow:hidden;
+}
+.zone{
+  position:absolute;top:0;bottom:0;
+  display:grid;place-items:center;
+  font-size:32px;font-weight:800;
+  letter-spacing:.03em;
+}
+/* 0..36% out of 75% => 48% width */
+.z1{
+  left:0;width:48%;
+  background:repeating-linear-gradient(-45deg,#3d2020 0 20px,#331a1a 20px 40px);
+  color:#f0b6b1;
+  border-right:2px dashed rgba(244,239,228,.28);
+}
+/* 36..48% out of 75% => 16% width */
+.z2{
+  left:48%;width:16%;
+  background:#4d3a18;
+  color:var(--gold2);
+  border-right:2.5px solid rgba(79,209,165,.55);
+}
+/* 48..75% out of 75% => 36% width; right-shifted so 52% cursor clears text */
+.z3{
+  left:64%;width:36%;
+  background:linear-gradient(90deg,#194d38,#236b4d);
+  color:#d2f7e8;
+  font-size:28px;
+  justify-items:end;
+  padding-right:24px;
+}
+
+/* Gold sweeping fill (scaleX only) */
+#fill{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(232,176,75,.06) 0%,rgba(232,176,75,.38) 100%);
+  transform-origin:left center;
+  transform:scaleX(0.3733);
+  will-change:transform;
+}
+
+/* White cursor overlay (outside overflow:hidden so halo & cap stay crisp; translateX only) */
+#cursor{
+  position:absolute;
+  top:-18px;bottom:-18px;left:0;
+  width:10px;
+  margin-left:-5px;
+  border-radius:99px;
+  background:#fff;
+  box-shadow:0 0 28px rgba(255,255,255,.92);
+  transform:translateX(328.5px);
+  will-change:transform;
+  pointer-events:none;
+}
+#cursor::before{
+  content:"";
+  position:absolute;
+  top:-14px;left:50%;
+  transform:translateX(-50%);
+  border-left:14px solid transparent;
+  border-right:14px solid transparent;
+  border-top:16px solid #fff;
+}
+
+.scale-ticks{
+  position:relative;
+  width:880px;height:48px;
+  margin-top:26px;
+  font-size:29px;
+  font-weight:700;
+  color:var(--muted);
+}
+.scale-ticks span{position:absolute;top:0;white-space:nowrap}
+.scale-ticks .t0{left:0}
+.scale-ticks .t1{left:49%;transform:translateX(-50%);color:var(--gold2)}
+.scale-ticks .t2{right:0;color:var(--jade2)}
+
+.arrowflow{
+  margin-top:68px;
+  display:inline-flex;
+  align-items:center;
+  gap:18px;
+  padding:22px 42px;
+  border-radius:20px;
+  background:rgba(232,176,75,.14);
+  border:2px solid rgba(232,176,75,.5);
+  color:var(--gold2);
+  font-family:var(--serif);
+  font-size:50px;
+  font-weight:900;
+  opacity:0;
+  transform:translateX(-54px);
+  will-change:transform,opacity;
+}
+.arrowflow.go{
+  animation:slideRight .65s cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes slideRight{
+  from{opacity:0;transform:translateX(-54px)}
+  to{opacity:1;transform:translateX(0)}
+}
+
+/* =========================================================
+   BEAT 5: CTA
+   ========================================================= */
+#b5 .wrap{text-align:center;width:100%}
+#b5 .kicker{
+  font-size:36px;
+  letter-spacing:.26em;
+  margin-bottom:58px;
+  opacity:0;transform:translateY(22px);
+}
+#b5.show .kicker{animation:riseIn .48s cubic-bezier(.22,1,.36,1) .06s forwards}
+
+#b5 .t{
+  font-family:var(--serif);
+  font-weight:900;
+  font-size:138px;
+  line-height:1.26;
+  color:var(--chalk);
+  opacity:0;
+  transform:translateY(32px);
+}
+#b5.show .t{animation:riseIn .55s cubic-bezier(.22,1,.36,1) .2s forwards}
+#b5 .t em{
+  font-style:normal;
+  color:var(--gold2);
+}
+
+.cta-wrap{
+  margin-top:88px;
+  display:inline-block;
+  position:relative;
+  opacity:0;
+  transform:translateY(26px);
+}
+#b5.show .cta-wrap{animation:riseIn .52s cubic-bezier(.22,1,.36,1) .42s forwards}
+
+#cta{
+  position:relative;
+  display:inline-block;
+  background:var(--gold2);
+  color:#1a1305;
+  font-family:var(--sans);
+  font-weight:900;
+  font-size:62px;
+  letter-spacing:.04em;
+  padding:42px 98px;
+  border-radius:24px;
+  will-change:transform;
+}
+/* Glow lives on pseudo-element so only opacity/transform animate */
+#cta::after{
+  content:"";
+  position:absolute;inset:-6px;
+  border-radius:28px;
+  box-shadow:0 24px 86px rgba(232,176,75,.62);
+  opacity:.55;
+  pointer-events:none;
+  will-change:opacity;
+}
+#cta.pulse{animation:ctaPulse 1.25s ease-in-out infinite}
+#cta.pulse::after{animation:ctaGlow 1.25s ease-in-out infinite}
+@keyframes ctaPulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.045)}
+}
+@keyframes ctaGlow{
+  0%,100%{opacity:.48}
+  50%{opacity:.95}
+}
+
+#b5 .url{
+  margin-top:58px;
+  font-size:44px;
+  font-weight:700;
+  color:#cfe3d6;
+  letter-spacing:.06em;
+  opacity:0;
+  transform:translateY(18px);
+}
+#b5.show .url{animation:riseIn .48s cubic-bezier(.22,1,.36,1) .64s forwards}
+
+#b5 .honest{
+  margin-top:26px;
+  font-size:32px;
+  color:var(--muted);
+  opacity:0;
+  transform:translateY(14px);
+}
+#b5.show .honest{animation:riseIn .48s cubic-bezier(.22,1,.36,1) .82s forwards}
+
+/* Shared keyframes (transform + opacity ONLY) */
+@keyframes riseIn{
+  from{opacity:0;transform:translateY(28px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes sweepX{
+  from{transform:scaleX(0)}
+  to{transform:scaleX(1)}
+}
+@keyframes blink{
+  0%,49%{opacity:1}
+  50%,100%{opacity:0}
+}
+
+/* Accessibility: simplified static/gentle mode for prefers-reduced-motion */
+@media (prefers-reduced-motion:reduce){
+  .beat{transition:opacity .15s linear}
+  .pseg.active i{animation:none;transform:scaleX(1)}
+  #b1.show .kicker,#b1.show .big,#b1.show .sub,
+  #b2.show .kicker,#b2.show .strike-box,#b2.show .arrow-down,#b2.show .yes,#b2.show .target,
+  #b3.show .kicker,#b3.show .board-card,#b3.show .subcap,
+  #b4.show .kicker,#b4.show .cap,#b4.show .score-hero,#b4.show .bar-shell,
+  #b5.show .kicker,#b5.show .t,#b5.show .cta-wrap,#b5.show .url,#b5.show .honest{
+    animation:none;opacity:1;transform:none;
+  }
+  #b1.show .big .hl::after,#b2.show .divider{animation:none;transform:scaleX(1)}
+  #b2.show .strike-box::after{animation:none;transform:scaleX(1) rotate(-1.2deg)}
+  #b1 .sub .cur{animation:none;opacity:1}
+  #b3 .flash.zap{animation:none;opacity:0}
+  .tok,.fbar,.badge-pop,.mpill{transition:opacity .15s linear}
+  .arrowflow.go{animation:none;opacity:1;transform:none}
+  #cta.pulse,#cta.pulse::after{animation:none;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="stage" role="region" aria-label="保底十八招 IG Reel 宣傳動畫">
+  <div class="progress" aria-hidden="true">
+    <div class="pseg" data-seg="0"><i></i></div>
+    <div class="pseg" data-seg="1"><i></i></div>
+    <div class="pseg" data-seg="2"><i></i></div>
+    <div class="pseg" data-seg="3"><i></i></div>
+    <div class="pseg" data-seg="4"><i></i></div>
+  </div>
+
+  <!-- BEAT 1: Opening Hook -->
+  <section class="beat" id="b1">
+    <div class="wrap">
+      <div class="kicker">HKDSE 數學・保底生必睇</div>
+      <div class="big">數學長期<br><span class="hl">唔合格</span>？</div>
+      <div class="sub">唔係唔夠聰明<span class="cur" aria-hidden="true"></span></div>
+    </div>
+  </section>
+
+  <!-- BEAT 2: Reframing -->
+  <section class="beat" id="b2">
+    <div class="wrap">
+      <div class="kicker">唔係天份問題</div>
+      <div class="strike-box">「溫晒成個考綱」</div>
+      <div class="arrow-down" aria-hidden="true">↓</div>
+      <div class="yes">係用緊 <em>考 5<sup>**</sup> 嘅方法</em></div>
+      <div class="divider" aria-hidden="true"></div>
+      <div class="target">追一個 <b>35–41%</b> 就合格嘅 Level 2</div>
+    </div>
+  </section>
+
+  <!-- BEAT 3: Product Proof (Blackboard Card + Continuous Morphing) -->
+  <section class="beat" id="b3">
+    <div class="flash" id="flash" aria-hidden="true"></div>
+    <div class="kicker">改卷真相・拆解步驟分</div>
+
+    <div class="board-card">
+      <div class="bc-head">
+        <div class="bc-title">實例：年年必考指數題（3 分）</div>
+        <div class="bc-score" id="bc-score">得分：<b id="sc-val">0</b> / 3</div>
+      </div>
+
+      <div class="badge-pop" id="pm">+1M</div>
+
+      <div id="morph-stage" aria-label="指數題三步化簡示範">
+        <span class="tok" id="tok-pl">(</span>
+        <span class="tok var" id="tok-m">m</span>
+        <span class="tok exp neg" id="tok-e-m4"><sup>−4</sup></span>
+        <span class="tok" id="tok-pr">)</span>
+        <span class="tok exp gold" id="tok-e-3"><sup>3</sup></span>
+        <span class="tok exp neg" id="tok-e-m12"><sup>−12</sup></span>
+        <span class="tok exp jade" id="tok-e-mpos12"><sup>12</sup></span>
+
+        <span class="tok var" id="tok-n">n</span>
+        <span class="tok exp" id="tok-e-n8"><sup>8</sup></span>
+        <span class="tok exp jade" id="tok-e-n5"><sup>5</sup></span>
+
+        <div class="fbar" id="tok-fbar"></div>
+
+        <span class="tok var" id="tok-nbot">n</span>
+        <span class="tok exp" id="tok-e-n3"><sup>3</sup></span>
+      </div>
+
+      <div class="step-cue" id="step-cue">題目：化簡並以正指數表示</div>
+
+      <div class="mark-strip">
+        <div class="mpill" id="mp1"><strong>+1M</strong>拆括號乘次方</div>
+        <div class="mpill" id="mp2"><strong>+1M</strong>同底減次方</div>
+        <div class="mpill" id="mp3"><strong>+1A</strong>負次方落分母</div>
+      </div>
+    </div>
+
+    <div class="subcap">逐行俾<b>步驟分</b>——寫啱中間步驟已經有分</div>
+  </section>
+
+  <!-- BEAT 4: Safety Line Scan -->
+  <section class="beat" id="b4">
+    <div class="wrap">
+      <div class="kicker">目標定位</div>
+      <div class="cap">唔追刀邊，追<em>安全線</em></div>
+
+      <div class="score-hero">
+        <span class="lbl">模擬得分</span>
+        <span class="num" id="b4-num">28%</span>
+        <span class="tag-zone" id="b4-zone">唔合格</span>
+      </div>
+
+      <div class="bar-shell">
+        <div id="bar">
+          <div class="zone z1">唔合格</div>
+          <div class="zone z2">LV2</div>
+          <div class="zone z3">安全線 48–54%</div>
+          <div id="fill"></div>
+        </div>
+        <div id="cursor" aria-hidden="true"></div>
+      </div>
+
+      <div class="scale-ticks">
+        <span class="t0">0%</span>
+        <span class="t1">35–41% 門檻</span>
+        <span class="t2">48–54% 安全區</span>
+      </div>
+
+      <div class="arrowflow" id="af"><span>→</span><span>6 星期推你上安全線</span></div>
+    </div>
+  </section>
+
+  <!-- BEAT 5: CTA -->
+  <section class="beat" id="b5">
+    <div class="wrap">
+      <div class="kicker">6 星期・18 條固定招式</div>
+      <div class="t">唔使天份<br><em>穩拿 Level 2</em></div>
+      <div class="cta-wrap">
+        <div id="cta">$298 試吓</div>
+      </div>
+      <div class="url">詳情睇簡介連結</div>
+      <div class="honest">唔保證合格——保證有系統</div>
+    </div>
+  </section>
+
+  <div class="wm">@保底十八招｜HKDSE 數學 Level 2</div>
+</div>
+
+<script>
+(function(){
+  const STAGE_W = 1080, STAGE_H = 1920;
+  const stage = document.getElementById("stage");
+  function fit(){
+    const s = Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H);
+    stage.style.transform = `translate(-50%,-50%) scale(${s})`;
+  }
+  window.addEventListener("resize", fit);
+  fit();
+
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = id => document.getElementById(id);
+  const beats = Array.from(document.querySelectorAll(".beat"));
+  const segs = Array.from(document.querySelectorAll(".pseg"));
+
+  // Beat durations: total 21.2s (within 18-22s target)
+  const DUR = [3000, 3600, 7000, 4400, 3200];
+
+  let timers = [];
+  let rafId = null;
+  let loopTimer = null;
+  let currentBeat = 0;
+
+  function clearFx(){
+    timers.forEach(clearTimeout);
+    timers = [];
+    if(rafId !== null){ cancelAnimationFrame(rafId); rafId = null; }
+  }
+
+  /* ===========================================================
+     BEAT 3: Continuous Token Morph Coordinates
+     =========================================================== */
+  const TOK = {
+    pl: $("tok-pl"),
+    m: $("tok-m"),
+    em4: $("tok-e-m4"),
+    pr: $("tok-pr"),
+    e3: $("tok-e-3"),
+    em12: $("tok-e-m12"),
+    empos12: $("tok-e-mpos12"),
+    n: $("tok-n"),
+    en8: $("tok-e-n8"),
+    en5: $("tok-e-n5"),
+    fbar: $("tok-fbar"),
+    nbot: $("tok-nbot"),
+    en3: $("tok-e-n3")
+  };
+
+  function place(el, x, y, sc, op){
+    el.style.transform = `translate(-50%,-50%) translate3d(${x}px,${y}px,0) scale(${sc})`;
+    el.style.opacity = op;
+  }
+  function placeBar(y, sx, op){
+    TOK.fbar.style.transform = `translate(-50%,-50%) translate3d(0px,${y}px,0) scaleX(${sx})`;
+    TOK.fbar.style.opacity = op;
+  }
+
+  function setMorphState(st, instant){
+    const all = Object.values(TOK);
+    if(instant){
+      all.forEach(el => { el.style.transition = "none"; });
+    }
+
+    // Reset accent color classes cleanly
+    TOK.m.classList.remove("gold","jade","neg");
+    TOK.n.classList.remove("gold","jade");
+    TOK.em12.classList.remove("gold");
+    TOK.em12.classList.add("neg");
+
+    if(st === 0){
+      // Problem: (m^-4)^3 n^8 / n^3
+      place(TOK.pl,     -222,  -72, 1,   1);
+      place(TOK.m,      -156,  -72, 1,   1);
+      place(TOK.em4,     -76, -106, 1,   1);
+      place(TOK.pr,       -8,  -72, 1,   1);
+      place(TOK.e3,       30, -108, 1,   1);
+      place(TOK.em12,    -60, -106, 0.45,0);
+      place(TOK.empos12,  42,   62, 0.45,0);
+      place(TOK.n,       126,  -72, 1,   1);
+      place(TOK.en8,     182, -106, 1,   1);
+      place(TOK.en5,     182, -106, 0.45,0);
+      placeBar(10, 1, 1);
+      place(TOK.nbot,    -14,   92, 1,   1);
+      place(TOK.en3,      38,   58, 1,   1);
+    } else if(st === 1){
+      // Step 1: m^-12 n^8 / n^3 (+1M)
+      place(TOK.pl,     -154,  -72, 0.5, 0);
+      place(TOK.m,      -106,  -72, 1,   1);
+      place(TOK.em4,     -32, -106, 0.5, 0);
+      place(TOK.pr,      -58,  -72, 0.5, 0);
+      place(TOK.e3,      -28, -106, 0.5, 0);
+      place(TOK.em12,    -10, -106, 1,   1);
+      TOK.em12.classList.remove("neg");
+      TOK.em12.classList.add("gold");
+      place(TOK.empos12, -10, -106, 0.5, 0);
+      place(TOK.n,        92,  -72, 1,   1);
+      place(TOK.en8,     148, -106, 1,   1);
+      place(TOK.en5,     148, -106, 0.45,0);
+      placeBar(10, 0.78, 1);
+      place(TOK.nbot,    -14,   92, 1,   1);
+      place(TOK.en3,      38,   58, 1,   1);
+    } else if(st === 2){
+      // Step 2: m^-12 n^5 (+1M)
+      place(TOK.pl,     -154,    0, 0.4, 0);
+      place(TOK.m,      -106,    0, 1,   1);
+      place(TOK.em4,     -32,  -34, 0.4, 0);
+      place(TOK.pr,      -58,    0, 0.4, 0);
+      place(TOK.e3,      -28,  -34, 0.4, 0);
+      place(TOK.em12,    -10,  -34, 1,   1);
+      place(TOK.empos12, -10,  -34, 0.65,0);
+      place(TOK.n,        92,    0, 1,   1);
+      TOK.n.classList.add("jade");
+      place(TOK.en8,     148,  -34, 0.5, 0);
+      place(TOK.en5,     148,  -34, 1,   1);
+      placeBar(10, 0, 0);
+      place(TOK.nbot,     92,    0, 0.55,0);
+      place(TOK.en3,     148,  -34, 0.55,0);
+    } else if(st === 3){
+      // Step 3: n^5 / m^12 (+1A)
+      place(TOK.pl,     -154,    0, 0.4, 0);
+      place(TOK.m,       -36,   92, 1,   1);
+      TOK.m.classList.add("jade");
+      place(TOK.em4,     -32,  -34, 0.4, 0);
+      place(TOK.pr,      -58,    0, 0.4, 0);
+      place(TOK.e3,      -28,  -34, 0.4, 0);
+      place(TOK.em12,     36,   58, 0.55,0);
+      place(TOK.empos12,  42,   58, 1,   1);
+      place(TOK.n,       -22,  -72, 1,   1);
+      TOK.n.classList.add("jade");
+      place(TOK.en8,      32, -106, 0.4, 0);
+      place(TOK.en5,      32, -106, 1,   1);
+      placeBar(10, 0.44, 1);
+      place(TOK.nbot,     92,    0, 0.4, 0);
+      place(TOK.en3,     148,  -34, 0.4, 0);
+    }
+
+    if(instant){
+      void TOK.m.offsetWidth;
+      all.forEach(el => { el.style.transition = ""; });
+    }
+  }
+
+  function triggerFlash(){
+    const flash = $("flash");
+    flash.classList.remove("zap");
+    void flash.offsetWidth;
+    flash.classList.add("zap");
+  }
+
+  function showBadge(text, isFinal){
+    const pm = $("pm");
+    pm.textContent = text;
+    pm.classList.toggle("final", !!isFinal);
+    pm.classList.remove("show");
+    void pm.offsetWidth;
+    pm.classList.add("show");
+  }
+
+  function setCue(html){
+    const cue = $("step-cue");
+    cue.classList.add("swap");
+    timers.push(setTimeout(() => {
+      cue.innerHTML = html;
+      cue.classList.remove("swap");
+    }, 140));
+  }
+
+  function setScore(n){
+    const sc = $("bc-score");
+    $("sc-val").textContent = n;
+    sc.classList.remove("bump");
+    void sc.offsetWidth;
+    sc.classList.add("bump");
+    timers.push(setTimeout(() => sc.classList.remove("bump"), 260));
+  }
+
+  function runDemo(){
+    const pm = $("pm");
+    pm.classList.remove("show","final");
+    ["mp1","mp2","mp3"].forEach(id => $(id).classList.remove("lit","ans"));
+    $("sc-val").textContent = "0";
+    $("step-cue").innerHTML = "題目：化簡並以正指數表示";
+    setMorphState(0, true);
+
+    // Step 1 at 1150ms
+    timers.push(setTimeout(() => {
+      setMorphState(1, false);
+      triggerFlash();
+      showBadge("+1M", false);
+      setScore(1);
+      $("mp1").classList.add("lit");
+      setCue("第 1 步：<b>拆括號，次方相乘</b>（−4 × 3 = −12）");
+    }, 1150));
+
+    timers.push(setTimeout(() => pm.classList.remove("show"), 2350));
+
+    // Step 2 at 2900ms
+    timers.push(setTimeout(() => {
+      setMorphState(2, false);
+      triggerFlash();
+      showBadge("+1M", false);
+      setScore(2);
+      $("mp2").classList.add("lit");
+      setCue("第 2 步：<b>同底相除，次方相減</b>（8 − 3 = 5）");
+    }, 2900));
+
+    timers.push(setTimeout(() => pm.classList.remove("show"), 4100));
+
+    // Step 3 at 4650ms
+    timers.push(setTimeout(() => {
+      setMorphState(3, false);
+      triggerFlash();
+      showBadge("+1A ✓", true);
+      setScore(3);
+      $("mp3").classList.add("lit","ans");
+      setCue("第 3 步：<b>負次方搬落分母變正</b> → 穩袋 3/3 分");
+    }, 4650));
+  }
+
+  /* ===========================================================
+     BEAT 4: Safety Line Smooth Sweep (28% -> 52% on 0..75% bar)
+     =========================================================== */
+  const BAR_W = 880, BAR_MAX = 75;
+  const START_PCT = 28, END_PCT = 52;
+
+  function applyBarValue(pct){
+    const ratio = pct / BAR_MAX;
+    $("fill").style.transform = `scaleX(${ratio.toFixed(4)})`;
+    $("cursor").style.transform = `translateX(${(ratio * BAR_W).toFixed(1)}px)`;
+    const rounded = Math.round(pct);
+    const numEl = $("b4-num");
+    const zoneEl = $("b4-zone");
+    numEl.textContent = rounded + "%";
+
+    numEl.classList.remove("lv2","safe");
+    zoneEl.classList.remove("lv2","safe");
+    if(rounded >= 48){
+      numEl.classList.add("safe");
+      zoneEl.classList.add("safe");
+      zoneEl.textContent = "安全線 ✓";
+    } else if(rounded >= 36){
+      numEl.classList.add("lv2");
+      zoneEl.classList.add("lv2");
+      zoneEl.textContent = "LV2 門檻";
+    } else {
+      zoneEl.textContent = "唔合格";
+    }
+  }
+
+  function easeInOutCubic(t){
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function runBar(){
+    const af = $("af");
+    af.classList.remove("go");
+    applyBarValue(START_PCT);
+
+    if(reducedMotion){
+      timers.push(setTimeout(() => {
+        applyBarValue(END_PCT);
+        af.classList.add("go");
+      }, 400));
+      return;
+    }
+
+    const delayMs = 680;
+    const sweepMs = 1850;
+    timers.push(setTimeout(() => {
+      const t0 = performance.now();
+      function tick(now){
+        const p = Math.min(1, (now - t0) / sweepMs);
+        const eased = easeInOutCubic(p);
+        applyBarValue(START_PCT + (END_PCT - START_PCT) * eased);
+        if(p < 1){
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+          af.classList.add("go");
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    }, delayMs));
+  }
+
+  /* ===========================================================
+     Orchestrator: 5-Beat Seamless Auto-Loop
+     =========================================================== */
+  function updateProgress(index){
+    segs.forEach((seg, k) => {
+      seg.classList.remove("done","active");
+      seg.style.removeProperty("--seg-dur");
+      if(k < index){
+        seg.classList.add("done");
+      } else if(k === index){
+        void seg.offsetWidth;
+        seg.style.setProperty("--seg-dur", DUR[index] + "ms");
+        seg.classList.add("active");
+      }
+    });
+  }
+
+  function showBeat(i){
+    clearFx();
+    currentBeat = i;
+    beats.forEach((b, k) => b.classList.toggle("show", k === i));
+    updateProgress(i);
+
+    if(i === 2) runDemo();
+    if(i === 3) runBar();
+    $("cta").classList.toggle("pulse", i === 4 && !reducedMotion);
+  }
+
+  function scheduleNext(){
+    clearTimeout(loopTimer);
+    loopTimer = setTimeout(() => {
+      showBeat((currentBeat + 1) % beats.length);
+      scheduleNext();
+    }, DUR[currentBeat]);
+  }
+
+  // Expose minimal inspection hook (does not alter autoplay)
+  window.__reel = {
+    go(i, hold){
+      clearTimeout(loopTimer);
+      showBeat(i);
+      if(!hold) scheduleNext();
+    },
+    setMorphState(s){ setMorphState(s, true); }
+  };
+
+  // Optional keyboard navigation for preview/recording (1-5 jump)
+  window.addEventListener("keydown", e => {
+    if(e.key >= "1" && e.key <= "5"){
+      clearTimeout(loopTimer);
+      showBeat(Number(e.key) - 1);
+      scheduleNext();
+    }
+  });
+
+  showBeat(0);
+  scheduleNext();
+})();
+</script>
+</body>
+</html>

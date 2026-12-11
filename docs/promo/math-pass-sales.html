@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>數學長期唔合格？｜HKDSE 數學 Level 2 保底十八招・12 堂系統精修課程</title>
+<style>
+:root{
+  --cream:#faf6ec; --paper:#ffffff; --ink:#1c2a22; --muted:#5d6f64;
+  --gold:#b8860b; --gold-bg:#fdf3dd; --jade:#1a7a55; --jade-bg:#e4f3ec;
+  --red:#b3392f; --red-bg:#f9e9e7; --line:#e3ddcd;
+  --serif:"Noto Serif TC","PMingLiu",serif;
+  --sans:"Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --board:#0e1a12; --boardline:#24382d; --chalk:#f4efe4; --gold2:#e8b04b; --jade2:#4fd1a5; --red2:#e05252;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.85}
+::selection{background:var(--gold);color:#fff}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px}
+section{padding:72px 0}
+.tag{font-size:13px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase;margin-bottom:6px;font-weight:700}
+h2{font-family:var(--serif);font-size:clamp(24px,3.6vw,34px);line-height:1.4;margin-bottom:16px}
+p{margin-bottom:14px}
+.lead{font-size:17px}
+.muted{color:var(--muted);font-size:14px}
+
+/* ---------- HERO ---------- */
+header{background:linear-gradient(180deg,#f6efdd 0%,var(--cream) 100%);border-bottom:1px solid var(--line);padding:56px 0 64px}
+.kicker{display:inline-block;background:var(--gold-bg);color:var(--gold);font-weight:700;font-size:13.5px;padding:6px 14px;border-radius:99px;margin-bottom:22px}
+h1{font-family:var(--serif);font-size:clamp(28px,4.8vw,46px);line-height:1.35;letter-spacing:.01em}
+h1 em{font-style:normal;color:var(--red);text-decoration:underline;text-decoration-color:#e0b4ae;text-underline-offset:6px}
+h1 .u{background:linear-gradient(transparent 62%,#f5dfa8 62%)}
+.sub{margin:22px 0 10px;font-size:16.5px;color:#3a4a3f;max-width:720px}
+.sub b{color:var(--ink)}
+.hero-points{display:flex;flex-wrap:wrap;gap:10px 26px;margin:20px 0 30px;padding:0;list-style:none}
+.hero-points li{font-size:14.5px;color:var(--muted);display:flex;gap:8px;align-items:baseline}
+.hero-points li::before{content:"✓";color:var(--jade);font-weight:800}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:15px 30px;border-radius:8px;font-size:16.5px;font-weight:700;text-decoration:none;cursor:pointer;border:1px solid transparent;min-height:50px;transition:transform .18s,box-shadow .18s}
+.btn-main{background:var(--gold);color:#fff;box-shadow:0 6px 24px rgba(184,134,11,.35)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(184,134,11,.45)}
+.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-line:hover{transform:translateY(-2px);background:#fff}
+.eyebrow{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+/* ---------- PAIN ---------- */
+.pain{background:#fff;border-bottom:1px solid var(--line)}
+.pain .scene{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:26px 30px;margin-top:28px}
+.pain .scene li{margin:12px 0 12px 4px;padding-left:22px;list-style:none;position:relative}
+.pain .scene li::before{content:"·";position:absolute;left:0;font-weight:900;color:var(--gold);font-size:26px;top:-6px}
+.fear{font-weight:700;color:var(--red)}
+.reassure{margin-top:30px;padding:22px 26px;background:var(--jade-bg);border-radius:12px;border:1px solid #cbe5d9}
+.reassure b{color:var(--jade)}
+
+/* ---------- WHY TUTORING FAILS ---------- */
+.why{background:var(--cream)}
+.knot{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 28px;margin-top:18px}
+.knot h3{font-family:var(--serif);font-size:19px;margin-bottom:6px}
+.knot h3 .no{color:var(--gold);font-family:var(--serif)}
+.qa{margin-top:36px;font-size:18px;font-family:var(--serif)}
+.ans{font-size:22px;color:var(--jade);font-weight:800;font-family:var(--serif)}
+
+/* ---------- MECHANISM (M marks) ---------- */
+.mech{background:#fff}
+.mmark{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:30px 0}
+@media(max-width:640px){.mmark{grid-template-columns:1fr}}
+.mcard{border-radius:12px;padding:22px 24px}
+.mcard.m{background:var(--gold-bg);border:1px solid #ead9ac}
+.mcard.a{background:var(--jade-bg);border:1px solid #cbe5d9}
+.mcard h3{font-family:var(--serif);font-size:20px;margin-bottom:6px}
+.mcard p{font-size:14.5px;margin:0;color:#435247}
+.exam{background:var(--board);color:var(--chalk);border-radius:14px;padding:30px;margin:28px 0}
+.exam .ttl{font-family:var(--serif);color:var(--gold2);font-size:19px;margin-bottom:14px}
+.exam .steps li{list-style:none;padding:10px 0;border-bottom:1px dashed var(--boardline);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.exam .steps li:last-child{border:none}
+.exam .fr{font-family:var(--serif);font-size:21px;flex:1}
+.exam .pt{font-family:monospace;font-weight:800;color:var(--jade2);font-size:15px;background:#12331f;padding:3px 10px;border-radius:6px;white-space:nowrap}
+.exam .sum{margin-top:14px;font-size:15px;color:#cfe3d6}
+.exam .sum b{color:var(--gold2)}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-top:26px}
+.flow .fbox{flex:1;min-width:180px;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center}
+.flow .fbox .n{font-family:var(--serif);color:var(--gold);font-size:15px;font-weight:800}
+.flow .fbox .d{font-size:14px;color:#435247;margin-top:4px}
+.flow .arrow{align-self:center;color:var(--gold);font-size:22px;font-weight:900}
+
+/* ---------- EVIDENCE ---------- */
+.evi{background:var(--cream)}
+.safety{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px;margin-top:26px}
+.slider-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.slider-row label{font-weight:700;font-size:15px}
+input[type=range]{flex:1;min-width:220px;accent-color:var(--gold);height:36px}
+.cur{font-family:var(--serif);font-size:28px;color:var(--gold);font-weight:800;min-width:96px}
+.bar-track{height:52px;border-radius:10px;background:#f3efe3;border:1px solid var(--line);position:relative;overflow:hidden;margin:22px 0 8px}
+.bar-zone{position:absolute;top:0;bottom:0;display:grid;place-items:center;font-size:12.5px;font-weight:700}
+.z1{left:0;width:41%;background:repeating-linear-gradient(-45deg,#f3d9d5 0 10px,#eed1cc 10px 20px);color:#8a3a32}
+.z2{left:41%;width:9%;background:#f5dfa8;color:#7a5a10}
+.z3{left:50%;width:50%;background:linear-gradient(90deg,#d9ecdf,#b9e0c8);color:#155e42}
+.bar-cursor{position:absolute;top:-8px;bottom:-8px;width:3px;background:var(--ink);transition:left .3s;box-shadow:0 0 10px rgba(0,0,0,.35)}
+.bar-cursor::after{content:attr(data-lab);position:absolute;top:2px;left:10px;font-size:11.5px;color:var(--ink);white-space:nowrap;font-weight:700}
+.readout{font-size:15px;min-height:52px}
+.readout b{color:var(--jade)}
+.foot-note{font-size:12.5px;color:var(--muted);margin-top:8px}
+.wars{margin-top:34px;display:grid;gap:16px}
+.war{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px}
+.war h3{font-family:var(--serif);font-size:19px;color:var(--gold)}
+.war .tg{font-size:13.5px;color:var(--jade);font-weight:700;margin:2px 0 10px}
+.war ul{list-style:none}
+.war li{font-size:14.5px;padding:4px 0;color:#37453b}
+.war li b{color:var(--ink)}
+.war .why{font-size:14px;color:var(--muted);margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+
+/* ---------- COURSE ---------- */
+.course{background:#fff}
+.lesson{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.lesson:last-child{border:none}
+.lesson .no{font-family:var(--serif);color:var(--gold);font-weight:800;min-width:118px;font-size:15px}
+.lesson .body{flex:1}
+.lesson .body h4{font-size:16.5px}
+.lesson .body p{font-size:14.5px;color:#435247;margin:4px 0 0}
+.lesson .pct{font-family:var(--serif);color:var(--jade);font-weight:800;white-space:nowrap;font-size:14px;align-self:flex-start}
+.lesson.key{background:var(--gold-bg);border-radius:10px;padding:18px 18px;margin:6px 0;border-bottom:none}
+.lesson.fin{background:var(--jade-bg);border-radius:10px;padding:18px 18px;margin:6px 0;border-bottom:none}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+.kit .k{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:20px}
+.kit .k h4{font-family:var(--serif);font-size:17px;margin-bottom:6px}
+.kit .k p{font-size:13.5px;color:#435247;margin:0}
+
+/* ---------- PRICE ---------- */
+.price{background:var(--cream)}
+.big-compare{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:26px 0}
+.bc-row{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.3fr;border-bottom:1px solid var(--line)}
+.bc-row:last-child{border:none}
+.bc-row>div{padding:14px 16px;font-size:13.5px;border-left:1px solid var(--line)}
+.bc-row>div:first-child{border-left:none;background:var(--cream);font-weight:700}
+.bc-row .hd{font-weight:800;font-family:var(--serif);background:var(--cream);font-size:14px}
+.bc-row .win{background:var(--gold-bg);font-weight:600}
+@media(max-width:680px){.bc-row{grid-template-columns:1fr 1fr}.bc-row>div{border-top:1px solid var(--line)}}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;align-items:stretch;margin-top:26px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column}
+.plan.star{border:2px solid var(--gold);box-shadow:0 14px 44px rgba(184,134,11,.18);position:relative}
+.plan.star .rib{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fff;font-size:12.5px;font-weight:800;padding:5px 16px;border-radius:99px;white-space:nowrap}
+.plan .pn{font-family:var(--serif);font-size:20px}
+.plan .pd{font-size:13px;color:var(--muted);margin:2px 0 14px}
+.plan .pr{font-family:var(--serif);font-size:32px;color:var(--gold);font-weight:800}
+.plan .pr small{font-size:13px;color:var(--muted);font-weight:400}
+.plan .pr .old{font-size:16px;color:#b09c72;text-decoration:line-through;margin-left:8px;font-weight:400}
+.plan ul{list-style:none;margin:14px 0 22px;flex:1}
+.plan li{font-size:14px;padding:5px 0 5px 22px;position:relative;border-bottom:1px dashed var(--line)}
+.plan li:last-child{border:none}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--jade);font-weight:800}
+.plan .btn{width:100%;text-align:center}
+.gap-line{margin-top:18px;font-size:14.5px;color:var(--muted);text-align:center}
+
+/* ---------- GUARANTEE ---------- */
+.guar{background:#fff}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:24px}
+.gcard{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:26px}
+.gcard h3{font-family:var(--serif);font-size:18px;color:var(--jade);margin-bottom:8px}
+.gcard p{font-size:14.5px;color:#37453b;margin:0}
+.gcard .pend{margin-top:10px;font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.honest{margin-top:26px;padding:20px 24px;background:var(--red-bg);border:1px solid #ecc7c2;border-radius:12px;font-size:14.5px}
+.honest b{color:var(--red)}
+
+/* ---------- FAQ ---------- */
+.faq{background:var(--cream)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:15.5px;list-style:none;display:flex;gap:10px}
+summary::before{content:"Q";color:var(--gold);font-family:var(--serif);font-weight:900}
+summary::-webkit-details-marker{display:none}
+details[open] summary{border-bottom:1px solid var(--line);background:var(--cream)}
+details .a{padding:16px 20px 18px;font-size:14.5px;color:#37453b}
+details .a::before{content:"A";color:var(--jade);font-weight:900;font-family:var(--serif);display:block;margin-bottom:4px}
+
+/* ---------- FINAL CTA ---------- */
+.final{background:var(--board);color:var(--chalk);text-align:center;padding:84px 0}
+.final h2{color:var(--chalk)}
+.final p{color:#cfe3d6;max-width:620px;margin:0 auto 30px}
+.final .cta-row{justify-content:center}
+.final .btn-main{background:var(--gold2);color:#1a1305}
+.final .btn-line{border-color:#4a5d51;color:var(--chalk)}
+.final .b2b{margin-top:26px;font-size:13px;color:#8ba396}
+.final .b2b a{color:var(--gold2)}
+
+footer{background:#0a1310;color:#7d9186;padding:34px 22px;text-align:center;font-size:12.5px;line-height:1.8}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header>
+  <div class="wrap">
+    <span class="kicker">HKDSE 數學必修部分｜專為中五、中六保底生而設</span>
+    <h1>數學長期唔合格，通常唔係唔夠聰明——<br>
+      係一直用緊<em>「考 5**」嘅方法</em>，去追一個 <span class="u">Level 2</span>。</h1>
+    <p class="sub">《HKDSE 數學必修 Level 2 保底十八招・12 堂系統精修課程》——從 <b>2,754 條歷屆公開試題</b>中，提煉出 <b>18 條年年重複出現嘅固定套路</b>。唔靠數理天份，訓練子女「見到信號 → 跟步驟落筆 → 穩袋步驟分」，用 6 星期將目標鎖定於 <b>48%–54% 安全線</b>（高於歷年 35%–41% Level 2 門檻）。</p>
+    <ul class="hero-points">
+      <li>印刷級講義＋紙筆實戰工作紙，唔係齋睇手機</li>
+      <li>每堂 60 分鐘＋每日 10 分鐘自動排程複習</li>
+      <li>包含入學診斷、結業雙卷模擬考及個人化評估報告</li>
+    </ul>
+    <div class="cta-row">
+      <a class="btn btn-main" href="#plans">先做 $298 診斷體驗卷（30 分鐘睇清起點）</a>
+      <a class="btn btn-line" href="#mech">了解「步驟分」係點樣袋</a>
+    </div>
+    <p class="eyebrow">平均每堂約 $73–$107，另有早鳥優惠，詳見報名方案。</p>
+  </div>
+</header>
+
+<!-- ================= PAIN ================= -->
+<section class="pain">
+  <div class="wrap">
+    <div class="tag">如果你係咁嘅家長</div>
+    <h2>每次派成績表，數學嗰一格係咪都令全家透唔過氣？</h2>
+    <p class="lead">如果你嘅子女現時讀中五或中六，校內數學測驗長期徘徊喺 <b>20 至 35 分</b>之間，以下嘅畫面，你可能每個月都經歷緊——</p>
+    <p>其他科目明明讀得過、背書亦肯擺心機，偏偏數學無論點溫都唔合格。補習社報咗、私補搵過、坊間練習買咗一疊，補足一年兩年，個分依然原封不動。</p>
+    <ul class="scene">
+      <li>叫佢溫數學，坐喺書枱兩個鐘，望住條文字題發呆，連第一行點落筆都寫唔出；</li>
+      <li>問多兩句「補習老師教嘅識唔識做」，輕則黑面唔出聲，重則一家人為咗溫書嗌大交；</li>
+      <li>眼見離 DSE 越嚟越近，心入面最驚嗰件事始終唔敢講出口——<span class="fear">「萬一其他科都夠分，淨係因為數學得個 Level 1，卡死喺大學同大專入學門檻出面，要重考一年點算？」</span></li>
+    </ul>
+    <p>你可能已經開始懷疑：「會唔會佢真係天生冇讀數學嘅腦？」</p>
+    <div class="reassure"><b>請先唔好咁快落結論。</b>過去十幾年 DSE 數學考場入面，大部分最終唔合格嘅學生，輸嘅根本唔係智商——而係從第一日開始，就走錯咗戰場。</div>
+  </div>
+</section>
+
+<!-- ================= WHY ================= -->
+<section class="why">
+  <div class="wrap">
+    <div class="tag">問題喺邊</div>
+    <h2>點解補咗兩年依然唔合格？唔係老師唔用心，<br>係整個教法根本唔係為「保底生」而設。</h2>
+    <p>現時香港絕大部分日校課堂同大型補習社，都係照住同一套邏輯去教：將整個高中考綱超過 <b>160 個課題由頭教到尾</b>，務求學生真正「理解數學原理」，去衝擊 Level 4、5 甚至 5**。呢套方法對本身有 50、60 分嘅學生完全正確；但放喺一個數學長期 20–35 分嘅中五中六生身上，只會造成三個死結：</p>
+    <div class="knot"><h3><span class="no">死結一</span>｜舊債未清，新課已壓頂</h3><p>數學環環相扣。連初中拆括號、正負號都未穩陣，堂上已經教緊立體幾何、對數函數級別嘅壓軸題。學生一堂跟唔上，就變咗堂堂坐喺度抄黑板、唔知自己抄緊乜。</p></div>
+    <div class="knot"><h3><span class="no">死結二</span>｜戰線拉得太長，樣樣學啲、樣樣唔精</h3><p>坊間補習筆記厚過字典。保底生記憶力同專注力有限，乜都溫少少嘅結果，係入到試場每條題目都「好似見過」，但每條都計唔到尾。</p></div>
+    <div class="knot"><h3><span class="no">死結三</span>｜聽完當識，返到屋企冇人跟落筆</h3><p>上堂聽名師講解覺得「好似明晒」，一合埋筆記、見到白紙，腦袋即時一片空白。冇系統化步驟拆解、冇人每日提醒重溫，過三日忘記得一乾二淨。</p></div>
+    <p class="qa">一個好現實嘅問題：如果子女嘅目標唔係成為數學天才，而係<b>「穩穩陣陣攞到 Level 2，順利過關升學」</b>——佢究竟需唔需要硬啃晒全個考綱 160 幾個知識點？</p>
+    <p class="ans">答案係：完全唔需要。</p>
+  </div>
+</section>
+
+<!-- ================= MECHANISM ================= -->
+<section class="mech" id="mech">
+  <div class="wrap">
+    <div class="tag">方法揭示</div>
+    <h2>停止「全盤溫習」，改行「十八招保底戰術」：<br>唔使佢愛上數學，只需要教佢攞齊「步驟分」。</h2>
+    <p>好多家長同考生以為，數學卷改卷好似選擇題咁「一係啱、一係錯」——最後計錯答案就成條零分。<b>其實完全唔係。</b></p>
+    <p>喺 HKDSE 數學卷一（佔全科 65% 總分）嘅官方評卷標準入面，分數分兩種：</p>
+    <div class="mmark">
+      <div class="mcard m"><h3>M 分｜步驟分</h3><p>改卷老師<b>逐行睇步驟</b>。只要跟足固定套路寫啱中間關鍵步驟，就算最後撳錯計數機、計錯尾數，前面嘅步驟分一樣袋袋平安。</p></div>
+      <div class="mcard a"><h3>A 分｜答案分</h3><p>最終答案正確先有嘅分數。保底生最易喺呢度失手——所以我哋嘅策略係：先用固定步驟鎖死 M 分，A 分能攞就攞。</p></div>
+    </div>
+    <div class="exam">
+      <div class="ttl">實例：考評局差不多年年卷一第一、二條都考嘅「化簡指數」（3 分）</div>
+      <ul class="steps">
+        <li><span class="fr">拆開括號，次方相乘：(m⁻⁴)³ → m⁻¹²</span><span class="pt">第 1 步 +1M</span></li>
+        <li><span class="fr">相同字母合併：n⁸ ÷ n³ → n⁵</span><span class="pt">第 2 步 +1M</span></li>
+        <li><span class="fr">負次方搬去分母變正數：m⁻¹² → 分母 m¹²</span><span class="pt">第 3 步 +1A</span></li>
+      </ul>
+      <p class="sum">就算學生緊張到最後一步寫錯，只要背熟頭兩步固定動作，佢已經穩袋 <b>3 分入面嘅 2 分（67%）</b>——已經遠遠高過 Level 2 合格線所需要嘅得分率。</p>
+    </div>
+    <p>《保底十八招》做嘅正正係呢件事：將考綱 167 個學習重點，狠心砍走超過八成半難度高、回報低嘅內容，專從歷屆公開試題中篩選出<b>最高頻、步驟最固定、最容易透過機械式訓練掌握嘅 18 條「固定招式」</b>。學生唔需要「突然開竅」，只需要好似學煮餸跟食譜、背中文範文咁，練熟三個反射動作：</p>
+    <div class="flow">
+      <div class="fbox"><div class="n">① 睇見信號</div><div class="d">認得呢條係邊一招，醫好「望住題目發呆」嘅起手空白症</div></div>
+      <div class="arrow">→</div>
+      <div class="fbox"><div class="n">② 背住步驟出招</div><div class="d">固定 3–4 步，每步有口訣同視覺提示，唔使自己由零諗</div></div>
+      <div class="arrow">→</div>
+      <div class="fbox"><div class="n">③ 落筆攞分</div><div class="d">寫齊得分步驟鎖定 M 分，再配合計數機技巧搶選擇題分</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EVIDENCE ================= -->
+<section class="evi">
+  <div class="wrap">
+    <div class="tag">點解要信</div>
+    <h2>唔靠估、唔靠感覺：一切建基於歷屆公開試題結構。</h2>
+    <p>點解係呢 18 招？因為我哋整理咗考評局自 2012 至 2025 年共 <b>2,754 條歷屆數學公開試題紀錄</b>（涵蓋卷一長題目、卷二選擇題、評卷得分點，同官方考試報告入面考生最常失分嘅陷阱位），將全卷切分為三個搶分戰區：</p>
+    <div class="wars">
+      <div class="war">
+        <h3>第一戰區｜卷一甲部(1)「九大鐵飯碗」</h3>
+        <div class="tg">目標穩奪 29–32 / 35 分</div>
+        <ul><li>指數・主項變換・因式分解・不等式・百分數・聯立方程・坐標變換・概率・基礎統計（M01–M09）</li></ul>
+        <p class="why">多項課題歷屆卷一甲部(1) 出現 11 至 14 次，差不多每年必考。佔分最集中、變化最少，背熟呢 9 招已穩食卷一最淺三分一分數。</p>
+      </div>
+      <div class="war">
+        <h3>第二戰區｜卷一甲部(2)「五大機械搶分招」</h3>
+        <div class="tg">目標穩奪 18–21 / 35 分</div>
+        <ul><li>變分・多項式・求積與相似比・直線與圓・統計圖表（M10–M14）</li></ul>
+        <p class="why">避開最棘手嘅幾何證明，專食步驟高度固定、寫公式即有步驟分嘅 5 類中級題。</p>
+      </div>
+      <div class="war">
+        <h3>第三戰區｜卷二選擇題「保底四招」</h3>
+        <div class="tg">配合計數機穩拿 23–27 / 45 題</div>
+        <ul><li>代入試數・複數直撳・進制拆位・二次方程雷達（M15–M18）</li></ul>
+        <p class="why">唔使高深推理，善用考評局准用計數機功能，連卷二乙部「深題區」都穩執送分題。</p>
+      </div>
+    </div>
+    <p class="foot-note">※ 頻次引自歷屆試題結構整理；正式課程所有練習題及工作紙均為原創同構變式題，絕不翻印公開試原題。</p>
+
+    <div class="safety">
+      <h2 style="font-size:22px;margin-bottom:6px">家長 5 秒即明：合格線其實喺邊？我哋瞄準邊？</h2>
+      <p style="font-size:14.5px">拖動下面個掣，揀子女校內數學大約分數，即刻睇到佢距離「Level 2 門檻」同「我哋嘅訓練目標安全線」爭幾遠：</p>
+      <div class="slider-row">
+        <label for="now">子女現時校內大約：</label>
+        <input type="range" id="now" min="15" max="45" value="28" step="1">
+        <span class="cur"><span id="nowv">28</span>%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-zone z1">唔合格危險區</div>
+        <div class="bar-zone z2">Level 2</div>
+        <div class="bar-zone z3">我哋嘅訓練目標：48–54% 安全線</div>
+        <div class="bar-cursor" id="cursor" data-lab="現時位置"></div>
+      </div>
+      <p class="readout" id="readout"></p>
+      <p class="foot-note">歷年 Level 2 門檻普遍落喺 35%–41%（實際以考評局每年公佈為準）。我哋唔瞄準剛剅合格 40%，係刻意瞄準 48%–54%——留返 7 至 12 個百分點緩衝，就算臨場緊張失手扣一成半，依然高過合格線。好似趕飛機提早到機場留足鬆動位。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COURSE ================= -->
+<section class="course">
+  <div class="wrap">
+    <div class="tag">課程體驗</div>
+    <h2>點解呢套課程「家長放心、學生肯做」？</h2>
+    <p class="lead">香港家長最怕買咗課程返嚟變咗「個仔對住手機撳掣當溫書」。所以我哋規定每堂必須「一半互動拆步驟、一半合埋手機紙筆實戰」，課後每日 10 分鐘由系統自動排程複習——<b>唔使家長日日做黑臉催溫書</b>。</p>
+    <div class="lesson"><div class="no">前 30 分鐘</div><div class="body"><h4>招式導學＋互動拆招</h4><p>認清今堂兩招嘅「題目信號」同必考口訣，用互動系統逐步演練每步點落手攞步驟分，錯兩次即時出現針對性提示，絕唔會卡死乾等。</p></div></div>
+    <div class="lesson"><div class="no">後 30 分鐘</div><div class="body"><h4>離開螢幕・紙筆實戰</h4><p>合埋手機，喺打印出嚟嘅紙筆工作紙上真刀真槍由頭寫到尾，寫完即場對照逐行評分表，自己核對「呢行有冇寫齊 1M 步驟分」。</p></div></div>
+    <div class="lesson"><div class="no">每日 10 分鐘</div><div class="body"><h4>手機自動排程複習</h4><p>系統自動記住佢邊幾招最易唔記得，啱啱好喺快要忘記之前拎出嚟考多次，幫佢將 18 招鎖死喺長期記憶。放學搭車或睡前做完即收工。</p></div></div>
+
+    <h2 style="margin-top:48px;font-size:24px">12 堂循序漸進，見證佢一步步跨過 40% 紅線</h2>
+    <div class="lesson"><div class="no">第 0 堂｜入學診斷</div><div class="body"><h4>起點摸底評估</h4><p>30 分鐘摸底卷＋檢查計數機型號設定，生成《個人起點評估卡》。</p></div></div>
+    <div class="lesson"><div class="no">第 1–3 堂</div><div class="body"><h4>模組一・代數基本盤</h4><p>專攻卷一頭 6 條最易得分送分題，頭兩星期已攞到明顯成功感，打破「數學一定唔識做」嘅心魔。</p></div><div class="pct">累計 ~21%＋階段測驗 1</div></div>
+    <div class="lesson"><div class="no">第 4–5 堂</div><div class="body"><h4>模組二・圖形與數據盤</h4><p>完成坐標、概率、基礎統計，配合完整卷一甲部(1) 35 分限時實戰，鎖定全卷最穩陣嘅基本盤。</p></div><div class="pct">累計 ~31%</div></div>
+    <div class="lesson"><div class="no">第 6–9 堂</div><div class="body"><h4>模組三・中級機械搶分盤</h4><p>集中攻破變分、多項式、求積、圓方程、統計圖表五大常客。</p></div><div class="pct">累計 ~46%</div></div>
+    <div class="lesson key"><div class="no">✦ 第 8 堂</div><div class="body"><h4>正式跨過 40% Level 2 紅線</h4><p>按課程規劃，完成第 8 堂後，已掌握招式之對應分數正式跨過 Level 2 紅線——由「有機會唔合格」變成「有安全墊」。</p></div></div>
+    <div class="lesson fin"><div class="no">第 10–12 堂</div><div class="body"><h4>計數機保底技巧＋結業雙卷模擬大考</h4><p>掌握卷二搶分法後，進行完整結業雙卷標準模擬考，發出《個人化結業評估報告》。</p></div><div class="pct">目標 48–54% ✅</div></div>
+
+    <h2 style="margin-top:48px;font-size:24px">教材同系統實際有啲乜？（用實物講你知）</h2>
+    <div class="kit">
+      <div class="k"><h4>① 印刷級講義套裝</h4><p>每堂 4–6 頁精煉講義：「見到咩字眼即出招」、3–4 步標準寫法（標明寫啱邊行即有步驟分）、彩色口訣圖、❌伏位 vs ✅正解對照。附《十八招考前一頁紙救命表》。</p></div>
+      <div class="k"><h4>② 12 份紙筆實戰工作紙</h4><p>考場風格作答橫線，逼學生拎筆寫完整步驟；做完逐行核對自己攞齊幾多步驟分。</p></div>
+      <div class="k"><h4>③ 互動訓練系統</h4><p>每條數拆成 3–4 個回合，螢幕用流暢動畫清楚呈現每個數字點搬家；學生必須揀啱下一步先會推進，即時顯示「袋走 1 個步驟分」。錯兩次自動亮口訣提示。</p></div>
+      <div class="k"><h4>④ 35 秒靜音圖解微片</h4><p>無旁白、無刺耳電腦合成語音。大字體步驟字幕＋顏色高亮＋連貫動畫，地鐵圖書館靜音都一眼睇明，放學睇兩眼重溫完一招。</p></div>
+      <div class="k"><h4>⑤ 結業模擬考＋評估報告</h4><p>入學前測一次、第 12 堂再考一次；可列印報告白紙黑字列明：前後分差、18 招邊幾招已穩、邊幾招仲要急救、距安全線爭幾遠。家長唔使再估估下。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICE ================= -->
+<section class="price" id="plans">
+  <div class="wrap">
+    <div class="tag">計一計條數</div>
+    <h2>為咗守住 Level 2 呢張升學入場券，<br>呢筆帳好值得同屋企人計一計。</h2>
+    <div class="big-compare">
+      <div class="bc-row"><div class="hd">選項比較</div><div class="hd">坊間長期補習（1 年）</div><div class="hd">唔合格・重考／多讀 1 年</div><div class="hd">保底十八招 12 堂</div></div>
+      <div class="bc-row"><div>直接金錢支出</div><div>約 $18,000–$28,000+（$1,500–$2,400／月）</div><div>考試費＋補習或重讀學費，動輒數萬元起</div><div class="win"><b>HK$880–$1,280／期</b><br>（平均每堂約 $73–$107）</div></div>
+      <div class="bc-row"><div>時間與精力</div><div>每週舟車勞頓，未必針對保底生</div><div>一整年寶貴青春＋重捱一次公開試壓力</div><div class="win">6 星期聚焦實戰＋每日 10 分鐘碎片複習，唔阻溫其他主科</div></div>
+      <div class="bc-row"><div>家長可見度</div><div>交咗學費唔知學到幾多，等大考先揭曉</div><div>極大心理煎熬與家庭壓力</div><div class="win">前測＋3 次階段檢核＋結業報告，每兩星期睇見真實進度</div></div>
+    </div>
+    <p>你唔需要一次過付出幾萬元去博一個未知數；甚至連 $880 都唔需要第一日就決定——可以先用一餐普通家庭晚飯嘅價錢，幫子女做一次正規診斷同體驗。</p>
+    <div class="plans">
+      <div class="plan">
+        <div class="pn">方案一｜診斷體驗卷</div>
+        <div class="pd">最受首次接觸家長歡迎</div>
+        <div class="pr">HK$298<small>（升級全套可扣減）</small></div>
+        <ul>
+          <li>30 分鐘正規入學診斷前測＋《個人起點評估卡》</li>
+          <li>率先解鎖首階段招式：完整講義＋工作紙＋互動訓練</li>
+          <li>實測子女係咪真係跟到呢套「睇信號→寫步驟」方法</li>
+          <li>滿意先補差價升級，零壓力</li>
+        </ul>
+        <a class="btn btn-line" href="#">開始 30 分鐘診斷</a>
+      </div>
+      <div class="plan star">
+        <div class="rib">★ 最推薦・早鳥優惠</div>
+        <div class="pn">方案二｜12 堂系統精修・完整全套</div>
+        <div class="pd">決心用 6 星期徹底解決 Level 2 危機</div>
+        <div class="pr">HK$880<small>／期</small><span class="old">$1,280</span></div>
+        <ul>
+          <li>4 大模組 × 12 堂，全覆蓋保底十八招</li>
+          <li>全套印刷級講義＋12 份工作紙＋逐行評分參考</li>
+          <li>《考前一頁紙救命表》＋實體招式記憶卡</li>
+          <li>互動訓練系統學年內無限用＋每日自動排程複習＋18 條靜音微片</li>
+          <li>前測＋3 次階段檢核＋結業雙卷模擬考＋《個人化結業評估報告》</li>
+        </ul>
+        <a class="btn btn-main" href="#">鎖定早鳥價報名</a>
+      </div>
+      <div class="plan">
+        <div class="pn">方案三｜學校／補習社授權</div>
+        <div class="pd">B2B 班級授權・支援課後補底撥款採購規格</div>
+        <div class="pr">按班報價</div>
+        <ul>
+          <li>課室白板逐步演示模式（導師配合真人講解推進動畫）</li>
+          <li>講義與工作紙班級複印授權</li>
+          <li>全班學員帳號、進度追蹤及結業成效總結報告</li>
+        </ul>
+        <a class="btn btn-line" href="#">索取校本方案簡介</a>
+      </div>
+    </div>
+    <p class="gap-line">※ 標準 6 週班（每週 2 堂）；可按子女時間表調整為考前 4 週密集衝刺。頭 2 堂退款保障見下節。</p>
+  </div>
+</section>
+
+<!-- ================= GUARANTEE ================= -->
+<section class="guar">
+  <div class="wrap">
+    <div class="tag">安心保障</div>
+    <h2>我哋唔賣口頭空頭支票，<br>但我哋願意同你一齊分擔試錯風險。</h2>
+    <div class="gcards">
+      <div class="gcard">
+        <h3>① 頭兩堂唔合適・全額退款</h3>
+        <p>報名完整 12 堂後，若子女完成前測及首 2 堂（報名起計 14 日內），你同子女如實感到呢套方法唔適合佢嘅節奏，聯絡我哋說明情況即可全額退還學費，唔會諸多留難。想更零負擔，可直接由 $298 診斷體驗卷起步。</p>
+        <div class="pend">※ 退款細節（日數、流程）以正式報名頁公佈為準。</div>
+      </div>
+      <div class="gcard">
+        <h3>② 未達 48% 安全線・免費延長跟進</h3>
+        <p>只要學員按期完成全部 12 份工作紙及階段測驗，而結業模擬考仍未達 48% 安全線，系統會開出專屬《弱招補漏處方》，免費延長 30 日訓練權限並開放第二套平行模擬卷重測，陪佢補返最弱幾招至跨過安全線。</p>
+        <div class="pend">※ 免費跟進延長日數以正式報名頁公佈為準。</div>
+      </div>
+    </div>
+    <div class="honest"><b>老實講：</b>我哋唔會向你承諾「100% 保證合格」。公開試受臨場發揮、健康、時間分配影響，任何機構作呢種承諾都係不負責任嘅推銷話術。我哋交付嘅，係將「數學合格」由靠運氣，變成一個<b>有系統、可量度、可每日執行</b>嘅目標——同留足安全緩衝嘅訓練水位。</div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq">
+  <div class="wrap">
+    <div class="tag">常見問題</div>
+    <h2>決定之前，家長最常問嘅 10 條問題<br>（全部老實作答）</h2>
+    <details open><summary>報咗呢個課程，保唔保證我個仔女一定攞到 Level 2？</summary><div class="a">唔會作「保證合格」承諾——任何公開試都受臨場發揮、健康狀態、有無跟足練習影響，口講 100% 只係推銷話術。我哋真正交付嘅，係將「數學合格」由靠運氣變成有系統、可量度、可每日執行嘅目標：用 18 條歷屆高頻套路，將結業模擬考目標推高至 48%–54% 安全線（高於歷年約 35%–41% 門檻），留足緩衝，令合格變得有數得計。</div></details>
+    <details><summary>我個仔／女平時好懶又冇恆心，買咗會唔會擺喺度唔用？</summary><div class="a">學生唔肯溫數學，通常唔係天生懶，係「一打開書就完全唔識做、挫敗感太大所以逃避」。我哋做咗三件事幫佢起步：① 頭三堂專教最快見效、3 步就攞到分嘅代數送分招，第一個星期就嘗到「原來我做得到」；② 課後複習壓縮到每日 10 分鐘，手機直接做；③ 每堂工作紙＋階段測驗＋前後測報告，家長有清晰時間點溫和跟進，唔使靠鬧。</div></details>
+    <details><summary>課程係英文卷定中文卷？讀英文中學（EMI）適唔適合？</summary><div class="a">講解與口訣以繁體中文編寫（香港學生最快入腦），但核心判題信號均清晰對應考評局中英文常見字眼（例：「以正指數表示／positive indices」）。EMI 學生完全适用。</div></details>
+    <details><summary>同大型補習社、屋邨補習班或者私補有咩分別？要唔要停晒原有補習？</summary><div class="a">坊間補習多數跟全個考綱講解，照顧中至奪星學生，上完堂唔會逐行追蹤你點寫步驟。《保底十八招》只做一件事：專為 20–35 分保底生做「減法」——斬走唔必要嘅深題，6 星期密集練熟 18 招。唔一定要停原有補習，好多家長會先當 6 星期專項「保底急救特訓」，見到模擬分企穩再決定。</div></details>
+    <details><summary>有手機 App，會唔會去到真考場唔識拎筆寫字？</summary><div class="a">絕對唔會——我哋規定每堂必須「一半螢幕互動、一半紙筆實戰」。互動系統負責拆通步驟唔卡關＋每日 10 分鐘記口訣；後 30 分鐘必須合埋手機，喺工作紙上由頭寫到尾再逐行對步驟分。我哋好清楚 DSE 卷一係用紙筆考。</div></details>
+    <details><summary>微片冇老師把聲講解，會唔會睇唔明？</summary><div class="a">刻意咁設計。第一，我哋堅持唔用生硬嘅電腦機械人配音湊數；第二，保底生睇 15 分鐘長講書片極易分神，相反 35 秒視覺微片用大字體字幕、顏色標示同連貫變形動畫，將每一步「邊個數搬去邊」畫得清清楚楚——地鐵、圖書館開靜音都即刻睇明，效率比聽長氣錄音更高。</div></details>
+    <details><summary>我仔女底子真係好差，連初中內容都唔記得，追唔追得上？</summary><div class="a">呢套課程正正為校內 20%–35% 邊緣學生而設。我哋唔係要佢由中一課本讀起，而係每一招都拆到最基本動作（拆括號、搬項轉號、照抄公式），出錯時系統自動退後一步出提示。唔肯定嘅話，最穩陣係先做 $298 診斷體驗卷，睇完起點報告先決定。</div></details>
+    <details><summary>幾時開班？中五定中六報會好啲？</summary><div class="a">系統化進度推進，每週固定兩晚各 60 分鐘（6 星期完成），亦可喺長假或考前壓縮成 4 星期，唔受補習社死板時間表同交通限制。中五下學期／暑假報：時間最充裕，壓力最細；中六開學後／Mock 前報：最適合 4–6 星期「保底搶救」，先守住 Level 2 再安心溫其他科。</div></details>
+    <details><summary>計數機要用邊款？連內置功能都唔識用點算？</summary><div class="a">按考評局最普及准用型號 Casio fx-50FH II 編排（兼容同系列認可型號）。第 0 堂已教你核對型號與基本設定，模組四由零開始、按鍵一步步示範點用計數機驗算同處理複數、進制、二次方程選擇題，唔使自己摸索。</div></details>
+    <details><summary>$298 體驗卷同 $880 全套應該點揀？</summary><div class="a">想先睇實物教材、試下子女係咪真係肯跟住做——揀 $298 診斷體驗卷零壓力，試完滿意補差價升級；離大考或 DSE 時間緊迫、想直接展開 6 星期完整計劃並鎖定早鳥價——直接報 $880 全套。</div></details>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="final">
+  <div class="wrap">
+    <h2>離下一次數學大考，仲有幾多個 6 星期？</h2>
+    <p>等待唔會令數學成績自動變好；繼續用舊方法盲目操卷，只會消耗更多時間同親子關係。與其再等多半年先擔心「萬一唔合格點算」，不如今日行出第一步——將「數學合格」由一個令全家失眠嘅未知數，變成一張白紙黑字、睇得見進度嘅實戰清單。</p>
+    <div class="cta-row">
+      <a class="btn btn-main" href="#plans">立即開始：$298 診斷體驗卷</a>
+      <a class="btn btn-line" href="#plans">直報 12 堂全套（早鳥 HK$880）</a>
+    </div>
+    <p class="b2b">中學數學科主任／補習社導師？<a href="#plans">按此索取《校本／班級授權簡介》及白板投影示範</a></p>
+  </div>
+</section>
+
+<footer>
+  《HKDSE 數學必修 Level 2 保底十八招・12 堂系統精修課程》｜本課程與香港考試及評核局（HKEAA）並無從屬關係。<br>
+  題型考頻整理基於公開歷屆試題結構；課程所有講義、練習及模擬卷均為原創同構變式題，絕不翻印公開試原題。<br>
+  歷年 Level 2 門檻僅供參考，實際等級分數線以考評局每年公佈為準；「48%–54% 安全線」為本課程之模擬訓練目標指標，並非公開試合格保證。
+</footer>
+
+<script>
+/* ---------- safety-line slider ---------- */
+const slider=document.getElementById("now"),nowv=document.getElementById("nowv"),
+ cursor=document.getElementById("cursor"),readout=document.getElementById("readout");
+function upd(){
+ const v=+slider.value; nowv.textContent=v;
+ cursor.style.left=v+"%";
+ let msg;
+ if(v<35) msg=`而家 <b>${v}%</b>：喺唔合格危險區。距離歷年門檻低位（35%）仲差 ${35-v} 個百分點——繼續舊方法，合格全靠博。`;
+ else if(v<41) msg=`而家 <b>${v}%</b>：好貼近 Level 2 門檻（35–41%），但冇任何緩衝——考場一失手就跌返落去。`;
+ else if(v<48) msg=`而家 <b>${v}%</b>：剛剅過門檻，但緩衝唔夠。課程目標係再推高 ${48-v} 個百分點入安全區。`;
+ else msg=`而家 <b>${v}%</b>：已喺安全方向。課程會幫佢鎖穩全部 18 招，確保唔會倒退。`;
+ if(v<48) msg+=` 課程 12 堂後目標：推到 <b>48–54% 安全線</b>。`;
+ readout.innerHTML=msg;
+}
+slider.addEventListener("input",upd); upd();
+</script>
+</body>
+</html>

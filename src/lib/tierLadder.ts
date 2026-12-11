@@ -27,6 +27,8 @@ export const MILESTONE_BONUS_AFFECTION = 8;
 export const MILESTONE_BONUS_TICKETS = 1;
 export const BOSS_CLEAR_BONUS_AFFECTION = 20;
 export const BOSS_CLEAR_BONUS_TICKETS = 2;
+/** 替代解鎖路徑：同一級累積答對 8 題即可解鎖下一級（避免卡死循環） */
+export const TIER_ALT_UNLOCK_CORRECT = 8;
 
 export interface TierUnlockRule {
   nextTier: DifficultyTier | null;
@@ -120,6 +122,8 @@ export interface TierRecord {
   tier: DifficultyTier;
   /** 最近作答紀錄（true=答啱, false=答錯），保留最新 20 筆 */
   recentResults: boolean[];
+  /** 本級累計答對總題數（滿 8 題即可走替代路徑解鎖下一級） */
+  totalCorrect: number;
   /** 本級累計完成一般／變式題數 */
   normalAnswered: number;
   /** 本級已見過嘅一般題 qId（用於輪替變式題） */
@@ -146,6 +150,7 @@ function createEmptyRecord(tier: DifficultyTier): TierRecord {
   return {
     tier,
     recentResults: [],
+    totalCorrect: 0,
     normalAnswered: 0,
     seenNormalQIds: [],
     bossCleared: false,
@@ -187,11 +192,16 @@ export function loadTierLadderState(): TierLadderState {
       for (const t of ALL_TIERS) {
         const r = (parsed.records as Record<number, Partial<TierRecord>>)[t];
         if (r && typeof r === 'object') {
+          const parsedRecent = Array.isArray(r.recentResults)
+            ? r.recentResults.filter((x): x is boolean => typeof x === 'boolean').slice(-20)
+            : [];
           records[t] = {
             tier: t,
-            recentResults: Array.isArray(r.recentResults)
-              ? r.recentResults.filter((x): x is boolean => typeof x === 'boolean').slice(-20)
-              : [],
+            recentResults: parsedRecent,
+            totalCorrect:
+              typeof r.totalCorrect === 'number' && Number.isFinite(r.totalCorrect)
+                ? Math.max(0, Math.floor(r.totalCorrect))
+                : parsedRecent.filter(Boolean).length,
             normalAnswered:
               typeof r.normalAnswered === 'number' && Number.isFinite(r.normalAnswered)
                 ? Math.max(0, Math.floor(r.normalAnswered))
@@ -247,6 +257,9 @@ export interface RecentAccuracyStats {
   pct: number;
   thresholdPct: number;
   meetsThreshold: boolean;
+  totalCorrect: number;
+  altUnlockTarget: number;
+  meetsAltUnlock: boolean;
 }
 
 export function getRecentAccuracy(
@@ -260,8 +273,22 @@ export function getRecentAccuracy(
   const rate = count > 0 ? hits / count : 0;
   const pct = Math.round(rate * 100);
   const thresholdPct = Math.round(minAccuracy * 100);
-  const meetsThreshold = count >= Math.min(windowSize, TIER_CONFIGS[tier].normalTarget) && rate >= minAccuracy;
-  return { hits, count, windowSize, rate, pct, thresholdPct, meetsThreshold };
+  const totalCorrect = record.totalCorrect ?? hits;
+  const meetsAltUnlock = totalCorrect >= TIER_ALT_UNLOCK_CORRECT;
+  const meetsAccuracy = count >= Math.min(windowSize, TIER_CONFIGS[tier].normalTarget) && rate >= minAccuracy;
+  const meetsThreshold = meetsAccuracy || meetsAltUnlock;
+  return {
+    hits,
+    count,
+    windowSize,
+    rate,
+    pct,
+    thresholdPct,
+    meetsThreshold,
+    totalCorrect,
+    altUnlockTarget: TIER_ALT_UNLOCK_CORRECT,
+    meetsAltUnlock,
+  };
 }
 
 export type TierPhase = 'normal' | 'variant_drill' | 'boss_ready' | 'cleared';
@@ -301,6 +328,8 @@ export function getTierProgressInfo(
   let phase: TierPhase;
   if (record.bossCleared) {
     phase = 'cleared';
+  } else if (accuracy.meetsAltUnlock) {
+    phase = 'boss_ready';
   } else if (record.normalAnswered < config.normalTarget) {
     phase = 'normal';
   } else if (accuracy.meetsThreshold) {
@@ -316,21 +345,21 @@ export function getTierProgressInfo(
   if (phase === 'normal') {
     const remain = config.normalTarget - normalProgress;
     unlockConditionText = nextTierConfig
-      ? `解鎖 ${nextTierConfig.shortName}：完成本級並保持最近 ${accuracy.windowSize} 題命中 ≥ ${accuracy.thresholdPct}%`
-      : `終極通關：完成 L4 並保持最近 ${accuracy.windowSize} 題命中 ≥ ${accuracy.thresholdPct}%`;
+      ? `解鎖 ${nextTierConfig.shortName}：近 ${accuracy.windowSize} 題命中 ≥ ${accuracy.thresholdPct}% 或答對 ${TIER_ALT_UNLOCK_CORRECT} 題解鎖（已對 ${accuracy.totalCorrect}/${TIER_ALT_UNLOCK_CORRECT}）`
+      : `終極通關：近 ${accuracy.windowSize} 題命中 ≥ ${accuracy.thresholdPct}% 或答對 ${TIER_ALT_UNLOCK_CORRECT} 題解鎖（已對 ${accuracy.totalCorrect}/${TIER_ALT_UNLOCK_CORRECT}）`;
     ctaLabel =
       record.normalAnswered === 0 && tier === 0
         ? `🌱 開始 ${config.shortName}（先做 ${NORMAL_ROUND_SIZE} 題！）`
         : `${config.badge} 繼續 ${config.shortName}（${NORMAL_ROUND_SIZE} 題）`;
-    ctaSubLabel = `再答 ${remain} 題即解鎖「${config.code} 小 Boss」，每 3 題送正回饋獎勵`;
+    ctaSubLabel = `再答 ${remain} 題即解鎖「${config.code} 小 Boss」，或答對 ${TIER_ALT_UNLOCK_CORRECT} 題解鎖`;
   } else if (phase === 'variant_drill') {
-    unlockConditionText = `最近 ${accuracy.windowSize} 題命中 ${accuracy.pct}%（需達 ${accuracy.thresholdPct}%）→ 先做同級變式鞏固，絕不硬推深題`;
+    unlockConditionText = `近 ${accuracy.windowSize} 題命中 ${accuracy.pct}%（需 ≥ ${accuracy.thresholdPct}%）或答對 ${TIER_ALT_UNLOCK_CORRECT} 題解鎖（已對 ${accuracy.totalCorrect}/${TIER_ALT_UNLOCK_CORRECT}）`;
     ctaLabel = `🔄 ${config.shortName} 變式鞏固（${NORMAL_ROUND_SIZE} 題）`;
-    ctaSubLabel = `命中率上返 ${accuracy.thresholdPct}% 即開啟 ${config.code} 小 Boss 戰`;
+    ctaSubLabel = `命中上返 ${accuracy.thresholdPct}% 或答對 ${TIER_ALT_UNLOCK_CORRECT} 題解鎖 ${config.code} 小 Boss`;
   } else if (phase === 'boss_ready') {
     unlockConditionText = nextTierConfig
-      ? `已達 ${accuracy.thresholdPct}% 門檻！通過 ${config.code} 小 Boss（${config.bossSize} 題綜合）即解鎖 ${nextTierConfig.shortName}`
-      : `已達 ${accuracy.thresholdPct}% 門檻！通過 L4 終極小 Boss（${config.bossSize} 題綜合）即全級通關`;
+      ? `已達標（近 ${accuracy.windowSize} 題 ≥ ${accuracy.thresholdPct}% 或答對 ${TIER_ALT_UNLOCK_CORRECT} 題解鎖）！通過 ${config.code} 小 Boss 即可進軍 ${nextTierConfig.shortName}`
+      : `已達標！通過 L4 終極小 Boss（${config.bossSize} 題綜合）即全級通關`;
     ctaLabel = `👑 挑戰 ${config.code} 小 Boss（${config.bossSize} 題綜合）`;
     ctaSubLabel = `過關獎 +${BOSS_CLEAR_BONUS_AFFECTION}♥ ＋ 🎫×${BOSS_CLEAR_BONUS_TICKETS}${nextTierConfig ? ` ＋ 解鎖 ${nextTierConfig.shortName}` : ''}`;
   } else {
@@ -360,7 +389,7 @@ export function getTierProgressInfo(
   };
 }
 
-/** 記錄單題作答結果並檢查是否觸發「每完成 3 題」正回饋里程碑 */
+/** 記錄單題作答結果、檢查每 3 題里程碑，以及替代路徑（本級累積答對 8 題自動解鎖下一級） */
 export function recordTierAnswer(
   state: TierLadderState,
   tier: DifficultyTier,
@@ -371,9 +400,11 @@ export function recordTierAnswer(
   nextState: TierLadderState;
   milestoneTriggered: boolean;
   milestoneCount: number;
+  altUnlockedTier: DifficultyTier | null;
 } {
   const prevRec = state.records[tier];
   const recentResults = [...prevRec.recentResults, isCorrect].slice(-20);
+  const totalCorrect = (prevRec.totalCorrect ?? 0) + (isCorrect ? 1 : 0);
   const seenNormalQIds =
     !isBossQuestion && !prevRec.seenNormalQIds.includes(qId)
       ? [...prevRec.seenNormalQIds, qId]
@@ -382,14 +413,24 @@ export function recordTierAnswer(
   const totalCompleted = state.totalCompleted + 1;
   const milestoneTriggered = totalCompleted > 0 && totalCompleted % MILESTONE_STEP === 0;
 
+  let highestUnlockedTier = state.highestUnlockedTier;
+  let altUnlockedTier: DifficultyTier | null = null;
+  const nextTier = TIER_CONFIGS[tier].unlockRule.nextTier;
+  if (totalCorrect >= TIER_ALT_UNLOCK_CORRECT && nextTier !== null && nextTier > highestUnlockedTier) {
+    highestUnlockedTier = nextTier;
+    altUnlockedTier = nextTier;
+  }
+
   const nextState: TierLadderState = {
     ...state,
+    highestUnlockedTier,
     totalCompleted,
     records: {
       ...state.records,
       [tier]: {
         ...prevRec,
         recentResults,
+        totalCorrect,
         normalAnswered,
         seenNormalQIds,
       },
@@ -400,6 +441,7 @@ export function recordTierAnswer(
     nextState,
     milestoneTriggered,
     milestoneCount: Math.floor(totalCompleted / MILESTONE_STEP),
+    altUnlockedTier,
   };
 }
 

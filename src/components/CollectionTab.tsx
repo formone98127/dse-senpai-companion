@@ -25,10 +25,10 @@ export default function CollectionTab({ profile, revealedSenpais = {}, onToggleS
   );
 
   const isGalleryUnlocked = useCallback(
-    (senpaiId: string, requiredAffection: number, galleryId: string) => {
+    (senpaiId: string, _requiredAffection: number, galleryId: string) => {
       const p = profile.senpaiProgress[senpaiId];
       if (!p) return false;
-      return p.affection >= requiredAffection || p.unlockedGalleryIds.includes(galleryId);
+      return p.unlockedGalleryIds.includes(galleryId);
     },
     [profile.senpaiProgress]
   );
@@ -155,8 +155,7 @@ export default function CollectionTab({ profile, revealedSenpais = {}, onToggleS
                             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-black/35 px-2 text-center">
                               <IconLock size={20} className="text-[#FAF4E8]" />
                               <span className="type-label inline-flex items-center gap-1 rounded-full bg-[#14121A]/85 px-2.5 py-0.5 font-extrabold tabular-nums text-[#FCD34D]">
-                                <IconHeart size={12} className="text-[#FB7185]" />
-                                <span>{u.requiredAffection}</span>
+                                <span>答題解鎖</span>
                               </span>
                             </div>
                           )}

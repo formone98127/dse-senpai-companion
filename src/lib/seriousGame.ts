@@ -31,8 +31,15 @@ export const FLASH_DURATION_SEC = 8;
 export const FLASH_BONUS_AFFECTION = 2;
 export const DEBATE_BONUS_AFFECTION = 3;
 export const Q3_COMBO_BONUS_AFFECTION = 5;
-export const FIRST_PACK_MIN_PHOTOS = 2;
+export const FIRST_PACK_MIN_PHOTOS = 1;
 export const FIRST_PACK_TICKETS = 2;
+
+// 獎勵唔怕錯：每題都累積進度（答啱 +1／答錯 +0.35），每 5 題保底必得 1 張圖；連錯 3 題送提示唔扣心
+export const PHOTO_PROGRESS_CORRECT = 1;
+export const PHOTO_PROGRESS_WRONG = 0.35;
+export const PHOTO_PROGRESS_TARGET = 3;
+export const PHOTO_PITY_LIMIT = 5;
+export const CONSECUTIVE_WRONG_COMFORT_STEP = 3;
 
 export interface SeriousMetaState {
   raffleTickets: number;
@@ -43,6 +50,16 @@ export interface SeriousMetaState {
   earlyCorrectCount: number;
   firstPhotoCelebrated: boolean;
   firstPackGranted: boolean;
+  /** 距離下一張圖嘅累積進度（答啱 +1、答錯 +0.35，滿 3 即解鎖 1 張） */
+  photoProgress: number;
+  /** 保底計數器（0..4，每累積 5 題不論對錯必得 1 張圖） */
+  photoPityCount: number;
+  /** 連續答錯題數（每連錯 3 題彈安慰＋送 1 次免費提示，唔扣愛心） */
+  consecutiveWrong: number;
+  /** 可用免費提示次數（唔計入 usedHint 扣分） */
+  freeHints: number;
+  /** 已彈出過解鎖彈窗嘅圖鑑 ID（只喺首次解鎖彈出，重複獲得唔再彈） */
+  shownUnlockGalleryIds: string[];
 }
 
 export function createDefaultSeriousMeta(): SeriousMetaState {
@@ -54,6 +71,11 @@ export function createDefaultSeriousMeta(): SeriousMetaState {
     earlyCorrectCount: 0,
     firstPhotoCelebrated: false,
     firstPackGranted: false,
+    photoProgress: 0,
+    photoPityCount: 0,
+    consecutiveWrong: 0,
+    freeHints: 0,
+    shownUnlockGalleryIds: [],
   };
 }
 
@@ -107,10 +129,78 @@ export function loadSeriousMeta(): SeriousMetaState {
         typeof parsed.firstPackGranted === 'boolean'
           ? parsed.firstPackGranted
           : dailySessionsCompleted > 0,
+      photoProgress:
+        typeof parsed.photoProgress === 'number' && Number.isFinite(parsed.photoProgress)
+          ? Math.max(0, Number(parsed.photoProgress.toFixed(2)))
+          : 0,
+      photoPityCount:
+        typeof parsed.photoPityCount === 'number' && Number.isFinite(parsed.photoPityCount)
+          ? Math.max(0, Math.min(PHOTO_PITY_LIMIT - 1, Math.floor(parsed.photoPityCount)))
+          : 0,
+      consecutiveWrong:
+        typeof parsed.consecutiveWrong === 'number' && Number.isFinite(parsed.consecutiveWrong)
+          ? Math.max(0, Math.floor(parsed.consecutiveWrong))
+          : 0,
+      freeHints:
+        typeof parsed.freeHints === 'number' && Number.isFinite(parsed.freeHints)
+          ? Math.max(0, Math.floor(parsed.freeHints))
+          : 0,
+      shownUnlockGalleryIds: Array.isArray(parsed.shownUnlockGalleryIds)
+        ? parsed.shownUnlockGalleryIds.filter((x): x is string => typeof x === 'string')
+        : [],
     };
   } catch {
     return createDefaultSeriousMeta();
   }
+}
+
+export interface PhotoProgressStepResult {
+  nextProgress: number;
+  nextPityCount: number;
+  earnedPhoto: boolean;
+  progressDelta: number;
+  viaPity: boolean;
+}
+
+/** 計算單題作答後嘅寫真解鎖進度（答啱 +1、答錯 +0.35；滿 3 分或滿 5 題保底必得 1 張） */
+export function advancePhotoProgress(
+  currentProgress: number,
+  currentPityCount: number,
+  isCorrect: boolean
+): PhotoProgressStepResult {
+  const progressDelta = isCorrect ? PHOTO_PROGRESS_CORRECT : PHOTO_PROGRESS_WRONG;
+  const rawProgress = Number((Math.max(0, currentProgress) + progressDelta).toFixed(2));
+  const rawPity = Math.max(0, Math.floor(currentPityCount)) + 1;
+  const viaProgress = rawProgress >= PHOTO_PROGRESS_TARGET;
+  const viaPity = rawPity >= PHOTO_PITY_LIMIT;
+  const earnedPhoto = viaProgress || viaPity;
+
+  if (earnedPhoto) {
+    return {
+      nextProgress: 0,
+      nextPityCount: 0,
+      earnedPhoto: true,
+      progressDelta,
+      viaPity: !viaProgress && viaPity,
+    };
+  }
+
+  return {
+    nextProgress: rawProgress,
+    nextPityCount: rawPity,
+    earnedPhoto: false,
+    progressDelta,
+    viaPity: false,
+  };
+}
+
+/** 計算寫真進度條百分比（0–100，每次作答必有上升，答錯升幅較小但必 > 0） */
+export function getPhotoProgressPct(photoProgress: number, photoPityCount: number): number {
+  const fromPoints = (Math.max(0, photoProgress) / PHOTO_PROGRESS_TARGET) * 100;
+  // 確保極端情況下每次進度有細緻可視增幅
+  const pct = Math.round(fromPoints);
+  if (photoPityCount > 0 && pct === 0) return 5;
+  return Math.max(0, Math.min(99, pct));
 }
 
 export function saveSeriousMeta(meta: SeriousMetaState): void {

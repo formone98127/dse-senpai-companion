@@ -98,6 +98,16 @@ html, body {
   box-shadow: 0 12px 32px rgba(8, 6, 14, 0.52);
 }
 
+/* 答題問題卡：高通透半透明深底（alpha 0.64 <= 0.68）＋ 6px 毛玻璃 ＋ 輕字影（純白底最壞對比 >= 5.1:1） */
+.senpai-question-card {
+  background-color: rgba(20, 16, 32, 0.64);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 208, 138, 0.34);
+  box-shadow: 0 10px 26px rgba(8, 6, 14, 0.40);
+  text-shadow: 0 1px 2px rgba(8, 6, 16, 0.78);
+}
+
 .senpai-dialogue-bubble {
   position: relative;
   background: var(--surface-glass-bubble);
@@ -121,12 +131,10 @@ html, body {
 
 .senpai-option-card {
   position: relative;
-  background: var(--surface-glass-card);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background-color: #1D182C;
   color: #FAF4E8;
-  border: 1.5px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 4px 14px rgba(8, 6, 14, 0.38);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 14px rgba(8, 6, 14, 0.42);
   transition: transform 100ms ease-out, border-color 150ms ease-out, background-color 150ms ease-out;
 }
 .senpai-option-card:active:not(:disabled) {
@@ -172,16 +180,26 @@ html, body {
   animation: lightboxSlideFromLeft 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* 滿版立繪漸層遮罩：保留上半部五官通透，下半部自然壓暗托起面板 */
+/* 滿版立繪漸層遮罩：保留上半部五官完全通透，下半部由下而上漸深托起透明問題卡 */
 .stage-fullbleed-scrim {
   background: linear-gradient(
     180deg,
-    rgba(16, 14, 24, 0.52) 0%,
-    rgba(16, 14, 24, 0.04) 16%,
-    rgba(16, 14, 24, 0.04) 44%,
-    rgba(16, 14, 24, 0.68) 68%,
-    rgba(16, 14, 24, 0.94) 100%
+    rgba(16, 14, 24, 0.28) 0%,
+    rgba(16, 14, 24, 0.0) 10%,
+    rgba(16, 14, 24, 0.0) 48%,
+    rgba(16, 14, 24, 0.56) 66%,
+    rgba(16, 14, 24, 0.88) 100%
   );
+}
+
+/* 答題頁透明區保護：確保 390×844 以上機型上半 45% 立繪面部零遮擋 */
+.study-face-window {
+  min-height: 92px;
+}
+@media (min-height: 740px) {
+  .study-face-window {
+    min-height: calc(45dvh - 48px);
+  }
 }
 
 .safe-top-pad {
@@ -798,6 +816,83 @@ body:has(.night-study-root) {
   animation: sparkBannerIn 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* 🏪 學姐小賣部：圖像化對白卡動畫（全部只動 transform / opacity） */
+@keyframes canteenSpriteEnter {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.canteen-sprite-enter {
+  animation: canteenSpriteEnter 250ms ease-out both;
+}
+
+@keyframes canteenBubbleEnter {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.canteen-bubble-enter {
+  animation: canteenBubbleEnter 220ms ease-out both;
+}
+
+@keyframes canteenClauseIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.canteen-clause-in {
+  animation: canteenClauseIn 260ms ease-out both;
+}
+
+@keyframes canteenItemFly {
+  0%   { opacity: 0; transform: translateX(10px) scale(0.8); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+.canteen-item-fly {
+  animation: canteenItemFly 360ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes canteenValuePulse {
+  0%   { opacity: 0.72; transform: scale(0.82); }
+  52%  { opacity: 1; transform: scale(1.18); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.canteen-value-pulse {
+  animation: canteenValuePulse 340ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ✨ 寫真即時解鎖彈窗動畫（只動 transform / opacity，總長 <= 450ms） */
+@keyframes unlockModalBackdropIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.unlock-modal-backdrop {
+  animation: unlockModalBackdropIn 200ms ease-out both;
+}
+
+@keyframes unlockImagePop {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.unlock-modal-image-enter {
+  animation: unlockImagePop 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes unlockGoldSheen {
+  0%   { opacity: 0; transform: translateX(-125%) skewX(-18deg); }
+  25%  { opacity: 0.85; }
+  75%  { opacity: 0.7; }
+  100% { opacity: 0; transform: translateX(135%) skewX(-18deg); }
+}
+.unlock-gold-sheen {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(253, 224, 71, 0.14) 30%,
+    rgba(255, 250, 220, 0.68) 50%,
+    rgba(253, 224, 71, 0.14) 70%,
+    transparent 100%
+  );
+  animation: unlockGoldSheen 430ms ease-out 1 both;
+}
+
 /* 尊重系統減少動態偏好 */
 @media (prefers-reduced-motion: reduce) {
   .stage-fade,
@@ -822,6 +917,14 @@ body:has(.night-study-root) {
   .toast-enter,
   .sheet-enter,
   .canteen-emoji-pop,
+  .canteen-sprite-enter,
+  .canteen-bubble-enter,
+  .canteen-clause-in,
+  .canteen-item-fly,
+  .canteen-value-pulse,
+  .unlock-modal-backdrop,
+  .unlock-modal-image-enter,
+  .unlock-gold-sheen,
   .first-photo-backdrop,
   .first-photo-card,
   .first-photo-glow,

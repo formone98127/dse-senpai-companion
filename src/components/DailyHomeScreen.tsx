@@ -8,11 +8,16 @@ import {
 import {
   ALL_TIERS,
   NORMAL_ROUND_SIZE,
+  TIER_ALT_UNLOCK_CORRECT,
   TIER_CONFIGS,
   getTierProgressInfo,
   type DifficultyTier,
   type TierLadderState,
 } from '../lib/tierLadder';
+import {
+  PHOTO_PITY_LIMIT,
+  getPhotoProgressPct,
+} from '../lib/seriousGame';
 import {
   IconCheck,
   IconClose,
@@ -30,6 +35,8 @@ interface DailyHomeScreenProps {
   level: number;
   affection: number;
   tickets: number;
+  photoProgress: number;
+  photoPityCount: number;
   tierState: TierLadderState;
   canteenLine: string | null;
   onStartTierRound: (tier?: DifficultyTier) => void;
@@ -42,6 +49,8 @@ export default function DailyHomeScreen({
   level,
   affection,
   tickets,
+  photoProgress,
+  photoPityCount,
   tierState,
   canteenLine,
   onStartTierRound,
@@ -79,6 +88,8 @@ export default function DailyHomeScreen({
 
   const tierTitle = config.shortName.replace(/^L\d\s*/, '');
 
+  const photoBarPct = getPhotoProgressPct(photoProgress, photoPityCount);
+
   const accuracySummary =
     accuracy.count > 0
       ? `命中 ${accuracy.pct}%（門檻 ${accuracy.thresholdPct}%）`
@@ -91,7 +102,7 @@ export default function DailyHomeScreen({
     if (phase === 'cleared') {
       return nextTierConfig ? `已解鎖 ${nextTierConfig.code}` : '全五級通關';
     }
-    return nextTierConfig ? `解鎖 ${nextTierConfig.code}` : '終極通關';
+    return `或答對 ${TIER_ALT_UNLOCK_CORRECT} 題解鎖（${accuracy.totalCorrect}/${TIER_ALT_UNLOCK_CORRECT}）`;
   })();
 
   const primaryCta = (() => {
@@ -281,6 +292,37 @@ export default function DailyHomeScreen({
               <span data-testid="tier-unlock-condition" className="text-[#E2DDD5]">
                 {unlockShort}
               </span>
+            </div>
+
+            {/* 常駐寫真進度條：每題都累積，答錯照有推進，滿 5 題保底必得 1 張 */}
+            <div
+              data-testid="home-photo-progress"
+              className="mt-2 rounded-xl border border-[#FCD34D]/28 bg-[#14111E]/80 px-2.5 py-1.5"
+            >
+              <div className="type-label flex items-center justify-between gap-2 font-bold">
+                <span data-testid="home-photo-progress-label" className="text-[#FEF08A]">
+                  {`距離下一張圖：${photoPityCount} / ${PHOTO_PITY_LIMIT} 題`}
+                </span>
+                <span className="tabular-nums text-[#D6D0C6]">
+                  答啱 +1 · 答錯 +0.35
+                </span>
+              </div>
+              <div
+                role="progressbar"
+                aria-label="距離下一張圖進度"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={photoBarPct}
+                data-testid="home-photo-progress-bar"
+                data-progress={photoProgress}
+                data-pity-count={photoPityCount}
+                className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-white/15"
+              >
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FDE047] transition-[width] duration-300"
+                  style={{ width: `${photoBarPct}%` }}
+                />
+              </div>
             </div>
           </div>
 

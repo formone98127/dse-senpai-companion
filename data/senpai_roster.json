@@ -1,3192 +1,1232 @@
 {
- "senpais": [
-  {
-   "id": "senpai_gentle_yumi",
-   "number": "01",
-   "name": "Yumi",
-   "title": "溫柔補底型學姐",
-   "status": "active",
-   "themeColor": "#F59E0B",
-   "badgeBg": "#FEF3C7",
-   "personality": "親切鄰家大姐姐，米白色針織衫、暖啡色長直髮，常駐自修室或木系 Cafe。",
-   "specialty": "概念拆解、基礎重溫。適合底子較弱、對文言有恐懼感的考生。",
-   "catchphrase": "唔緊要，我哋拆細一步一步嚟，你一定做到。",
-   "sprites": {
-    "DEFAULT": "/assets/sprites/yumi_default.webp",
-    "HAPPY_SMILE": "/assets/sprites/yumi_happy.webp",
-    "AMAZED_COMBO": "/assets/sprites/yumi_amazed.webp",
-    "TEASING_TRAP": "/assets/sprites/yumi_teasing.webp",
-    "WORRIED_BREAK": "/assets/sprites/yumi_worried.webp",
-    "ANNOYED_SPAM": "/assets/sprites/yumi_teasing.webp",
-    "ENCOURAGING_VID": "/assets/sprites/yumi_worried.webp",
-    "RELIEVED_SMILE": "/assets/sprites/yumi_happy.webp"
-   },
-   "unlockables": [
+  "senpais": [
     {
-     "unlockLevel": 1,
-     "requiredAffection": 15,
-     "gallery": {
-      "id": "gal_latest_yumi_16",
-      "title": "私藏寫真・午後私藏光影",
-      "image": "/assets/gallery2/yumi_sexy_16.webp",
-      "diary": "呢張最新私藏相，專登留俾一步步衝關嘅你睇呀～"
-     },
-     "cheatSheetId": "note_chin_u07_01"
+      "id": "senpai_gentle_yumi",
+      "number": "01",
+      "name": "Yumi",
+      "title": "溫柔補底型學姐",
+      "status": "active",
+      "themeColor": "#F59E0B",
+      "badgeBg": "#FEF3C7",
+      "personality": "親切鄰家大姐姐，米白色針織衫、暖啡色長直髮，常駐自修室或木系 Cafe。",
+      "specialty": "概念拆解、基礎重溫。適合底子較弱、對文言有恐懼感的考生。",
+      "catchphrase": "唔緊要，我哋拆細一步一步嚟，你一定做到。",
+      "sprites": {
+        "DEFAULT": "/assets/sprites/yumi_default.webp",
+        "HAPPY_SMILE": "/assets/sprites/yumi_happy.webp",
+        "AMAZED_COMBO": "/assets/sprites/yumi_amazed.webp",
+        "TEASING_TRAP": "/assets/sprites/yumi_teasing.webp",
+        "WORRIED_BREAK": "/assets/sprites/yumi_worried.webp",
+        "ANNOYED_SPAM": "/assets/sprites/yumi_teasing.webp",
+        "ENCOURAGING_VID": "/assets/sprites/yumi_worried.webp",
+        "RELIEVED_SMILE": "/assets/sprites/yumi_happy.webp"
+      },
+      "unlockables": [
+        {
+          "unlockLevel": 1,
+          "requiredAffection": 15,
+          "gallery": {
+            "id": "gal_yumi_01",
+            "title": "圖書館的午後",
+            "image": "/assets/gallery2/yumi_photo_01.webp",
+            "diary": "呢張係我第一次著呢件衫影㗎，留俾你。"
+          },
+          "cheatSheetId": "note_chin_yumi_01"
+        },
+        {
+          "unlockLevel": 1,
+          "requiredAffection": 27,
+          "gallery": {
+            "id": "gal_yumi_02",
+            "title": "窗邊柔光",
+            "image": "/assets/gallery2/yumi_photo_02.webp",
+            "diary": "你答題越嚟越穩，學姐忍唔住笑咗。"
+          },
+          "cheatSheetId": "note_chin_yumi_02"
+        },
+        {
+          "unlockLevel": 1,
+          "requiredAffection": 39,
+          "gallery": {
+            "id": "gal_yumi_03",
+            "title": "自修室的靜謐",
+            "image": "/assets/gallery2/yumi_photo_03.webp",
+            "diary": "呢個位我成日嚟，靜到可以專心溫書。"
+          },
+          "cheatSheetId": "note_chin_yumi_03"
+        },
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 51,
+          "gallery": {
+            "id": "gal_yumi_04",
+            "title": "雨天的窗",
+            "image": "/assets/gallery2/yumi_photo_04.webp",
+            "diary": "落雨嘅時候，我會坐呢度睇住窗。"
+          },
+          "cheatSheetId": "note_chin_yumi_04"
+        },
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 63,
+          "gallery": {
+            "id": "gal_yumi_05",
+            "title": "走廊轉角",
+            "image": "/assets/gallery2/yumi_photo_05.webp",
+            "diary": "走廊遇到你，記得同我打招呼呀。"
+          },
+          "cheatSheetId": "note_chin_yumi_05"
+        },
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 75,
+          "gallery": {
+            "id": "gal_yumi_06",
+            "title": "天台微風",
+            "image": "/assets/gallery2/yumi_photo_06.webp",
+            "diary": "天台風大，但係好舒服。"
+          },
+          "cheatSheetId": "note_chin_yumi_06"
+        },
+        {
+          "unlockLevel": 3,
+          "requiredAffection": 87,
+          "gallery": {
+            "id": "gal_yumi_07",
+            "title": "咖啡店的角落",
+            "image": "/assets/gallery2/yumi_photo_07.webp",
+            "diary": "呢杯咖啡，係我嘅秘密充電站。"
+          },
+          "cheatSheetId": "note_chin_yumi_07"
+        },
+        {
+          "unlockLevel": 3,
+          "requiredAffection": 99,
+          "gallery": {
+            "id": "gal_yumi_08",
+            "title": "書桌前",
+            "image": "/assets/gallery2/yumi_photo_08.webp",
+            "diary": "書枱亂少少，但係我記得每一個重點。"
+          },
+          "cheatSheetId": "note_chin_yumi_08"
+        },
+        {
+          "unlockLevel": 3,
+          "requiredAffection": 111,
+          "gallery": {
+            "id": "gal_yumi_09",
+            "title": "黃昏光影",
+            "image": "/assets/gallery2/yumi_photo_09.webp",
+            "diary": "黃昏嘅光最好睇，你都會覺得係？"
+          },
+          "cheatSheetId": "note_chin_yumi_09"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 123,
+          "gallery": {
+            "id": "gal_yumi_10",
+            "title": "校門口的約定",
+            "image": "/assets/gallery2/yumi_photo_10.webp",
+            "diary": "校門口等咗你好耐，唔准遲到。"
+          },
+          "cheatSheetId": "note_chin_yumi_10"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 135,
+          "gallery": {
+            "id": "gal_yumi_11",
+            "title": "球場看台",
+            "image": "/assets/gallery2/yumi_photo_11.webp",
+            "diary": "睇球賽嘅時候，我會偷偷放鬆一下。"
+          },
+          "cheatSheetId": "note_chin_yumi_11"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 147,
+          "gallery": {
+            "id": "gal_yumi_12",
+            "title": "夜裡的燈",
+            "image": "/assets/gallery2/yumi_photo_12.webp",
+            "diary": "夜晚嘅燈光，令我想起你答對最後一題個樣。"
+          },
+          "cheatSheetId": "note_chin_yumi_12"
+        }
+      ]
     },
     {
-     "unlockLevel": 1,
-     "requiredAffection": 30,
-     "gallery": {
-      "id": "gal_latest_yumi_17",
-      "title": "私藏寫真・窗邊柔光一瞬",
-      "image": "/assets/gallery2/yumi_sexy_17.webp",
-      "diary": "見你由熱身題越答越順，學姐忍唔住想俾多啲小獎勵你。"
-     },
-     "cheatSheetId": "note_chin_u07_02"
+      "id": "senpai_strict_chloe",
+      "number": "02",
+      "name": "Chloe",
+      "title": "毒舌學霸型學姐",
+      "status": "active",
+      "themeColor": "#6366F1",
+      "badgeBg": "#E0E7FF",
+      "personality": "高冷傲嬌 5** 狀元，白恤衫配金絲眼鏡，眼神銳利，對粗心大意零容忍。",
+      "specialty": "深題比較、捉考評局伏位。適合目標 5* / 5**、需要鞭策的學生。",
+      "catchphrase": "又中考評局個伏？呢分你都送俾佢，真係激死我。",
+      "sprites": {
+        "DEFAULT": "/assets/sprites/chloe_default.webp",
+        "HAPPY_SMILE": "/assets/sprites/chloe_happy.webp",
+        "AMAZED_COMBO": "/assets/sprites/chloe_amazed.webp",
+        "TEASING_TRAP": "/assets/sprites/chloe_teasing.webp",
+        "WORRIED_BREAK": "/assets/sprites/chloe_worried.webp",
+        "ANNOYED_SPAM": "/assets/sprites/chloe_teasing.webp",
+        "ENCOURAGING_VID": "/assets/sprites/chloe_worried.webp",
+        "RELIEVED_SMILE": "/assets/sprites/chloe_happy.webp"
+      },
+      "unlockables": [
+        {
+          "unlockLevel": 1,
+          "requiredAffection": 15,
+          "gallery": {
+            "id": "gal_chloe_01",
+            "title": "圖書館的午後",
+            "image": "/assets/gallery2/chloe_photo_01.webp",
+            "diary": "呢張係我第一次著呢件衫影㗎，留俾你。"
+          },
+          "cheatSheetId": "note_chin_chloe_01"
+        },
+        {
+          "unlockLevel": 1,
+          "requiredAffection": 27,
+          "gallery": {
+            "id": "gal_chloe_02",
+            "title": "窗邊柔光",
+            "image": "/assets/gallery2/chloe_photo_02.webp",
+            "diary": "你答題越嚟越穩，學姐忍唔住笑咗。"
+          },
+          "cheatSheetId": "note_chin_chloe_02"
+        },
+        {
+          "unlockLevel": 1,
+          "requiredAffection": 39,
+          "gallery": {
+            "id": "gal_chloe_03",
+            "title": "自修室的靜謐",
+            "image": "/assets/gallery2/chloe_photo_03.webp",
+            "diary": "呢個位我成日嚟，靜到可以專心溫書。"
+          },
+          "cheatSheetId": "note_chin_chloe_03"
+        },
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 51,
+          "gallery": {
+            "id": "gal_chloe_04",
+            "title": "雨天的窗",
+            "image": "/assets/gallery2/chloe_photo_04.webp",
+            "diary": "落雨嘅時候，我會坐呢度睇住窗。"
+          },
+          "cheatSheetId": "note_chin_chloe_04"
+        },
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 63,
+          "gallery": {
+            "id": "gal_chloe_05",
+            "title": "走廊轉角",
+            "image": "/assets/gallery2/chloe_photo_05.webp",
+            "diary": "走廊遇到你，記得同我打招呼呀。"
+          },
+          "cheatSheetId": "note_chin_chloe_05"
+        },
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 75,
+          "gallery": {
+            "id": "gal_chloe_06",
+            "title": "天台微風",
+            "image": "/assets/gallery2/chloe_photo_06.webp",
+            "diary": "天台風大，但係好舒服。"
+          },
+          "cheatSheetId": "note_chin_chloe_06"
+        },
+        {
+          "unlockLevel": 3,
+          "requiredAffection": 87,
+          "gallery": {
+            "id": "gal_chloe_07",
+            "title": "咖啡店的角落",
+            "image": "/assets/gallery2/chloe_photo_07.webp",
+            "diary": "呢杯咖啡，係我嘅秘密充電站。"
+          },
+          "cheatSheetId": "note_chin_chloe_07"
+        },
+        {
+          "unlockLevel": 3,
+          "requiredAffection": 99,
+          "gallery": {
+            "id": "gal_chloe_08",
+            "title": "書桌前",
+            "image": "/assets/gallery2/chloe_photo_08.webp",
+            "diary": "書枱亂少少，但係我記得每一個重點。"
+          },
+          "cheatSheetId": "note_chin_chloe_08"
+        },
+        {
+          "unlockLevel": 3,
+          "requiredAffection": 111,
+          "gallery": {
+            "id": "gal_chloe_09",
+            "title": "黃昏光影",
+            "image": "/assets/gallery2/chloe_photo_09.webp",
+            "diary": "黃昏嘅光最好睇，你都會覺得係？"
+          },
+          "cheatSheetId": "note_chin_chloe_09"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 123,
+          "gallery": {
+            "id": "gal_chloe_10",
+            "title": "校門口的約定",
+            "image": "/assets/gallery2/chloe_photo_10.webp",
+            "diary": "校門口等咗你好耐，唔准遲到。"
+          },
+          "cheatSheetId": "note_chin_chloe_10"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 135,
+          "gallery": {
+            "id": "gal_chloe_11",
+            "title": "球場看台",
+            "image": "/assets/gallery2/chloe_photo_11.webp",
+            "diary": "睇球賽嘅時候，我會偷偷放鬆一下。"
+          },
+          "cheatSheetId": "note_chin_chloe_11"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 147,
+          "gallery": {
+            "id": "gal_chloe_12",
+            "title": "夜裡的燈",
+            "image": "/assets/gallery2/chloe_photo_12.webp",
+            "diary": "夜晚嘅燈光，令我想起你答對最後一題個樣。"
+          },
+          "cheatSheetId": "note_chin_chloe_12"
+        }
+      ]
     },
     {
-     "unlockLevel": 1,
-     "requiredAffection": 45,
-     "gallery": {
-      "id": "gal_latest_yumi_18",
-      "title": "私藏寫真・自修室悄悄回眸",
-      "image": "/assets/gallery2/yumi_sexy_18.webp",
-      "diary": "陽光晒落本文言筆記度暖笠笠，同你一齊溫書其實好治癒。"
-     }
+      "id": "senpai_speed_kiki",
+      "number": "03",
+      "name": "Kiki",
+      "title": "實戰秒殺型學姐",
+      "status": "active",
+      "themeColor": "#10B981",
+      "badgeBg": "#D1FAE5",
+      "personality": "爽朗效率派，綠色連帽衛衣，最憎死計爛計。",
+      "specialty": "字詞秒殺技巧、篇章速讀、時間分配。適合臨急抱佛腳或做卷唔夠時間的學生。",
+      "catchphrase": "呢題仲逐句查字典？圈關鍵字十秒捉到主旨啦！",
+      "sprites": {
+        "DEFAULT": "/assets/sprites/kiki_default.webp",
+        "HAPPY_SMILE": "/assets/sprites/kiki_happy.webp",
+        "AMAZED_COMBO": "/assets/sprites/kiki_amazed.webp",
+        "TEASING_TRAP": "/assets/sprites/kiki_teasing.webp",
+        "WORRIED_BREAK": "/assets/sprites/kiki_worried.webp",
+        "ANNOYED_SPAM": "/assets/sprites/kiki_teasing.webp",
+        "ENCOURAGING_VID": "/assets/sprites/kiki_worried.webp",
+        "RELIEVED_SMILE": "/assets/sprites/kiki_happy.webp"
+      },
+      "unlockables": [
+        {
+          "unlockLevel": 1,
+          "requiredAffection": 15,
+          "gallery": {
+            "id": "gal_kiki_01",
+            "title": "圖書館的午後",
+            "image": "/assets/gallery2/kiki_photo_01.webp",
+            "diary": "呢張係我第一次著呢件衫影㗎，留俾你。"
+          },
+          "cheatSheetId": "note_chin_kiki_01"
+        },
+        {
+          "unlockLevel": 1,
+          "requiredAffection": 27,
+          "gallery": {
+            "id": "gal_kiki_02",
+            "title": "窗邊柔光",
+            "image": "/assets/gallery2/kiki_photo_02.webp",
+            "diary": "你答題越嚟越穩，學姐忍唔住笑咗。"
+          },
+          "cheatSheetId": "note_chin_kiki_02"
+        },
+        {
+          "unlockLevel": 1,
+          "requiredAffection": 39,
+          "gallery": {
+            "id": "gal_kiki_03",
+            "title": "自修室的靜謐",
+            "image": "/assets/gallery2/kiki_photo_03.webp",
+            "diary": "呢個位我成日嚟，靜到可以專心溫書。"
+          },
+          "cheatSheetId": "note_chin_kiki_03"
+        },
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 51,
+          "gallery": {
+            "id": "gal_kiki_04",
+            "title": "雨天的窗",
+            "image": "/assets/gallery2/kiki_photo_04.webp",
+            "diary": "落雨嘅時候，我會坐呢度睇住窗。"
+          },
+          "cheatSheetId": "note_chin_kiki_04"
+        },
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 63,
+          "gallery": {
+            "id": "gal_kiki_05",
+            "title": "走廊轉角",
+            "image": "/assets/gallery2/kiki_photo_05.webp",
+            "diary": "走廊遇到你，記得同我打招呼呀。"
+          },
+          "cheatSheetId": "note_chin_kiki_05"
+        },
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 75,
+          "gallery": {
+            "id": "gal_kiki_06",
+            "title": "天台微風",
+            "image": "/assets/gallery2/kiki_photo_06.webp",
+            "diary": "天台風大，但係好舒服。"
+          },
+          "cheatSheetId": "note_chin_kiki_06"
+        },
+        {
+          "unlockLevel": 3,
+          "requiredAffection": 87,
+          "gallery": {
+            "id": "gal_kiki_07",
+            "title": "咖啡店的角落",
+            "image": "/assets/gallery2/kiki_photo_07.webp",
+            "diary": "呢杯咖啡，係我嘅秘密充電站。"
+          },
+          "cheatSheetId": "note_chin_kiki_07"
+        },
+        {
+          "unlockLevel": 3,
+          "requiredAffection": 99,
+          "gallery": {
+            "id": "gal_kiki_08",
+            "title": "書桌前",
+            "image": "/assets/gallery2/kiki_photo_08.webp",
+            "diary": "書枱亂少少，但係我記得每一個重點。"
+          },
+          "cheatSheetId": "note_chin_kiki_08"
+        },
+        {
+          "unlockLevel": 3,
+          "requiredAffection": 111,
+          "gallery": {
+            "id": "gal_kiki_09",
+            "title": "黃昏光影",
+            "image": "/assets/gallery2/kiki_photo_09.webp",
+            "diary": "黃昏嘅光最好睇，你都會覺得係？"
+          },
+          "cheatSheetId": "note_chin_kiki_09"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 123,
+          "gallery": {
+            "id": "gal_kiki_10",
+            "title": "校門口的約定",
+            "image": "/assets/gallery2/kiki_photo_10.webp",
+            "diary": "校門口等咗你好耐，唔准遲到。"
+          },
+          "cheatSheetId": "note_chin_kiki_10"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 135,
+          "gallery": {
+            "id": "gal_kiki_11",
+            "title": "球場看台",
+            "image": "/assets/gallery2/kiki_photo_11.webp",
+            "diary": "睇球賽嘅時候，我會偷偷放鬆一下。"
+          },
+          "cheatSheetId": "note_chin_kiki_11"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 147,
+          "gallery": {
+            "id": "gal_kiki_12",
+            "title": "夜裡的燈",
+            "image": "/assets/gallery2/kiki_photo_12.webp",
+            "diary": "夜晚嘅燈光，令我想起你答對最後一題個樣。"
+          },
+          "cheatSheetId": "note_chin_kiki_12"
+        }
+      ]
     },
     {
-     "unlockLevel": 2,
-     "requiredAffection": 65,
-     "gallery": {
-      "id": "gal_latest_yumi_19",
-      "title": "私藏寫真・微風輕拂髮梢",
-      "image": "/assets/gallery2/yumi_sexy_19.webp",
-      "diary": "答啱晒呢一關啦！過嚟休息一陣，睇下學姐今日影嘅新相～"
-     }
+      "id": "senpai_night_mina",
+      "number": "04",
+      "name": "Mina",
+      "title": "深夜伴讀型學姐",
+      "status": "coming_soon",
+      "specialty": "番茄鐘靜音伴讀、考前減壓治癒",
+      "sprites": {
+        "DEFAULT": "/assets/sprites/mina_default.webp",
+        "HAPPY_SMILE": "/assets/sprites/mina_happy.webp",
+        "AMAZED_COMBO": "/assets/sprites/mina_amazed.webp",
+        "TEASING_TRAP": "/assets/sprites/mina_teasing.webp",
+        "WORRIED_BREAK": "/assets/sprites/mina_worried.webp",
+        "ANNOYED_SPAM": "/assets/sprites/mina_teasing.webp",
+        "ENCOURAGING_VID": "/assets/sprites/mina_worried.webp",
+        "RELIEVED_SMILE": "/assets/sprites/mina_happy.webp"
+      },
+      "unlockables": [
+        {
+          "unlockLevel": 1,
+          "requiredAffection": 15,
+          "gallery": {
+            "id": "gal_mina_01",
+            "title": "圖書館的午後",
+            "image": "/assets/gallery2/mina_photo_01.webp",
+            "diary": "呢張係我第一次著呢件衫影㗎，留俾你。"
+          },
+          "cheatSheetId": "note_chin_mina_01"
+        },
+        {
+          "unlockLevel": 1,
+          "requiredAffection": 27,
+          "gallery": {
+            "id": "gal_mina_02",
+            "title": "窗邊柔光",
+            "image": "/assets/gallery2/mina_photo_02.webp",
+            "diary": "你答題越嚟越穩，學姐忍唔住笑咗。"
+          },
+          "cheatSheetId": "note_chin_mina_02"
+        },
+        {
+          "unlockLevel": 1,
+          "requiredAffection": 39,
+          "gallery": {
+            "id": "gal_mina_03",
+            "title": "自修室的靜謐",
+            "image": "/assets/gallery2/mina_photo_03.webp",
+            "diary": "呢個位我成日嚟，靜到可以專心溫書。"
+          },
+          "cheatSheetId": "note_chin_mina_03"
+        },
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 51,
+          "gallery": {
+            "id": "gal_mina_04",
+            "title": "雨天的窗",
+            "image": "/assets/gallery2/mina_photo_04.webp",
+            "diary": "落雨嘅時候，我會坐呢度睇住窗。"
+          },
+          "cheatSheetId": "note_chin_mina_04"
+        },
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 63,
+          "gallery": {
+            "id": "gal_mina_05",
+            "title": "走廊轉角",
+            "image": "/assets/gallery2/mina_photo_05.webp",
+            "diary": "走廊遇到你，記得同我打招呼呀。"
+          },
+          "cheatSheetId": "note_chin_mina_05"
+        },
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 75,
+          "gallery": {
+            "id": "gal_mina_06",
+            "title": "天台微風",
+            "image": "/assets/gallery2/mina_photo_06.webp",
+            "diary": "天台風大，但係好舒服。"
+          },
+          "cheatSheetId": "note_chin_mina_06"
+        },
+        {
+          "unlockLevel": 3,
+          "requiredAffection": 87,
+          "gallery": {
+            "id": "gal_mina_07",
+            "title": "咖啡店的角落",
+            "image": "/assets/gallery2/mina_photo_07.webp",
+            "diary": "呢杯咖啡，係我嘅秘密充電站。"
+          },
+          "cheatSheetId": "note_chin_mina_07"
+        },
+        {
+          "unlockLevel": 3,
+          "requiredAffection": 99,
+          "gallery": {
+            "id": "gal_mina_08",
+            "title": "書桌前",
+            "image": "/assets/gallery2/mina_photo_08.webp",
+            "diary": "書枱亂少少，但係我記得每一個重點。"
+          },
+          "cheatSheetId": "note_chin_mina_08"
+        },
+        {
+          "unlockLevel": 3,
+          "requiredAffection": 111,
+          "gallery": {
+            "id": "gal_mina_09",
+            "title": "黃昏光影",
+            "image": "/assets/gallery2/mina_photo_09.webp",
+            "diary": "黃昏嘅光最好睇，你都會覺得係？"
+          },
+          "cheatSheetId": "note_chin_mina_09"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 123,
+          "gallery": {
+            "id": "gal_mina_10",
+            "title": "校門口的約定",
+            "image": "/assets/gallery2/mina_photo_10.webp",
+            "diary": "校門口等咗你好耐，唔准遲到。"
+          },
+          "cheatSheetId": "note_chin_mina_10"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 135,
+          "gallery": {
+            "id": "gal_mina_11",
+            "title": "球場看台",
+            "image": "/assets/gallery2/mina_photo_11.webp",
+            "diary": "睇球賽嘅時候，我會偷偷放鬆一下。"
+          },
+          "cheatSheetId": "note_chin_mina_11"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 147,
+          "gallery": {
+            "id": "gal_mina_12",
+            "title": "夜裡的燈",
+            "image": "/assets/gallery2/mina_photo_12.webp",
+            "diary": "夜晚嘅燈光，令我想起你答對最後一題個樣。"
+          },
+          "cheatSheetId": "note_chin_mina_12"
+        }
+      ]
     },
     {
-     "unlockLevel": 2,
-     "requiredAffection": 85,
-     "gallery": {
-      "id": "gal_latest_yumi_20",
-      "title": "私藏寫真・咖啡香伴讀時光",
-      "image": "/assets/gallery2/yumi_sexy_20.webp",
-      "diary": "唔使急㗎，只要每日進步少少，學姐嘅相冊全部都會為你打開。"
-     }
+      "id": "senpai_visual_sora",
+      "number": "05",
+      "name": "Sora",
+      "title": "視覺圖解型學姐",
+      "status": "coming_soon",
+      "specialty": "意象畫面、篇章結構視覺拆解",
+      "sprites": {
+        "DEFAULT": "/assets/sprites/sora_default.webp",
+        "HAPPY_SMILE": "/assets/sprites/sora_happy.webp",
+        "AMAZED_COMBO": "/assets/sprites/sora_amazed.webp",
+        "TEASING_TRAP": "/assets/sprites/sora_teasing.webp",
+        "WORRIED_BREAK": "/assets/sprites/sora_worried.webp",
+        "ANNOYED_SPAM": "/assets/sprites/sora_teasing.webp",
+        "ENCOURAGING_VID": "/assets/sprites/sora_worried.webp",
+        "RELIEVED_SMILE": "/assets/sprites/sora_happy.webp"
+      },
+      "unlockables": [
+        {
+          "unlockLevel": 1,
+          "requiredAffection": 15,
+          "gallery": {
+            "id": "gal_sora_01",
+            "title": "圖書館的午後",
+            "image": "/assets/gallery2/sora_photo_01.webp",
+            "diary": "呢張係我第一次著呢件衫影㗎，留俾你。"
+          },
+          "cheatSheetId": "note_chin_sora_01"
+        },
+        {
+          "unlockLevel": 1,
+          "requiredAffection": 27,
+          "gallery": {
+            "id": "gal_sora_02",
+            "title": "窗邊柔光",
+            "image": "/assets/gallery2/sora_photo_02.webp",
+            "diary": "你答題越嚟越穩，學姐忍唔住笑咗。"
+          },
+          "cheatSheetId": "note_chin_sora_02"
+        },
+        {
+          "unlockLevel": 1,
+          "requiredAffection": 39,
+          "gallery": {
+            "id": "gal_sora_03",
+            "title": "自修室的靜謐",
+            "image": "/assets/gallery2/sora_photo_03.webp",
+            "diary": "呢個位我成日嚟，靜到可以專心溫書。"
+          },
+          "cheatSheetId": "note_chin_sora_03"
+        },
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 51,
+          "gallery": {
+            "id": "gal_sora_04",
+            "title": "雨天的窗",
+            "image": "/assets/gallery2/sora_photo_04.webp",
+            "diary": "落雨嘅時候，我會坐呢度睇住窗。"
+          },
+          "cheatSheetId": "note_chin_sora_04"
+        },
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 63,
+          "gallery": {
+            "id": "gal_sora_05",
+            "title": "走廊轉角",
+            "image": "/assets/gallery2/sora_photo_05.webp",
+            "diary": "走廊遇到你，記得同我打招呼呀。"
+          },
+          "cheatSheetId": "note_chin_sora_05"
+        },
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 75,
+          "gallery": {
+            "id": "gal_sora_06",
+            "title": "天台微風",
+            "image": "/assets/gallery2/sora_photo_06.webp",
+            "diary": "天台風大，但係好舒服。"
+          },
+          "cheatSheetId": "note_chin_sora_06"
+        },
+        {
+          "unlockLevel": 3,
+          "requiredAffection": 87,
+          "gallery": {
+            "id": "gal_sora_07",
+            "title": "咖啡店的角落",
+            "image": "/assets/gallery2/sora_photo_07.webp",
+            "diary": "呢杯咖啡，係我嘅秘密充電站。"
+          },
+          "cheatSheetId": "note_chin_sora_07"
+        },
+        {
+          "unlockLevel": 3,
+          "requiredAffection": 99,
+          "gallery": {
+            "id": "gal_sora_08",
+            "title": "書桌前",
+            "image": "/assets/gallery2/sora_photo_08.webp",
+            "diary": "書枱亂少少，但係我記得每一個重點。"
+          },
+          "cheatSheetId": "note_chin_sora_08"
+        },
+        {
+          "unlockLevel": 3,
+          "requiredAffection": 111,
+          "gallery": {
+            "id": "gal_sora_09",
+            "title": "黃昏光影",
+            "image": "/assets/gallery2/sora_photo_09.webp",
+            "diary": "黃昏嘅光最好睇，你都會覺得係？"
+          },
+          "cheatSheetId": "note_chin_sora_09"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 123,
+          "gallery": {
+            "id": "gal_sora_10",
+            "title": "校門口的約定",
+            "image": "/assets/gallery2/sora_photo_10.webp",
+            "diary": "校門口等咗你好耐，唔准遲到。"
+          },
+          "cheatSheetId": "note_chin_sora_10"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 135,
+          "gallery": {
+            "id": "gal_sora_11",
+            "title": "球場看台",
+            "image": "/assets/gallery2/sora_photo_11.webp",
+            "diary": "睇球賽嘅時候，我會偷偷放鬆一下。"
+          },
+          "cheatSheetId": "note_chin_sora_11"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 147,
+          "gallery": {
+            "id": "gal_sora_12",
+            "title": "夜裡的燈",
+            "image": "/assets/gallery2/sora_photo_12.webp",
+            "diary": "夜晚嘅燈光，令我想起你答對最後一題個樣。"
+          },
+          "cheatSheetId": "note_chin_sora_12"
+        }
+      ]
     },
     {
-     "unlockLevel": 2,
-     "requiredAffection": 105,
-     "gallery": {
-      "id": "gal_latest_yumi_21",
-      "title": "私藏寫真・黃昏露台私語",
-      "image": "/assets/gallery2/yumi_sexy_21.webp",
-      "diary": "靜靜雞話你知，呢輯相我只係收藏俾最肯努力嘅你。"
-     }
+      "id": "senpai_system_rachel",
+      "number": "06",
+      "name": "Rachel",
+      "title": "系統整理型學姐",
+      "status": "coming_soon",
+      "specialty": "Anki 遺忘曲線精準排程、跨課題筆記整合",
+      "sprites": {
+        "DEFAULT": "/assets/sprites/rachel_default.webp",
+        "HAPPY_SMILE": "/assets/sprites/rachel_happy.webp",
+        "AMAZED_COMBO": "/assets/sprites/rachel_amazed.webp",
+        "TEASING_TRAP": "/assets/sprites/rachel_teasing.webp",
+        "WORRIED_BREAK": "/assets/sprites/rachel_worried.webp",
+        "ANNOYED_SPAM": "/assets/sprites/rachel_teasing.webp",
+        "ENCOURAGING_VID": "/assets/sprites/rachel_worried.webp",
+        "RELIEVED_SMILE": "/assets/sprites/rachel_happy.webp"
+      },
+      "unlockables": [
+        {
+          "unlockLevel": 1,
+          "requiredAffection": 15,
+          "gallery": {
+            "id": "gal_rachel_01",
+            "title": "圖書館的午後",
+            "image": "/assets/gallery2/rachel_photo_01.webp",
+            "diary": "呢張係我第一次著呢件衫影㗎，留俾你。"
+          },
+          "cheatSheetId": "note_chin_rachel_01"
+        },
+        {
+          "unlockLevel": 1,
+          "requiredAffection": 27,
+          "gallery": {
+            "id": "gal_rachel_02",
+            "title": "窗邊柔光",
+            "image": "/assets/gallery2/rachel_photo_02.webp",
+            "diary": "你答題越嚟越穩，學姐忍唔住笑咗。"
+          },
+          "cheatSheetId": "note_chin_rachel_02"
+        },
+        {
+          "unlockLevel": 1,
+          "requiredAffection": 39,
+          "gallery": {
+            "id": "gal_rachel_03",
+            "title": "自修室的靜謐",
+            "image": "/assets/gallery2/rachel_photo_03.webp",
+            "diary": "呢個位我成日嚟，靜到可以專心溫書。"
+          },
+          "cheatSheetId": "note_chin_rachel_03"
+        },
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 51,
+          "gallery": {
+            "id": "gal_rachel_04",
+            "title": "雨天的窗",
+            "image": "/assets/gallery2/rachel_photo_04.webp",
+            "diary": "落雨嘅時候，我會坐呢度睇住窗。"
+          },
+          "cheatSheetId": "note_chin_rachel_04"
+        },
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 63,
+          "gallery": {
+            "id": "gal_rachel_05",
+            "title": "走廊轉角",
+            "image": "/assets/gallery2/rachel_photo_05.webp",
+            "diary": "走廊遇到你，記得同我打招呼呀。"
+          },
+          "cheatSheetId": "note_chin_rachel_05"
+        },
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 75,
+          "gallery": {
+            "id": "gal_rachel_06",
+            "title": "天台微風",
+            "image": "/assets/gallery2/rachel_photo_06.webp",
+            "diary": "天台風大，但係好舒服。"
+          },
+          "cheatSheetId": "note_chin_rachel_06"
+        },
+        {
+          "unlockLevel": 3,
+          "requiredAffection": 87,
+          "gallery": {
+            "id": "gal_rachel_07",
+            "title": "咖啡店的角落",
+            "image": "/assets/gallery2/rachel_photo_07.webp",
+            "diary": "呢杯咖啡，係我嘅秘密充電站。"
+          },
+          "cheatSheetId": "note_chin_rachel_07"
+        },
+        {
+          "unlockLevel": 3,
+          "requiredAffection": 99,
+          "gallery": {
+            "id": "gal_rachel_08",
+            "title": "書桌前",
+            "image": "/assets/gallery2/rachel_photo_08.webp",
+            "diary": "書枱亂少少，但係我記得每一個重點。"
+          },
+          "cheatSheetId": "note_chin_rachel_08"
+        },
+        {
+          "unlockLevel": 3,
+          "requiredAffection": 111,
+          "gallery": {
+            "id": "gal_rachel_09",
+            "title": "黃昏光影",
+            "image": "/assets/gallery2/rachel_photo_09.webp",
+            "diary": "黃昏嘅光最好睇，你都會覺得係？"
+          },
+          "cheatSheetId": "note_chin_rachel_09"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 123,
+          "gallery": {
+            "id": "gal_rachel_10",
+            "title": "校門口的約定",
+            "image": "/assets/gallery2/rachel_photo_10.webp",
+            "diary": "校門口等咗你好耐，唔准遲到。"
+          },
+          "cheatSheetId": "note_chin_rachel_10"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 135,
+          "gallery": {
+            "id": "gal_rachel_11",
+            "title": "球場看台",
+            "image": "/assets/gallery2/rachel_photo_11.webp",
+            "diary": "睇球賽嘅時候，我會偷偷放鬆一下。"
+          },
+          "cheatSheetId": "note_chin_rachel_11"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 147,
+          "gallery": {
+            "id": "gal_rachel_12",
+            "title": "夜裡的燈",
+            "image": "/assets/gallery2/rachel_photo_12.webp",
+            "diary": "夜晚嘅燈光，令我想起你答對最後一題個樣。"
+          },
+          "cheatSheetId": "note_chin_rachel_12"
+        }
+      ]
     },
     {
-     "unlockLevel": 2,
-     "requiredAffection": 125,
-     "gallery": {
-      "id": "gal_latest_yumi_22",
-      "title": "私藏寫真・夜燈下嘅小獎勵",
-      "image": "/assets/gallery2/yumi_sexy_22.webp",
-      "diary": "呢張最新私藏相，專登留俾一步步衝關嘅你睇呀～"
-     }
+      "id": "senpai_hype_tasha",
+      "number": "07",
+      "name": "Tasha",
+      "title": "熱血打氣型學姐",
+      "status": "coming_soon",
+      "specialty": "連擊衝刺激勵、克服棄坑期",
+      "sprites": {
+        "DEFAULT": "/assets/sprites/tasha_default.webp",
+        "HAPPY_SMILE": "/assets/sprites/tasha_happy.webp",
+        "AMAZED_COMBO": "/assets/sprites/tasha_amazed.webp",
+        "TEASING_TRAP": "/assets/sprites/tasha_teasing.webp",
+        "WORRIED_BREAK": "/assets/sprites/tasha_worried.webp",
+        "ANNOYED_SPAM": "/assets/sprites/tasha_teasing.webp",
+        "ENCOURAGING_VID": "/assets/sprites/tasha_worried.webp",
+        "RELIEVED_SMILE": "/assets/sprites/tasha_happy.webp"
+      },
+      "unlockables": [
+        {
+          "unlockLevel": 1,
+          "requiredAffection": 15,
+          "gallery": {
+            "id": "gal_tasha_01",
+            "title": "圖書館的午後",
+            "image": "/assets/gallery2/tasha_photo_01.webp",
+            "diary": "呢張係我第一次著呢件衫影㗎，留俾你。"
+          },
+          "cheatSheetId": "note_chin_tasha_01"
+        },
+        {
+          "unlockLevel": 1,
+          "requiredAffection": 27,
+          "gallery": {
+            "id": "gal_tasha_02",
+            "title": "窗邊柔光",
+            "image": "/assets/gallery2/tasha_photo_02.webp",
+            "diary": "你答題越嚟越穩，學姐忍唔住笑咗。"
+          },
+          "cheatSheetId": "note_chin_tasha_02"
+        },
+        {
+          "unlockLevel": 1,
+          "requiredAffection": 39,
+          "gallery": {
+            "id": "gal_tasha_03",
+            "title": "自修室的靜謐",
+            "image": "/assets/gallery2/tasha_photo_03.webp",
+            "diary": "呢個位我成日嚟，靜到可以專心溫書。"
+          },
+          "cheatSheetId": "note_chin_tasha_03"
+        },
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 51,
+          "gallery": {
+            "id": "gal_tasha_04",
+            "title": "雨天的窗",
+            "image": "/assets/gallery2/tasha_photo_04.webp",
+            "diary": "落雨嘅時候，我會坐呢度睇住窗。"
+          },
+          "cheatSheetId": "note_chin_tasha_04"
+        },
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 63,
+          "gallery": {
+            "id": "gal_tasha_05",
+            "title": "走廊轉角",
+            "image": "/assets/gallery2/tasha_photo_05.webp",
+            "diary": "走廊遇到你，記得同我打招呼呀。"
+          },
+          "cheatSheetId": "note_chin_tasha_05"
+        },
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 75,
+          "gallery": {
+            "id": "gal_tasha_06",
+            "title": "天台微風",
+            "image": "/assets/gallery2/tasha_photo_06.webp",
+            "diary": "天台風大，但係好舒服。"
+          },
+          "cheatSheetId": "note_chin_tasha_06"
+        },
+        {
+          "unlockLevel": 3,
+          "requiredAffection": 87,
+          "gallery": {
+            "id": "gal_tasha_07",
+            "title": "咖啡店的角落",
+            "image": "/assets/gallery2/tasha_photo_07.webp",
+            "diary": "呢杯咖啡，係我嘅秘密充電站。"
+          },
+          "cheatSheetId": "note_chin_tasha_07"
+        },
+        {
+          "unlockLevel": 3,
+          "requiredAffection": 99,
+          "gallery": {
+            "id": "gal_tasha_08",
+            "title": "書桌前",
+            "image": "/assets/gallery2/tasha_photo_08.webp",
+            "diary": "書枱亂少少，但係我記得每一個重點。"
+          },
+          "cheatSheetId": "note_chin_tasha_08"
+        },
+        {
+          "unlockLevel": 3,
+          "requiredAffection": 111,
+          "gallery": {
+            "id": "gal_tasha_09",
+            "title": "黃昏光影",
+            "image": "/assets/gallery2/tasha_photo_09.webp",
+            "diary": "黃昏嘅光最好睇，你都會覺得係？"
+          },
+          "cheatSheetId": "note_chin_tasha_09"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 123,
+          "gallery": {
+            "id": "gal_tasha_10",
+            "title": "校門口的約定",
+            "image": "/assets/gallery2/tasha_photo_10.webp",
+            "diary": "校門口等咗你好耐，唔准遲到。"
+          },
+          "cheatSheetId": "note_chin_tasha_10"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 135,
+          "gallery": {
+            "id": "gal_tasha_11",
+            "title": "球場看台",
+            "image": "/assets/gallery2/tasha_photo_11.webp",
+            "diary": "睇球賽嘅時候，我會偷偷放鬆一下。"
+          },
+          "cheatSheetId": "note_chin_tasha_11"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 147,
+          "gallery": {
+            "id": "gal_tasha_12",
+            "title": "夜裡的燈",
+            "image": "/assets/gallery2/tasha_photo_12.webp",
+            "diary": "夜晚嘅燈光，令我想起你答對最後一題個樣。"
+          },
+          "cheatSheetId": "note_chin_tasha_12"
+        }
+      ]
     },
     {
-     "unlockLevel": 2,
-     "requiredAffection": 145,
-     "gallery": {
-      "id": "gal_latest_yumi_23",
-      "title": "私藏寫真・盛夏清涼約定",
-      "image": "/assets/gallery2/yumi_sexy_23.webp",
-      "diary": "見你由熱身題越答越順，學姐忍唔住想俾多啲小獎勵你。"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 165,
-     "gallery": {
-      "id": "gal_latest_yumi_24",
-      "title": "私藏寫真・校園天台餘暉",
-      "image": "/assets/gallery2/yumi_sexy_24.webp",
-      "diary": "陽光晒落本文言筆記度暖笠笠，同你一齊溫書其實好治癒。"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 185,
-     "gallery": {
-      "id": "gal_latest_yumi_25",
-      "title": "私藏寫真・慵懶週末午後",
-      "image": "/assets/gallery2/yumi_sexy_25.webp",
-      "diary": "答啱晒呢一關啦！過嚟休息一陣，睇下學姐今日影嘅新相～"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 210,
-     "gallery": {
-      "id": "gal_latest_yumi_26",
-      "title": "私藏寫真・沙灘海風特寫",
-      "image": "/assets/gallery2/yumi_sexy_26.webp",
-      "diary": "唔使急㗎，只要每日進步少少，學姐嘅相冊全部都會為你打開。"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 235,
-     "gallery": {
-      "id": "gal_latest_yumi_27",
-      "title": "私藏寫真・泳池畔閃耀時刻",
-      "image": "/assets/gallery2/yumi_sexy_27.webp",
-      "diary": "靜靜雞話你知，呢輯相我只係收藏俾最肯努力嘅你。"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 260,
-     "gallery": {
-      "id": "gal_latest_yumi_28",
-      "title": "私藏寫真・深夜霓虹街角",
-      "image": "/assets/gallery2/yumi_sexy_28.webp",
-      "diary": "呢張最新私藏相，專登留俾一步步衝關嘅你睇呀～"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 285,
-     "gallery": {
-      "id": "gal_latest_yumi_29",
-      "title": "私藏寫真・晨光微醒日常",
-      "image": "/assets/gallery2/yumi_sexy_29.webp",
-      "diary": "見你由熱身題越答越順，學姐忍唔住想俾多啲小獎勵你。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 310,
-     "gallery": {
-      "id": "gal_latest_yumi_30",
-      "title": "私藏寫真・溫泉水氣柔影",
-      "image": "/assets/gallery2/yumi_sexy_30.webp",
-      "diary": "陽光晒落本文言筆記度暖笠笠，同你一齊溫書其實好治癒。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 335,
-     "gallery": {
-      "id": "gal_latest_yumi_31",
-      "title": "私藏寫真・小酌微醺心事",
-      "image": "/assets/gallery2/yumi_sexy_31.webp",
-      "diary": "答啱晒呢一關啦！過嚟休息一陣，睇下學姐今日影嘅新相～"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 360,
-     "gallery": {
-      "id": "gal_latest_yumi_32",
-      "title": "私藏寫真・健身後活力一瞬",
-      "image": "/assets/gallery2/yumi_sexy_32.webp",
-      "diary": "唔使急㗎，只要每日進步少少，學姐嘅相冊全部都會為你打開。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 385,
-     "gallery": {
-      "id": "gal_latest_yumi_33",
-      "title": "私藏寫真・學園祭煙火夜",
-      "image": "/assets/gallery2/yumi_sexy_33.webp",
-      "diary": "靜靜雞話你知，呢輯相我只係收藏俾最肯努力嘅你。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 410,
-     "gallery": {
-      "id": "gal_latest_yumi_34",
-      "title": "私藏寫真・書店轉角巧遇",
-      "image": "/assets/gallery2/yumi_sexy_34.webp",
-      "diary": "呢張最新私藏相，專登留俾一步步衝關嘅你睇呀～"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 435,
-     "gallery": {
-      "id": "gal_latest_yumi_35",
-      "title": "私藏寫真・落日海岸漫步",
-      "image": "/assets/gallery2/yumi_sexy_35.webp",
-      "diary": "見你由熱身題越答越順，學姐忍唔住想俾多啲小獎勵你。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 465,
-     "gallery": {
-      "id": "gal_latest_yumi_36",
-      "title": "私藏寫真・秘密度假小屋",
-      "image": "/assets/gallery2/yumi_sexy_36.webp",
-      "diary": "陽光晒落本文言筆記度暖笠笠，同你一齊溫書其實好治癒。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 495,
-     "gallery": {
-      "id": "gal_latest_yumi_37",
-      "title": "私藏寫真・微涼夜風靠岸",
-      "image": "/assets/gallery2/yumi_sexy_37.webp",
-      "diary": "答啱晒呢一關啦！過嚟休息一陣，睇下學姐今日影嘅新相～"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 525,
-     "gallery": {
-      "id": "gal_latest_yumi_38",
-      "title": "私藏寫真・白恤衫晨曦剪影",
-      "image": "/assets/gallery2/yumi_sexy_38.webp",
-      "diary": "唔使急㗎，只要每日進步少少，學姐嘅相冊全部都會為你打開。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 555,
-     "gallery": {
-      "id": "gal_latest_yumi_39",
-      "title": "私藏寫真・午後紅茶片刻",
-      "image": "/assets/gallery2/yumi_sexy_39.webp",
-      "diary": "靜靜雞話你知，呢輯相我只係收藏俾最肯努力嘅你。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 585,
-     "gallery": {
-      "id": "gal_latest_yumi_40",
-      "title": "私藏寫真・窗台托腮等你",
-      "image": "/assets/gallery2/yumi_sexy_40.webp",
-      "diary": "呢張最新私藏相，專登留俾一步步衝關嘅你睇呀～"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 615,
-     "gallery": {
-      "id": "gal_latest_yumi_41",
-      "title": "私藏寫真・微雨屋簷並肩",
-      "image": "/assets/gallery2/yumi_sexy_41.webp",
-      "diary": "見你由熱身題越答越順，學姐忍唔住想俾多啲小獎勵你。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 645,
-     "gallery": {
-      "id": "gal_latest_yumi_42",
-      "title": "私藏寫真・夏夜微醺回望",
-      "image": "/assets/gallery2/yumi_sexy_42.webp",
-      "diary": "陽光晒落本文言筆記度暖笠笠，同你一齊溫書其實好治癒。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 675,
-     "gallery": {
-      "id": "gal_latest_yumi_43",
-      "title": "私藏寫真・樓上私密書角",
-      "image": "/assets/gallery2/yumi_sexy_43.webp",
-      "diary": "答啱晒呢一關啦！過嚟休息一陣，睇下學姐今日影嘅新相～"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 705,
-     "gallery": {
-      "id": "gal_latest_yumi_44",
-      "title": "私藏寫真・暖燈下近距離微笑",
-      "image": "/assets/gallery2/yumi_sexy_44.webp",
-      "diary": "唔使急㗎，只要每日進步少少，學姐嘅相冊全部都會為你打開。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 735,
-     "gallery": {
-      "id": "gal_latest_yumi_45",
-      "title": "私藏寫真・清晨伸懶腰瞬間",
-      "image": "/assets/gallery2/yumi_sexy_45.webp",
-      "diary": "靜靜雞話你知，呢輯相我只係收藏俾最肯努力嘅你。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 770,
-     "gallery": {
-      "id": "gal_latest_yumi_46",
-      "title": "私藏寫真・星空下悄悄承諾",
-      "image": "/assets/gallery2/yumi_sexy_46.webp",
-      "diary": "呢張最新私藏相，專登留俾一步步衝關嘅你睇呀～"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 805,
-     "gallery": {
-      "id": "gal_latest_yumi_47",
-      "title": "私藏寫真・放學後專屬約會",
-      "image": "/assets/gallery2/yumi_sexy_47.webp",
-      "diary": "見你由熱身題越答越順，學姐忍唔住想俾多啲小獎勵你。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 840,
-     "gallery": {
-      "id": "gal_latest_yumi_48",
-      "title": "私藏寫真・海邊夕陽水花",
-      "image": "/assets/gallery2/yumi_sexy_48.webp",
-      "diary": "陽光晒落本文言筆記度暖笠笠，同你一齊溫書其實好治癒。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 875,
-     "gallery": {
-      "id": "gal_latest_yumi_49",
-      "title": "私藏寫真・靜謐深夜枱燈",
-      "image": "/assets/gallery2/yumi_sexy_49.webp",
-      "diary": "答啱晒呢一關啦！過嚟休息一陣，睇下學姐今日影嘅新相～"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 910,
-     "gallery": {
-      "id": "gal_latest_yumi_50",
-      "title": "私藏寫真・微風飄逸裙角",
-      "image": "/assets/gallery2/yumi_sexy_50.webp",
-      "diary": "唔使急㗎，只要每日進步少少，學姐嘅相冊全部都會為你打開。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 945,
-     "gallery": {
-      "id": "gal_latest_yumi_51",
-      "title": "私藏寫真・秘密寫真珍藏",
-      "image": "/assets/gallery2/yumi_sexy_51.webp",
-      "diary": "靜靜雞話你知，呢輯相我只係收藏俾最肯努力嘅你。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 980,
-     "gallery": {
-      "id": "gal_latest_yumi_52",
-      "title": "私藏寫真・專屬你的最終回眸",
-      "image": "/assets/gallery2/yumi_sexy_52.webp",
-      "diary": "呢張最新私藏相，專登留俾一步步衝關嘅你睇呀～"
-     }
-    },
-    {
-     "unlockLevel": 7,
-     "requiredAffection": 1015,
-     "gallery": {
-      "id": "gal_latest_yumi_53",
-      "title": "私藏寫真・衝關滿分紀念寫真",
-      "image": "/assets/gallery2/yumi_sexy_53.webp",
-      "diary": "見你由熱身題越答越順，學姐忍唔住想俾多啲小獎勵你。"
-     }
+      "id": "senpai_mind_vivi",
+      "number": "08",
+      "name": "Vivi",
+      "title": "讀心術神秘型學姐",
+      "status": "coming_soon",
+      "specialty": "拆穿考評局字眼陷阱、Marker's Report 分析",
+      "sprites": {
+        "DEFAULT": "/assets/sprites/vivi_default.webp",
+        "HAPPY_SMILE": "/assets/sprites/vivi_happy.webp",
+        "AMAZED_COMBO": "/assets/sprites/vivi_amazed.webp",
+        "TEASING_TRAP": "/assets/sprites/vivi_teasing.webp",
+        "WORRIED_BREAK": "/assets/sprites/vivi_worried.webp",
+        "ANNOYED_SPAM": "/assets/sprites/vivi_teasing.webp",
+        "ENCOURAGING_VID": "/assets/sprites/vivi_worried.webp",
+        "RELIEVED_SMILE": "/assets/sprites/vivi_happy.webp"
+      },
+      "unlockables": [
+        {
+          "unlockLevel": 1,
+          "requiredAffection": 15,
+          "gallery": {
+            "id": "gal_vivi_01",
+            "title": "圖書館的午後",
+            "image": "/assets/gallery2/vivi_photo_01.webp",
+            "diary": "呢張係我第一次著呢件衫影㗎，留俾你。"
+          },
+          "cheatSheetId": "note_chin_vivi_01"
+        },
+        {
+          "unlockLevel": 1,
+          "requiredAffection": 27,
+          "gallery": {
+            "id": "gal_vivi_02",
+            "title": "窗邊柔光",
+            "image": "/assets/gallery2/vivi_photo_02.webp",
+            "diary": "你答題越嚟越穩，學姐忍唔住笑咗。"
+          },
+          "cheatSheetId": "note_chin_vivi_02"
+        },
+        {
+          "unlockLevel": 1,
+          "requiredAffection": 39,
+          "gallery": {
+            "id": "gal_vivi_03",
+            "title": "自修室的靜謐",
+            "image": "/assets/gallery2/vivi_photo_03.webp",
+            "diary": "呢個位我成日嚟，靜到可以專心溫書。"
+          },
+          "cheatSheetId": "note_chin_vivi_03"
+        },
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 51,
+          "gallery": {
+            "id": "gal_vivi_04",
+            "title": "雨天的窗",
+            "image": "/assets/gallery2/vivi_photo_04.webp",
+            "diary": "落雨嘅時候，我會坐呢度睇住窗。"
+          },
+          "cheatSheetId": "note_chin_vivi_04"
+        },
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 63,
+          "gallery": {
+            "id": "gal_vivi_05",
+            "title": "走廊轉角",
+            "image": "/assets/gallery2/vivi_photo_05.webp",
+            "diary": "走廊遇到你，記得同我打招呼呀。"
+          },
+          "cheatSheetId": "note_chin_vivi_05"
+        },
+        {
+          "unlockLevel": 2,
+          "requiredAffection": 75,
+          "gallery": {
+            "id": "gal_vivi_06",
+            "title": "天台微風",
+            "image": "/assets/gallery2/vivi_photo_06.webp",
+            "diary": "天台風大，但係好舒服。"
+          },
+          "cheatSheetId": "note_chin_vivi_06"
+        },
+        {
+          "unlockLevel": 3,
+          "requiredAffection": 87,
+          "gallery": {
+            "id": "gal_vivi_07",
+            "title": "咖啡店的角落",
+            "image": "/assets/gallery2/vivi_photo_07.webp",
+            "diary": "呢杯咖啡，係我嘅秘密充電站。"
+          },
+          "cheatSheetId": "note_chin_vivi_07"
+        },
+        {
+          "unlockLevel": 3,
+          "requiredAffection": 99,
+          "gallery": {
+            "id": "gal_vivi_08",
+            "title": "書桌前",
+            "image": "/assets/gallery2/vivi_photo_08.webp",
+            "diary": "書枱亂少少，但係我記得每一個重點。"
+          },
+          "cheatSheetId": "note_chin_vivi_08"
+        },
+        {
+          "unlockLevel": 3,
+          "requiredAffection": 111,
+          "gallery": {
+            "id": "gal_vivi_09",
+            "title": "黃昏光影",
+            "image": "/assets/gallery2/vivi_photo_09.webp",
+            "diary": "黃昏嘅光最好睇，你都會覺得係？"
+          },
+          "cheatSheetId": "note_chin_vivi_09"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 123,
+          "gallery": {
+            "id": "gal_vivi_10",
+            "title": "校門口的約定",
+            "image": "/assets/gallery2/vivi_photo_10.webp",
+            "diary": "校門口等咗你好耐，唔准遲到。"
+          },
+          "cheatSheetId": "note_chin_vivi_10"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 135,
+          "gallery": {
+            "id": "gal_vivi_11",
+            "title": "球場看台",
+            "image": "/assets/gallery2/vivi_photo_11.webp",
+            "diary": "睇球賽嘅時候，我會偷偷放鬆一下。"
+          },
+          "cheatSheetId": "note_chin_vivi_11"
+        },
+        {
+          "unlockLevel": 4,
+          "requiredAffection": 147,
+          "gallery": {
+            "id": "gal_vivi_12",
+            "title": "夜裡的燈",
+            "image": "/assets/gallery2/vivi_photo_12.webp",
+            "diary": "夜晚嘅燈光，令我想起你答對最後一題個樣。"
+          },
+          "cheatSheetId": "note_chin_vivi_12"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "senpai_strict_chloe",
-   "number": "02",
-   "name": "Chloe",
-   "title": "毒舌學霸型學姐",
-   "status": "active",
-   "themeColor": "#6366F1",
-   "badgeBg": "#E0E7FF",
-   "personality": "高冷傲嬌 5** 狀元，白恤衫配金絲眼鏡，眼神銳利，對粗心大意零容忍。",
-   "specialty": "深題比較、捉考評局伏位。適合目標 5* / 5**、需要鞭策的學生。",
-   "catchphrase": "又中考評局個伏？呢分你都送俾佢，真係激死我。",
-   "sprites": {
-    "DEFAULT": "/assets/sprites/chloe_default.webp",
-    "HAPPY_SMILE": "/assets/sprites/chloe_happy.webp",
-    "AMAZED_COMBO": "/assets/sprites/chloe_amazed.webp",
-    "TEASING_TRAP": "/assets/sprites/chloe_teasing.webp",
-    "WORRIED_BREAK": "/assets/sprites/chloe_worried.webp",
-    "ANNOYED_SPAM": "/assets/sprites/chloe_teasing.webp",
-    "ENCOURAGING_VID": "/assets/sprites/chloe_worried.webp",
-    "RELIEVED_SMILE": "/assets/sprites/chloe_happy.webp"
-   },
-   "unlockables": [
-    {
-     "unlockLevel": 1,
-     "requiredAffection": 15,
-     "gallery": {
-      "id": "gal_latest_chloe_16",
-      "title": "私藏寫真・午後私藏光影",
-      "image": "/assets/gallery2/chloe_sexy_16.webp",
-      "diary": "哼，算你呢關過得夠穩陣，呢張最新寫真就當係你應得嘅獎勵。"
-     },
-     "cheatSheetId": "note_chin_u07_01"
-    },
-    {
-     "unlockLevel": 1,
-     "requiredAffection": 30,
-     "gallery": {
-      "id": "gal_latest_chloe_17",
-      "title": "私藏寫真・窗邊柔光一瞬",
-      "image": "/assets/gallery2/chloe_sexy_17.webp",
-      "diary": "唔准淨係掛住睇相呀！背熟晒《師說》重點先准再解下一張。"
-     },
-     "cheatSheetId": "note_chin_u07_02"
-    },
-    {
-     "unlockLevel": 1,
-     "requiredAffection": 45,
-     "gallery": {
-      "id": "gal_latest_chloe_18",
-      "title": "私藏寫真・自修室悄悄回眸",
-      "image": "/assets/gallery2/chloe_sexy_18.webp",
-      "diary": "難得見你冇中考評局伏位，學姐破例俾你睇呢張私藏版啦。"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 65,
-     "gallery": {
-      "id": "gal_latest_chloe_19",
-      "title": "私藏寫真・微風輕拂髮梢",
-      "image": "/assets/gallery2/chloe_sexy_19.webp",
-      "diary": "呢輯相平時邊會隨便俾人睇…你再衝多一級先講下一張！"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 85,
-     "gallery": {
-      "id": "gal_latest_chloe_20",
-      "title": "私藏寫真・咖啡香伴讀時光",
-      "image": "/assets/gallery2/chloe_sexy_20.webp",
-      "diary": "望咩望？影完呢張我就即刻返去出深題考你㗎啦！"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 105,
-     "gallery": {
-      "id": "gal_latest_chloe_21",
-      "title": "私藏寫真・黃昏露台私語",
-      "image": "/assets/gallery2/chloe_sexy_21.webp",
-      "diary": "表現越嚟越似 5** 水平，呢份專屬獎勵算你實至名歸。"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 125,
-     "gallery": {
-      "id": "gal_latest_chloe_22",
-      "title": "私藏寫真・夜燈下嘅小獎勵",
-      "image": "/assets/gallery2/chloe_sexy_22.webp",
-      "diary": "哼，算你呢關過得夠穩陣，呢張最新寫真就當係你應得嘅獎勵。"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 145,
-     "gallery": {
-      "id": "gal_latest_chloe_23",
-      "title": "私藏寫真・盛夏清涼約定",
-      "image": "/assets/gallery2/chloe_sexy_23.webp",
-      "diary": "唔准淨係掛住睇相呀！背熟晒《師說》重點先准再解下一張。"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 165,
-     "gallery": {
-      "id": "gal_latest_chloe_24",
-      "title": "私藏寫真・校園天台餘暉",
-      "image": "/assets/gallery2/chloe_sexy_24.webp",
-      "diary": "難得見你冇中考評局伏位，學姐破例俾你睇呢張私藏版啦。"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 185,
-     "gallery": {
-      "id": "gal_latest_chloe_25",
-      "title": "私藏寫真・慵懶週末午後",
-      "image": "/assets/gallery2/chloe_sexy_25.webp",
-      "diary": "呢輯相平時邊會隨便俾人睇…你再衝多一級先講下一張！"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 210,
-     "gallery": {
-      "id": "gal_latest_chloe_26",
-      "title": "私藏寫真・沙灘海風特寫",
-      "image": "/assets/gallery2/chloe_sexy_26.webp",
-      "diary": "望咩望？影完呢張我就即刻返去出深題考你㗎啦！"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 235,
-     "gallery": {
-      "id": "gal_latest_chloe_27",
-      "title": "私藏寫真・泳池畔閃耀時刻",
-      "image": "/assets/gallery2/chloe_sexy_27.webp",
-      "diary": "表現越嚟越似 5** 水平，呢份專屬獎勵算你實至名歸。"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 260,
-     "gallery": {
-      "id": "gal_latest_chloe_28",
-      "title": "私藏寫真・深夜霓虹街角",
-      "image": "/assets/gallery2/chloe_sexy_28.webp",
-      "diary": "哼，算你呢關過得夠穩陣，呢張最新寫真就當係你應得嘅獎勵。"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 285,
-     "gallery": {
-      "id": "gal_latest_chloe_29",
-      "title": "私藏寫真・晨光微醒日常",
-      "image": "/assets/gallery2/chloe_sexy_29.webp",
-      "diary": "唔准淨係掛住睇相呀！背熟晒《師說》重點先准再解下一張。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 310,
-     "gallery": {
-      "id": "gal_latest_chloe_30",
-      "title": "私藏寫真・溫泉水氣柔影",
-      "image": "/assets/gallery2/chloe_sexy_30.webp",
-      "diary": "難得見你冇中考評局伏位，學姐破例俾你睇呢張私藏版啦。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 335,
-     "gallery": {
-      "id": "gal_latest_chloe_31",
-      "title": "私藏寫真・小酌微醺心事",
-      "image": "/assets/gallery2/chloe_sexy_31.webp",
-      "diary": "呢輯相平時邊會隨便俾人睇…你再衝多一級先講下一張！"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 360,
-     "gallery": {
-      "id": "gal_latest_chloe_32",
-      "title": "私藏寫真・健身後活力一瞬",
-      "image": "/assets/gallery2/chloe_sexy_32.webp",
-      "diary": "望咩望？影完呢張我就即刻返去出深題考你㗎啦！"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 385,
-     "gallery": {
-      "id": "gal_latest_chloe_33",
-      "title": "私藏寫真・學園祭煙火夜",
-      "image": "/assets/gallery2/chloe_sexy_33.webp",
-      "diary": "表現越嚟越似 5** 水平，呢份專屬獎勵算你實至名歸。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 410,
-     "gallery": {
-      "id": "gal_latest_chloe_34",
-      "title": "私藏寫真・書店轉角巧遇",
-      "image": "/assets/gallery2/chloe_sexy_34.webp",
-      "diary": "哼，算你呢關過得夠穩陣，呢張最新寫真就當係你應得嘅獎勵。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 435,
-     "gallery": {
-      "id": "gal_latest_chloe_35",
-      "title": "私藏寫真・落日海岸漫步",
-      "image": "/assets/gallery2/chloe_sexy_35.webp",
-      "diary": "唔准淨係掛住睇相呀！背熟晒《師說》重點先准再解下一張。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 465,
-     "gallery": {
-      "id": "gal_latest_chloe_36",
-      "title": "私藏寫真・秘密度假小屋",
-      "image": "/assets/gallery2/chloe_sexy_36.webp",
-      "diary": "難得見你冇中考評局伏位，學姐破例俾你睇呢張私藏版啦。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 495,
-     "gallery": {
-      "id": "gal_latest_chloe_37",
-      "title": "私藏寫真・微涼夜風靠岸",
-      "image": "/assets/gallery2/chloe_sexy_37.webp",
-      "diary": "呢輯相平時邊會隨便俾人睇…你再衝多一級先講下一張！"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 525,
-     "gallery": {
-      "id": "gal_latest_chloe_38",
-      "title": "私藏寫真・白恤衫晨曦剪影",
-      "image": "/assets/gallery2/chloe_sexy_38.webp",
-      "diary": "望咩望？影完呢張我就即刻返去出深題考你㗎啦！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 555,
-     "gallery": {
-      "id": "gal_latest_chloe_39",
-      "title": "私藏寫真・午後紅茶片刻",
-      "image": "/assets/gallery2/chloe_sexy_39.webp",
-      "diary": "表現越嚟越似 5** 水平，呢份專屬獎勵算你實至名歸。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 585,
-     "gallery": {
-      "id": "gal_latest_chloe_40",
-      "title": "私藏寫真・窗台托腮等你",
-      "image": "/assets/gallery2/chloe_sexy_40.webp",
-      "diary": "哼，算你呢關過得夠穩陣，呢張最新寫真就當係你應得嘅獎勵。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 615,
-     "gallery": {
-      "id": "gal_latest_chloe_41",
-      "title": "私藏寫真・微雨屋簷並肩",
-      "image": "/assets/gallery2/chloe_sexy_41.webp",
-      "diary": "唔准淨係掛住睇相呀！背熟晒《師說》重點先准再解下一張。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 645,
-     "gallery": {
-      "id": "gal_latest_chloe_42",
-      "title": "私藏寫真・夏夜微醺回望",
-      "image": "/assets/gallery2/chloe_sexy_42.webp",
-      "diary": "難得見你冇中考評局伏位，學姐破例俾你睇呢張私藏版啦。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 675,
-     "gallery": {
-      "id": "gal_latest_chloe_43",
-      "title": "私藏寫真・樓上私密書角",
-      "image": "/assets/gallery2/chloe_sexy_43.webp",
-      "diary": "呢輯相平時邊會隨便俾人睇…你再衝多一級先講下一張！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 705,
-     "gallery": {
-      "id": "gal_latest_chloe_44",
-      "title": "私藏寫真・暖燈下近距離微笑",
-      "image": "/assets/gallery2/chloe_sexy_44.webp",
-      "diary": "望咩望？影完呢張我就即刻返去出深題考你㗎啦！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 735,
-     "gallery": {
-      "id": "gal_latest_chloe_45",
-      "title": "私藏寫真・清晨伸懶腰瞬間",
-      "image": "/assets/gallery2/chloe_sexy_45.webp",
-      "diary": "表現越嚟越似 5** 水平，呢份專屬獎勵算你實至名歸。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 770,
-     "gallery": {
-      "id": "gal_latest_chloe_46",
-      "title": "私藏寫真・星空下悄悄承諾",
-      "image": "/assets/gallery2/chloe_sexy_46.webp",
-      "diary": "哼，算你呢關過得夠穩陣，呢張最新寫真就當係你應得嘅獎勵。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 805,
-     "gallery": {
-      "id": "gal_latest_chloe_47",
-      "title": "私藏寫真・放學後專屬約會",
-      "image": "/assets/gallery2/chloe_sexy_47.webp",
-      "diary": "唔准淨係掛住睇相呀！背熟晒《師說》重點先准再解下一張。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 840,
-     "gallery": {
-      "id": "gal_latest_chloe_48",
-      "title": "私藏寫真・海邊夕陽水花",
-      "image": "/assets/gallery2/chloe_sexy_48.webp",
-      "diary": "難得見你冇中考評局伏位，學姐破例俾你睇呢張私藏版啦。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 875,
-     "gallery": {
-      "id": "gal_latest_chloe_49",
-      "title": "私藏寫真・靜謐深夜枱燈",
-      "image": "/assets/gallery2/chloe_sexy_49.webp",
-      "diary": "呢輯相平時邊會隨便俾人睇…你再衝多一級先講下一張！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 910,
-     "gallery": {
-      "id": "gal_latest_chloe_50",
-      "title": "私藏寫真・微風飄逸裙角",
-      "image": "/assets/gallery2/chloe_sexy_50.webp",
-      "diary": "望咩望？影完呢張我就即刻返去出深題考你㗎啦！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 945,
-     "gallery": {
-      "id": "gal_latest_chloe_51",
-      "title": "私藏寫真・秘密寫真珍藏",
-      "image": "/assets/gallery2/chloe_sexy_51.webp",
-      "diary": "表現越嚟越似 5** 水平，呢份專屬獎勵算你實至名歸。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 980,
-     "gallery": {
-      "id": "gal_latest_chloe_52",
-      "title": "私藏寫真・專屬你的最終回眸",
-      "image": "/assets/gallery2/chloe_sexy_52.webp",
-      "diary": "哼，算你呢關過得夠穩陣，呢張最新寫真就當係你應得嘅獎勵。"
-     }
-    },
-    {
-     "unlockLevel": 7,
-     "requiredAffection": 1015,
-     "gallery": {
-      "id": "gal_latest_chloe_53",
-      "title": "私藏寫真・衝關滿分紀念寫真",
-      "image": "/assets/gallery2/chloe_sexy_53.webp",
-      "diary": "唔准淨係掛住睇相呀！背熟晒《師說》重點先准再解下一張。"
-     }
-    }
-   ]
-  },
-  {
-   "id": "senpai_speed_kiki",
-   "number": "03",
-   "name": "Kiki",
-   "title": "實戰秒殺型學姐",
-   "status": "active",
-   "themeColor": "#10B981",
-   "badgeBg": "#D1FAE5",
-   "personality": "爽朗效率派，綠色連帽衛衣，最憎死計爛計。",
-   "specialty": "字詞秒殺技巧、篇章速讀、時間分配。適合臨急抱佛腳或做卷唔夠時間的學生。",
-   "catchphrase": "呢題仲逐句查字典？圈關鍵字十秒捉到主旨啦！",
-   "sprites": {
-    "DEFAULT": "/assets/sprites/kiki_default.webp",
-    "HAPPY_SMILE": "/assets/sprites/kiki_happy.webp",
-    "AMAZED_COMBO": "/assets/sprites/kiki_amazed.webp",
-    "TEASING_TRAP": "/assets/sprites/kiki_teasing.webp",
-    "WORRIED_BREAK": "/assets/sprites/kiki_worried.webp",
-    "ANNOYED_SPAM": "/assets/sprites/kiki_teasing.webp",
-    "ENCOURAGING_VID": "/assets/sprites/kiki_worried.webp",
-    "RELIEVED_SMILE": "/assets/sprites/kiki_happy.webp"
-   },
-   "unlockables": [
-    {
-     "unlockLevel": 1,
-     "requiredAffection": 15,
-     "gallery": {
-      "id": "gal_latest_kiki_16",
-      "title": "私藏寫真・午後私藏光影",
-      "image": "/assets/gallery2/kiki_sexy_16.webp",
-      "diary": "Bingo！你手速同準繩度同步飆升，即刻送上最新私藏一張！"
-     },
-     "cheatSheetId": "note_chin_u07_01"
-    },
-    {
-     "unlockLevel": 1,
-     "requiredAffection": 30,
-     "gallery": {
-      "id": "gal_latest_kiki_17",
-      "title": "私藏寫真・窗邊柔光一瞬",
-      "image": "/assets/gallery2/kiki_sexy_17.webp",
-      "diary": "影呢張嗰陣陽光啱啱好，正好獎勵啱啱連擊成功嘅你～"
-     },
-     "cheatSheetId": "note_chin_u07_02"
-    },
-    {
-     "unlockLevel": 1,
-     "requiredAffection": 45,
-     "gallery": {
-      "id": "gal_latest_kiki_18",
-      "title": "私藏寫真・自修室悄悄回眸",
-      "image": "/assets/gallery2/kiki_sexy_18.webp",
-      "diary": "唔好停低呀！保持呢個衝關節奏，成個最新系列好快集齊！"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 65,
-     "gallery": {
-      "id": "gal_latest_kiki_19",
-      "title": "私藏寫真・微風輕拂髮梢",
-      "image": "/assets/gallery2/kiki_sexy_19.webp",
-      "diary": "答完文言題睇返張靚相回血，係咪即刻醒神晒呢？"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 85,
-     "gallery": {
-      "id": "gal_latest_kiki_20",
-      "title": "私藏寫真・咖啡香伴讀時光",
-      "image": "/assets/gallery2/kiki_sexy_20.webp",
-      "diary": "呢張角度超正㗎，係學姐最新一輯最滿意嘅其中一張！"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 105,
-     "gallery": {
-      "id": "gal_latest_kiki_21",
-      "title": "私藏寫真・黃昏露台私語",
-      "image": "/assets/gallery2/kiki_sexy_21.webp",
-      "diary": "小 Boss 都俾你秒過，呢張 VIP 珍藏即刻入你相冊！"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 125,
-     "gallery": {
-      "id": "gal_latest_kiki_22",
-      "title": "私藏寫真・夜燈下嘅小獎勵",
-      "image": "/assets/gallery2/kiki_sexy_22.webp",
-      "diary": "Bingo！你手速同準繩度同步飆升，即刻送上最新私藏一張！"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 145,
-     "gallery": {
-      "id": "gal_latest_kiki_23",
-      "title": "私藏寫真・盛夏清涼約定",
-      "image": "/assets/gallery2/kiki_sexy_23.webp",
-      "diary": "影呢張嗰陣陽光啱啱好，正好獎勵啱啱連擊成功嘅你～"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 165,
-     "gallery": {
-      "id": "gal_latest_kiki_24",
-      "title": "私藏寫真・校園天台餘暉",
-      "image": "/assets/gallery2/kiki_sexy_24.webp",
-      "diary": "唔好停低呀！保持呢個衝關節奏，成個最新系列好快集齊！"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 185,
-     "gallery": {
-      "id": "gal_latest_kiki_25",
-      "title": "私藏寫真・慵懶週末午後",
-      "image": "/assets/gallery2/kiki_sexy_25.webp",
-      "diary": "答完文言題睇返張靚相回血，係咪即刻醒神晒呢？"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 210,
-     "gallery": {
-      "id": "gal_latest_kiki_26",
-      "title": "私藏寫真・沙灘海風特寫",
-      "image": "/assets/gallery2/kiki_sexy_26.webp",
-      "diary": "呢張角度超正㗎，係學姐最新一輯最滿意嘅其中一張！"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 235,
-     "gallery": {
-      "id": "gal_latest_kiki_27",
-      "title": "私藏寫真・泳池畔閃耀時刻",
-      "image": "/assets/gallery2/kiki_sexy_27.webp",
-      "diary": "小 Boss 都俾你秒過，呢張 VIP 珍藏即刻入你相冊！"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 260,
-     "gallery": {
-      "id": "gal_latest_kiki_28",
-      "title": "私藏寫真・深夜霓虹街角",
-      "image": "/assets/gallery2/kiki_sexy_28.webp",
-      "diary": "Bingo！你手速同準繩度同步飆升，即刻送上最新私藏一張！"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 285,
-     "gallery": {
-      "id": "gal_latest_kiki_29",
-      "title": "私藏寫真・晨光微醒日常",
-      "image": "/assets/gallery2/kiki_sexy_29.webp",
-      "diary": "影呢張嗰陣陽光啱啱好，正好獎勵啱啱連擊成功嘅你～"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 310,
-     "gallery": {
-      "id": "gal_latest_kiki_30",
-      "title": "私藏寫真・溫泉水氣柔影",
-      "image": "/assets/gallery2/kiki_sexy_30.webp",
-      "diary": "唔好停低呀！保持呢個衝關節奏，成個最新系列好快集齊！"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 335,
-     "gallery": {
-      "id": "gal_latest_kiki_31",
-      "title": "私藏寫真・小酌微醺心事",
-      "image": "/assets/gallery2/kiki_sexy_31.webp",
-      "diary": "答完文言題睇返張靚相回血，係咪即刻醒神晒呢？"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 360,
-     "gallery": {
-      "id": "gal_latest_kiki_32",
-      "title": "私藏寫真・健身後活力一瞬",
-      "image": "/assets/gallery2/kiki_sexy_32.webp",
-      "diary": "呢張角度超正㗎，係學姐最新一輯最滿意嘅其中一張！"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 385,
-     "gallery": {
-      "id": "gal_latest_kiki_33",
-      "title": "私藏寫真・學園祭煙火夜",
-      "image": "/assets/gallery2/kiki_sexy_33.webp",
-      "diary": "小 Boss 都俾你秒過，呢張 VIP 珍藏即刻入你相冊！"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 410,
-     "gallery": {
-      "id": "gal_latest_kiki_34",
-      "title": "私藏寫真・書店轉角巧遇",
-      "image": "/assets/gallery2/kiki_sexy_34.webp",
-      "diary": "Bingo！你手速同準繩度同步飆升，即刻送上最新私藏一張！"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 435,
-     "gallery": {
-      "id": "gal_latest_kiki_35",
-      "title": "私藏寫真・落日海岸漫步",
-      "image": "/assets/gallery2/kiki_sexy_35.webp",
-      "diary": "影呢張嗰陣陽光啱啱好，正好獎勵啱啱連擊成功嘅你～"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 465,
-     "gallery": {
-      "id": "gal_latest_kiki_36",
-      "title": "私藏寫真・秘密度假小屋",
-      "image": "/assets/gallery2/kiki_sexy_36.webp",
-      "diary": "唔好停低呀！保持呢個衝關節奏，成個最新系列好快集齊！"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 495,
-     "gallery": {
-      "id": "gal_latest_kiki_37",
-      "title": "私藏寫真・微涼夜風靠岸",
-      "image": "/assets/gallery2/kiki_sexy_37.webp",
-      "diary": "答完文言題睇返張靚相回血，係咪即刻醒神晒呢？"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 525,
-     "gallery": {
-      "id": "gal_latest_kiki_38",
-      "title": "私藏寫真・白恤衫晨曦剪影",
-      "image": "/assets/gallery2/kiki_sexy_38.webp",
-      "diary": "呢張角度超正㗎，係學姐最新一輯最滿意嘅其中一張！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 555,
-     "gallery": {
-      "id": "gal_latest_kiki_39",
-      "title": "私藏寫真・午後紅茶片刻",
-      "image": "/assets/gallery2/kiki_sexy_39.webp",
-      "diary": "小 Boss 都俾你秒過，呢張 VIP 珍藏即刻入你相冊！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 585,
-     "gallery": {
-      "id": "gal_latest_kiki_40",
-      "title": "私藏寫真・窗台托腮等你",
-      "image": "/assets/gallery2/kiki_sexy_40.webp",
-      "diary": "Bingo！你手速同準繩度同步飆升，即刻送上最新私藏一張！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 615,
-     "gallery": {
-      "id": "gal_latest_kiki_41",
-      "title": "私藏寫真・微雨屋簷並肩",
-      "image": "/assets/gallery2/kiki_sexy_41.webp",
-      "diary": "影呢張嗰陣陽光啱啱好，正好獎勵啱啱連擊成功嘅你～"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 645,
-     "gallery": {
-      "id": "gal_latest_kiki_42",
-      "title": "私藏寫真・夏夜微醺回望",
-      "image": "/assets/gallery2/kiki_sexy_42.webp",
-      "diary": "唔好停低呀！保持呢個衝關節奏，成個最新系列好快集齊！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 675,
-     "gallery": {
-      "id": "gal_latest_kiki_43",
-      "title": "私藏寫真・樓上私密書角",
-      "image": "/assets/gallery2/kiki_sexy_43.webp",
-      "diary": "答完文言題睇返張靚相回血，係咪即刻醒神晒呢？"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 705,
-     "gallery": {
-      "id": "gal_latest_kiki_44",
-      "title": "私藏寫真・暖燈下近距離微笑",
-      "image": "/assets/gallery2/kiki_sexy_44.webp",
-      "diary": "呢張角度超正㗎，係學姐最新一輯最滿意嘅其中一張！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 735,
-     "gallery": {
-      "id": "gal_latest_kiki_45",
-      "title": "私藏寫真・清晨伸懶腰瞬間",
-      "image": "/assets/gallery2/kiki_sexy_45.webp",
-      "diary": "小 Boss 都俾你秒過，呢張 VIP 珍藏即刻入你相冊！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 770,
-     "gallery": {
-      "id": "gal_latest_kiki_46",
-      "title": "私藏寫真・星空下悄悄承諾",
-      "image": "/assets/gallery2/kiki_sexy_46.webp",
-      "diary": "Bingo！你手速同準繩度同步飆升，即刻送上最新私藏一張！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 805,
-     "gallery": {
-      "id": "gal_latest_kiki_47",
-      "title": "私藏寫真・放學後專屬約會",
-      "image": "/assets/gallery2/kiki_sexy_47.webp",
-      "diary": "影呢張嗰陣陽光啱啱好，正好獎勵啱啱連擊成功嘅你～"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 840,
-     "gallery": {
-      "id": "gal_latest_kiki_48",
-      "title": "私藏寫真・海邊夕陽水花",
-      "image": "/assets/gallery2/kiki_sexy_48.webp",
-      "diary": "唔好停低呀！保持呢個衝關節奏，成個最新系列好快集齊！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 875,
-     "gallery": {
-      "id": "gal_latest_kiki_49",
-      "title": "私藏寫真・靜謐深夜枱燈",
-      "image": "/assets/gallery2/kiki_sexy_49.webp",
-      "diary": "答完文言題睇返張靚相回血，係咪即刻醒神晒呢？"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 910,
-     "gallery": {
-      "id": "gal_latest_kiki_50",
-      "title": "私藏寫真・微風飄逸裙角",
-      "image": "/assets/gallery2/kiki_sexy_50.webp",
-      "diary": "呢張角度超正㗎，係學姐最新一輯最滿意嘅其中一張！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 945,
-     "gallery": {
-      "id": "gal_latest_kiki_51",
-      "title": "私藏寫真・秘密寫真珍藏",
-      "image": "/assets/gallery2/kiki_sexy_51.webp",
-      "diary": "小 Boss 都俾你秒過，呢張 VIP 珍藏即刻入你相冊！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 980,
-     "gallery": {
-      "id": "gal_latest_kiki_52",
-      "title": "私藏寫真・專屬你的最終回眸",
-      "image": "/assets/gallery2/kiki_sexy_52.webp",
-      "diary": "Bingo！你手速同準繩度同步飆升，即刻送上最新私藏一張！"
-     }
-    },
-    {
-     "unlockLevel": 7,
-     "requiredAffection": 1015,
-     "gallery": {
-      "id": "gal_latest_kiki_53",
-      "title": "私藏寫真・衝關滿分紀念寫真",
-      "image": "/assets/gallery2/kiki_sexy_53.webp",
-      "diary": "影呢張嗰陣陽光啱啱好，正好獎勵啱啱連擊成功嘅你～"
-     }
-    }
-   ]
-  },
-  {
-   "id": "senpai_night_mina",
-   "number": "04",
-   "name": "Mina",
-   "title": "深夜伴讀型學姐",
-   "status": "coming_soon",
-   "specialty": "番茄鐘靜音伴讀、考前減壓治癒",
-   "sprites": {
-    "DEFAULT": "/assets/sprites/mina_default.webp",
-    "HAPPY_SMILE": "/assets/sprites/mina_happy.webp",
-    "AMAZED_COMBO": "/assets/sprites/mina_amazed.webp",
-    "TEASING_TRAP": "/assets/sprites/mina_teasing.webp",
-    "WORRIED_BREAK": "/assets/sprites/mina_worried.webp",
-    "ANNOYED_SPAM": "/assets/sprites/mina_teasing.webp",
-    "ENCOURAGING_VID": "/assets/sprites/mina_worried.webp",
-    "RELIEVED_SMILE": "/assets/sprites/mina_happy.webp"
-   },
-   "unlockables": [
-    {
-     "unlockLevel": 1,
-     "requiredAffection": 15,
-     "gallery": {
-      "id": "gal_latest_mina_16",
-      "title": "私藏寫真・午後私藏光影",
-      "image": "/assets/gallery2/mina_sexy_16.webp",
-      "diary": "夜深靜落嚟溫書嘅感覺幾好…呢張相，留俾同我一齊捱夜嘅你。"
-     },
-     "cheatSheetId": "note_chin_u07_01"
-    },
-    {
-     "unlockLevel": 1,
-     "requiredAffection": 30,
-     "gallery": {
-      "id": "gal_latest_mina_17",
-      "title": "私藏寫真・窗邊柔光一瞬",
-      "image": "/assets/gallery2/mina_sexy_17.webp",
-      "diary": "枱燈下嘅安靜時光，每答對一題都離目標近一步。"
-     },
-     "cheatSheetId": "note_chin_u07_02"
-    },
-    {
-     "unlockLevel": 1,
-     "requiredAffection": 45,
-     "gallery": {
-      "id": "gal_latest_mina_18",
-      "title": "私藏寫真・自修室悄悄回眸",
-      "image": "/assets/gallery2/mina_sexy_18.webp",
-      "diary": "唔好俾自己太大壓力，睇完呢張相深呼吸再出發啦。"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 65,
-     "gallery": {
-      "id": "gal_latest_mina_19",
-      "title": "私藏寫真・微風輕拂髮梢",
-      "image": "/assets/gallery2/mina_sexy_19.webp",
-      "diary": "呢張係最新影嘅深夜私藏，只係想同你分享。"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 85,
-     "gallery": {
-      "id": "gal_latest_mina_20",
-      "title": "私藏寫真・咖啡香伴讀時光",
-      "image": "/assets/gallery2/mina_sexy_20.webp",
-      "diary": "夜深靜落嚟溫書嘅感覺幾好…呢張相，留俾同我一齊捱夜嘅你。"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 105,
-     "gallery": {
-      "id": "gal_latest_mina_21",
-      "title": "私藏寫真・黃昏露台私語",
-      "image": "/assets/gallery2/mina_sexy_21.webp",
-      "diary": "枱燈下嘅安靜時光，每答對一題都離目標近一步。"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 125,
-     "gallery": {
-      "id": "gal_latest_mina_22",
-      "title": "私藏寫真・夜燈下嘅小獎勵",
-      "image": "/assets/gallery2/mina_sexy_22.webp",
-      "diary": "唔好俾自己太大壓力，睇完呢張相深呼吸再出發啦。"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 145,
-     "gallery": {
-      "id": "gal_latest_mina_23",
-      "title": "私藏寫真・盛夏清涼約定",
-      "image": "/assets/gallery2/mina_sexy_23.webp",
-      "diary": "呢張係最新影嘅深夜私藏，只係想同你分享。"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 165,
-     "gallery": {
-      "id": "gal_latest_mina_24",
-      "title": "私藏寫真・校園天台餘暉",
-      "image": "/assets/gallery2/mina_sexy_24.webp",
-      "diary": "夜深靜落嚟溫書嘅感覺幾好…呢張相，留俾同我一齊捱夜嘅你。"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 185,
-     "gallery": {
-      "id": "gal_latest_mina_25",
-      "title": "私藏寫真・慵懶週末午後",
-      "image": "/assets/gallery2/mina_sexy_25.webp",
-      "diary": "枱燈下嘅安靜時光，每答對一題都離目標近一步。"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 210,
-     "gallery": {
-      "id": "gal_latest_mina_26",
-      "title": "私藏寫真・沙灘海風特寫",
-      "image": "/assets/gallery2/mina_sexy_26.webp",
-      "diary": "唔好俾自己太大壓力，睇完呢張相深呼吸再出發啦。"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 235,
-     "gallery": {
-      "id": "gal_latest_mina_27",
-      "title": "私藏寫真・泳池畔閃耀時刻",
-      "image": "/assets/gallery2/mina_sexy_27.webp",
-      "diary": "呢張係最新影嘅深夜私藏，只係想同你分享。"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 260,
-     "gallery": {
-      "id": "gal_latest_mina_28",
-      "title": "私藏寫真・深夜霓虹街角",
-      "image": "/assets/gallery2/mina_sexy_28.webp",
-      "diary": "夜深靜落嚟溫書嘅感覺幾好…呢張相，留俾同我一齊捱夜嘅你。"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 285,
-     "gallery": {
-      "id": "gal_latest_mina_29",
-      "title": "私藏寫真・晨光微醒日常",
-      "image": "/assets/gallery2/mina_sexy_29.webp",
-      "diary": "枱燈下嘅安靜時光，每答對一題都離目標近一步。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 310,
-     "gallery": {
-      "id": "gal_latest_mina_30",
-      "title": "私藏寫真・溫泉水氣柔影",
-      "image": "/assets/gallery2/mina_sexy_30.webp",
-      "diary": "唔好俾自己太大壓力，睇完呢張相深呼吸再出發啦。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 335,
-     "gallery": {
-      "id": "gal_latest_mina_31",
-      "title": "私藏寫真・小酌微醺心事",
-      "image": "/assets/gallery2/mina_sexy_31.webp",
-      "diary": "呢張係最新影嘅深夜私藏，只係想同你分享。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 360,
-     "gallery": {
-      "id": "gal_latest_mina_32",
-      "title": "私藏寫真・健身後活力一瞬",
-      "image": "/assets/gallery2/mina_sexy_32.webp",
-      "diary": "夜深靜落嚟溫書嘅感覺幾好…呢張相，留俾同我一齊捱夜嘅你。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 385,
-     "gallery": {
-      "id": "gal_latest_mina_33",
-      "title": "私藏寫真・學園祭煙火夜",
-      "image": "/assets/gallery2/mina_sexy_33.webp",
-      "diary": "枱燈下嘅安靜時光，每答對一題都離目標近一步。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 410,
-     "gallery": {
-      "id": "gal_latest_mina_34",
-      "title": "私藏寫真・書店轉角巧遇",
-      "image": "/assets/gallery2/mina_sexy_34.webp",
-      "diary": "唔好俾自己太大壓力，睇完呢張相深呼吸再出發啦。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 435,
-     "gallery": {
-      "id": "gal_latest_mina_35",
-      "title": "私藏寫真・落日海岸漫步",
-      "image": "/assets/gallery2/mina_sexy_35.webp",
-      "diary": "呢張係最新影嘅深夜私藏，只係想同你分享。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 465,
-     "gallery": {
-      "id": "gal_latest_mina_36",
-      "title": "私藏寫真・秘密度假小屋",
-      "image": "/assets/gallery2/mina_sexy_36.webp",
-      "diary": "夜深靜落嚟溫書嘅感覺幾好…呢張相，留俾同我一齊捱夜嘅你。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 495,
-     "gallery": {
-      "id": "gal_latest_mina_37",
-      "title": "私藏寫真・微涼夜風靠岸",
-      "image": "/assets/gallery2/mina_sexy_37.webp",
-      "diary": "枱燈下嘅安靜時光，每答對一題都離目標近一步。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 525,
-     "gallery": {
-      "id": "gal_latest_mina_38",
-      "title": "私藏寫真・白恤衫晨曦剪影",
-      "image": "/assets/gallery2/mina_sexy_38.webp",
-      "diary": "唔好俾自己太大壓力，睇完呢張相深呼吸再出發啦。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 555,
-     "gallery": {
-      "id": "gal_latest_mina_39",
-      "title": "私藏寫真・午後紅茶片刻",
-      "image": "/assets/gallery2/mina_sexy_39.webp",
-      "diary": "呢張係最新影嘅深夜私藏，只係想同你分享。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 585,
-     "gallery": {
-      "id": "gal_latest_mina_40",
-      "title": "私藏寫真・窗台托腮等你",
-      "image": "/assets/gallery2/mina_sexy_40.webp",
-      "diary": "夜深靜落嚟溫書嘅感覺幾好…呢張相，留俾同我一齊捱夜嘅你。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 615,
-     "gallery": {
-      "id": "gal_latest_mina_41",
-      "title": "私藏寫真・微雨屋簷並肩",
-      "image": "/assets/gallery2/mina_sexy_41.webp",
-      "diary": "枱燈下嘅安靜時光，每答對一題都離目標近一步。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 645,
-     "gallery": {
-      "id": "gal_latest_mina_42",
-      "title": "私藏寫真・夏夜微醺回望",
-      "image": "/assets/gallery2/mina_sexy_42.webp",
-      "diary": "唔好俾自己太大壓力，睇完呢張相深呼吸再出發啦。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 675,
-     "gallery": {
-      "id": "gal_latest_mina_43",
-      "title": "私藏寫真・樓上私密書角",
-      "image": "/assets/gallery2/mina_sexy_43.webp",
-      "diary": "呢張係最新影嘅深夜私藏，只係想同你分享。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 705,
-     "gallery": {
-      "id": "gal_latest_mina_44",
-      "title": "私藏寫真・暖燈下近距離微笑",
-      "image": "/assets/gallery2/mina_sexy_44.webp",
-      "diary": "夜深靜落嚟溫書嘅感覺幾好…呢張相，留俾同我一齊捱夜嘅你。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 735,
-     "gallery": {
-      "id": "gal_latest_mina_45",
-      "title": "私藏寫真・清晨伸懶腰瞬間",
-      "image": "/assets/gallery2/mina_sexy_45.webp",
-      "diary": "枱燈下嘅安靜時光，每答對一題都離目標近一步。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 770,
-     "gallery": {
-      "id": "gal_latest_mina_46",
-      "title": "私藏寫真・星空下悄悄承諾",
-      "image": "/assets/gallery2/mina_sexy_46.webp",
-      "diary": "唔好俾自己太大壓力，睇完呢張相深呼吸再出發啦。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 805,
-     "gallery": {
-      "id": "gal_latest_mina_47",
-      "title": "私藏寫真・放學後專屬約會",
-      "image": "/assets/gallery2/mina_sexy_47.webp",
-      "diary": "呢張係最新影嘅深夜私藏，只係想同你分享。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 840,
-     "gallery": {
-      "id": "gal_latest_mina_48",
-      "title": "私藏寫真・海邊夕陽水花",
-      "image": "/assets/gallery2/mina_sexy_48.webp",
-      "diary": "夜深靜落嚟溫書嘅感覺幾好…呢張相，留俾同我一齊捱夜嘅你。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 875,
-     "gallery": {
-      "id": "gal_latest_mina_49",
-      "title": "私藏寫真・靜謐深夜枱燈",
-      "image": "/assets/gallery2/mina_sexy_49.webp",
-      "diary": "枱燈下嘅安靜時光，每答對一題都離目標近一步。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 910,
-     "gallery": {
-      "id": "gal_latest_mina_50",
-      "title": "私藏寫真・微風飄逸裙角",
-      "image": "/assets/gallery2/mina_sexy_50.webp",
-      "diary": "唔好俾自己太大壓力，睇完呢張相深呼吸再出發啦。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 945,
-     "gallery": {
-      "id": "gal_latest_mina_51",
-      "title": "私藏寫真・秘密寫真珍藏",
-      "image": "/assets/gallery2/mina_sexy_51.webp",
-      "diary": "呢張係最新影嘅深夜私藏，只係想同你分享。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 980,
-     "gallery": {
-      "id": "gal_latest_mina_52",
-      "title": "私藏寫真・專屬你的最終回眸",
-      "image": "/assets/gallery2/mina_sexy_52.webp",
-      "diary": "夜深靜落嚟溫書嘅感覺幾好…呢張相，留俾同我一齊捱夜嘅你。"
-     }
-    },
-    {
-     "unlockLevel": 7,
-     "requiredAffection": 1015,
-     "gallery": {
-      "id": "gal_latest_mina_53",
-      "title": "私藏寫真・衝關滿分紀念寫真",
-      "image": "/assets/gallery2/mina_sexy_53.webp",
-      "diary": "枱燈下嘅安靜時光，每答對一題都離目標近一步。"
-     }
-    }
-   ]
-  },
-  {
-   "id": "senpai_visual_sora",
-   "number": "05",
-   "name": "Sora",
-   "title": "視覺圖解型學姐",
-   "status": "coming_soon",
-   "specialty": "意象畫面、篇章結構視覺拆解",
-   "sprites": {
-    "DEFAULT": "/assets/sprites/sora_default.webp",
-    "HAPPY_SMILE": "/assets/sprites/sora_happy.webp",
-    "AMAZED_COMBO": "/assets/sprites/sora_amazed.webp",
-    "TEASING_TRAP": "/assets/sprites/sora_teasing.webp",
-    "WORRIED_BREAK": "/assets/sprites/sora_worried.webp",
-    "ANNOYED_SPAM": "/assets/sprites/sora_teasing.webp",
-    "ENCOURAGING_VID": "/assets/sprites/sora_worried.webp",
-    "RELIEVED_SMILE": "/assets/sprites/sora_happy.webp"
-   },
-   "unlockables": [
-    {
-     "unlockLevel": 1,
-     "requiredAffection": 15,
-     "gallery": {
-      "id": "gal_latest_sora_16",
-      "title": "私藏寫真・午後私藏光影",
-      "image": "/assets/gallery2/sora_sexy_16.webp",
-      "diary": "構圖同光線滿分！呢張最新寫真專程送俾思路清晰嘅你～"
-     },
-     "cheatSheetId": "note_chin_u07_01"
-    },
-    {
-     "unlockLevel": 1,
-     "requiredAffection": 30,
-     "gallery": {
-      "id": "gal_latest_sora_17",
-      "title": "私藏寫真・窗邊柔光一瞬",
-      "image": "/assets/gallery2/sora_sexy_17.webp",
-      "diary": "讀文章同影相一樣要捉焦點，呢張焦點就交俾你慢慢欣賞！"
-     },
-     "cheatSheetId": "note_chin_u07_02"
-    },
-    {
-     "unlockLevel": 1,
-     "requiredAffection": 45,
-     "gallery": {
-      "id": "gal_latest_sora_18",
-      "title": "私藏寫真・自修室悄悄回眸",
-      "image": "/assets/gallery2/sora_sexy_18.webp",
-      "diary": "最新一輯剛出爐就解鎖俾你睇，係咪好有誠意呢？"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 65,
-     "gallery": {
-      "id": "gal_latest_sora_19",
-      "title": "私藏寫真・微風輕拂髮梢",
-      "image": "/assets/gallery2/sora_sexy_19.webp",
-      "diary": "每一關嘅進步都值得用最靚嘅畫面定格低！"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 85,
-     "gallery": {
-      "id": "gal_latest_sora_20",
-      "title": "私藏寫真・咖啡香伴讀時光",
-      "image": "/assets/gallery2/sora_sexy_20.webp",
-      "diary": "構圖同光線滿分！呢張最新寫真專程送俾思路清晰嘅你～"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 105,
-     "gallery": {
-      "id": "gal_latest_sora_21",
-      "title": "私藏寫真・黃昏露台私語",
-      "image": "/assets/gallery2/sora_sexy_21.webp",
-      "diary": "讀文章同影相一樣要捉焦點，呢張焦點就交俾你慢慢欣賞！"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 125,
-     "gallery": {
-      "id": "gal_latest_sora_22",
-      "title": "私藏寫真・夜燈下嘅小獎勵",
-      "image": "/assets/gallery2/sora_sexy_22.webp",
-      "diary": "最新一輯剛出爐就解鎖俾你睇，係咪好有誠意呢？"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 145,
-     "gallery": {
-      "id": "gal_latest_sora_23",
-      "title": "私藏寫真・盛夏清涼約定",
-      "image": "/assets/gallery2/sora_sexy_23.webp",
-      "diary": "每一關嘅進步都值得用最靚嘅畫面定格低！"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 165,
-     "gallery": {
-      "id": "gal_latest_sora_24",
-      "title": "私藏寫真・校園天台餘暉",
-      "image": "/assets/gallery2/sora_sexy_24.webp",
-      "diary": "構圖同光線滿分！呢張最新寫真專程送俾思路清晰嘅你～"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 185,
-     "gallery": {
-      "id": "gal_latest_sora_25",
-      "title": "私藏寫真・慵懶週末午後",
-      "image": "/assets/gallery2/sora_sexy_25.webp",
-      "diary": "讀文章同影相一樣要捉焦點，呢張焦點就交俾你慢慢欣賞！"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 210,
-     "gallery": {
-      "id": "gal_latest_sora_26",
-      "title": "私藏寫真・沙灘海風特寫",
-      "image": "/assets/gallery2/sora_sexy_26.webp",
-      "diary": "最新一輯剛出爐就解鎖俾你睇，係咪好有誠意呢？"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 235,
-     "gallery": {
-      "id": "gal_latest_sora_27",
-      "title": "私藏寫真・泳池畔閃耀時刻",
-      "image": "/assets/gallery2/sora_sexy_27.webp",
-      "diary": "每一關嘅進步都值得用最靚嘅畫面定格低！"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 260,
-     "gallery": {
-      "id": "gal_latest_sora_28",
-      "title": "私藏寫真・深夜霓虹街角",
-      "image": "/assets/gallery2/sora_sexy_28.webp",
-      "diary": "構圖同光線滿分！呢張最新寫真專程送俾思路清晰嘅你～"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 285,
-     "gallery": {
-      "id": "gal_latest_sora_29",
-      "title": "私藏寫真・晨光微醒日常",
-      "image": "/assets/gallery2/sora_sexy_29.webp",
-      "diary": "讀文章同影相一樣要捉焦點，呢張焦點就交俾你慢慢欣賞！"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 310,
-     "gallery": {
-      "id": "gal_latest_sora_30",
-      "title": "私藏寫真・溫泉水氣柔影",
-      "image": "/assets/gallery2/sora_sexy_30.webp",
-      "diary": "最新一輯剛出爐就解鎖俾你睇，係咪好有誠意呢？"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 335,
-     "gallery": {
-      "id": "gal_latest_sora_31",
-      "title": "私藏寫真・小酌微醺心事",
-      "image": "/assets/gallery2/sora_sexy_31.webp",
-      "diary": "每一關嘅進步都值得用最靚嘅畫面定格低！"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 360,
-     "gallery": {
-      "id": "gal_latest_sora_32",
-      "title": "私藏寫真・健身後活力一瞬",
-      "image": "/assets/gallery2/sora_sexy_32.webp",
-      "diary": "構圖同光線滿分！呢張最新寫真專程送俾思路清晰嘅你～"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 385,
-     "gallery": {
-      "id": "gal_latest_sora_33",
-      "title": "私藏寫真・學園祭煙火夜",
-      "image": "/assets/gallery2/sora_sexy_33.webp",
-      "diary": "讀文章同影相一樣要捉焦點，呢張焦點就交俾你慢慢欣賞！"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 410,
-     "gallery": {
-      "id": "gal_latest_sora_34",
-      "title": "私藏寫真・書店轉角巧遇",
-      "image": "/assets/gallery2/sora_sexy_34.webp",
-      "diary": "最新一輯剛出爐就解鎖俾你睇，係咪好有誠意呢？"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 435,
-     "gallery": {
-      "id": "gal_latest_sora_35",
-      "title": "私藏寫真・落日海岸漫步",
-      "image": "/assets/gallery2/sora_sexy_35.webp",
-      "diary": "每一關嘅進步都值得用最靚嘅畫面定格低！"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 465,
-     "gallery": {
-      "id": "gal_latest_sora_36",
-      "title": "私藏寫真・秘密度假小屋",
-      "image": "/assets/gallery2/sora_sexy_36.webp",
-      "diary": "構圖同光線滿分！呢張最新寫真專程送俾思路清晰嘅你～"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 495,
-     "gallery": {
-      "id": "gal_latest_sora_37",
-      "title": "私藏寫真・微涼夜風靠岸",
-      "image": "/assets/gallery2/sora_sexy_37.webp",
-      "diary": "讀文章同影相一樣要捉焦點，呢張焦點就交俾你慢慢欣賞！"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 525,
-     "gallery": {
-      "id": "gal_latest_sora_38",
-      "title": "私藏寫真・白恤衫晨曦剪影",
-      "image": "/assets/gallery2/sora_sexy_38.webp",
-      "diary": "最新一輯剛出爐就解鎖俾你睇，係咪好有誠意呢？"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 555,
-     "gallery": {
-      "id": "gal_latest_sora_39",
-      "title": "私藏寫真・午後紅茶片刻",
-      "image": "/assets/gallery2/sora_sexy_39.webp",
-      "diary": "每一關嘅進步都值得用最靚嘅畫面定格低！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 585,
-     "gallery": {
-      "id": "gal_latest_sora_40",
-      "title": "私藏寫真・窗台托腮等你",
-      "image": "/assets/gallery2/sora_sexy_40.webp",
-      "diary": "構圖同光線滿分！呢張最新寫真專程送俾思路清晰嘅你～"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 615,
-     "gallery": {
-      "id": "gal_latest_sora_41",
-      "title": "私藏寫真・微雨屋簷並肩",
-      "image": "/assets/gallery2/sora_sexy_41.webp",
-      "diary": "讀文章同影相一樣要捉焦點，呢張焦點就交俾你慢慢欣賞！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 645,
-     "gallery": {
-      "id": "gal_latest_sora_42",
-      "title": "私藏寫真・夏夜微醺回望",
-      "image": "/assets/gallery2/sora_sexy_42.webp",
-      "diary": "最新一輯剛出爐就解鎖俾你睇，係咪好有誠意呢？"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 675,
-     "gallery": {
-      "id": "gal_latest_sora_43",
-      "title": "私藏寫真・樓上私密書角",
-      "image": "/assets/gallery2/sora_sexy_43.webp",
-      "diary": "每一關嘅進步都值得用最靚嘅畫面定格低！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 705,
-     "gallery": {
-      "id": "gal_latest_sora_44",
-      "title": "私藏寫真・暖燈下近距離微笑",
-      "image": "/assets/gallery2/sora_sexy_44.webp",
-      "diary": "構圖同光線滿分！呢張最新寫真專程送俾思路清晰嘅你～"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 735,
-     "gallery": {
-      "id": "gal_latest_sora_45",
-      "title": "私藏寫真・清晨伸懶腰瞬間",
-      "image": "/assets/gallery2/sora_sexy_45.webp",
-      "diary": "讀文章同影相一樣要捉焦點，呢張焦點就交俾你慢慢欣賞！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 770,
-     "gallery": {
-      "id": "gal_latest_sora_46",
-      "title": "私藏寫真・星空下悄悄承諾",
-      "image": "/assets/gallery2/sora_sexy_46.webp",
-      "diary": "最新一輯剛出爐就解鎖俾你睇，係咪好有誠意呢？"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 805,
-     "gallery": {
-      "id": "gal_latest_sora_47",
-      "title": "私藏寫真・放學後專屬約會",
-      "image": "/assets/gallery2/sora_sexy_47.webp",
-      "diary": "每一關嘅進步都值得用最靚嘅畫面定格低！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 840,
-     "gallery": {
-      "id": "gal_latest_sora_48",
-      "title": "私藏寫真・海邊夕陽水花",
-      "image": "/assets/gallery2/sora_sexy_48.webp",
-      "diary": "構圖同光線滿分！呢張最新寫真專程送俾思路清晰嘅你～"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 875,
-     "gallery": {
-      "id": "gal_latest_sora_49",
-      "title": "私藏寫真・靜謐深夜枱燈",
-      "image": "/assets/gallery2/sora_sexy_49.webp",
-      "diary": "讀文章同影相一樣要捉焦點，呢張焦點就交俾你慢慢欣賞！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 910,
-     "gallery": {
-      "id": "gal_latest_sora_50",
-      "title": "私藏寫真・微風飄逸裙角",
-      "image": "/assets/gallery2/sora_sexy_50.webp",
-      "diary": "最新一輯剛出爐就解鎖俾你睇，係咪好有誠意呢？"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 945,
-     "gallery": {
-      "id": "gal_latest_sora_51",
-      "title": "私藏寫真・秘密寫真珍藏",
-      "image": "/assets/gallery2/sora_sexy_51.webp",
-      "diary": "每一關嘅進步都值得用最靚嘅畫面定格低！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 980,
-     "gallery": {
-      "id": "gal_latest_sora_52",
-      "title": "私藏寫真・專屬你的最終回眸",
-      "image": "/assets/gallery2/sora_sexy_52.webp",
-      "diary": "構圖同光線滿分！呢張最新寫真專程送俾思路清晰嘅你～"
-     }
-    }
-   ]
-  },
-  {
-   "id": "senpai_system_rachel",
-   "number": "06",
-   "name": "Rachel",
-   "title": "系統整理型學姐",
-   "status": "coming_soon",
-   "specialty": "Anki 遺忘曲線精準排程、跨課題筆記整合",
-   "sprites": {
-    "DEFAULT": "/assets/sprites/rachel_default.webp",
-    "HAPPY_SMILE": "/assets/sprites/rachel_happy.webp",
-    "AMAZED_COMBO": "/assets/sprites/rachel_amazed.webp",
-    "TEASING_TRAP": "/assets/sprites/rachel_teasing.webp",
-    "WORRIED_BREAK": "/assets/sprites/rachel_worried.webp",
-    "ANNOYED_SPAM": "/assets/sprites/rachel_teasing.webp",
-    "ENCOURAGING_VID": "/assets/sprites/rachel_worried.webp",
-    "RELIEVED_SMILE": "/assets/sprites/rachel_happy.webp"
-   },
-   "unlockables": [
-    {
-     "unlockLevel": 1,
-     "requiredAffection": 15,
-     "gallery": {
-      "id": "gal_latest_rachel_16",
-      "title": "私藏寫真・午後私藏光影",
-      "image": "/assets/gallery2/rachel_sexy_16.webp",
-      "diary": "進度達標，系統已自動為你釋出最新系列專屬寫真。"
-     },
-     "cheatSheetId": "note_chin_u07_01"
-    },
-    {
-     "unlockLevel": 1,
-     "requiredAffection": 30,
-     "gallery": {
-      "id": "gal_latest_rachel_17",
-      "title": "私藏寫真・窗邊柔光一瞬",
-      "image": "/assets/gallery2/rachel_sexy_17.webp",
-      "diary": "循序漸進嘅節奏非常穩定，呢張私藏相就係最佳正回饋。"
-     },
-     "cheatSheetId": "note_chin_u07_02"
-    },
-    {
-     "unlockLevel": 1,
-     "requiredAffection": 45,
-     "gallery": {
-      "id": "gal_latest_rachel_18",
-      "title": "私藏寫真・自修室悄悄回眸",
-      "image": "/assets/gallery2/rachel_sexy_18.webp",
-      "diary": "每一級門檻都紮實通過，值得一份特別紀念。"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 65,
-     "gallery": {
-      "id": "gal_latest_rachel_19",
-      "title": "私藏寫真・微風輕拂髮梢",
-      "image": "/assets/gallery2/rachel_sexy_19.webp",
-      "diary": "效率同準確率俱佳，繼續解鎖我嘅最新相冊啦。"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 85,
-     "gallery": {
-      "id": "gal_latest_rachel_20",
-      "title": "私藏寫真・咖啡香伴讀時光",
-      "image": "/assets/gallery2/rachel_sexy_20.webp",
-      "diary": "進度達標，系統已自動為你釋出最新系列專屬寫真。"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 105,
-     "gallery": {
-      "id": "gal_latest_rachel_21",
-      "title": "私藏寫真・黃昏露台私語",
-      "image": "/assets/gallery2/rachel_sexy_21.webp",
-      "diary": "循序漸進嘅節奏非常穩定，呢張私藏相就係最佳正回饋。"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 125,
-     "gallery": {
-      "id": "gal_latest_rachel_22",
-      "title": "私藏寫真・夜燈下嘅小獎勵",
-      "image": "/assets/gallery2/rachel_sexy_22.webp",
-      "diary": "每一級門檻都紮實通過，值得一份特別紀念。"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 145,
-     "gallery": {
-      "id": "gal_latest_rachel_23",
-      "title": "私藏寫真・盛夏清涼約定",
-      "image": "/assets/gallery2/rachel_sexy_23.webp",
-      "diary": "效率同準確率俱佳，繼續解鎖我嘅最新相冊啦。"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 165,
-     "gallery": {
-      "id": "gal_latest_rachel_24",
-      "title": "私藏寫真・校園天台餘暉",
-      "image": "/assets/gallery2/rachel_sexy_24.webp",
-      "diary": "進度達標，系統已自動為你釋出最新系列專屬寫真。"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 185,
-     "gallery": {
-      "id": "gal_latest_rachel_25",
-      "title": "私藏寫真・慵懶週末午後",
-      "image": "/assets/gallery2/rachel_sexy_25.webp",
-      "diary": "循序漸進嘅節奏非常穩定，呢張私藏相就係最佳正回饋。"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 210,
-     "gallery": {
-      "id": "gal_latest_rachel_26",
-      "title": "私藏寫真・沙灘海風特寫",
-      "image": "/assets/gallery2/rachel_sexy_26.webp",
-      "diary": "每一級門檻都紮實通過，值得一份特別紀念。"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 235,
-     "gallery": {
-      "id": "gal_latest_rachel_27",
-      "title": "私藏寫真・泳池畔閃耀時刻",
-      "image": "/assets/gallery2/rachel_sexy_27.webp",
-      "diary": "效率同準確率俱佳，繼續解鎖我嘅最新相冊啦。"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 260,
-     "gallery": {
-      "id": "gal_latest_rachel_28",
-      "title": "私藏寫真・深夜霓虹街角",
-      "image": "/assets/gallery2/rachel_sexy_28.webp",
-      "diary": "進度達標，系統已自動為你釋出最新系列專屬寫真。"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 285,
-     "gallery": {
-      "id": "gal_latest_rachel_29",
-      "title": "私藏寫真・晨光微醒日常",
-      "image": "/assets/gallery2/rachel_sexy_29.webp",
-      "diary": "循序漸進嘅節奏非常穩定，呢張私藏相就係最佳正回饋。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 310,
-     "gallery": {
-      "id": "gal_latest_rachel_30",
-      "title": "私藏寫真・溫泉水氣柔影",
-      "image": "/assets/gallery2/rachel_sexy_30.webp",
-      "diary": "每一級門檻都紮實通過，值得一份特別紀念。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 335,
-     "gallery": {
-      "id": "gal_latest_rachel_31",
-      "title": "私藏寫真・小酌微醺心事",
-      "image": "/assets/gallery2/rachel_sexy_31.webp",
-      "diary": "效率同準確率俱佳，繼續解鎖我嘅最新相冊啦。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 360,
-     "gallery": {
-      "id": "gal_latest_rachel_32",
-      "title": "私藏寫真・健身後活力一瞬",
-      "image": "/assets/gallery2/rachel_sexy_32.webp",
-      "diary": "進度達標，系統已自動為你釋出最新系列專屬寫真。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 385,
-     "gallery": {
-      "id": "gal_latest_rachel_33",
-      "title": "私藏寫真・學園祭煙火夜",
-      "image": "/assets/gallery2/rachel_sexy_33.webp",
-      "diary": "循序漸進嘅節奏非常穩定，呢張私藏相就係最佳正回饋。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 410,
-     "gallery": {
-      "id": "gal_latest_rachel_34",
-      "title": "私藏寫真・書店轉角巧遇",
-      "image": "/assets/gallery2/rachel_sexy_34.webp",
-      "diary": "每一級門檻都紮實通過，值得一份特別紀念。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 435,
-     "gallery": {
-      "id": "gal_latest_rachel_35",
-      "title": "私藏寫真・落日海岸漫步",
-      "image": "/assets/gallery2/rachel_sexy_35.webp",
-      "diary": "效率同準確率俱佳，繼續解鎖我嘅最新相冊啦。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 465,
-     "gallery": {
-      "id": "gal_latest_rachel_36",
-      "title": "私藏寫真・秘密度假小屋",
-      "image": "/assets/gallery2/rachel_sexy_36.webp",
-      "diary": "進度達標，系統已自動為你釋出最新系列專屬寫真。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 495,
-     "gallery": {
-      "id": "gal_latest_rachel_37",
-      "title": "私藏寫真・微涼夜風靠岸",
-      "image": "/assets/gallery2/rachel_sexy_37.webp",
-      "diary": "循序漸進嘅節奏非常穩定，呢張私藏相就係最佳正回饋。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 525,
-     "gallery": {
-      "id": "gal_latest_rachel_38",
-      "title": "私藏寫真・白恤衫晨曦剪影",
-      "image": "/assets/gallery2/rachel_sexy_38.webp",
-      "diary": "每一級門檻都紮實通過，值得一份特別紀念。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 555,
-     "gallery": {
-      "id": "gal_latest_rachel_39",
-      "title": "私藏寫真・午後紅茶片刻",
-      "image": "/assets/gallery2/rachel_sexy_39.webp",
-      "diary": "效率同準確率俱佳，繼續解鎖我嘅最新相冊啦。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 585,
-     "gallery": {
-      "id": "gal_latest_rachel_40",
-      "title": "私藏寫真・窗台托腮等你",
-      "image": "/assets/gallery2/rachel_sexy_40.webp",
-      "diary": "進度達標，系統已自動為你釋出最新系列專屬寫真。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 615,
-     "gallery": {
-      "id": "gal_latest_rachel_41",
-      "title": "私藏寫真・微雨屋簷並肩",
-      "image": "/assets/gallery2/rachel_sexy_41.webp",
-      "diary": "循序漸進嘅節奏非常穩定，呢張私藏相就係最佳正回饋。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 645,
-     "gallery": {
-      "id": "gal_latest_rachel_42",
-      "title": "私藏寫真・夏夜微醺回望",
-      "image": "/assets/gallery2/rachel_sexy_42.webp",
-      "diary": "每一級門檻都紮實通過，值得一份特別紀念。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 675,
-     "gallery": {
-      "id": "gal_latest_rachel_43",
-      "title": "私藏寫真・樓上私密書角",
-      "image": "/assets/gallery2/rachel_sexy_43.webp",
-      "diary": "效率同準確率俱佳，繼續解鎖我嘅最新相冊啦。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 705,
-     "gallery": {
-      "id": "gal_latest_rachel_44",
-      "title": "私藏寫真・暖燈下近距離微笑",
-      "image": "/assets/gallery2/rachel_sexy_44.webp",
-      "diary": "進度達標，系統已自動為你釋出最新系列專屬寫真。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 735,
-     "gallery": {
-      "id": "gal_latest_rachel_45",
-      "title": "私藏寫真・清晨伸懶腰瞬間",
-      "image": "/assets/gallery2/rachel_sexy_45.webp",
-      "diary": "循序漸進嘅節奏非常穩定，呢張私藏相就係最佳正回饋。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 770,
-     "gallery": {
-      "id": "gal_latest_rachel_46",
-      "title": "私藏寫真・星空下悄悄承諾",
-      "image": "/assets/gallery2/rachel_sexy_46.webp",
-      "diary": "每一級門檻都紮實通過，值得一份特別紀念。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 805,
-     "gallery": {
-      "id": "gal_latest_rachel_47",
-      "title": "私藏寫真・放學後專屬約會",
-      "image": "/assets/gallery2/rachel_sexy_47.webp",
-      "diary": "效率同準確率俱佳，繼續解鎖我嘅最新相冊啦。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 840,
-     "gallery": {
-      "id": "gal_latest_rachel_48",
-      "title": "私藏寫真・海邊夕陽水花",
-      "image": "/assets/gallery2/rachel_sexy_48.webp",
-      "diary": "進度達標，系統已自動為你釋出最新系列專屬寫真。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 875,
-     "gallery": {
-      "id": "gal_latest_rachel_49",
-      "title": "私藏寫真・靜謐深夜枱燈",
-      "image": "/assets/gallery2/rachel_sexy_49.webp",
-      "diary": "循序漸進嘅節奏非常穩定，呢張私藏相就係最佳正回饋。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 910,
-     "gallery": {
-      "id": "gal_latest_rachel_50",
-      "title": "私藏寫真・微風飄逸裙角",
-      "image": "/assets/gallery2/rachel_sexy_50.webp",
-      "diary": "每一級門檻都紮實通過，值得一份特別紀念。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 945,
-     "gallery": {
-      "id": "gal_latest_rachel_51",
-      "title": "私藏寫真・秘密寫真珍藏",
-      "image": "/assets/gallery2/rachel_sexy_51.webp",
-      "diary": "效率同準確率俱佳，繼續解鎖我嘅最新相冊啦。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 980,
-     "gallery": {
-      "id": "gal_latest_rachel_52",
-      "title": "私藏寫真・專屬你的最終回眸",
-      "image": "/assets/gallery2/rachel_sexy_52.webp",
-      "diary": "進度達標，系統已自動為你釋出最新系列專屬寫真。"
-     }
-    }
-   ]
-  },
-  {
-   "id": "senpai_hype_tasha",
-   "number": "07",
-   "name": "Tasha",
-   "title": "熱血打氣型學姐",
-   "status": "coming_soon",
-   "specialty": "連擊衝刺激勵、克服棄坑期",
-   "sprites": {
-    "DEFAULT": "/assets/sprites/tasha_default.webp",
-    "HAPPY_SMILE": "/assets/sprites/tasha_happy.webp",
-    "AMAZED_COMBO": "/assets/sprites/tasha_amazed.webp",
-    "TEASING_TRAP": "/assets/sprites/tasha_teasing.webp",
-    "WORRIED_BREAK": "/assets/sprites/tasha_worried.webp",
-    "ANNOYED_SPAM": "/assets/sprites/tasha_teasing.webp",
-    "ENCOURAGING_VID": "/assets/sprites/tasha_worried.webp",
-    "RELIEVED_SMILE": "/assets/sprites/tasha_happy.webp"
-   },
-   "unlockables": [
-    {
-     "unlockLevel": 1,
-     "requiredAffection": 15,
-     "gallery": {
-      "id": "gal_latest_tasha_16",
-      "title": "私藏寫真・午後私藏光影",
-      "image": "/assets/gallery2/tasha_sexy_16.webp",
-      "diary": "Yo！！狀態火熱爆燈！即刻送上最新熱血私藏照一張！"
-     },
-     "cheatSheetId": "note_chin_u07_01"
-    },
-    {
-     "unlockLevel": 1,
-     "requiredAffection": 30,
-     "gallery": {
-      "id": "gal_latest_tasha_17",
-      "title": "私藏寫真・窗邊柔光一瞬",
-      "image": "/assets/gallery2/tasha_sexy_17.webp",
-      "diary": "衝關成功就係要大肆慶祝！呢張活力滿分嘅相送俾你！"
-     },
-     "cheatSheetId": "note_chin_u07_02"
-    },
-    {
-     "unlockLevel": 1,
-     "requiredAffection": 45,
-     "gallery": {
-      "id": "gal_latest_tasha_18",
-      "title": "私藏寫真・自修室悄悄回眸",
-      "image": "/assets/gallery2/tasha_sexy_18.webp",
-      "diary": "連擊唔好停！後面仲有成批最新寫真等你逐張開箱！"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 65,
-     "gallery": {
-      "id": "gal_latest_tasha_19",
-      "title": "私藏寫真・微風輕拂髮梢",
-      "image": "/assets/gallery2/tasha_sexy_19.webp",
-      "diary": "見到你越做越有自信，學姐都忍唔住想為你歡呼！"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 85,
-     "gallery": {
-      "id": "gal_latest_tasha_20",
-      "title": "私藏寫真・咖啡香伴讀時光",
-      "image": "/assets/gallery2/tasha_sexy_20.webp",
-      "diary": "Yo！！狀態火熱爆燈！即刻送上最新熱血私藏照一張！"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 105,
-     "gallery": {
-      "id": "gal_latest_tasha_21",
-      "title": "私藏寫真・黃昏露台私語",
-      "image": "/assets/gallery2/tasha_sexy_21.webp",
-      "diary": "衝關成功就係要大肆慶祝！呢張活力滿分嘅相送俾你！"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 125,
-     "gallery": {
-      "id": "gal_latest_tasha_22",
-      "title": "私藏寫真・夜燈下嘅小獎勵",
-      "image": "/assets/gallery2/tasha_sexy_22.webp",
-      "diary": "連擊唔好停！後面仲有成批最新寫真等你逐張開箱！"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 145,
-     "gallery": {
-      "id": "gal_latest_tasha_23",
-      "title": "私藏寫真・盛夏清涼約定",
-      "image": "/assets/gallery2/tasha_sexy_23.webp",
-      "diary": "見到你越做越有自信，學姐都忍唔住想為你歡呼！"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 165,
-     "gallery": {
-      "id": "gal_latest_tasha_24",
-      "title": "私藏寫真・校園天台餘暉",
-      "image": "/assets/gallery2/tasha_sexy_24.webp",
-      "diary": "Yo！！狀態火熱爆燈！即刻送上最新熱血私藏照一張！"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 185,
-     "gallery": {
-      "id": "gal_latest_tasha_25",
-      "title": "私藏寫真・慵懶週末午後",
-      "image": "/assets/gallery2/tasha_sexy_25.webp",
-      "diary": "衝關成功就係要大肆慶祝！呢張活力滿分嘅相送俾你！"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 210,
-     "gallery": {
-      "id": "gal_latest_tasha_26",
-      "title": "私藏寫真・沙灘海風特寫",
-      "image": "/assets/gallery2/tasha_sexy_26.webp",
-      "diary": "連擊唔好停！後面仲有成批最新寫真等你逐張開箱！"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 235,
-     "gallery": {
-      "id": "gal_latest_tasha_27",
-      "title": "私藏寫真・泳池畔閃耀時刻",
-      "image": "/assets/gallery2/tasha_sexy_27.webp",
-      "diary": "見到你越做越有自信，學姐都忍唔住想為你歡呼！"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 260,
-     "gallery": {
-      "id": "gal_latest_tasha_28",
-      "title": "私藏寫真・深夜霓虹街角",
-      "image": "/assets/gallery2/tasha_sexy_28.webp",
-      "diary": "Yo！！狀態火熱爆燈！即刻送上最新熱血私藏照一張！"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 285,
-     "gallery": {
-      "id": "gal_latest_tasha_29",
-      "title": "私藏寫真・晨光微醒日常",
-      "image": "/assets/gallery2/tasha_sexy_29.webp",
-      "diary": "衝關成功就係要大肆慶祝！呢張活力滿分嘅相送俾你！"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 310,
-     "gallery": {
-      "id": "gal_latest_tasha_30",
-      "title": "私藏寫真・溫泉水氣柔影",
-      "image": "/assets/gallery2/tasha_sexy_30.webp",
-      "diary": "連擊唔好停！後面仲有成批最新寫真等你逐張開箱！"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 335,
-     "gallery": {
-      "id": "gal_latest_tasha_31",
-      "title": "私藏寫真・小酌微醺心事",
-      "image": "/assets/gallery2/tasha_sexy_31.webp",
-      "diary": "見到你越做越有自信，學姐都忍唔住想為你歡呼！"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 360,
-     "gallery": {
-      "id": "gal_latest_tasha_32",
-      "title": "私藏寫真・健身後活力一瞬",
-      "image": "/assets/gallery2/tasha_sexy_32.webp",
-      "diary": "Yo！！狀態火熱爆燈！即刻送上最新熱血私藏照一張！"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 385,
-     "gallery": {
-      "id": "gal_latest_tasha_33",
-      "title": "私藏寫真・學園祭煙火夜",
-      "image": "/assets/gallery2/tasha_sexy_33.webp",
-      "diary": "衝關成功就係要大肆慶祝！呢張活力滿分嘅相送俾你！"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 410,
-     "gallery": {
-      "id": "gal_latest_tasha_34",
-      "title": "私藏寫真・書店轉角巧遇",
-      "image": "/assets/gallery2/tasha_sexy_34.webp",
-      "diary": "連擊唔好停！後面仲有成批最新寫真等你逐張開箱！"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 435,
-     "gallery": {
-      "id": "gal_latest_tasha_35",
-      "title": "私藏寫真・落日海岸漫步",
-      "image": "/assets/gallery2/tasha_sexy_35.webp",
-      "diary": "見到你越做越有自信，學姐都忍唔住想為你歡呼！"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 465,
-     "gallery": {
-      "id": "gal_latest_tasha_36",
-      "title": "私藏寫真・秘密度假小屋",
-      "image": "/assets/gallery2/tasha_sexy_36.webp",
-      "diary": "Yo！！狀態火熱爆燈！即刻送上最新熱血私藏照一張！"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 495,
-     "gallery": {
-      "id": "gal_latest_tasha_37",
-      "title": "私藏寫真・微涼夜風靠岸",
-      "image": "/assets/gallery2/tasha_sexy_37.webp",
-      "diary": "衝關成功就係要大肆慶祝！呢張活力滿分嘅相送俾你！"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 525,
-     "gallery": {
-      "id": "gal_latest_tasha_38",
-      "title": "私藏寫真・白恤衫晨曦剪影",
-      "image": "/assets/gallery2/tasha_sexy_38.webp",
-      "diary": "連擊唔好停！後面仲有成批最新寫真等你逐張開箱！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 555,
-     "gallery": {
-      "id": "gal_latest_tasha_39",
-      "title": "私藏寫真・午後紅茶片刻",
-      "image": "/assets/gallery2/tasha_sexy_39.webp",
-      "diary": "見到你越做越有自信，學姐都忍唔住想為你歡呼！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 585,
-     "gallery": {
-      "id": "gal_latest_tasha_40",
-      "title": "私藏寫真・窗台托腮等你",
-      "image": "/assets/gallery2/tasha_sexy_40.webp",
-      "diary": "Yo！！狀態火熱爆燈！即刻送上最新熱血私藏照一張！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 615,
-     "gallery": {
-      "id": "gal_latest_tasha_41",
-      "title": "私藏寫真・微雨屋簷並肩",
-      "image": "/assets/gallery2/tasha_sexy_41.webp",
-      "diary": "衝關成功就係要大肆慶祝！呢張活力滿分嘅相送俾你！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 645,
-     "gallery": {
-      "id": "gal_latest_tasha_42",
-      "title": "私藏寫真・夏夜微醺回望",
-      "image": "/assets/gallery2/tasha_sexy_42.webp",
-      "diary": "連擊唔好停！後面仲有成批最新寫真等你逐張開箱！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 675,
-     "gallery": {
-      "id": "gal_latest_tasha_43",
-      "title": "私藏寫真・樓上私密書角",
-      "image": "/assets/gallery2/tasha_sexy_43.webp",
-      "diary": "見到你越做越有自信，學姐都忍唔住想為你歡呼！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 705,
-     "gallery": {
-      "id": "gal_latest_tasha_44",
-      "title": "私藏寫真・暖燈下近距離微笑",
-      "image": "/assets/gallery2/tasha_sexy_44.webp",
-      "diary": "Yo！！狀態火熱爆燈！即刻送上最新熱血私藏照一張！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 735,
-     "gallery": {
-      "id": "gal_latest_tasha_45",
-      "title": "私藏寫真・清晨伸懶腰瞬間",
-      "image": "/assets/gallery2/tasha_sexy_45.webp",
-      "diary": "衝關成功就係要大肆慶祝！呢張活力滿分嘅相送俾你！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 770,
-     "gallery": {
-      "id": "gal_latest_tasha_46",
-      "title": "私藏寫真・星空下悄悄承諾",
-      "image": "/assets/gallery2/tasha_sexy_46.webp",
-      "diary": "連擊唔好停！後面仲有成批最新寫真等你逐張開箱！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 805,
-     "gallery": {
-      "id": "gal_latest_tasha_47",
-      "title": "私藏寫真・放學後專屬約會",
-      "image": "/assets/gallery2/tasha_sexy_47.webp",
-      "diary": "見到你越做越有自信，學姐都忍唔住想為你歡呼！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 840,
-     "gallery": {
-      "id": "gal_latest_tasha_48",
-      "title": "私藏寫真・海邊夕陽水花",
-      "image": "/assets/gallery2/tasha_sexy_48.webp",
-      "diary": "Yo！！狀態火熱爆燈！即刻送上最新熱血私藏照一張！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 875,
-     "gallery": {
-      "id": "gal_latest_tasha_49",
-      "title": "私藏寫真・靜謐深夜枱燈",
-      "image": "/assets/gallery2/tasha_sexy_49.webp",
-      "diary": "衝關成功就係要大肆慶祝！呢張活力滿分嘅相送俾你！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 910,
-     "gallery": {
-      "id": "gal_latest_tasha_50",
-      "title": "私藏寫真・微風飄逸裙角",
-      "image": "/assets/gallery2/tasha_sexy_50.webp",
-      "diary": "連擊唔好停！後面仲有成批最新寫真等你逐張開箱！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 945,
-     "gallery": {
-      "id": "gal_latest_tasha_51",
-      "title": "私藏寫真・秘密寫真珍藏",
-      "image": "/assets/gallery2/tasha_sexy_51.webp",
-      "diary": "見到你越做越有自信，學姐都忍唔住想為你歡呼！"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 980,
-     "gallery": {
-      "id": "gal_latest_tasha_52",
-      "title": "私藏寫真・專屬你的最終回眸",
-      "image": "/assets/gallery2/tasha_sexy_52.webp",
-      "diary": "Yo！！狀態火熱爆燈！即刻送上最新熱血私藏照一張！"
-     }
-    }
-   ]
-  },
-  {
-   "id": "senpai_mind_vivi",
-   "number": "08",
-   "name": "Vivi",
-   "title": "讀心術神秘型學姐",
-   "status": "coming_soon",
-   "specialty": "拆穿考評局字眼陷阱、Marker's Report 分析",
-   "sprites": {
-    "DEFAULT": "/assets/sprites/vivi_default.webp",
-    "HAPPY_SMILE": "/assets/sprites/vivi_happy.webp",
-    "AMAZED_COMBO": "/assets/sprites/vivi_amazed.webp",
-    "TEASING_TRAP": "/assets/sprites/vivi_teasing.webp",
-    "WORRIED_BREAK": "/assets/sprites/vivi_worried.webp",
-    "ANNOYED_SPAM": "/assets/sprites/vivi_teasing.webp",
-    "ENCOURAGING_VID": "/assets/sprites/vivi_worried.webp",
-    "RELIEVED_SMILE": "/assets/sprites/vivi_happy.webp"
-   },
-   "unlockables": [
-    {
-     "unlockLevel": 1,
-     "requiredAffection": 15,
-     "gallery": {
-      "id": "gal_latest_vivi_16",
-      "title": "私藏寫真・午後私藏光影",
-      "image": "/assets/gallery2/vivi_sexy_16.webp",
-      "diary": "我早就感應到你會解鎖到呢張最新私藏…果然冇估錯呢～"
-     },
-     "cheatSheetId": "note_chin_u07_01"
-    },
-    {
-     "unlockLevel": 1,
-     "requiredAffection": 30,
-     "gallery": {
-      "id": "gal_latest_vivi_17",
-      "title": "私藏寫真・窗邊柔光一瞬",
-      "image": "/assets/gallery2/vivi_sexy_17.webp",
-      "diary": "避開晒出題人嘅陷阱，呢張秘密相片係屬意於你嘅獎勵。"
-     },
-     "cheatSheetId": "note_chin_u07_02"
-    },
-    {
-     "unlockLevel": 1,
-     "requiredAffection": 45,
-     "gallery": {
-      "id": "gal_latest_vivi_18",
-      "title": "私藏寫真・自修室悄悄回眸",
-      "image": "/assets/gallery2/vivi_sexy_18.webp",
-      "diary": "呢輯相藏住唔少小心思，只有夠細心嘅你先睇得到。"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 65,
-     "gallery": {
-      "id": "gal_latest_vivi_19",
-      "title": "私藏寫真・微風輕拂髮梢",
-      "image": "/assets/gallery2/vivi_sexy_19.webp",
-      "diary": "心有靈犀呀…繼續向前衝，下一張更特別嘅正等緊你。"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 85,
-     "gallery": {
-      "id": "gal_latest_vivi_20",
-      "title": "私藏寫真・咖啡香伴讀時光",
-      "image": "/assets/gallery2/vivi_sexy_20.webp",
-      "diary": "我早就感應到你會解鎖到呢張最新私藏…果然冇估錯呢～"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 105,
-     "gallery": {
-      "id": "gal_latest_vivi_21",
-      "title": "私藏寫真・黃昏露台私語",
-      "image": "/assets/gallery2/vivi_sexy_21.webp",
-      "diary": "避開晒出題人嘅陷阱，呢張秘密相片係屬意於你嘅獎勵。"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 125,
-     "gallery": {
-      "id": "gal_latest_vivi_22",
-      "title": "私藏寫真・夜燈下嘅小獎勵",
-      "image": "/assets/gallery2/vivi_sexy_22.webp",
-      "diary": "呢輯相藏住唔少小心思，只有夠細心嘅你先睇得到。"
-     }
-    },
-    {
-     "unlockLevel": 2,
-     "requiredAffection": 145,
-     "gallery": {
-      "id": "gal_latest_vivi_23",
-      "title": "私藏寫真・盛夏清涼約定",
-      "image": "/assets/gallery2/vivi_sexy_23.webp",
-      "diary": "心有靈犀呀…繼續向前衝，下一張更特別嘅正等緊你。"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 165,
-     "gallery": {
-      "id": "gal_latest_vivi_24",
-      "title": "私藏寫真・校園天台餘暉",
-      "image": "/assets/gallery2/vivi_sexy_24.webp",
-      "diary": "我早就感應到你會解鎖到呢張最新私藏…果然冇估錯呢～"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 185,
-     "gallery": {
-      "id": "gal_latest_vivi_25",
-      "title": "私藏寫真・慵懶週末午後",
-      "image": "/assets/gallery2/vivi_sexy_25.webp",
-      "diary": "避開晒出題人嘅陷阱，呢張秘密相片係屬意於你嘅獎勵。"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 210,
-     "gallery": {
-      "id": "gal_latest_vivi_26",
-      "title": "私藏寫真・沙灘海風特寫",
-      "image": "/assets/gallery2/vivi_sexy_26.webp",
-      "diary": "呢輯相藏住唔少小心思，只有夠細心嘅你先睇得到。"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 235,
-     "gallery": {
-      "id": "gal_latest_vivi_27",
-      "title": "私藏寫真・泳池畔閃耀時刻",
-      "image": "/assets/gallery2/vivi_sexy_27.webp",
-      "diary": "心有靈犀呀…繼續向前衝，下一張更特別嘅正等緊你。"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 260,
-     "gallery": {
-      "id": "gal_latest_vivi_28",
-      "title": "私藏寫真・深夜霓虹街角",
-      "image": "/assets/gallery2/vivi_sexy_28.webp",
-      "diary": "我早就感應到你會解鎖到呢張最新私藏…果然冇估錯呢～"
-     }
-    },
-    {
-     "unlockLevel": 3,
-     "requiredAffection": 285,
-     "gallery": {
-      "id": "gal_latest_vivi_29",
-      "title": "私藏寫真・晨光微醒日常",
-      "image": "/assets/gallery2/vivi_sexy_29.webp",
-      "diary": "避開晒出題人嘅陷阱，呢張秘密相片係屬意於你嘅獎勵。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 310,
-     "gallery": {
-      "id": "gal_latest_vivi_30",
-      "title": "私藏寫真・溫泉水氣柔影",
-      "image": "/assets/gallery2/vivi_sexy_30.webp",
-      "diary": "呢輯相藏住唔少小心思，只有夠細心嘅你先睇得到。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 335,
-     "gallery": {
-      "id": "gal_latest_vivi_31",
-      "title": "私藏寫真・小酌微醺心事",
-      "image": "/assets/gallery2/vivi_sexy_31.webp",
-      "diary": "心有靈犀呀…繼續向前衝，下一張更特別嘅正等緊你。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 360,
-     "gallery": {
-      "id": "gal_latest_vivi_32",
-      "title": "私藏寫真・健身後活力一瞬",
-      "image": "/assets/gallery2/vivi_sexy_32.webp",
-      "diary": "我早就感應到你會解鎖到呢張最新私藏…果然冇估錯呢～"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 385,
-     "gallery": {
-      "id": "gal_latest_vivi_33",
-      "title": "私藏寫真・學園祭煙火夜",
-      "image": "/assets/gallery2/vivi_sexy_33.webp",
-      "diary": "避開晒出題人嘅陷阱，呢張秘密相片係屬意於你嘅獎勵。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 410,
-     "gallery": {
-      "id": "gal_latest_vivi_34",
-      "title": "私藏寫真・書店轉角巧遇",
-      "image": "/assets/gallery2/vivi_sexy_34.webp",
-      "diary": "呢輯相藏住唔少小心思，只有夠細心嘅你先睇得到。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 435,
-     "gallery": {
-      "id": "gal_latest_vivi_35",
-      "title": "私藏寫真・落日海岸漫步",
-      "image": "/assets/gallery2/vivi_sexy_35.webp",
-      "diary": "心有靈犀呀…繼續向前衝，下一張更特別嘅正等緊你。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 465,
-     "gallery": {
-      "id": "gal_latest_vivi_36",
-      "title": "私藏寫真・秘密度假小屋",
-      "image": "/assets/gallery2/vivi_sexy_36.webp",
-      "diary": "我早就感應到你會解鎖到呢張最新私藏…果然冇估錯呢～"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 495,
-     "gallery": {
-      "id": "gal_latest_vivi_37",
-      "title": "私藏寫真・微涼夜風靠岸",
-      "image": "/assets/gallery2/vivi_sexy_37.webp",
-      "diary": "避開晒出題人嘅陷阱，呢張秘密相片係屬意於你嘅獎勵。"
-     }
-    },
-    {
-     "unlockLevel": 4,
-     "requiredAffection": 525,
-     "gallery": {
-      "id": "gal_latest_vivi_38",
-      "title": "私藏寫真・白恤衫晨曦剪影",
-      "image": "/assets/gallery2/vivi_sexy_38.webp",
-      "diary": "呢輯相藏住唔少小心思，只有夠細心嘅你先睇得到。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 555,
-     "gallery": {
-      "id": "gal_latest_vivi_39",
-      "title": "私藏寫真・午後紅茶片刻",
-      "image": "/assets/gallery2/vivi_sexy_39.webp",
-      "diary": "心有靈犀呀…繼續向前衝，下一張更特別嘅正等緊你。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 585,
-     "gallery": {
-      "id": "gal_latest_vivi_40",
-      "title": "私藏寫真・窗台托腮等你",
-      "image": "/assets/gallery2/vivi_sexy_40.webp",
-      "diary": "我早就感應到你會解鎖到呢張最新私藏…果然冇估錯呢～"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 615,
-     "gallery": {
-      "id": "gal_latest_vivi_41",
-      "title": "私藏寫真・微雨屋簷並肩",
-      "image": "/assets/gallery2/vivi_sexy_41.webp",
-      "diary": "避開晒出題人嘅陷阱，呢張秘密相片係屬意於你嘅獎勵。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 645,
-     "gallery": {
-      "id": "gal_latest_vivi_42",
-      "title": "私藏寫真・夏夜微醺回望",
-      "image": "/assets/gallery2/vivi_sexy_42.webp",
-      "diary": "呢輯相藏住唔少小心思，只有夠細心嘅你先睇得到。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 675,
-     "gallery": {
-      "id": "gal_latest_vivi_43",
-      "title": "私藏寫真・樓上私密書角",
-      "image": "/assets/gallery2/vivi_sexy_43.webp",
-      "diary": "心有靈犀呀…繼續向前衝，下一張更特別嘅正等緊你。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 705,
-     "gallery": {
-      "id": "gal_latest_vivi_44",
-      "title": "私藏寫真・暖燈下近距離微笑",
-      "image": "/assets/gallery2/vivi_sexy_44.webp",
-      "diary": "我早就感應到你會解鎖到呢張最新私藏…果然冇估錯呢～"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 735,
-     "gallery": {
-      "id": "gal_latest_vivi_45",
-      "title": "私藏寫真・清晨伸懶腰瞬間",
-      "image": "/assets/gallery2/vivi_sexy_45.webp",
-      "diary": "避開晒出題人嘅陷阱，呢張秘密相片係屬意於你嘅獎勵。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 770,
-     "gallery": {
-      "id": "gal_latest_vivi_46",
-      "title": "私藏寫真・星空下悄悄承諾",
-      "image": "/assets/gallery2/vivi_sexy_46.webp",
-      "diary": "呢輯相藏住唔少小心思，只有夠細心嘅你先睇得到。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 805,
-     "gallery": {
-      "id": "gal_latest_vivi_47",
-      "title": "私藏寫真・放學後專屬約會",
-      "image": "/assets/gallery2/vivi_sexy_47.webp",
-      "diary": "心有靈犀呀…繼續向前衝，下一張更特別嘅正等緊你。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 840,
-     "gallery": {
-      "id": "gal_latest_vivi_48",
-      "title": "私藏寫真・海邊夕陽水花",
-      "image": "/assets/gallery2/vivi_sexy_48.webp",
-      "diary": "我早就感應到你會解鎖到呢張最新私藏…果然冇估錯呢～"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 875,
-     "gallery": {
-      "id": "gal_latest_vivi_49",
-      "title": "私藏寫真・靜謐深夜枱燈",
-      "image": "/assets/gallery2/vivi_sexy_49.webp",
-      "diary": "避開晒出題人嘅陷阱，呢張秘密相片係屬意於你嘅獎勵。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 910,
-     "gallery": {
-      "id": "gal_latest_vivi_50",
-      "title": "私藏寫真・微風飄逸裙角",
-      "image": "/assets/gallery2/vivi_sexy_50.webp",
-      "diary": "呢輯相藏住唔少小心思，只有夠細心嘅你先睇得到。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 945,
-     "gallery": {
-      "id": "gal_latest_vivi_51",
-      "title": "私藏寫真・秘密寫真珍藏",
-      "image": "/assets/gallery2/vivi_sexy_51.webp",
-      "diary": "心有靈犀呀…繼續向前衝，下一張更特別嘅正等緊你。"
-     }
-    },
-    {
-     "unlockLevel": 5,
-     "requiredAffection": 980,
-     "gallery": {
-      "id": "gal_latest_vivi_52",
-      "title": "私藏寫真・專屬你的最終回眸",
-      "image": "/assets/gallery2/vivi_sexy_52.webp",
-      "diary": "我早就感應到你會解鎖到呢張最新私藏…果然冇估錯呢～"
-     }
-    }
-   ]
-  }
- ]
+  ]
 }

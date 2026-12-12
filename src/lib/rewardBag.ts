@@ -1,10 +1,10 @@
 // ============================================================================
 // 分層獎勵池 + Shuffle-Bag 抽圖引擎（L0–L4 全五級、8 位學姐輪替、~10% 稀有度）
-// - 分層池：將 8 位學姐 300 張私藏寫真劃分為 L0(16) / L1(40) / L2(64) / L3(80) / L4(100)
+// - 分層池：將 8 位學姐 96 張寫真（每人 12 張）劃分為 L0(16) / L1(16) / L2(16) / L3(24) / L4(24)
 // - Shuffle-bag：同輪零重複，派完才重洗；新輪首 3 張絕唔同上輪尾 3 張撞
 // - 多角色輪替：交錯排列 8 位學姐，嚴格保證連續 4 次唔會全屬同一角色（優先相鄰異角）
 // - 新圖優先：未收集寫真必優先派發；已抽圖短期冷卻（10 次內唔重複）
-// - 稀有度：每池 ~10% 稀有圖（L0 2張 / L1 4張 / L2 6張 / L3 8張 / L4 10張），同樣入 bag
+// - 稀有度：每池 ~10% 稀有圖（L0 2張 / L1 2張 / L2 2張 / L3 2張 / L4 2張，總 10/96 = 10.4%），同樣入 bag
 // ============================================================================
 
 import { roster, type GalleryUnlock } from './gameData';
@@ -12,7 +12,7 @@ import type { Tier, UserProfile } from './engine';
 
 export type RewardTier = Tier; // 0 | 1 | 2 | 3 | 4
 
-export const REWARD_BAG_STORAGE_KEY = 'dse_senpai_chin2_reward_bag_v1';
+export const REWARD_BAG_STORAGE_KEY = 'dse_senpai_chin2_reward_bag_v2';
 export const REWARD_TIERS: readonly RewardTier[] = [0, 1, 2, 3, 4];
 export const REWARD_COOLDOWN_DRAWS = 10;
 export const REWARD_BOUNDARY_GUARD = 3;
@@ -26,47 +26,30 @@ export const REWARD_TIER_LABELS: Record<RewardTier, { code: string; label: strin
   4: { code: 'L4', label: 'L4 深入池' },
 };
 
-// 每位學姐 37–38 張寫真按索引切分至 L0–L4（覆蓋全部 300 張、無重疊無遺漏）
-// L0: idx 0..1   (2/角 × 8 = 16 張，2 稀有 = 12.5%)
-// L1: idx 2..6   (5/角 × 8 = 40 張，4 稀有 = 10.0%)
-// L2: idx 7..14  (8/角 × 8 = 64 張，6 稀有 = 9.4%)
-// L3: idx 15..24 (10/角 × 8 = 80 張，8 稀有 = 10.0%)
-// L4: idx 25..end(12–13/角 = 100 張，10 稀有 = 10.0%)
-function assignTierByUnlockIndex(idx: number): RewardTier {
+// 每位學姐 12 張寫真按索引切分至 L0–L4（覆蓋全部 96 張、無重疊無遺漏）
+// L0: idx 0..1  (2/角 × 8 = 16 張，2 稀有 = 12.5%)
+// L1: idx 2..3  (2/角 × 8 = 16 張，2 稀有 = 12.5%)
+// L2: idx 4..5  (2/角 × 8 = 16 張，2 稀有 = 12.5%)
+// L3: idx 6..8  (3/角 × 8 = 24 張，2 稀有 = 8.3%)
+// L4: idx 9..11 (3/角 × 8 = 24 張，2 稀有 = 8.3%)
+function assignTierByUnlockIndex(idx: number, totalPerChar: number): RewardTier {
+  if (totalPerChar <= 5) {
+    return Math.min(4, Math.max(0, idx)) as RewardTier;
+  }
   if (idx <= 1) return 0;
-  if (idx <= 6) return 1;
-  if (idx <= 14) return 2;
-  if (idx <= 24) return 3;
+  if (idx <= 3) return 1;
+  if (idx <= 5) return 2;
+  if (idx <= 8) return 3;
   return 4;
 }
 
-// 每池指定 ~10% 稀有寫真（均入 bag、不可無限重複；L0 2 張 / L1 4 張 / L2 6 張 / L3 8 張 / L4 10 張）
+// 每池指定 ~10% 稀有寫真（均入 bag、不可無限重複；L0-L4 各 2 張 = 10/96 = 10.4%）
 const RARE_KEYS_BY_TIER: Record<RewardTier, ReadonlySet<string>> = {
   0: new Set(['yumi:1', 'sora:1']),
-  1: new Set(['chloe:6', 'mina:6', 'rachel:6', 'vivi:6']),
-  2: new Set(['kiki:14', 'tasha:14', 'yumi:14', 'sora:14', 'chloe:13', 'mina:13']),
-  3: new Set([
-    'yumi:24',
-    'chloe:24',
-    'kiki:24',
-    'mina:24',
-    'sora:24',
-    'rachel:24',
-    'tasha:24',
-    'vivi:24',
-  ]),
-  4: new Set([
-    'yumi:37',
-    'chloe:37',
-    'kiki:37',
-    'mina:37',
-    'sora:36',
-    'rachel:36',
-    'tasha:36',
-    'vivi:36',
-    'yumi:30',
-    'chloe:30',
-  ]),
+  1: new Set(['chloe:3', 'mina:3']),
+  2: new Set(['kiki:5', 'rachel:5']),
+  3: new Set(['tasha:8', 'vivi:8']),
+  4: new Set(['yumi:11', 'chloe:11']),
 };
 
 export interface RewardPoolItem {
@@ -74,8 +57,8 @@ export interface RewardPoolItem {
   senpaiId: string;
   senpaiName: string;
   characterKey: string;
-  photoIndex: number; // 1-based（1..38）
-  photoNumber: string; // '01'..'38'
+  photoIndex: number; // 1-based（1..12）
+  photoNumber: string; // '01'..'12'
   photoCode: string; // 例：'Yumi · 07'
   tier: RewardTier;
   isRare: boolean;
@@ -133,7 +116,7 @@ export interface PoolCollectionStats {
   pct: number;
 }
 
-/** 從圖片路徑抽出學姐角色 key（例如 '/assets/gallery2/yumi_sexy_16.webp' → 'yumi'） */
+/** 從圖片路徑抽出學姐角色 key（例如 '/assets/gallery2/yumi_photo_01.webp' → 'yumi'） */
 export function extractCharacterKeyFromImage(imagePath: string, fallbackName = 'yumi'): string {
   const filename = imagePath.split('/').pop() ?? '';
   const match = filename.match(/^([a-z]+)_/i);
@@ -165,7 +148,7 @@ function buildAllRewardPools(): {
   for (const senpai of roster) {
     const unlockables = senpai.unlockables ?? [];
     unlockables.forEach((u, idx) => {
-      const tier = assignTierByUnlockIndex(idx);
+      const tier = assignTierByUnlockIndex(idx, unlockables.length);
       const characterKey = extractCharacterKeyFromImage(u.gallery.image, senpai.name);
       const photoIndex = idx + 1;
       const photoNumber = formatPhotoNumber(photoIndex);

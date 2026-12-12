@@ -45,7 +45,10 @@ export default function CollectionTab({
     [activeTierForProgress, collectedIds]
   );
 
-  const totalCollectedAll = collectedIds.size;
+  const totalCollectedAll = useMemo(
+    () => ALL_REWARD_ITEMS.reduce((acc, item) => acc + (collectedIds.has(item.id) ? 1 : 0), 0),
+    [collectedIds]
+  );
   const totalPhotosAll = ALL_REWARD_ITEMS.length;
 
   const activePoolItems = useMemo<RewardPoolItem[]>(() => {
@@ -281,7 +284,7 @@ export default function CollectionTab({
                 })}
               </div>
             ) : (
-              /* 全圖鑑視圖：按 8 位學姐分組列出全部 300 張 */
+              /* 全圖鑑視圖：按 8 位學姐分組列出全部 96 張 */
               <div className="space-y-5">
                 {roster.map(s => {
                   const aff = profile.senpaiProgress[s.id]?.affection ?? 0;

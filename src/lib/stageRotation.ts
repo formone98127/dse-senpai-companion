@@ -1,8 +1,8 @@
 // ============================================================================
-// 答題舞台 8 位學姐輪替 ＋ 最新擦邊相集（gallery2/*_sexy_16..53.webp）Shuffle-Bag 引擎
+// 答題舞台 8 位學姐輪替 ＋ 寫真集（gallery2/*_photo_01..12.webp）Shuffle-Bag 引擎
 // - 角色 Shuffle-Bag：8 位學姐一輪（yumi/chloe/kiki/mina/sora/rachel/tasha/vivi），派完重洗
 // - 嚴格防連續同角：同輪 0 重複；新一輪首 2 題必避開上一輪尾 2 題，且任意連續 8 題 ≥6 角色、任意連續 5 題 ≥4 角色
-// - 角色內圖片 Shuffle-Bag：每位學姐 37–38 張 gallery2/*_sexy_16..53.webp 逐張派，派完重洗且首張避開上輪尾張
+// - 角色內圖片 Shuffle-Bag：每位學姐 12 張 gallery2/*_photo_01..12.webp 逐張派，派完重洗且首張避開上輪尾張
 // - 預載與一致：每次抽完即時補滿空袋（eager refill），peekNextStageDraw 精準預載下一題圖片零白畫面
 // - 圖文聲一致：提供 8 位學姐獨立出題語氣、待機對白與提示前綴
 // ============================================================================
@@ -10,16 +10,17 @@
 import { assetPath, roster, type Senpai } from './gameData';
 import type { Tier } from './engine';
 
-export const STAGE_ROTATION_STORAGE_KEY = 'dse_senpai_chin2_stage_rotation_v1';
+export const STAGE_ROTATION_STORAGE_KEY = 'dse_senpai_chin2_stage_rotation_v2';
 export const STAGE_BOUNDARY_AVOID_COUNT = 2;
 
-const LATEST_GALLERY2_RE = /\/assets\/gallery2\/([a-z]+)_sexy_(\d+)\.webp$/i;
-const LATEST_GALLERY2_MIN_INDEX = 16;
+const LATEST_GALLERY2_RE = /\/assets\/gallery2\/([a-z]+)_photo_(\d+)\.webp$/i;
+const LATEST_GALLERY2_MIN_INDEX = 1;
+const SPRITE_FALLBACK_RE = /\/assets\/sprites\/([a-z]+)_([a-z]+)\.webp$/i;
 
 export interface CharacterPhotoEntry {
-  /** 規範化相對路徑（例：'/assets/gallery2/yumi_sexy_16.webp'），渲染時經 assetPath 加 base */
+  /** 規範化相對路徑（例：'/assets/gallery2/yumi_photo_01.webp'），渲染時經 assetPath 加 base */
   canonicalPath: string;
-  /** 檔名（例：'yumi_sexy_16.webp'） */
+  /** 檔名（例：'yumi_photo_01.webp'） */
   filename: string;
   /** 角色前綴（例：'yumi'） */
   characterKey: string;
@@ -66,26 +67,33 @@ export interface StageDrawResult {
   photoSrc: string;
   /** 規範化相對路徑（無 base 前綴） */
   canonicalPath: string;
-  /** 純檔名（例：'yumi_sexy_23.webp'） */
+  /** 純檔名（例：'yumi_photo_01.webp'） */
   filename: string;
 }
 
 function toCanonicalGalleryPath(rawPath: string): string | null {
   const idx = rawPath.indexOf('/assets/gallery2/');
-  if (idx < 0) return null;
-  const canonical = rawPath.slice(idx);
-  const match = canonical.match(LATEST_GALLERY2_RE);
-  if (!match) return null;
-  const num = Number(match[2]);
-  if (!Number.isFinite(num) || num < LATEST_GALLERY2_MIN_INDEX) return null;
-  return canonical;
+  if (idx >= 0) {
+    const canonical = rawPath.slice(idx);
+    const match = canonical.match(LATEST_GALLERY2_RE);
+    if (!match) return null;
+    const num = Number(match[2]);
+    if (!Number.isFinite(num) || num < LATEST_GALLERY2_MIN_INDEX) return null;
+    return canonical;
+  }
+  const spIdx = rawPath.indexOf('/assets/sprites/');
+  if (spIdx >= 0) {
+    const canonical = rawPath.slice(spIdx);
+    if (SPRITE_FALLBACK_RE.test(canonical)) return canonical;
+  }
+  return null;
 }
 
 export function getCharacterKeyForSenpai(senpai: Pick<Senpai, 'id' | 'name' | 'unlockables'>): string {
   for (const u of senpai.unlockables ?? []) {
     const canonical = toCanonicalGalleryPath(u.gallery.image);
     if (canonical) {
-      const m = canonical.match(LATEST_GALLERY2_RE);
+      const m = canonical.match(LATEST_GALLERY2_RE) ?? canonical.match(SPRITE_FALLBACK_RE);
       if (m?.[1]) return m[1].toLowerCase();
     }
   }
@@ -108,7 +116,7 @@ function buildStageCatalogs(): {
     for (const u of s.unlockables ?? []) {
       const canonical = toCanonicalGalleryPath(u.gallery.image);
       if (!canonical || seen.has(canonical)) continue;
-      const m = canonical.match(LATEST_GALLERY2_RE);
+      const m = canonical.match(LATEST_GALLERY2_RE) ?? canonical.match(SPRITE_FALLBACK_RE);
       const characterKey = (m?.[1] ?? fallbackKey).toLowerCase();
       if (characterKey !== fallbackKey) continue;
       seen.add(canonical);
@@ -117,6 +125,18 @@ function buildStageCatalogs(): {
         filename: canonical.split('/').pop() ?? canonical,
         characterKey,
       });
+    }
+
+    // 保底：若 unlockables 暫無相片，回退至角色預設立繪，確保永不白畫面／404
+    if (photos.length === 0 && s.sprites?.['DEFAULT']) {
+      const spCanon = toCanonicalGalleryPath(s.sprites['DEFAULT']);
+      if (spCanon) {
+        photos.push({
+          canonicalPath: spCanon,
+          filename: spCanon.split('/').pop() ?? spCanon,
+          characterKey: fallbackKey,
+        });
+      }
     }
 
     if (photos.length > 0) {
@@ -145,14 +165,16 @@ export const STAGE_CATALOG_BY_SENPAI_ID: Readonly<Record<string, CharacterStageC
   CATALOG_DATA.bySenpaiId;
 export const ALL_STAGE_SENPAI_IDS: readonly string[] = CATALOG_DATA.allSenpaiIds;
 
-/** 取得指定學姐最新擦邊相集嘅代表相片（用於首頁／現身卡／fallback，統一使用 gallery2） */
-export function getSenpaiShowcasePhoto(senpai: Pick<Senpai, 'id' | 'name' | 'unlockables'>): string {
+/** 取得指定學姐寫真集嘅代表相片（用於首頁／現身卡／fallback，統一使用 gallery2 並保底 sprites） */
+export function getSenpaiShowcasePhoto(senpai: Pick<Senpai, 'id' | 'name' | 'unlockables' | 'sprites'>): string {
   const catalog = STAGE_CATALOG_BY_SENPAI_ID[senpai.id];
   if (catalog && catalog.photos.length > 0) {
     return assetPath(catalog.photos[0].canonicalPath);
   }
   const firstUnlock = senpai.unlockables?.[0]?.gallery.image;
-  return firstUnlock ? assetPath(firstUnlock) : '';
+  if (firstUnlock) return assetPath(firstUnlock);
+  const spriteFallback = senpai.sprites?.['DEFAULT'];
+  return spriteFallback ? assetPath(spriteFallback) : '';
 }
 
 function fisherYates<T>(items: readonly T[], rng: () => number): T[] {
@@ -238,7 +260,7 @@ export function buildNextCharacterBag(
 }
 
 /**
- * 洗一位學姐嘅最新相集 Photo Shuffle-Bag（37–38 張）：
+ * 洗一位學姐嘅寫真集 Photo Shuffle-Bag（12 張）：
  * - 同輪 0 重複，派完才重洗
  * - 新輪首張嚴格避開上一張（lastPhoto），確保同一角色永唔連兩題同相
  */

@@ -1,4 +1,5 @@
-import { spriteObjectPosition, spritePath, type Senpai } from '../lib/gameData';
+import { type Senpai } from '../lib/gameData';
+import { getCharacterKeyForSenpai, getSenpaiShowcasePhoto } from '../lib/stageRotation';
 import type { MysterySenpaiMeta } from '../lib/seriousGame';
 
 interface MysteryRevealModalProps {
@@ -12,8 +13,8 @@ export default function MysteryRevealModal({
   meta,
   onClose,
 }: MysteryRevealModalProps) {
-  const src = spritePath(senpai, 'DEFAULT');
-  const pos = spriteObjectPosition(senpai.id, 'DEFAULT');
+  const src = getSenpaiShowcasePhoto(senpai);
+  const characterKey = getCharacterKeyForSenpai(senpai);
 
   return (
     <div
@@ -31,10 +32,13 @@ export default function MysteryRevealModal({
       >
         <div className="relative h-56 w-full overflow-hidden bg-[#14121A]">
           <img
+            data-character={characterKey}
             src={src}
             alt={senpai.name}
+            loading="eager"
+            decoding="async"
             className="h-full w-full object-cover"
-            style={{ objectPosition: pos }}
+            style={{ objectPosition: '50% 18%' }}
           />
           <div className="stage-fullbleed-scrim pointer-events-none absolute inset-0" />
           <div className="absolute inset-x-3 top-3 flex flex-wrap items-center justify-center gap-1.5">

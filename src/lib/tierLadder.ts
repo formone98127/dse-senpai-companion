@@ -568,6 +568,26 @@ const MILESTONE_LINES: Record<string, readonly string[]> = {
     '3 題連擊達成！！節奏超爽，獎勵收好再衝下一組！',
     '手感著火啦！又清完 3 題，好快就見小 Boss 啦～',
   ],
+  senpai_night_mina: [
+    '靜靜清完 3 題，進度好穩陣。呢份小獎勵留俾你。',
+    '深夜伴讀又推前 3 題，你個專注度值得加分。',
+  ],
+  senpai_visual_sora: [
+    '連過 3 題構圖超靚！獎勵入袋，繼續保持呢個焦距～',
+    '呢組 3 題一眼睇穿晒，畫面感滿分！',
+  ],
+  senpai_system_rachel: [
+    '3 題里程碑達標：答題曲線穩定上升，額外獎勵已入帳。',
+    '系統記錄：連過 3 題零失誤傾向，繼續推進下階段。',
+  ],
+  senpai_hype_tasha: [
+    'Boom！！又轟完 3 題里程碑！收好獎勵繼續連擊！',
+    '全場 MVP 節奏！！呢 3 題打得超順手，再衝！',
+  ],
+  senpai_mind_vivi: [
+    '心有靈犀呀～連過 3 題避開晒陷阱，小獎勵送俾你。',
+    'Marker 都呃唔到你啦，3 題里程碑輕鬆拿下～',
+  ],
 };
 
 export function getMilestoneReactionLine(senpaiId: string, milestoneCount: number): string {

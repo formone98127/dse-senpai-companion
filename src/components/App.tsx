@@ -48,9 +48,6 @@ import {
 } from '../lib/engine';
 import {
   roster,
-  isCloseupSprite,
-  spriteObjectPosition,
-  spritePath,
   type Senpai,
 } from '../lib/gameData';
 import { EARLY_BOOST_BONUS, EARLY_BOOST_CORRECT_LIMIT, applyEarlyAffectionBoost } from '../lib/earlyBoost';
@@ -115,6 +112,19 @@ import {
   type RewardBagState,
   type RewardTier,
 } from '../lib/rewardBag';
+import {
+  createDefaultStageRotationState,
+  drawStageBatch,
+  getCharacterKeyForSenpai,
+  getSenpaiHintPrefix,
+  getSenpaiShowcasePhoto,
+  getSenpaiStageIdleLine,
+  loadStageRotationState,
+  peekNextStageDraw,
+  preloadStageImage,
+  saveStageRotationState,
+  type StageRotationState,
+} from '../lib/stageRotation';
 
 type Screen = 'home' | 'study' | 'map' | 'senpais' | 'collection';
 
@@ -188,34 +198,25 @@ interface Toast {
 
 let toastSeq = 0;
 
-function renderSenpaiSprite(senpai: Senpai, mood: SenpaiMood | 'DEFAULT', nightMode: boolean) {
-  const src = spritePath(senpai, mood);
-  const pos = spriteObjectPosition(senpai.id, mood);
-  const closeup = isCloseupSprite(senpai.id, mood);
-  if (closeup) {
-    return (
-      <>
-        <div
-          aria-hidden="true"
-          className={nightMode ? 'sprite-closeup-night-bg' : 'sprite-closeup-bg'}
-        />
-        <img
-          key={`${senpai.id}-${mood}`}
-          src={src}
-          alt={senpai.name}
-          className="sprite-closeup-fg"
-          style={{ objectPosition: pos }}
-        />
-      </>
-    );
-  }
+function renderStageGalleryPortrait(
+  senpai: Senpai,
+  photoSrc: string,
+  characterKey: string,
+  mood: SenpaiMood | 'DEFAULT'
+) {
   return (
     <img
-      key={`${senpai.id}-${mood}`}
-      src={src}
-      alt={senpai.name}
-      className="sprite-img absolute inset-0 h-full w-full"
-      style={{ objectPosition: pos }}
+      data-testid="stage-portrait"
+      data-senpai-id={senpai.id}
+      data-character={characterKey}
+      data-senpai-name={senpai.name}
+      data-mood={mood}
+      src={photoSrc}
+      alt={`${senpai.name} 立繪`}
+      loading="eager"
+      decoding="async"
+      className="stage-portrait-img absolute inset-0 h-full w-full"
+      style={{ objectFit: 'cover', objectPosition: '50% 18%' }}
     />
   );
 }
@@ -227,12 +228,14 @@ export default function App() {
     const initMeta = loadSeriousMeta();
     const initTierLadder = loadTierLadderState();
     const initRewardBag = loadRewardBagState();
+    const initStageRotation = loadStageRotationState();
     return {
       initProfile,
       initCompleted,
       initMeta,
       initTierLadder,
       initRewardBag,
+      initStageRotation,
     };
   });
 
@@ -241,6 +244,9 @@ export default function App() {
   const [seriousMeta, setSeriousMeta] = useState<SeriousMetaState>(initialBoot.initMeta);
   const [tierLadder, setTierLadder] = useState<TierLadderState>(initialBoot.initTierLadder);
   const [rewardBag, setRewardBag] = useState<RewardBagState>(initialBoot.initRewardBag);
+  const [stageRotation, setStageRotation] = useState<StageRotationState>(
+    initialBoot.initStageRotation
+  );
   const [screen, setScreen] = useState<Screen>('home');
 
   const [session, setSession] = useState<ActiveSession | null>(null);
@@ -288,6 +294,8 @@ export default function App() {
   tierLadderRef.current = tierLadder;
   const rewardBagRef = useRef<RewardBagState>(rewardBag);
   rewardBagRef.current = rewardBag;
+  const stageRotationRef = useRef<StageRotationState>(stageRotation);
+  stageRotationRef.current = stageRotation;
   const shownDrawSeqsRef = useRef<Set<number>>(new Set());
   const photosEarnedInSessionRef = useRef<number>(0);
   const milestonesInSessionRef = useRef<number>(0);
@@ -322,9 +330,17 @@ export default function App() {
   const activePoint = currentItem?.point ?? session?.newPoint ?? null;
   const activePointId = activePoint?.id ?? DEFAULT_POINT_ID;
 
-  // 學姐題自動切換舞台為出題學姐
-  const featuredSenpai = findSenpaiById(currentQ?.senpaiId);
+  // 每題由 8 位學姐 Shuffle-Bag 輪流派出出題角色與最新相集立繪（確保圖文聲 100% 同步）
+  const featuredSenpai = findSenpaiById(currentItem?.stageSenpaiId ?? currentQ?.senpaiId);
   const stageSenpai = featuredSenpai ?? companionSenpai;
+  const stageCharacterKey = useMemo(
+    () => currentItem?.stageCharacterKey ?? getCharacterKeyForSenpai(stageSenpai),
+    [currentItem?.stageCharacterKey, stageSenpai]
+  );
+  const stagePhotoSrc = useMemo(
+    () => currentItem?.stagePhotoSrc ?? getSenpaiShowcasePhoto(stageSenpai),
+    [currentItem?.stagePhotoSrc, stageSenpai]
+  );
 
   const progress = profile.senpaiProgress[companionSenpai.id] ?? {
     affection: 0,
@@ -375,20 +391,24 @@ export default function App() {
     }
   }, [currentQ?.qId, currentQ?.tier, currentQ?.hint, qIdx, screen, currentItem, session, stageSenpai.name, pushToast]);
 
-  // Preload 當前舞台學姐表情圖
+  // 預載下一題（及跨局下一題）嘅最新相集立繪（new Image + decode），換題零白畫面
   useEffect(() => {
-    const moods: (SenpaiMood | 'DEFAULT')[] = [
-      'DEFAULT',
-      'HAPPY_SMILE',
-      'AMAZED_COMBO',
-      'TEASING_TRAP',
-      'WORRIED_BREAK',
-    ];
-    for (const m of moods) {
-      const img = new Image();
-      img.src = spritePath(stageSenpai, m);
+    if (screen === 'study' && session) {
+      const curPhoto = session.items[qIdx]?.stagePhotoSrc;
+      const nextPhoto = session.items[qIdx + 1]?.stagePhotoSrc;
+      const next2Photo = session.items[qIdx + 2]?.stagePhotoSrc;
+      if (curPhoto) preloadStageImage(curPhoto);
+      if (nextPhoto) preloadStageImage(nextPhoto);
+      if (next2Photo) preloadStageImage(next2Photo);
+      if (qIdx + 1 >= session.items.length) {
+        const peeked = peekNextStageDraw(stageRotation);
+        if (peeked) preloadStageImage(peeked.photoSrc);
+      }
+      return;
     }
-  }, [stageSenpai]);
+    const peeked = peekNextStageDraw(stageRotation);
+    if (peeked) preloadStageImage(peeked.photoSrc);
+  }, [screen, session, qIdx, stageRotation]);
 
   useEffect(
     () => () => {
@@ -423,6 +443,36 @@ export default function App() {
     saveRewardBagState(next);
   }, []);
 
+  const commitStageRotation = useCallback((next: StageRotationState) => {
+    stageRotationRef.current = next;
+    setStageRotation(next);
+    saveStageRotationState(next);
+  }, []);
+
+  /** 為整局題目連續從 8 位角色 Shuffle-Bag 與各角色 gallery2 相集 bag 派出立繪與出題人 */
+  const attachStageRotation = useCallback(
+    (items: DailyQuizItem[]): DailyQuizItem[] => {
+      if (items.length === 0) return items;
+      const { draws, nextState } = drawStageBatch(stageRotationRef.current, items.length);
+      commitStageRotation(nextState);
+      return items.map((item, idx) => {
+        const draw = draws[idx];
+        if (!draw) return item;
+        return {
+          ...item,
+          stageSenpaiId: draw.senpaiId,
+          stageCharacterKey: draw.characterKey,
+          stagePhotoSrc: draw.photoSrc,
+          question: {
+            ...item.question,
+            senpaiId: draw.senpaiId,
+          },
+        };
+      });
+    },
+    [commitStageRotation]
+  );
+
   const onSelectTier = useCallback(
     (targetTier: DifficultyTier) => {
       const cur = tierLadderRef.current;
@@ -454,6 +504,7 @@ export default function App() {
         pushToast('暫時未搵到題目，請切換其他已解鎖級別！');
         return;
       }
+      const rotatedItems = attachStageRotation(plan.items);
       photosEarnedInSessionRef.current = 0;
       milestonesInSessionRef.current = 0;
       questionsSinceBeatRef.current = 0;
@@ -462,8 +513,8 @@ export default function App() {
         tier: plan.tier,
         isBossRound: plan.isBossRound,
         isVariantDrill: plan.isVariantDrill,
-        items: plan.items,
-        newPoint: plan.items[0]?.point ?? null,
+        items: rotatedItems,
+        newPoint: rotatedItems[0]?.point ?? null,
         isFirstRun: false,
       });
       setQIdx(0);
@@ -474,7 +525,7 @@ export default function App() {
       setSpamLock(false);
       setScreen('study');
     },
-    [pushToast]
+    [attachStageRotation, pushToast]
   );
 
   /** 從知識地圖指定某點練習（僅出已解鎖難度內嘅題目，最多 3 題不造成壓力） */
@@ -487,6 +538,15 @@ export default function App() {
         return;
       }
       if (feedbackTimer.current) window.clearTimeout(feedbackTimer.current);
+      const baseItems: DailyQuizItem[] = qs.map((question, idx) => ({
+        question,
+        point,
+        role: 'new' as const,
+        slotKind: idx === 0 ? 'warmup' : 'new',
+        slotNumber: idx + 1,
+        variant: 'normal' as const,
+      }));
+      const rotatedItems = attachStageRotation(baseItems);
       photosEarnedInSessionRef.current = 0;
       milestonesInSessionRef.current = 0;
       questionsSinceBeatRef.current = 0;
@@ -495,14 +555,7 @@ export default function App() {
         tier: qs[0].tier,
         isBossRound: false,
         isVariantDrill: false,
-        items: qs.map((question, idx) => ({
-          question,
-          point,
-          role: 'new' as const,
-          slotKind: idx === 0 ? 'warmup' : 'new',
-          slotNumber: idx + 1,
-          variant: 'normal' as const,
-        })),
+        items: rotatedItems,
         newPoint: point,
         isFirstRun: false,
       });
@@ -514,7 +567,7 @@ export default function App() {
       setSpamLock(false);
       setScreen('study');
     },
-    [pushToast]
+    [attachStageRotation, pushToast]
   );
 
   /** 僅結算好感度與等級（避免一次過由好感度通脹送出多張相） */
@@ -1097,7 +1150,7 @@ export default function App() {
         const roastLine = opts?.forcedTimeout
           ? '快閃超時！一眼捉實伏位呀！'
           : comfortTriggered
-            ? '唔緊要，學姐陪你！送多 1 次免費提示俾你！'
+            ? `唔緊要，${stageSenpai.name} 陪你！送多 1 次免費提示俾你！`
             : getTrapRoastLine(
                 result.triggeredTrapTag ?? selectedOpt?.trapTag,
                 stageSenpai.id,
@@ -1305,6 +1358,7 @@ export default function App() {
       saveSeriousMeta(createDefaultSeriousMeta());
       saveTierLadderState(createDefaultTierLadderState());
       saveRewardBagState(createDefaultRewardBagState());
+      saveStageRotationState(createDefaultStageRotationState());
       window.location.reload();
     }
   };
@@ -1366,7 +1420,10 @@ export default function App() {
     if (feedback?.line) return stripUiEmoji(feedback.line);
     if (currentItem?.slotKind === 'boss') {
       const tCfg = TIER_CONFIGS[currentItem.question.tier];
-      return `${tCfg.code} 小關卡！穩陣答啱即解鎖下一級！`;
+      return (
+        getSenpaiStageIdleLine(stageSenpai.id, currentItem.question.tier, true, tCfg.code) ??
+        `${tCfg.code} 小關卡！穩陣答啱即解鎖下一級！`
+      );
     }
     if (currentItem?.slotKind === 'new_spark' && currentItem.q3Spark) {
       return stripUiEmoji(currentItem.q3Spark.line);
@@ -1380,11 +1437,15 @@ export default function App() {
     if (currentItem?.variant === 'spot_error') {
       return `我示範緊呢題，睇唔睇到邊步寫錯？`;
     }
-    if (currentItem?.question.tier === 0) {
-      return `熱身輕鬆答，答啱即刻推進進度條！`;
-    }
-    if (currentItem?.question.tier === 1) {
-      return `基礎題已開定提示，穩穩拿下佢！`;
+    if (currentItem && (currentItem.question.tier === 0 || currentItem.question.tier === 1)) {
+      const tCfg = TIER_CONFIGS[currentItem.question.tier];
+      const personaLine = getSenpaiStageIdleLine(
+        stageSenpai.id,
+        currentItem.question.tier,
+        false,
+        tCfg.code
+      );
+      if (personaLine) return personaLine;
     }
     const raw = stripUiEmoji(getAnySenpaiDialogue(stageSenpai.id));
     // 長選項（如 L4 四選一）待機對白濃縮至第一句，確保學姐面部完全露出
@@ -1501,25 +1562,32 @@ export default function App() {
             {debateInfo ? (
               <div className="relative grid h-full w-full grid-cols-2 gap-0.5 bg-[#14121A]">
                 <div className="relative h-full overflow-hidden">
-                  {renderSenpaiSprite(
+                  {renderStageGalleryPortrait(
                     debateInfo.senpaiA,
-                    feedback?.debateReactions?.moodA ?? 'TEASING_TRAP',
-                    true
+                    getSenpaiShowcasePhoto(debateInfo.senpaiA),
+                    getCharacterKeyForSenpai(debateInfo.senpaiA),
+                    feedback?.debateReactions?.moodA ?? 'TEASING_TRAP'
                   )}
                   <div className="stage-fullbleed-scrim pointer-events-none absolute inset-0" />
                 </div>
                 <div className="relative h-full overflow-hidden">
-                  {renderSenpaiSprite(
+                  {renderStageGalleryPortrait(
                     debateInfo.senpaiB,
-                    feedback?.debateReactions?.moodB ?? 'AMAZED_COMBO',
-                    true
+                    getSenpaiShowcasePhoto(debateInfo.senpaiB),
+                    getCharacterKeyForSenpai(debateInfo.senpaiB),
+                    feedback?.debateReactions?.moodB ?? 'AMAZED_COMBO'
                   )}
                   <div className="stage-fullbleed-scrim pointer-events-none absolute inset-0" />
                 </div>
               </div>
             ) : (
-              <div className="relative h-full w-full">
-                {renderSenpaiSprite(stageSenpai, currentMood, true)}
+              <div className="relative h-full w-full bg-[#14121A]">
+                {renderStageGalleryPortrait(
+                  stageSenpai,
+                  stagePhotoSrc,
+                  stageCharacterKey,
+                  currentMood
+                )}
                 <div className="stage-warm-lamp pointer-events-none absolute inset-0" />
                 <div className="stage-fullbleed-scrim pointer-events-none absolute inset-0" />
               </div>
@@ -1645,6 +1713,9 @@ export default function App() {
                   } flex items-center gap-x-2 font-semibold text-[#FAF4E8]`}
                 >
                   <span
+                    data-testid="dialogue-speaker-name"
+                    data-senpai-id={stageSenpai.id}
+                    data-character={stageCharacterKey}
                     className="type-label shrink-0 font-black"
                     style={{ color: senpaiAccentOnDark(stageSenpai.id) }}
                   >
@@ -1767,17 +1838,20 @@ export default function App() {
               >
               {/* 頂列：題型標籤 ＋ 提示掣（≥44×44px，支援連錯 3 題送嘅免費提示） */}
               <div className="mb-1 flex shrink-0 items-center justify-between gap-2">
-                <span className="type-meta inline-flex items-center gap-1.5 font-extrabold text-[#FEF08A]">
+                <span
+                  data-testid="question-presenter"
+                  data-senpai-id={stageSenpai.id}
+                  data-character={stageCharacterKey}
+                  className="type-meta inline-flex items-center gap-1.5 font-extrabold text-[#FEF08A]"
+                >
                   {currentItem?.slotKind === 'boss' && <IconCrown size={15} />}
                   {currentItem?.variant === 'debate'
                     ? `雙姐爭拗 · +${DEBATE_BONUS_AFFECTION} 好感`
                     : currentItem?.variant === 'spot_error'
-                      ? '反轉捉錯 · 指出錯處'
+                      ? `${stageSenpai.name} 出題 · 反轉捉錯`
                       : currentItem?.variant === 'flash'
-                        ? '快閃 2 選'
-                        : featuredSenpai
-                          ? `${featuredSenpai.name} 出題 · ${activeTierInfo.progressDone}/${activeTierInfo.progressGoal}`
-                          : `${TIER_CONFIGS[session.tier].shortName} · ${activeTierInfo.progressDone}/${activeTierInfo.progressGoal}`}
+                        ? `${stageSenpai.name} 出題 · 快閃 2 選`
+                        : `${stageSenpai.name} 出題 · ${activeTierInfo.progressDone}/${activeTierInfo.progressGoal}`}
                 </span>
 
                 {currentQ?.hint && !showWrongNotePanel && currentItem?.variant === 'normal' && (
@@ -1885,8 +1959,15 @@ export default function App() {
                 )}
 
                 {showHint && currentQ?.hint && !showWrongNotePanel && (
-                  <div className="type-meta mt-1.5 rounded-xl border border-[#FEF08A]/45 bg-[#141020]/75 px-3 py-1.5 font-semibold text-[#FEF9C3]">
-                    提示：<MathText text={currentQ.hint} />
+                  <div
+                    data-testid="question-hint-box"
+                    data-character={stageCharacterKey}
+                    className="type-meta mt-1.5 rounded-xl border border-[#FEF08A]/45 bg-[#141020]/75 px-3 py-1.5 font-semibold text-[#FEF9C3]"
+                  >
+                    <span className="font-extrabold text-[#FDE68A]">
+                      {getSenpaiHintPrefix(stageSenpai.id)}
+                    </span>
+                    <MathText text={currentQ.hint} />
                   </div>
                 )}
               </div>

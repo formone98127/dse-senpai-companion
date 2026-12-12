@@ -1,10 +1,6 @@
 import { useState } from 'react';
-import {
-  isCloseupSprite,
-  spriteObjectPosition,
-  spritePath,
-  type Senpai,
-} from '../lib/gameData';
+import { type Senpai } from '../lib/gameData';
+import { getCharacterKeyForSenpai, getSenpaiShowcasePhoto } from '../lib/stageRotation';
 import {
   ALL_TIERS,
   NORMAL_ROUND_SIZE,
@@ -59,9 +55,8 @@ export default function DailyHomeScreen({
 }: DailyHomeScreenProps) {
   const [detailsOpen, setDetailsOpen] = useState(false);
 
-  const src = spritePath(senpai, 'DEFAULT');
-  const pos = spriteObjectPosition(senpai.id, 'DEFAULT');
-  const closeup = isCloseupSprite(senpai.id, 'DEFAULT');
+  const src = getSenpaiShowcasePhoto(senpai);
+  const characterKey = getCharacterKeyForSenpai(senpai);
 
   const currentInfo = getTierProgressInfo(tierState, tierState.currentTier);
   const { config, accuracy, phase, progressDone, progressGoal, progressPct, nextTierConfig } =
@@ -126,26 +121,19 @@ export default function DailyHomeScreen({
       data-testid="daily-home-screen"
       className="relative flex h-full min-h-0 flex-col overflow-hidden bg-[#14121A] text-[#FAF4E8]"
     >
-      {/* 第 0 層：學姐滿版立繪背景層（永遠霸佔全屏，自動裁切保留上半身與五官） */}
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        {closeup ? (
-          <>
-            <div aria-hidden="true" className="sprite-closeup-night-bg" />
-            <img
-              src={src}
-              alt={senpai.name}
-              className="sprite-closeup-fg"
-              style={{ objectPosition: pos }}
-            />
-          </>
-        ) : (
-          <img
-            src={src}
-            alt={senpai.name}
-            className="sprite-img absolute inset-0 h-full w-full"
-            style={{ objectPosition: pos }}
-          />
-        )}
+      {/* 第 0 層：學姐最新擦邊相集滿版背景層（永遠霸佔全屏，自動裁切保留上半身與五官） */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#14121A]">
+        <img
+          data-testid="home-portrait"
+          data-senpai-id={senpai.id}
+          data-character={characterKey}
+          src={src}
+          alt={senpai.name}
+          loading="eager"
+          decoding="async"
+          className="stage-portrait-img absolute inset-0 h-full w-full"
+          style={{ objectFit: 'cover', objectPosition: '50% 18%' }}
+        />
         <div aria-hidden="true" className="stage-warm-lamp absolute inset-0" />
         <div aria-hidden="true" className="stage-fullbleed-scrim absolute inset-0" />
       </div>

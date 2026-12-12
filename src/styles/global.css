@@ -329,6 +329,15 @@ body:has(.night-study-root) {
   object-position: var(--sprite-pos, top center);
 }
 
+/* 答題／主畫面最新相集滿版立繪（不閃白、直接無縫換圖，保持人物佔屏高 ≥60%） */
+.stage-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  background-color: #14121A;
+}
+
 /* 正式版 App.tsx 用超近景背景 */
 .sprite-closeup-bg {
   position: absolute;

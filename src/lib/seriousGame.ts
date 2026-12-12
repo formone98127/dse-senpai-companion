@@ -288,6 +288,10 @@ export interface DailyQuizItem {
   slotKind: QuizSlotKind;
   slotNumber: number;
   variant: SpecialVariantKind;
+  /** 本題由 8 位學姐 Shuffle-Bag 派出嘅出題角色與最新相集立繪（確保圖文聲 100% 一致） */
+  stageSenpaiId?: string;
+  stageCharacterKey?: string;
+  stagePhotoSrc?: string;
   warmupSec?: number;
   doubleAffection?: boolean;
   q3Spark?: Q3SparkData;
